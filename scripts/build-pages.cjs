@@ -34,16 +34,23 @@ fs.cpSync(path.join(dir,'rag-page'),file('rag-page'),{recursive:true,
 assert.match(template,/<!-- SEO -->[\s\S]+<!-- \/SEO -->/);
 assert.match(template,/<!-- locales -->[\s\S]*<!-- \/locales -->/);
 function metadata(code,words) {
-  const title = esc(words.seo), description = esc(words.lead);
+  const title = esc(words.seo), description = esc(words.description);
+  const publisher = {'@id':origin+'#organization'};
+  const software = {'@id':origin+'#software'};
   const structured = {
     '@context':'https://schema.org',
-    '@type':'WebPage',
-    name:words.seo, url:url(code), inLanguage:code, description:words.lead,
-    mainEntity:{
-      '@type':'SoftwareSourceCode',name:'Ascaronus RAG',codeRepository:repo,
-      license:'https://www.apache.org/licenses/LICENSE-2.0',programmingLanguage:'Python',
-      description:words.lead, url:repo
-    }
+    '@graph':[
+      {'@type':'Organization',...publisher,name:'RAG Engine',url:origin,logo:origin+'rag-page/favicon.svg'},
+      {'@type':'SoftwareApplication',...software,name:'RAG Engine',url:origin,
+        applicationCategory:'DeveloperApplication',operatingSystem:'Linux, Windows',
+        description:words.description,publisher,license:'https://www.apache.org/licenses/LICENSE-2.0',
+        offers:{'@type':'Offer',price:'0',priceCurrency:'USD',url:repo}},
+      {'@type':'SoftwareSourceCode','@id':origin+'#source',name:'Ascaronus RAG',
+        codeRepository:repo,programmingLanguage:'Python',targetProduct:software,
+        license:'https://www.apache.org/licenses/LICENSE-2.0'},
+      {'@type':'WebPage','@id':url(code)+'#page',name:words.seo,url:url(code),
+        inLanguage:code,description:words.description,mainEntity:software,publisher}
+    ]
   };
   return [
     '<!-- SEO -->',
@@ -96,9 +103,16 @@ for (const code of codes) {
   assert.equal((markup.match(/rel="alternate" hreflang=/g)||[]).length,codes.length+1);
   for (const [,src] of markup.matchAll(/(?:href|src)="(\.\.?\/rag-page\/[^"]+)"/g))
     assert.ok(fs.existsSync(file(folder(code)+src)),code+': '+src);
+  assert.ok(markup.includes('<meta name="description" content="'+esc(words.description)+'">'));
+  for (const [lang,href] of alt)
+    assert.ok(markup.includes('<link rel="alternate" hreflang="'+lang+'" href="'+href+'">'));
+  const graph = JSON.parse(markup.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
+  for (const type of ['SoftwareApplication','Organization','WebPage'])
+    assert.ok(graph.some(node => node['@type'] === type));
   fs.mkdirSync(file(folder(code)),{recursive:true});
   fs.writeFileSync(file(folder(code)+'index.html'),markup);
 }
+fs.writeFileSync(file('robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+origin+'sitemap.xml\n');
 const rows = codes.map(code=>'  <url><loc>'+url(code)+'</loc></url>');
 fs.writeFileSync(file('sitemap.xml'),['<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',...rows,'</urlset>',''].join('\n'));

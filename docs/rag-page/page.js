@@ -289,7 +289,7 @@ async function loadSourceLocale() {
   lang = root.lang = code;
   root.dir = code === 'ar' ? 'rtl' : 'ltr';
   document.title = words.seo;
-  $('meta[name="description"]').content = words.lead;
+  $('meta[name="description"]').content = words.description;
   all('[data-t]').forEach(el => { el.textContent = words[el.dataset.t]; });
   all('[data-label]').forEach(el => el.setAttribute('aria-label',words[el.dataset.label]));
   $('#language span').textContent = code.toUpperCase();
