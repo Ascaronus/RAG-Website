@@ -11,8 +11,8 @@
   },
   {
     "tag": "p",
-    "en": "Last updated: December 13, 2026",
-    "ru": "Последнее обновление: 13 декабря 2026 г."
+    "en": "Last updated: December 26, 2026",
+    "ru": "Последнее обновление: 26 декабря 2026 г."
   },
   {
     "tag": "h3",
@@ -61,8 +61,8 @@
   },
   {
     "tag": "p",
-    "en": "• the official project website at https://ascaronus.github.io/RAG/.",
-    "ru": "• официальный сайт проекта по адресу https://ascaronus.github.io/RAG/."
+    "en": "• the official project website at https://ragengine.dev/.",
+    "ru": "• официальный сайт проекта по адресу https://ragengine.dev/."
   },
   {
     "tag": "p",
@@ -396,8 +396,8 @@
   },
   {
     "tag": "p",
-    "en": "RAG has no telemetry and no analytics:",
-    "ru": "В RAG нет телеметрии и аналитики:"
+    "en": "The self-hosted RAG software has no telemetry or analytics:",
+    "ru": "В локально установленном RAG нет телеметрии и аналитики:"
   },
   {
     "tag": "p",
@@ -431,8 +431,8 @@
   },
   {
     "tag": "p",
-    "en": "The official website is a static page. It contains no analytics scripts and no third-party tracking services. It is hosted on GitHub Pages; the hosting provider's own practices are governed by the provider's privacy policy.",
-    "ru": "Официальный сайт — статическая страница. Он не содержит аналитических скриптов и сторонних сервисов отслеживания. Он размещён на GitHub Pages; практика самого хостинг-провайдера регулируется политикой конфиденциальности провайдера."
+    "en": "GitHub Pages hosts ragengine.dev. When enabled, Cloudflare Web Analytics collects page views and performance metrics from website visitors without analytics cookies. This does not add telemetry to self-hosted RAG installations. See https://www.cloudflare.com/privacypolicy/ and GitHub’s privacy statement.",
+    "ru": "Сайт ragengine.dev размещён на GitHub Pages. При включении Cloudflare Web Analytics собирает данные о просмотрах страниц и производительности сайта без аналитических cookie. Это не добавляет телеметрию в локальные установки RAG. См. https://www.cloudflare.com/privacypolicy/ и политику конфиденциальности GitHub."
   },
   {
     "tag": "h3",
