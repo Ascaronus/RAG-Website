@@ -8,7 +8,7 @@
   "kicker": "RAG pour assistants IA sur votre serveur",
   "title": "Messages, tickets et code",
   "accent": "en une recherche",
-  "lead": "Demandez à votre assistant IA pourquoi le lancement a été repoussé. RAG retrouve la discussion Slack, le ticket Jira et le plan dans Notion pour vérifier la réponse à la source.",
+  "lead": "Demandez à votre IA pourquoi le lancement a été reporté. RAG retrouve la discussion Slack, le ticket Jira et le plan Notion avec les liens vers les sources.",
   "hybrid": "Recherche hybride",
   "meaning": "Sens et termes exacts",
   "local": "Sur processeur",
@@ -45,7 +45,7 @@
   "web": "Pages web",
   "example": "Où le jeton de réinitialisation du mot de passe est-il vérifié ?",
   "seo": "Recherche dans les messages, tickets et le code — RAG Engine",
-  "description": "Recherche auto-hébergée pour assistants IA. Retrouvez les messages Slack, tickets Jira, fichiers GitLab et pages Notion avec leurs sources via MCP ou API REST.",
+  "description": "Recherchez dans vos discussions, tickets et code sur votre serveur. La mémoire des agents permet de retrouver les solutions validées via MCP ou REST.",
   "demoConnect": "OpenCode interroge RAG via MCP sur le lancement.",
   "demoSearch": "RAG renvoie le commentaire Jira et sa source.",
   "demoResult": "OpenCode répond. Consultez l’extrait Jira pour vérifier.",
@@ -133,5 +133,13 @@
   "a3": "Remboursez 40 € sur 100 €. Testez ensuite 60 €, un montant supérieur et une requête répétée.",
   "jira3": "Le total ne doit pas dépasser le prix de la commande.",
   "confluence3": "Après 40 € sur 100 €, il reste 60 €.",
-  "slack3": "Une nouvelle tentative ne doit pas doubler le remboursement."
+  "slack3": "Une nouvelle tentative ne doit pas doubler le remboursement.",
+  "releases": "Versions",
+  "memory": "Mémoire partagée des agents",
+  "reuse": "Problème résolu avec Claude Code ? Validez la note pour que Codex puisse retrouver la solution dans une autre discussion.",
+  "memoryExample": "Les tests échouent encore uniquement en CI ? La dernière fois, une mise à jour de Node.js a suffi. L’agent peut retrouver cette note et suggérer de vérifier la version.",
+  "collector": "À la fin de la tâche, RAG prépare automatiquement un brouillon décrivant le problème et la solution. Vous décidez ce qui devient consultable dans la base partagée.",
+  "collectorLink": "Voir un exemple d’intégration",
+  "verified": "Testé avec",
+  "cliSetup": "La collecte est désactivée par défaut. Reliez d’autres CLI via des hooks, un script intermédiaire ou MCP avec des consignes pour l’agent. RAG signale les contradictions et l’agent peut indiquer si la solution a aidé."
 }

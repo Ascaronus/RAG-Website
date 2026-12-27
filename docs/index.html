@@ -65,10 +65,26 @@
 <main id="main">
 <section class="hero">
 <div class="copy">
-<div class="eyebrow"><span data-t="kicker">{{kicker}}</span></div>
+<div class="eyebrow"><a class="release" href="{{releaseUrl}}" aria-label="{{releaseLabel}}"><bdi>{{releaseTag}}</bdi><span aria-hidden="true">↗</span></a><span data-t="kicker">{{kicker}}</span></div>
 <h1><span data-t="title">{{title}}</span> <em><span data-t="accent">{{accent}}</span></em></h1>
 <p><span data-t="lead">{{lead}}</span></p>
-<details id="savings" class="glass">
+<div class="insights glass">
+<details id="memory">
+<summary>
+<svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="m3 10 13-7 13 7-13 7zM3 16l13 7 13-7M3 22l13 7 13-7"/></svg>
+<span><strong>{{memory}}</strong><span>{{reuse}}</span></span>
+</summary>
+<div class="memory-body">
+<p>{{collector}}</p>
+<p>{{memoryExample}}</p>
+<p>{{cliSetup}}</p>
+<a href="https://github.com/Ascaronus/RAG/tree/main/examples/lesson-collector">{{collectorLink}} ↗</a>
+</div>
+</details>
+<div class="verified"><span>{{verified}}</span>
+<ul dir="ltr"><li>Claude Code</li><li>Codex</li><li>OpenCode</li><li>Gemini CLI</li><li>DeepSeek Harness</li></ul></div>
+</div>
+<details id="savings">
 <summary><bdi dir="ltr">−83%</bdi><span><span data-t="metric">{{metric}}</span><bdi dir="ltr">65 000 → 11 000</bdi></span></summary>
 <table><thead><tr><th></th><th data-t="without">{{without}}</th><th data-t="with">{{with}}</th></tr></thead>
 <tbody>
@@ -113,7 +129,7 @@
 </div></section>
 <section id="integrations" class="block split">
 <div><h2>{{integrations}}</h2><p>{{integrateText}}</p><a class="guide" href="https://ragengine.dev/SOURCES.html">{{allSources}} ↗</a>
-<h3>{{clients}}</h3><p>OpenCode, Strata, Claude Code, Codex, Cursor, VS Code, Python SDK, TypeScript SDK.</p><a class="guide" href="https://ragengine.dev/integrations.html">{{guides}} ↗</a></div>
+<h3>{{clients}}</h3><p>OpenCode, Strata, Claude Code, Codex, Gemini CLI, DeepSeek Harness, Cursor, VS Code, Python SDK, TypeScript SDK.</p><a class="guide" href="https://ragengine.dev/integrations.html">{{guides}} ↗</a></div>
 <div id="sources"><div><b>{{code}}</b><p><bdi>GitHub</bdi> · <bdi>GitLab</bdi> · <bdi>Bitbucket</bdi> · <bdi>Azure DevOps</bdi> · <bdi>Gitea</bdi></p></div><div><b>{{tickets}}</b><p><bdi>Jira</bdi> · <bdi>YouTrack</bdi> · <bdi>Confluence</bdi> · <bdi>Linear</bdi> · <bdi>Notion</bdi> · <bdi>ServiceNow</bdi></p></div><div><b>{{tests}}</b><p><bdi>Kiwi TCMS</bdi> · <bdi>Qase</bdi> · <bdi>TestRail</bdi></p></div><div><b>{{logsErrors}}</b><p><bdi>Sentry</bdi> · <bdi>Grafana Loki</bdi> · <bdi>{{logs}}</bdi></p></div><div><b>{{databases}}</b><p><bdi>PostgreSQL</bdi> · <bdi>MySQL</bdi> · <bdi>Elasticsearch</bdi> · <bdi>OpenSearch</bdi></p></div><div><b>{{files}}</b><p><bdi>{{files}}</bdi> · <bdi>Obsidian</bdi> · <bdi>S3 / MinIO</bdi> · <bdi>Nextcloud</bdi> · <bdi>SharePoint</bdi> · <bdi>Google Drive</bdi></p></div><div><b>{{chats}}</b><p><bdi>Slack</bdi> · <bdi>Microsoft Teams</bdi> · <bdi>Discord</bdi> · <bdi>Telegram</bdi> · <bdi>Mattermost</bdi></p></div><div><b>{{webApi}}</b><p><bdi>{{web}}</bdi> · <bdi>RSS / Atom</bdi> · <bdi>REST API</bdi> · <bdi>{{custom}}</bdi></p></div></div></section>
 <section id="start" class="block">
 <div><h2><span data-t="quick">{{quick}}</span></h2><p><span data-t="config">{{config}}</span></p><a class="guide" href="https://ragengine.dev/QUICKSTART.html"><span data-t="docs">{{docs}}</span> ↗</a></div>

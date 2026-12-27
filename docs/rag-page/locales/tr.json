@@ -8,7 +8,7 @@
   "kicker": "Sunucunuzda yapay zekâ asistanları için RAG",
   "title": "Sohbetler, görevler ve kod",
   "accent": "tek aramada",
-  "lead": "Asistanınıza çıkışın neden ertelendiğini sorun. RAG, Slack konuşmasını, Jira görevini ve Notion planını bulur. Yanıtı kaynaklardan doğrulayabilirsiniz.",
+  "lead": "Yapay zekâya lansmanın neden ertelendiğini sorun. RAG, Slack yazışmasını, Jira görevini ve Notion planını kaynak bağlantılarıyla bulur.",
   "hybrid": "Hibrit arama",
   "meaning": "Anlam ve tam terim eşleşmesi",
   "local": "CPU ile çalışır",
@@ -45,7 +45,7 @@
   "web": "Web",
   "example": "Parola sıfırlama belirteci nerede doğrulanıyor?",
   "seo": "Sohbetlerde, görevlerde ve kodda arama — RAG Engine",
-  "description": "Kendi sunucunuzda yapay zekâ asistanları için arama. Slack mesajlarını, Jira görevlerini, kodu ve belgeleri kaynaklarıyla MCP veya REST API üzerinden bulun.",
+  "description": "Sunucunuzda sohbetleri, görevleri ve kodu arayın. Ajan belleğiyle yeni oturumlarda doğrulanmış çözümlere MCP veya REST API üzerinden ulaşın.",
   "demoConnect": "OpenCode, MCP üzerinden RAG’e çıkış tarihini sorar.",
   "demoSearch": "RAG ilgili Jira yorumunu kaynağıyla getirir.",
   "demoResult": "OpenCode yanıtlar. Jira alıntısını kontrol edin.",
@@ -133,5 +133,13 @@
   "a3": "100 € üzerinden 40 € iade edin. 60 €, daha yüksek bir tutar ve yinelenen istek deneyin.",
   "jira3": "İade toplamı sipariş tutarını aşamaz.",
   "confluence3": "100 € üzerinden 40 € iade edilirse 60 € kalır.",
-  "slack3": "Yinelenen istek ikinci iadeye yol açmamalı."
+  "slack3": "Yinelenen istek ikinci iadeye yol açmamalı.",
+  "releases": "Sürümler",
+  "memory": "Ortak ajan belleği",
+  "reuse": "Sorunu Claude Code ile çözdünüz mü? Notu onaylayın, Codex çözümü yeni bir sohbette bulabilsin.",
+  "memoryExample": "Testler yine yalnızca CI ortamında mı başarısız oluyor? Geçen sefer Node.js güncellemesi işe yaramıştı. Ajan bu kaydı bulup önce sürümü kontrol etmenizi önerebilir.",
+  "collector": "Görev bittiğinde RAG sorunu ve çözümü otomatik olarak bir taslağa kaydeder. Ortak bilgi tabanında hangi kayıtların aranacağına siz karar verirsiniz.",
+  "collectorLink": "Entegrasyon örneği",
+  "verified": "Test edilenler",
+  "cliSetup": "Kayıt varsayılan olarak kapalıdır. Başka CLI araçlarını kancalar, sarmalayıcılar veya ajan talimatlarıyla MCP üzerinden bağlayın. RAG çelişkileri işaretler, ajan çözümün işe yarayıp yaramadığını bildirebilir."
 }

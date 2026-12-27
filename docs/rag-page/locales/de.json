@@ -8,7 +8,7 @@
   "kicker": "RAG für KI-Assistenten auf Ihrem Server",
   "title": "Chats, Tickets und Code",
   "accent": "in einer Suche",
-  "lead": "Fragen Sie Ihren KI-Assistenten, warum sich der Start verzögert. RAG findet die Diskussion in Slack, das Jira-Ticket und den Plan in Notion. Sie können die Antwort anhand der Quellen prüfen.",
+  "lead": "Fragen Sie Ihre KI, warum sich der Start verschoben hat. RAG findet den Slack-Chat, das Jira-Ticket und den Plan in Notion samt Quellenlinks.",
   "hybrid": "Hybride Suche",
   "meaning": "Bedeutung und genaue Begriffe",
   "local": "Läuft auf der CPU",
@@ -45,7 +45,7 @@
   "web": "Webseiten",
   "example": "Wo wird das Token zum Zurücksetzen des Passworts geprüft?",
   "seo": "Chats, Tickets und Code durchsuchen — RAG Engine",
-  "description": "Suche auf dem eigenen Server für KI-Assistenten. Nachrichten aus Slack, Tickets aus Jira, Code und Dokumente mit Quellen über MCP oder REST-API finden.",
+  "description": "Chats, Tickets und Code auf dem eigenen Server durchsuchen. Mit dem Agentengedächtnis finden KI-Agenten geprüfte Lösungen in neuen Sitzungen über MCP oder REST.",
   "demoConnect": "OpenCode fragt RAG über MCP nach dem Start.",
   "demoSearch": "RAG liefert den Kommentar aus Jira samt Quelle.",
   "demoResult": "OpenCode antwortet. Prüfen Sie die Details im Jira-Auszug.",
@@ -133,5 +133,13 @@
   "a3": "Von 100 € erst 40 € erstatten. Genau 60 € und höhere Beträge sowie Wiederholungen testen.",
   "jira3": "Erstattungen dürfen den Kaufpreis nicht übersteigen.",
   "confluence3": "Nach 40 € von 100 € bleiben 60 €.",
-  "slack3": "Erneute Anfragen dürfen keine zweite Erstattung auslösen."
+  "slack3": "Erneute Anfragen dürfen keine zweite Erstattung auslösen.",
+  "releases": "Releases",
+  "memory": "Gemeinsames Agentengedächtnis",
+  "reuse": "In Claude Code gelöst? Bestätigen Sie den Eintrag, damit Codex die Lösung in einem neuen Chat finden kann.",
+  "memoryExample": "Die Tests schlagen wieder nur in der CI fehl? Letztes Mal half ein Node.js-Update. Der Agent kann den Eintrag finden und vorschlagen, zuerst die Version zu prüfen.",
+  "collector": "Nach der Aufgabe erstellt RAG automatisch einen Entwurf mit Problem und Lösung. Sie entscheiden, was in der gemeinsamen Wissensbasis durchsuchbar wird.",
+  "collectorLink": "Beispiel zur Einrichtung",
+  "verified": "Getestet mit",
+  "cliSetup": "Die Erfassung ist standardmäßig aus. Weitere CLIs lassen sich per Hooks, Wrapper oder MCP mit Agentenanweisungen anbinden. RAG markiert Widersprüche. Agenten können melden, ob die Lösung half."
 }

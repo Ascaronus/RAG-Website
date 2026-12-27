@@ -8,7 +8,7 @@
   "kicker": "RAG per assistenti IA sul tuo server",
   "title": "Chat, attività e codice",
   "accent": "in una ricerca",
-  "lead": "Chiedi al tuo assistente IA perché il lancio è slittato. RAG trova la conversazione su Slack, l’attività in Jira e il piano in Notion per verificare la risposta.",
+  "lead": "Chiedi all’IA perché il lancio è stato rinviato. RAG trova la conversazione Slack, il ticket Jira e il piano Notion con i link alle fonti.",
   "hybrid": "Ricerca ibrida",
   "meaning": "Significato e termini esatti",
   "local": "Funziona su CPU",
@@ -45,7 +45,7 @@
   "web": "Web",
   "example": "Dove viene verificato il token per reimpostare la password?",
   "seo": "Ricerca in chat, attività e codice — RAG Engine",
-  "description": "Ricerca sul tuo server per assistenti IA. Trova messaggi Slack, attività Jira, codice e documenti con link alle fonti tramite MCP o API REST.",
+  "description": "Cerca in chat, ticket e codice sul tuo server. Con la memoria degli agenti, l’IA ritrova soluzioni verificate in nuove sessioni tramite MCP o REST.",
   "demoConnect": "OpenCode interroga RAG via MCP sul lancio.",
   "demoSearch": "RAG restituisce il commento Jira e la fonte.",
   "demoResult": "OpenCode risponde. Verifica il testo in Jira.",
@@ -133,5 +133,13 @@
   "a3": "Rimborsa 40 € su 100 €. Prova 60 €, un importo superiore e una richiesta ripetuta.",
   "jira3": "Non superare il totale dell’ordine.",
   "confluence3": "Dopo 40 € su 100 € restano 60 €.",
-  "slack3": "Ripetere la richiesta non deve duplicare il rimborso."
+  "slack3": "Ripetere la richiesta non deve duplicare il rimborso.",
+  "releases": "Versioni",
+  "memory": "Memoria condivisa degli agenti",
+  "reuse": "Hai risolto il problema in Claude Code? Conferma la nota e Codex potrà ritrovare la soluzione in una nuova chat.",
+  "memoryExample": "I test falliscono di nuovo solo in CI? L’ultima volta è bastato aggiornare Node.js. L’agente può ritrovare la nota e suggerire di controllare la versione.",
+  "collector": "Al termine dell’attività, RAG prepara automaticamente una bozza con il problema e la soluzione. Decidi tu cosa rendere ricercabile nella base condivisa.",
+  "collectorLink": "Esempio di integrazione",
+  "verified": "Testato con",
+  "cliSetup": "La raccolta è disattivata per impostazione predefinita. Collega altre CLI tramite hook, wrapper o MCP con istruzioni per l’agente. RAG segnala le contraddizioni e l’agente può indicare se la soluzione è stata utile."
 }

@@ -8,7 +8,7 @@
   "kicker": "在自己的服务器上为 AI 助手部署 RAG",
   "title": "聊天、任务和代码",
   "accent": "一次搜索搞定",
-  "lead": "问问 AI 助手为什么推迟上线。RAG 会找到 Slack 讨论、Jira 任务和 Notion 计划，方便你对照原文核实回答。",
+  "lead": "问问 AI 为什么推迟了上线。RAG 会找到 Slack 讨论、Jira 任务和 Notion 计划，并附上原文链接。",
   "hybrid": "混合搜索",
   "meaning": "结合语义和精确匹配",
   "local": "在 CPU 上运行",
@@ -45,7 +45,7 @@
   "web": "网页",
   "example": "在哪里验证密码重置令牌？",
   "seo": "为 AI 助手统一搜索聊天、任务和代码 — RAG Engine",
-  "description": "在自己的服务器上搜索 Slack 消息、Jira 任务、GitLab 代码和 Notion 文档。通过 MCP 或 REST API 向 AI 助手提供相关片段和来源链接。",
+  "description": "在自己的服务器上搜索聊天、任务和代码。借助智能体记忆，AI 可以在新会话中通过 MCP 或 REST API 找到团队验证过的解决方案。",
   "demoConnect": "OpenCode 通过 MCP 向 RAG 查询上线时间。",
   "demoSearch": "RAG 返回相关的 Jira 评论及来源。",
   "demoResult": "OpenCode 生成回答。可查看 Jira 片段进行核实。",
@@ -133,5 +133,13 @@
   "a3": "100 欧元先退 40 欧元，再分别测试 60 欧元、超额及重复请求。",
   "jira3": "累计退款不得超过订单金额。",
   "confluence3": "100 欧元退 40 后还可退 60 欧元。",
-  "slack3": "重试不能重复退款。"
+  "slack3": "重试不能重复退款。",
+  "releases": "版本发布",
+  "memory": "智能体共享记忆",
+  "reuse": "用 Claude Code 解决了问题？确认记录后，Codex 也能在新对话中找到这个解决方案。",
+  "memoryExample": "测试又只在 CI 中失败了？上次升级 Node.js 后问题就解决了。智能体可以找到这条记录，建议先检查版本。",
+  "collector": "任务结束后，RAG 会自动起草一份记录，说明问题和解决方案。由你决定哪些记录可在共享知识库中搜索。",
+  "collectorLink": "查看接入示例",
+  "verified": "已验证",
+  "cliSetup": "自动采集默认关闭。其他 CLI 可通过钩子、包装脚本或 MCP 配合智能体指令接入。RAG 会标记矛盾，智能体也能反馈方案是否有效。"
 }

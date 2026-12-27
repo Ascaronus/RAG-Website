@@ -8,7 +8,7 @@
   "kicker": "RAG para assistentes de IA no seu servidor",
   "title": "Conversas, tarefas e código",
   "accent": "em uma só busca",
-  "lead": "Pergunte ao assistente de IA por que o lançamento foi adiado. O RAG encontra a conversa no Slack, a tarefa no Jira e o plano no Notion para você conferir a resposta.",
+  "lead": "Pergunte à IA por que o lançamento foi adiado. O RAG encontra a conversa no Slack, a tarefa no Jira e o plano no Notion com links para as fontes.",
   "hybrid": "Busca híbrida",
   "meaning": "Significado e termos exatos",
   "local": "Roda na CPU",
@@ -45,7 +45,7 @@
   "web": "Web",
   "example": "Onde o token de redefinição de senha é validado?",
   "seo": "Pesquisa em conversas, tarefas e código — RAG Engine",
-  "description": "Busca no seu servidor para assistentes de IA. Encontre mensagens no Slack, tarefas no Jira, código e documentos com links para as fontes via MCP ou API REST.",
+  "description": "Pesquise conversas, tarefas e código no seu servidor. Com a memória dos agentes, a IA encontra soluções verificadas em novas sessões via MCP ou REST.",
   "demoConnect": "O OpenCode consulta o RAG via MCP sobre o lançamento.",
   "demoSearch": "O RAG retorna o comentário do Jira com a fonte.",
   "demoResult": "O OpenCode responde. Confira o trecho do Jira.",
@@ -133,5 +133,13 @@
   "a3": "Reembolse €40 de €100. Teste €60, um valor maior e uma solicitação repetida.",
   "jira3": "Não ultrapasse o total do pedido.",
   "confluence3": "Após devolver €40 de €100, restam €60.",
-  "slack3": "Uma repetição não deve duplicar o reembolso."
+  "slack3": "Uma repetição não deve duplicar o reembolso.",
+  "releases": "Versões",
+  "memory": "Memória compartilhada dos agentes",
+  "reuse": "Resolveu no Claude Code? Confirme a anotação e o Codex poderá encontrar a solução em outra conversa.",
+  "memoryExample": "Os testes voltaram a falhar só na CI? Da última vez, atualizar o Node.js resolveu. O agente pode recuperar a anotação e sugerir que você confira a versão.",
+  "collector": "Ao final da tarefa, o RAG cria automaticamente um rascunho com o problema e a solução. Você decide o que entra na busca da base compartilhada.",
+  "collectorLink": "Ver exemplo de integração",
+  "verified": "Testado com",
+  "cliSetup": "A coleta vem desativada. Conecte outras CLIs via hooks, scripts intermediários ou MCP com instruções para o agente. O RAG sinaliza contradições e o agente pode informar se a solução ajudou."
 }

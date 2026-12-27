@@ -79,7 +79,7 @@ function metadata(code,words) {
     '<!-- /SEO -->'
   ].join('\n');
 }
-for (const code of codes) {
+function render(code, tag) {
   const words = languages[code];
   const prefix = code === 'en' ? './' : '../';
   const entries = codes.map(key=>'<a lang="'+key+'" hreflang="'+key+'" dir="auto" href="'+prefix+folder(key)+'"'+
@@ -91,6 +91,9 @@ for (const code of codes) {
     .replace(/<!-- SEO -->[\s\S]*?<!-- \/SEO -->/,()=>metadata(code,words))
     .replace(/<!-- locales -->[\s\S]*?<!-- \/locales -->/,()=>['<!-- locales -->',...entries,'<!-- /locales -->'].join('\n'))
     .replace(/\{\{(\w+)\}\}/g, (_,key) => {
+      if (key === 'releaseLabel') return esc(tag ? words.releases+' '+tag : words.releases);
+      if (key === 'releaseTag') return esc(tag || words.releases);
+      if (key === 'releaseUrl') return repo + (tag ? '/releases/tag/'+tag : '/releases');
       if (key === 'langCode') return code.toUpperCase();
       if (key === 'email') return 'Email';
       assert.ok(words[key], code+' missing '+key);
@@ -114,8 +117,9 @@ for (const code of codes) {
     assert.ok(markup.includes('<link rel="alternate" hreflang="'+lang+'" href="'+href+'">'));
   assert.ok(!markup.includes('noindex') && !markup.includes('{{'));
   assert.ok(!markup.includes('id="motion"'));
-  for (const key of ['star','support','q0','a0']) assert.ok(markup.includes(esc(words[key])));
+  for (const key of ['star','support','q0','a0','memory','reuse','collector','verified','cliSetup']) assert.ok(markup.includes(esc(words[key])));
   assert.equal((markup.match(/class="orb-tag"/g)||[]).length,36);
+  assert.equal((markup.match(/DeepSeek Harness/g)||[]).length,2);
   assert.ok(markup.includes('id="foot-fund"') && markup.includes('id="fund"'));
   const graph = JSON.parse(markup.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
   for (const type of ['SoftwareApplication','Organization','WebPage'])
@@ -127,10 +131,11 @@ fs.writeFileSync(file('robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+origin+
 const rows = codes.map(code=>'  <url><loc>'+url(code)+'</loc></url>');
 fs.writeFileSync(file('sitemap.xml'),['<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',...rows,'</urlset>',''].join('\n'));
-console.log('Rendered '+codes.length+' locales into '+output);
 
 const { latestTag, writeBadge } = require('./release.cjs');
 latestTag().then(tag => {
+  for (const code of codes) render(code, tag);
+  console.log('Rendered '+codes.length+' locales into '+output);
   writeBadge(output, tag);
   console.log('Built release.svg for ' + (tag || 'GitHub Releases'));
 });

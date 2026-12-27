@@ -8,7 +8,7 @@
   "kicker": "在自己的伺服器上為 AI 助理部署 RAG",
   "title": "聊天、任務與程式碼",
   "accent": "一次搜尋就找到",
-  "lead": "詢問 AI 助理為什麼延後上線。RAG 會找出 Slack 討論、Jira 任務與 Notion 計畫，讓你對照原文確認回答。",
+  "lead": "問問 AI 為什麼延後上線。RAG 會找出 Slack 討論、Jira 任務和 Notion 計畫，並附上原文連結。",
   "hybrid": "混合搜尋",
   "meaning": "結合語意和精確比對",
   "local": "在 CPU 上執行",
@@ -45,7 +45,7 @@
   "web": "網頁",
   "example": "在哪裡驗證密碼重設權杖？",
   "seo": "讓 AI 助理搜尋聊天、任務與程式碼 — RAG Engine",
-  "description": "在自己的伺服器上搜尋 Slack 訊息、Jira 任務、GitLab 程式碼與 Notion 文件。透過 MCP 或 REST API 提供相關片段和來源連結。",
+  "description": "在自己的伺服器上搜尋對話、任務和程式碼。透過智慧代理記憶，AI 能在新工作階段中使用 MCP 或 REST API 找到團隊驗證過的解決方案。",
   "demoConnect": "OpenCode 透過 MCP 向 RAG 查詢上線時間。",
   "demoSearch": "RAG 傳回相關的 Jira 留言和來源。",
   "demoResult": "OpenCode 產生回答。可查看 Jira 片段來確認。",
@@ -133,5 +133,13 @@
   "a3": "100 歐元先退 40 歐元，再測試 60 歐元、超額及重複請求。",
   "jira3": "累計退款不得超過訂單金額。",
   "confluence3": "100 歐元退 40 後還可退 60 歐元。",
-  "slack3": "重試不能重複退款。"
+  "slack3": "重試不能重複退款。",
+  "releases": "版本發布",
+  "memory": "智慧代理共享記憶",
+  "reuse": "用 Claude Code 解決了問題？確認紀錄後，Codex 也能在新對話中找到這個解決方案。",
+  "memoryExample": "測試又只在 CI 失敗嗎？上次更新 Node.js 就解決了。智慧代理能找到這筆紀錄，建議先檢查版本。",
+  "collector": "任務結束後，RAG 會自動建立草稿，記錄問題與解決方案。由你決定哪些紀錄可在共用知識庫中搜尋。",
+  "collectorLink": "查看整合範例",
+  "verified": "已驗證",
+  "cliSetup": "自動收集預設關閉。其他 CLI 可透過掛鉤、包裝腳本，或搭配代理指令的 MCP 連接。RAG 會標記矛盾，智慧代理也能回報方案是否有效。"
 }
