@@ -34,7 +34,7 @@ fs.cpSync(path.join(dir,'rag-page'),file('rag-page'),{recursive:true,
 });
 assert.match(template,/<!-- SEO -->[\s\S]+<!-- \/SEO -->/);
 assert.match(template,/<!-- locales -->[\s\S]*<!-- \/locales -->/);
-function metadata(code,words) {
+function metadata(code,words,tag) {
   const title = esc(words.seo), description = esc(words.description);
   const publisher = {'@id':origin+'#organization'};
   const software = {'@id':origin+'#software'};
@@ -44,7 +44,9 @@ function metadata(code,words) {
       {'@type':'Organization',...publisher,name:'RAG Engine',url:origin,sameAs:[repo],logo:origin+'rag-page/favicon.svg'},
       {'@type':'SoftwareApplication',...software,name:'RAG Engine',url:origin,
         applicationCategory:'DeveloperApplication',operatingSystem:'Linux, Windows',
-        description:words.description,publisher,license:'https://www.apache.org/licenses/LICENSE-2.0',
+        description:words.description,publisher,
+        ...(tag ? {softwareVersion:tag,releaseNotes:repo+'/releases/tag/'+tag} : {}),
+        license:'https://www.apache.org/licenses/LICENSE-2.0',
         offers:{'@type':'Offer',price:'0',priceCurrency:'USD',url:repo}},
       {'@type':'SoftwareSourceCode','@id':origin+'#source',name:'Ascaronus RAG',
         codeRepository:repo,programmingLanguage:'Python',targetProduct:software,
@@ -88,7 +90,7 @@ function render(code, tag) {
   const markup = template
     .replace('id="ui-strings"></script>',()=> 'id="ui-strings">'+strings+'</script>')
     .replace(/<html [^>]+>/,'<html lang="'+code+'" data-theme="dark" dir="'+(code==='ar'?'rtl':'ltr')+'">')
-    .replace(/<!-- SEO -->[\s\S]*?<!-- \/SEO -->/,()=>metadata(code,words))
+    .replace(/<!-- SEO -->[\s\S]*?<!-- \/SEO -->/,()=>metadata(code,words,tag))
     .replace(/<!-- locales -->[\s\S]*?<!-- \/locales -->/,()=>['<!-- locales -->',...entries,'<!-- /locales -->'].join('\n'))
     .replace(/\{\{(\w+)\}\}/g, (_,key) => {
       if (key === 'releaseLabel') return esc(tag ? words.releases+' '+tag : words.releases);
@@ -117,7 +119,7 @@ function render(code, tag) {
     assert.ok(markup.includes('<link rel="alternate" hreflang="'+lang+'" href="'+href+'">'));
   assert.ok(!markup.includes('noindex') && !markup.includes('{{'));
   assert.ok(!markup.includes('id="motion"'));
-  for (const key of ['star','support','q0','a0','memory','reuse','collector','verified','cliSetup']) assert.ok(markup.includes(esc(words[key])));
+  for (const key of ['star','support','q0','a0','memory','collector','verified','cliSetup']) assert.ok(markup.includes(esc(words[key])));
   assert.equal((markup.match(/class="orb-tag"/g)||[]).length,36);
   assert.equal((markup.match(/DeepSeek Harness/g)||[]).length,2);
   assert.ok(markup.includes('id="foot-fund"') && markup.includes('id="fund"'));
@@ -128,9 +130,14 @@ function render(code, tag) {
   fs.writeFileSync(file(folder(code)+'index.html'),markup);
 }
 fs.writeFileSync(file('robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+origin+'sitemap.xml\n');
-const rows = codes.map(code=>'  <url><loc>'+url(code)+'</loc></url>');
+// Use exactly the same set of language variants in the HTML and XML.
+const variants = alt.map(([lang,href]) =>
+  '    <xhtml:link rel="alternate" hreflang="'+lang+'" href="'+href+'"/>');
+const rows = codes.map(code => [
+  '  <url>', '    <loc>'+url(code)+'</loc>', ...variants, '  </url>'
+].join('\n'));
 fs.writeFileSync(file('sitemap.xml'),['<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',...rows,'</urlset>',''].join('\n'));
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',...rows,'</urlset>',''].join('\n'));
 
 const { latestTag, writeBadge } = require('./release.cjs');
 latestTag().then(tag => {

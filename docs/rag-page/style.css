@@ -207,7 +207,7 @@ html.still *::before{animation:none!important}
  .demo-actions .pill{padding:0 17px;font-size:14px}
  #demo{padding:0 14px;font-size:14px}
 }
-#savings{margin-top:6px;max-width:510px}
+#savings{margin-top:6px;max-width:510px;border-top:1px solid var(--border);padding-top:5px}
 #savings summary{display:flex;align-items:center;gap:10px;padding:8px 0;line-height:1.35}
 #savings summary::-webkit-details-marker{display:none}
 #savings summary:after{content:'+';font-size:18px;color:var(--note)}
@@ -540,18 +540,17 @@ h1{text-wrap:balance}
 .hero .eyebrow{font-size:14px;line-height:1.4}
 .release{gap:5px;padding:5px 10px;border-radius:30px;border:1px solid var(--border);color:var(--fg);font-size:13px;white-space:nowrap}
 .release:hover{background:var(--tint);border-color:var(--note)}
-.insights{max-width:530px;margin-top:20px;border-radius:19px;box-shadow:var(--rim);background:linear-gradient(110deg,var(--glow),var(--tint));overflow-wrap:anywhere}
-#memory summary{padding:16px 18px 12px;list-style:none;line-height:1.42}
+.insights{max-width:530px;margin-top:20px;overflow-wrap:anywhere}
+#memory summary{padding:0 0 9px;gap:9px;width:fit-content;max-width:100%;color:var(--note);font-size:15px;letter-spacing:-.025em;list-style:none;line-height:1.42}
 #memory summary::-webkit-details-marker{display:none}
-#memory summary svg{width:29px;flex:none;color:var(--note)}
-#memory summary strong{display:block;font-size:17px;letter-spacing:-.025em}
-#memory summary span span,.memory-body p,.memory-body a{font-size:14px;color:var(--soft);line-height:1.5}
+#memory summary svg{width:20px;flex:none;color:var(--note)}
+.memory-body p,.memory-body a{font-size:14px;color:var(--soft);line-height:1.5}
 #memory summary:after{content:'+';margin-inline-start:auto;font-size:24px;color:var(--note)}
 #memory[open] summary:after{content:'−'}
-.memory-body{padding:0 18px 14px}
+.memory-body{padding:0 0 14px}
 .memory-body p+p,.memory-body a{margin-top:9px}
 .memory-body a{display:inline-block;color:var(--note);text-decoration:underline;text-underline-offset:4px}
-.verified{border-top:1px solid var(--border);margin:0 18px;padding:11px 0;font-size:13px;line-height:1.5}
+.verified{padding:0 0 8px;font-size:13px;line-height:1.5}
 .verified span{color:var(--note)}
 .verified span:before{content:'✓';margin-inline-end:5px}
 .verified ul{display:flex;flex-wrap:wrap;gap:2px 14px;list-style:none;color:var(--soft);margin:4px 0 0;padding:0}
@@ -560,9 +559,6 @@ h1{text-wrap:balance}
 @media(max-width:680px){
  .hero .eyebrow{font-size:12px;gap:9px}
  .release{font-size:12px}
- #memory summary{padding:13px;gap:9px}
- #memory summary svg{width:24px}
- #memory summary strong{font-size:16px}
- .verified{margin:0 13px;font-size:12px}
+ .verified{font-size:12px}
  #savings summary span bdi{display:block;margin:0}
 }
