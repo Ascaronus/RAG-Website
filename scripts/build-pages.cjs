@@ -119,7 +119,7 @@ function render(code, tag) {
     assert.ok(markup.includes('<link rel="alternate" hreflang="'+lang+'" href="'+href+'">'));
   assert.ok(!markup.includes('noindex') && !markup.includes('{{'));
   assert.ok(!markup.includes('id="motion"'));
-  for (const key of ['star','support','q0','a0','memory','collector','verified','cliSetup']) assert.ok(markup.includes(esc(words[key])));
+  for (const key of ['star','support','q0','a0','memory','memoryBenefit','collector','verified','cliSetup']) assert.ok(markup.includes(esc(words[key])));
   assert.equal((markup.match(/class="orb-tag"/g)||[]).length,36);
   assert.equal((markup.match(/DeepSeek Harness/g)||[]).length,2);
   assert.ok(markup.includes('id="foot-fund"') && markup.includes('id="fund"'));

@@ -207,20 +207,37 @@ html.still *::before{animation:none!important}
  .demo-actions .pill{padding:0 17px;font-size:14px}
  #demo{padding:0 14px;font-size:14px}
 }
-#savings{margin-top:6px;max-width:510px;border-top:1px solid var(--border);padding-top:5px}
-#savings summary{display:flex;align-items:center;gap:10px;padding:8px 0;line-height:1.35}
-#savings summary::-webkit-details-marker{display:none}
-#savings summary:after{content:'+';font-size:18px;color:var(--note)}
-#savings[open] summary:after{content:'−'}
-#savings summary>bdi{font:italic 28px/1 Lora,serif;letter-spacing:-.055em;color:var(--accent)}
-#savings summary span{font-size:var(--detail-size);color:var(--soft)}
-#savings span bdi{display:inline-block;white-space:nowrap;margin-inline-start:9px;letter-spacing:-.03em;color:var(--fg)}
+/* Paired disclosures share the same visual hierarchy in every locale. */
+.insights{--inset:18px;--figure:clamp(98px,8.6vw,124px);margin-top:20px;max-width:540px;border-radius:20px;box-shadow:var(--rim);background:linear-gradient(110deg,var(--glow),var(--tint));overflow-wrap:anywhere}
+.insights summary{display:grid;grid-template-columns:var(--figure) 1fr auto;align-items:center;gap:16px;list-style:none;padding:14px var(--inset);line-height:1.38;color:color-mix(in srgb,var(--soft) 76%,var(--fg));font-size:var(--detail-size);border-radius:18px}
+.insights summary::-webkit-details-marker{display:none}
+.insights summary:hover{background-color:var(--tint)}
+.insights summary:after{content:'+';font-size:24px;color:var(--note)}
+.insights details[open] summary:after{content:'−'}
+.insights summary strong,.insights summary span bdi{display:block;font-size:21px;letter-spacing:-.03em;color:var(--fg);font-weight:400}
+#memory summary svg{width:84px;max-width:100%;color:var(--note);justify-self:center}
+#memory summary strong{margin-bottom:3px}
+.memory-body{padding:0 var(--inset) 16px}
+.memory-body p,.memory-body a{font-size:var(--detail-size);color:var(--soft);line-height:1.5}
+.memory-body p+p,.memory-body a{margin-top:9px}
+.memory-body a{display:inline-block;color:var(--note);text-decoration:underline;text-underline-offset:4px}
+#savings:before{content:'';display:block;margin-inline:var(--inset);border-top:1px solid var(--border)}
+#savings summary>bdi{font:italic clamp(39px,3.5vw,51px)/1 Lora,serif;letter-spacing:-.055em;color:var(--accent);justify-self:center;white-space:nowrap}
+#savings summary span bdi{white-space:nowrap;margin-top:2px}
+@media(max-width:600px){
+ .insights{--figure:clamp(74px,22vw,98px);--inset:12px;border-radius:17px}
+ .insights summary{padding-block:12px;gap:10px;font-size:14px}
+ .insights summary:after{font-size:20px}
+ .insights summary strong,.insights summary span bdi{font-size:clamp(16px,4.6vw,19px)}
+ #savings summary>bdi{font-size:clamp(30px,9vw,39px)}
+ #memory summary svg{width:68px}
+}
 #savings table{width:calc(100% - 32px);margin:auto;border-collapse:collapse;table-layout:fixed;font-size:14px;font-variant-numeric:tabular-nums}
 #savings :is(td,th){border-top:1px solid var(--border);padding:7px 0;text-align:end;font-weight:400;overflow-wrap:anywhere}
 #savings th:first-child{text-align:start;width:43%}
 #savings tr:last-child td,#savings td:last-child{color:var(--note);font-weight:700}
 #savings p{font-size:13px;margin:10px 16px 16px}
-#savings+.actions{margin-top:14px}
+.verified+.actions{margin-top:14px}
 .hero:has(details[open]) .scene{align-self:start}
 .sample pre{text-align:start}
 #sample{font:16px/1.5 Inter,sans-serif}
@@ -438,7 +455,7 @@ header.glass:has(nav.open) .backing,header.glass:has(#choices:not([hidden])) .ba
 
 #uses .results{min-width:0}
 @media(max-width:680px){
- #savings+.actions{flex-wrap:nowrap;gap:7px}
+ .verified+.actions{flex-wrap:nowrap;gap:7px}
  .actions .pill{font-size:13px;gap:7px;padding:0 13px}
  .synthesis{padding:12px 14px}
  .synthesis p{font-size:15px}
@@ -536,21 +553,11 @@ h1{text-wrap:balance}
 @media(max-width:680px){html:lang(en) h1{font-size:clamp(27px,7.7vw,45px)}}
 
 /* Agent memory and the independently versioned release link */
-.hero .eyebrow,.release,#memory summary{display:flex;align-items:center;gap:12px}
+.hero .eyebrow,.release{display:flex;align-items:center;gap:12px}
 .hero .eyebrow{font-size:14px;line-height:1.4}
 .release{gap:5px;padding:5px 10px;border-radius:30px;border:1px solid var(--border);color:var(--fg);font-size:13px;white-space:nowrap}
 .release:hover{background:var(--tint);border-color:var(--note)}
-.insights{max-width:530px;margin-top:20px;overflow-wrap:anywhere}
-#memory summary{padding:0 0 9px;gap:9px;width:fit-content;max-width:100%;color:var(--note);font-size:calc(var(--detail-size) + 2px);letter-spacing:-.025em;list-style:none;line-height:1.42}
-#memory summary::-webkit-details-marker{display:none}
-#memory summary svg{width:20px;flex:none;color:var(--note)}
-.memory-body p,.memory-body a{font-size:var(--detail-size);color:var(--soft);line-height:1.5}
-#memory summary:after{content:'+';margin-inline-start:auto;font-size:24px;color:var(--note)}
-#memory[open] summary:after{content:'−'}
-.memory-body{padding:0 0 14px}
-.memory-body p+p,.memory-body a{margin-top:9px}
-.memory-body a{display:inline-block;color:var(--note);text-decoration:underline;text-underline-offset:4px}
-.verified{padding:0 0 8px;font-size:var(--detail-size);line-height:1.5}
+.verified{max-width:540px;margin-top:14px;font-size:var(--detail-size);line-height:1.5}
 .verified span{color:var(--note)}
 .verified span:before{content:'✓';margin-inline-end:5px}
 .verified ul{display:flex;flex-wrap:wrap;gap:2px 14px;list-style:none;color:var(--soft);margin:4px 0 0;padding:0}
@@ -561,5 +568,4 @@ h1{text-wrap:balance}
 @media(max-width:680px){
  .hero .eyebrow{font-size:12px;gap:9px}
  .release{font-size:12px}
- #savings summary span bdi{display:block;margin:0}
 }

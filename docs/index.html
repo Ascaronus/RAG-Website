@@ -33,11 +33,18 @@
 <div class="eyebrow"><a class="release" href="{{releaseUrl}}" aria-label="{{releaseLabel}}"><bdi>{{releaseTag}}</bdi><span aria-hidden="true">↗</span></a><span data-t="kicker">{{kicker}}</span></div>
 <h1><span data-t="title">{{title}}</span> <em><span data-t="accent">{{accent}}</span></em></h1>
 <p><span data-t="lead">{{lead}}</span></p>
-<div class="insights">
+<div class="insights glass">
 <details id="memory">
 <summary>
-<svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="m3 10 13-7 13 7-13 7zM3 16l13 7 13-7M3 22l13 7 13-7"/></svg>
-<span>{{memory}}</span>
+<svg aria-hidden="true" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+<defs>
+<linearGradient id="sheet" x1="0" x2=".85" y1="0" y2="1"><stop stop-color="currentColor" stop-opacity=".58"/><stop offset="1" stop-color="currentColor" stop-opacity=".05"/></linearGradient>
+<path id="layer" d="M46 4Q48 3 50 4L78 17Q80 18 78 19L50 32Q48 33 46 32L18 19Q16 18 18 17Z"/>
+</defs>
+<g fill="url(#sheet)"><use href="#layer" y="26" opacity=".45"/><use href="#layer" y="13" opacity=".76"/><use href="#layer"/></g>
+<path fill="currentColor" stroke="none" d="M48 10Q49 17 60 18Q49 19 48 26Q47 19 36 18Q47 17 48 10Z"/>
+</svg>
+<span><strong>{{memory}}</strong>{{memoryBenefit}}</span>
 </summary>
 <div class="memory-body">
 <p>{{collector}}</p>
@@ -46,9 +53,6 @@
 <a href="https://github.com/Ascaronus/RAG/tree/main/examples/lesson-collector">{{collectorLink}} ↗</a>
 </div>
 </details>
-<div class="verified"><span>{{verified}}</span>
-<ul dir="ltr"><li>Claude Code</li><li>Codex</li><li>OpenCode</li><li>Gemini CLI</li><li>DeepSeek Harness</li></ul></div>
-</div>
 <details id="savings">
 <summary><bdi dir="ltr">−83%</bdi><span><span data-t="metric">{{metric}}</span><bdi dir="ltr">65 000 → 11 000</bdi></span></summary>
 <table><thead><tr><th></th><th data-t="without">{{without}}</th><th data-t="with">{{with}}</th></tr></thead>
@@ -58,6 +62,9 @@
 <tr><th data-t="prompt">{{prompt}}</th><td>5 000</td><td>5 000</td></tr>
 <tr><th data-t="total">{{total}}</th><td>65 000</td><td>11 000</td></tr>
 </tbody></table><p data-t="caveat">{{caveat}}</p></details>
+</div>
+<div class="verified"><span>{{verified}}</span>
+<ul dir="ltr"><li>Claude Code</li><li>Codex</li><li>OpenCode</li><li>Gemini CLI</li><li>DeepSeek Harness</li></ul></div>
 <div class="actions"><a class="pill primary" href="#uses"><span>{{examples}}</span><span aria-hidden="true">→</span></a>
 <a class="pill glass github-action" aria-label="GitHub" href="https://github.com/Ascaronus/RAG"><svg aria-hidden="true" viewBox="0 0 16 16" width="19" height="19" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-.95-2.7-.95-.37-.92-.9-1.17-.9-1.17-.72-.49.06-.48.06-.48.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.32.67.07-.52.28-.87.51-1.07C4.76 11.35 2.9 10.66 2.9 7.6c0-.87.31-1.6.82-2.16-.08-.2-.35-1.02.08-2.13 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.43 1.11.16 1.93.08 2.13.51.56.82 1.29.82 2.16 0 3.07-1.87 3.74-3.65 3.94.29.25.55.74.55 1.5v2.17c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg><span>GitHub</span></a>
 <button id="demo" class="glass pill" aria-haspopup="dialog" aria-controls="walkthrough"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg><span data-t="demo">{{demo}}</span></button></div></div>
