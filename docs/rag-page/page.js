@@ -61,7 +61,7 @@ function closeMenus() {
   $('#menu').setAttribute('aria-expanded','false');
 }
 // A fragment records the last link clicked, not the current reading position.
-const landmarks = () => all('.hero, #savings, .actions, .scene, #features, #architecture, #technologies, #integrations, #start, footer');
+const landmarks = () => all('.hero, #memory, #savings, .actions, .scene, #features, #architecture, #technologies, #integrations, #start, footer');
 choices.addEventListener('click', event => {
   const link = event.target.closest('a');
   if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
@@ -77,7 +77,7 @@ choices.addEventListener('click', event => {
     url: link.href, time: Date.now(), index,
     top: index < 0 ? scrollY : blocks[index].getBoundingClientRect().top,
     bottom: scrollY + innerHeight >= root.scrollHeight - 2,
-    expanded: $('#savings').open, stage, mode
+    memory: $('#memory').open, expanded: $('#savings').open, stage, mode
   };
   try { sessionStorage.setItem('rag-position',JSON.stringify(position)); } catch {}
 });
@@ -88,6 +88,7 @@ function restorePosition() {
     sessionStorage.removeItem('rag-position');
   } catch { return; }
   if (!pos || pos.url !== location.href || Date.now()-pos.time > 15000) return;
+  $('#memory').open = !!pos.memory;
   $('#savings').open = pos.expanded;
   showStep(pos.stage);
   showMode(pos.mode);
