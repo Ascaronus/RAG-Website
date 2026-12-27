@@ -2,6 +2,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
+const validTag = tag => typeof tag === 'string' && /^v[0-9][0-9a-zA-Z.+_-]{0,30}$/.test(tag);
+
 async function latestTag() {
   if (process.env.GITHUB_ACTIONS !== 'true') return '';
   try {
@@ -11,8 +13,26 @@ async function latestTag() {
     });
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const { tag_name: tag, draft, prerelease } = await response.json();
-    if (draft || prerelease || typeof tag !== 'string' || !/^v[0-9][0-9a-zA-Z.+_-]{0,30}$/.test(tag))
+    if (draft || prerelease || !validTag(tag))
       throw new Error('Unexpected release metadata');
+    return tag;
+  } catch (error) {
+    console.warn('Release API unavailable:', error.message);
+  }
+  // Shared Actions runners can exhaust the anonymous API quota.
+  // Read the public latest-release redirect without following it.
+  try {
+    const releases = 'https://github.com/Ascaronus/RAG/releases/';
+    const response = await fetch(releases + 'latest', {
+      method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(5000)
+    });
+    const location = response.headers.get('location');
+    if (![301, 302, 303, 307, 308].includes(response.status) || !location)
+      throw new Error('Unexpected release redirect: HTTP ' + response.status);
+    const target = new URL(location, releases).href;
+    const prefix = releases + 'tag/';
+    const tag = target.slice(prefix.length);
+    if (!target.startsWith(prefix) || !validTag(tag)) throw new Error('Unexpected release URL');
     return tag;
   } catch (error) {
     console.warn('Using the unversioned releases link:', error.message);
