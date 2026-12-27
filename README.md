@@ -21,3 +21,7 @@ The generated static website is in `build/pages/`. Serve this directory with a l
 This repository publishes a preview. The [RAG Pages workflow](https://github.com/Ascaronus/RAG/actions/workflows/pages.yml) in the main repository checks out this site and publishes it with the technical documentation at https://ragengine.dev/. Run that workflow on main for an immediate refresh. It also runs daily. Keep both Pages sources set to GitHub Actions.
 
 See [the RAG project](https://github.com/Ascaronus/RAG) for installation, documentation, issues and releases.
+
+## Release badge
+
+Pages builds fetch the latest published RAG release from GitHub once and render [release.svg](https://ragengine.dev/release.svg) for both project READMEs. The production build refreshes it daily or on a manual Pages run. Offline builds and failed lookups use a generic GitHub releases badge. Visitors never need to call the GitHub API.
