@@ -11,8 +11,8 @@
   },
   {
     "tag": "p",
-    "en": "Last updated: December 26, 2026",
-    "ru": "Последнее обновление: 26 декабря 2026 г."
+    "en": "Last updated: December 27, 2026",
+    "ru": "Последнее обновление: 27 декабря 2026 г."
   },
   {
     "tag": "h3",
@@ -180,6 +180,11 @@
     "ru": "• Пользовательские данные: имена пользователей веб-панели и хэши паролей (PBKDF2-HMAC-SHA256, 200000 итераций; открытые пароли не хранятся никогда). Логины авторов комментариев в проиндексированном содержимом трекеров становятся частью проиндексированного корпуса, потому что это содержимое индексируется как есть."
   },
   {
+    "tag": "p",
+    "en": "• Agent lessons (optional): when the agent-memory feature is enabled (RAG_LESSONS_ENABLED, off by default), API clients may store lesson records through the REST API, MCP tools or the SDK: title, context, solution, result, errors and anti-patterns, tags, evidence references, author name, knowledge-base and repository scope, confidence, status, timestamps, TTL and revision history. The content is supplied by clients; RAG does not extract lessons from anywhere on its own and does not evaluate their truth.",
+    "ru": "• Уроки агентов (опционально): когда включена функция памяти агентов (RAG_LESSONS_ENABLED, по умолчанию выключена), клиенты API могут сохранять записи уроков через REST API, MCP-инструменты или SDK: заголовок, контекст, решение, результат, ошибки и антипаттерны, теги, ссылки на evidence, имя автора, область базы знаний и репозитория, достоверность, статусы, даты, TTL и история ревизий. Содержимое предоставляют клиенты; RAG не извлекает уроки откуда-либо самостоятельно и не оценивает их истинность."
+  },
+  {
     "tag": "h3",
     "en": "4. Data Processing",
     "ru": "4. Обработка данных"
@@ -211,8 +216,8 @@
   },
   {
     "tag": "p",
-    "en": "• MCP request handling: the MCP server exposes read-only tools (search_code, list_repos). A client may present its own API key; the server forwards it to the REST API, which enforces access control. By default the MCP key requirement is disabled, and keyless requests are served with the service key and marked in the journal as anonymous-channel requests.",
-    "ru": "• Обработка MCP-запросов: MCP-сервер предоставляет инструменты только для чтения (search_code, list_repos). Клиент может предъявить свой API-ключ; сервер пересылает его в REST API, который принуждает контроль доступа. По умолчанию требование ключа для MCP выключено, и запросы без ключа обслуживаются сервисным ключом и помечаются в журнале как запросы анонимного канала."
+    "en": "• MCP request handling: the MCP server exposes read-only tools (search, index/source status, source and knowledge-base listings); when the optional agent-memory feature is enabled, it also exposes lesson tools that include write operations (save, update, confirm, invalidate), enforced with the same access control as the REST API. A client may present its own API key; the server forwards it to the REST API, which enforces access control. By default the MCP key requirement is disabled, and keyless requests are served with the service key and marked in the journal as anonymous-channel requests.",
+    "ru": "• Обработка MCP-запросов: MCP-сервер предоставляет инструменты только для чтения (поиск, состояние индекса и источников, обзоры источников и баз знаний); при включённой опциональной функции памяти агентов он также предоставляет инструменты для работы с уроками, включая операции записи (сохранение, обновление, подтверждение, отзыв), с тем же контролем доступа, что и REST API. Клиент может предъявить свой API-ключ; сервер пересылает его в REST API, который принуждает контроль доступа. По умолчанию требование ключа для MCP выключено, и запросы без ключа обслуживаются сервисным ключом и помечаются в журнале как запросы анонимного канала."
   },
   {
     "tag": "p",
@@ -246,6 +251,11 @@
   },
   {
     "tag": "p",
+    "en": "• Agent lessons store (optional): when the agent-memory feature is enabled, lesson records live in a versioned JSON file on a dedicated Docker volume (rag-lessons); the API service is the only writer and writes atomically with a .bak backup. The dense lessons collection is only a search accelerator: it stores vectors of lesson texts plus a minimal payload (knowledge base, repository, status) and no lesson text. Lesson searches are not cached.",
+    "ru": "• Хранилище уроков агентов (опционально): при включённой функции памяти агентов записи уроков живут в версионированном JSON-файле на выделенном Docker volume (rag-lessons); единственный писатель — сервис REST API, запись атомарная, с резервной копией .bak. Dense-коллекция lessons — только ускоритель поиска: она хранит векторы текстов уроков плюс минимальный payload (база знаний, репозиторий, статус) и не хранит текст уроков. Поиск по урокам не кэшируется."
+  },
+  {
+    "tag": "p",
     "en": "• Caching: the search result cache is in-memory, disabled by default, and not persistent. The embedding model cache is a local volume.",
     "ru": "• Кеширование: кэш результатов поиска — в памяти, по умолчанию выключен, не персистентный. Кэш модели эмбеддинга — локальный том."
   },
@@ -256,8 +266,8 @@
   },
   {
     "tag": "p",
-    "en": "• Backups: backups are manual and operator-initiated. Two mechanisms exist: a full-instance backup script (Qdrant snapshots, indexer state, and the .env file with mode 600) and a per-tenant backup tool (Qdrant snapshots plus optional side files, with checksums; its manifest contains no secrets). Backup archives are created on infrastructure chosen by the operator and are the operator's responsibility.",
-    "ru": "• Резервные копии: резервное копирование — ручное и запускается оператором. Существуют два механизма: скрипт резервного копирования всего экземпляра (снапшоты Qdrant, состояние индексатора и файл .env с режимом 600) и инструмент резервного копирования по арендатору (снапшоты Qdrant плюс опциональные боковые файлы с контрольными суммами; его манифест не содержит секретов). Архивы резервных копий создаются на инфраструктуре, выбранной оператором, и являются его ответственностью."
+    "en": "• Backups: backups are manual and operator-initiated. Two mechanisms exist: a full-instance backup script (Qdrant snapshots, indexer state, and the .env file with mode 600) and a per-tenant backup tool (Qdrant snapshots plus optional side files, with checksums; its manifest contains no secrets). Backup archives are created on infrastructure chosen by the operator and are the operator's responsibility. The agent-lessons volume is not part of either mechanism; when the feature is enabled, the operator must back it up separately.",
+    "ru": "• Резервные копии: резервное копирование — ручное и запускается оператором. Существуют два механизма: скрипт резервного копирования всего экземпляра (снапшоты Qdrant, состояние индексатора и файл .env с режимом 600) и инструмент резервного копирования по арендатору (снапшоты Qdrant плюс опциональные боковые файлы с контрольными суммами; его манифест не содержит секретов). Архивы резервных копий создаются на инфраструктуре, выбранной оператором, и являются его ответственностью. Том уроков агентов не входит ни в один из механизмов; при включённой функции оператор резервирует его отдельно."
   },
   {
     "tag": "h3",
@@ -461,6 +471,11 @@
   },
   {
     "tag": "p",
+    "en": "• Agent lessons (optional): records are never deleted automatically. Records with a TTL stop appearing in search results after expiry but remain in the store; revocation marks a record as revoked, excludes it from results and deletes its dense point. Revision history is capped at 50 revisions per record.",
+    "ru": "• Уроки агентов (опционально): записи не удаляются автоматически никогда. Записи с TTL перестают появляться в результатах поиска после истечения, но остаются в хранилище; отзыв помечает запись отозванной, исключает её из выдачи и удаляет её dense-точку. История ревизий ограничена 50 ревизиями на запись."
+  },
+  {
+    "tag": "p",
     "en": "• Qdrant snapshots created on the server: not deleted automatically.",
     "ru": "• Снапшоты Qdrant, созданные на сервере: автоматически не удаляются."
   },
@@ -501,8 +516,13 @@
   },
   {
     "tag": "p",
-    "en": "• Complete instance removal: there is no dedicated purge script. The standard path is Docker tooling: stop the services and remove the data volumes (Qdrant data, repository cache, event journal, control plane, model cache) and the .env file on the host. For the SQLite backend, removing the database file achieves the same.",
-    "ru": "• Полное удаление экземпляра: специального скрипта очистки нет. Стандартный путь — средства Docker: остановка сервисов и удаление томов с данными (данные Qdrant, кэш репозиториев, журнал событий, control plane, кэш модели) и файл .env на хосте. Для бэкенда SQLite удаление файла базы достигает того же."
+    "en": "• Agent lessons (optional): the invalidate operation revokes a record — it is excluded from search results and its dense point is deleted; the record itself remains in the store. Complete deletion is removing the lessons store file or the rag-lessons volume.",
+    "ru": "• Уроки агентов (опционально): операция invalidate отзывает запись — она исключается из результатов поиска, и её dense-точка удаляется; сама запись остаётся в хранилище. Полное удаление — удаление файла хранилища уроков или volume rag-lessons."
+  },
+  {
+    "tag": "p",
+    "en": "• Complete instance removal: there is no dedicated purge script. The standard path is Docker tooling: stop the services and remove the data volumes (Qdrant data, repository cache, event journal, control plane, model cache, agent lessons store) and the .env file on the host. For the SQLite backend, removing the database file achieves the same.",
+    "ru": "• Полное удаление экземпляра: специального скрипта очистки нет. Стандартный путь — средства Docker: остановка сервисов и удаление томов с данными (данные Qdrant, кэш репозиториев, журнал событий, control plane, кэш модели, хранилище уроков агентов) и файл .env на хосте. Для бэкенда SQLite удаление файла базы достигает того же."
   },
   {
     "tag": "p",
@@ -526,8 +546,8 @@
   },
   {
     "tag": "p",
-    "en": "• API authentication: an API key is required for search, status and metrics endpoints; unknown or missing keys are rejected. The service refuses to start without any configured key, and placeholder keys are rejected.",
-    "ru": "• Аутентификация API: API-ключ требуется для эндпоинтов поиска, статуса и метрик; неизвестные или отсутствующие ключи отклоняются. Сервис отказывается запускаться без единого настроенного ключа, и ключи-заполнители отклоняются."
+    "en": "• API authentication: an API key is required for the search, lessons, status and metrics endpoints; unknown or missing keys are rejected. The service refuses to start without any configured key, and placeholder keys are rejected.",
+    "ru": "• Аутентификация API: API-ключ требуется для эндпоинтов поиска, уроков, статуса и метрик; неизвестные или отсутствующие ключи отклоняются. Сервис отказывается запускаться без единого настроенного ключа, и ключи-заполнители отклоняются."
   },
   {
     "tag": "p",
@@ -561,8 +581,13 @@
   },
   {
     "tag": "p",
-    "en": "• scoped API keys with knowledge base, source and repository restrictions (RAG_ACL_FILE);",
-    "ru": "• API-ключи со скоупами с ограничениями по базе знаний, источнику и репозиторию (RAG_ACL_FILE);"
+    "en": "• scoped API keys with knowledge base, source and repository restrictions (RAG_ACL_FILE); an optional per-key rights field (read/write/confirm/revoke) in the same file restricts the agent-memory operations a key may perform — without the field a key holds all rights;",
+    "ru": "• API-ключи со скоупами с ограничениями по базе знаний, источнику и репозиторию (RAG_ACL_FILE); опциональное поле rights ключа (read/write/confirm/revoke) в том же файле ограничивает операции памяти агентов, которые может выполнять ключ, — без поля ключ обладает всеми правами;"
+  },
+  {
+    "tag": "p",
+    "en": "• the agent-memory feature (RAG_LESSONS_ENABLED), off by default;",
+    "ru": "• функция памяти агентов (RAG_LESSONS_ENABLED), по умолчанию выключена;"
   },
   {
     "tag": "p",
