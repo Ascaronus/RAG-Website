@@ -1,5 +1,4 @@
 const markPaths=["M 1 7 L 9 1 V 4 L 4 8 V 35 H 1 Z", "M 5.7 8 L 14 1 V 3.5 H 21 C 27.2 3.5 31.5 8.1 31.5 14 C 31.5 17.6 29.8 20.7 27.1 22.8 L 23.15 18.85 C 24.1 17.6 24.65 16.1 24.65 14.5 C 24.65 10.45 21.45 7.25 17.5 7.25 C 13.55 7.25 10.35 10.45 10.35 14.5 C 10.35 18.55 13.55 21.75 17.5 21.75 C 18.9 21.75 20.25 21.35 21.35 20.6 L 35 35 H 25.1 L 15.9 25 H 11.4 V 35 H 5.7 Z"]
-const positions=[[127,87],[306,39],[506,87],[563,212],[570,363],[481,501],[304,554],[103,486],[68,277]];
 function sculpture(angle=.66,tilt=.36,split=0,clock=0,sun=false){
 const f=x=>Math.round(x*10)/10,cos=Math.cos,sin=Math.sin,r=cos(angle),s=sin(angle),p=sin(tilt),q=cos(tilt);
 let defs='',out='';
@@ -51,15 +50,5 @@ oval(320,319,178,154,'url(#air)');oval(320,309,70,70,'url(#pearl)','#F5DBB3')
 plate(192-split*24,24,164,false,false);plate(149-split*30,27,164,false,true)
 if(sun){for(const [a,b] of Object.entries({'BAAE98':'9E8062','A5A39E':'FFFFFF','484847':'EAE7E0','262728':'B8B8B8','151515':'8C9198','393835':'D6C5AC','877D6D':'F7F6F2','4E4E4F':'F7F6F2','202020':'878583','474645':'EAE7E0','141414':'9E8062','FFF3D7':'9E8062','FFEECD':'A89C8C','FFF2D5':'635444','D7BD96':'6E6255','FFF8E7':'D6C5AC','FFFCF4':'F7F6F2','F2DEBF':'C9B89E'}))defs=defs.replaceAll(a,b)}
 return '<defs>'+defs+'</defs>'+out
-}
-
-function stream(en,light,clock=0,active=-1,ang=0,zoom=1,points=positions,reverse=false){
- const hue=light?'#9E8062':'#E8DFD0',out=[],pts=[];
- points.forEach(([x,y],i)=>{
-  let a=x-320,b=y-300,r=Math.cos(ang),s=Math.sin(ang);x=320+zoom*(a*r-b*s);y=300+zoom*(a*s+b*r);
-  let v=active===i,ex=x+(320-x)*.55,ey=y+(300-y)*.24,t=(i*.226+clock*.31)%1;if(reverse)t=1-t;
-  const xy=(a,b,c)=>Math.round(a*(1-t)**2+2*b*t*(1-t)+c*t*t);
-  out.push('<path d="M'+x+' '+y+' Q'+ex+' '+ey+' 320 300" fill="none" stroke="'+hue+'" stroke-width="'+(v?2.6:1.3)+'" opacity="'+(v?1:.45)+'"/><circle cx="'+xy(x,ex,320)+'" cy="'+xy(y,ey,300)+'" r="'+(v?5:3)+'" fill="'+hue+'"/>');pts.push([x,y])
- });return [out.join(''),pts]
 }
 

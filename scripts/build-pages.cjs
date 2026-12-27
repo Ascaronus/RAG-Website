@@ -2,6 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
+const {createHash} = require('node:crypto');
 const dir = path.resolve(__dirname, '..', 'docs');
 const output = path.resolve(__dirname, '..', 'build', 'pages');
 const file = name => path.join(output, name);
@@ -21,11 +22,11 @@ for (const code of codes) {
   assert.deepEqual(Object.keys(words).sort(), fields, code+' translation keys');
   for (const key of fields) assert.ok(words[key]?.trim(), code+': '+key);
 }
-const ui = ['connectText','indexText','searchText','retrieveText','example','copy','copied',
-  'play','pause','demoConnect','demoSearch','demoResult','next','restart','ask','criteria','reply'];
+const ui = ["a0", "a1", "a2", "a3", "ask", "azure2", "confluence1", "confluence3", "connectText", "copied", "copy", "copyAddress", "criteria", "demoConnect", "demoResult", "demoSearch", "discord0", "elastic2", "example", "indexText", "jira1", "jira3", "manual", "next", "notion0", "q0", "q1", "q2", "q3", "reply", "restart", "retrieveText", "searchText", "sentry2", "slack0", "slack1", "slack3"];
 const esc = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const alt = [...codes.map(code=>[code,url(code)]),['x-default',origin]];
 const template = read('index.html');
+const scriptVersion = createHash('sha256').update(read('rag-page/scene.js')).update(read('rag-page/page.js')).digest('hex').slice(0,12);
 assert.match(template, /<script type="application\/json" id="ui-strings"><\/script>/);
 fs.mkdirSync(output,{recursive:true});
 fs.cpSync(path.join(dir,'rag-page'),file('rag-page'),{recursive:true,
@@ -40,7 +41,7 @@ function metadata(code,words) {
   const structured = {
     '@context':'https://schema.org',
     '@graph':[
-      {'@type':'Organization',...publisher,name:'RAG Engine',url:origin,logo:origin+'rag-page/favicon.svg'},
+      {'@type':'Organization',...publisher,name:'RAG Engine',url:origin,sameAs:[repo],logo:origin+'rag-page/favicon.svg'},
       {'@type':'SoftwareApplication',...software,name:'RAG Engine',url:origin,
         applicationCategory:'DeveloperApplication',operatingSystem:'Linux, Windows',
         description:words.description,publisher,license:'https://www.apache.org/licenses/LICENSE-2.0',
@@ -62,6 +63,7 @@ function metadata(code,words) {
     '<meta property="og:type" content="website">',
     '<meta property="og:site_name" content="Ascaronus RAG">',
     '<meta property="og:locale" content="'+regions[code]+'">',
+    ...codes.filter(other=>other!==code).map(other=>'<meta property="og:locale:alternate" content="'+regions[other]+'">'),
     '<meta property="og:url" content="'+url(code)+'">',
     '<meta property="og:title" content="'+title+'">',
     '<meta property="og:description" content="'+description+'">',
@@ -88,12 +90,16 @@ for (const code of codes) {
     .replace(/<html [^>]+>/,'<html lang="'+code+'" data-theme="dark" dir="'+(code==='ar'?'rtl':'ltr')+'">')
     .replace(/<!-- SEO -->[\s\S]*?<!-- \/SEO -->/,()=>metadata(code,words))
     .replace(/<!-- locales -->[\s\S]*?<!-- \/locales -->/,()=>['<!-- locales -->',...entries,'<!-- /locales -->'].join('\n'))
-    .replace(/(data-t="(\w+)">)[^<]*/g,(_,tag,key)=>tag+esc(words[key]))
+    .replace(/\{\{(\w+)\}\}/g, (_,key) => {
+      if (key === 'langCode') return code.toUpperCase();
+      if (key === 'email') return 'Email';
+      assert.ok(words[key], code+' missing '+key);
+      return esc(words[key]);
+    })
     .replace(/(data-label="(\w+)"[^>]*?aria-label=")[^"]*/g,(_,tag,key)=>tag+esc(words[key]+(key==='language'?' · '+words.name:'')))
     .replace(/(<span dir="ltr">)[^<]*(<\/span><svg class="chevron")/,(_,a,b)=>a+code.toUpperCase()+b)
-    .replace(/(id="explain">)[^<]*/,(_,tag)=>tag+esc(words.connectText))
-    .replace(/(id="motion"[^>]*aria-label=")[^"]*/,(_,tag)=>tag+esc(words.pause))
     .replace(/(id="privacy" href="[^"]+\/)PRIVACY(?:\.ru)?\.md/,(_,tag)=>tag+(code==='ru'?'PRIVACY.ru.md':'PRIVACY.md'))
+    .replace(/src="(\.\/rag-page\/(?:scene|page)\.js)"/g, (_,src)=> 'src="'+src+'?v='+scriptVersion+'"')
     .replaceAll('"./rag-page/', '"'+prefix+'rag-page/');
   assert.equal((markup.match(/aria-current="page"/g)||[]).length,1);
   assert.ok(!markup.includes('undefined'));
@@ -102,10 +108,15 @@ for (const code of codes) {
   assert.ok(markup.includes(esc(words.lead)) && markup.includes(esc(words.accent)));
   assert.equal((markup.match(/rel="alternate" hreflang=/g)||[]).length,codes.length+1);
   for (const [,src] of markup.matchAll(/(?:href|src)="(\.\.?\/rag-page\/[^"]+)"/g))
-    assert.ok(fs.existsSync(file(folder(code)+src)),code+': '+src);
+    assert.ok(fs.existsSync(file(folder(code)+src.split('?')[0])),code+': '+src);
   assert.ok(markup.includes('<meta name="description" content="'+esc(words.description)+'">'));
   for (const [lang,href] of alt)
     assert.ok(markup.includes('<link rel="alternate" hreflang="'+lang+'" href="'+href+'">'));
+  assert.ok(!markup.includes('noindex') && !markup.includes('{{'));
+  assert.ok(!markup.includes('id="motion"'));
+  for (const key of ['star','support','q0','a0']) assert.ok(markup.includes(esc(words[key])));
+  assert.equal((markup.match(/class="orb-tag"/g)||[]).length,36);
+  assert.ok(markup.includes('id="foot-fund"') && markup.includes('id="fund"'));
   const graph = JSON.parse(markup.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
   for (const type of ['SoftwareApplication','Organization','WebPage'])
     assert.ok(graph.some(node => node['@type'] === type));
