@@ -1,0 +1,194 @@
+{
+ "paragraphs": {
+  "AGENTS.html": {
+   "821e025423bdd8d3": "Modifier les périmètres d’accès en conservant au moins un périmètre.",
+   "9f050a1678c3717a": "Sources désactivées — {0}",
+   "b167891486af1565": "Plan des fournisseurs de recherche — {0}",
+   "b3180c21f37715ce": "Tickets de l’espace de travail (kind {0})",
+   "f7788d5b4085928d": "{0} — Les vecteurs de hachage ne nécessitent aucun paquet externe. Le découpage utilise {1} si tiktoken est installé, sinon la bibliothèque standard. {2} → FastEmbed. La simulation mesure uniquement le travail du processeur, sans les échanges réseau avec Qdrant. Les empreintes ne représentent pas le sens du texte. Le test vérifie uniquement la structure. → {3}"
+  },
+  "API.html": {
+   "e5faa9c415c9644d": "Avec {0}, le réglage {1} s’applique (recherche lexicale désactivée par défaut). {2} active la recherche lexicale.",
+   "f27f9e0da9a60196": "Cache des requêtes ({0}, par défaut 0 — désactivé). Pendant la durée de validité (TTL), les requêtes identiques réutilisent les résultats sans recalcul des vecteurs. La clé comprend {1}, {2}, {3}, {4}, {5}, les droits d’accès ({6}) et, si les locataires sont isolés, les collections interrogées. Aucun résultat n’est réutilisé si les droits ou les collections diffèrent. Les erreurs ne sont pas mises en cache. Chaque processus possède son propre cache en mémoire, vidé au redémarrage. {7} (par défaut 128)."
+  },
+  "BACKUP-RESTORE.html": {
+   "01dd4fb57d7c6011": "Éléments indispensables à la sauvegarde"
+  },
+  "BENCHMARKS.html": {
+   "5e4c62d8f766e530": "60 requêtes, 0 erreur · QPS 1.91 (+25%) · p50 2001 ms · p95 2703 ms · p99 3608 ms"
+  },
+  "CONFIGURATION.html": {
+   "047dc20ee6148e6d": "Un brouillon et une fiche confirmée du même périmètre peuvent se contredire si la similarité de Jaccard des termes du problème est ≥ au seuil et que les solutions diffèrent.",
+   "10dad1a51f269821": "Identifiant du locataire — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — Si une valeur manque, la source est désactivée.",
+   "1fb7cdc0d792c0d8": "Langues de reconnaissance — Tesseract (eng, rus)",
+   "43e9a742043c5646": "Si la similarité de Jaccard des solutions est ≥ au seuil, elles sont considérées comme des variantes du même correctif. Aucun conflit n’est signalé. Si une solution est vide, la comparaison est ignorée.",
+   "54d719ffd6888154": "Nombre ≥ 0",
+   "6f5c04bbbec8922c": "Périmètres d’accès",
+   "95d186364b7d06bc": "Le jeton secret OAuth est prioritaire sur le nom d’utilisateur et le mot de passe. ({0})",
+   "b2d4afd5cb3a70ab": "Entier ≥ 1",
+   "d21a2ccc1347e576": "Identifiant du locataire — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — Si une valeur manque, la source est désactivée.",
+   "e2bbd9bdb2169478": "Compose transmet la clé secrète Qdrant via {0}. Qdrant est accessible uniquement sur le réseau interne Docker.",
+   "f55516861781180e": "Séparez les clés secrètes de l’API par des virgules ({0}). MCP transmet la clé du client. La première clé de la variable d’environnement ne sert qu’aux clients sans clé."
+  },
+  "CONNECTORS.html": {
+   "73a40fbf0425fe80": "Numéro d’ordre du fragment"
+  },
+  "CONTROL.html": {
+   "0d4c0f276d0832e2": "Plan des fournisseurs de recherche — {0}",
+   "bcf9a64271181f03": "Sources désactivées — {0}"
+  },
+  "DEVELOPMENT.html": {
+   "bf3b83e2940a0c43": "Budget de jetons"
+  },
+  "INDEXING.html": {
+   "fed383a34b84a08c": "{0} — Intervalle entre les cycles en secondes. Une valeur positive est prioritaire."
+  },
+  "INSTALLATION.html": {
+   "06be5402b1209e8d": "{0} — Variables d’environnement",
+   "0b0fe4259ae921a9": "Accès limité au réseau interne (Docker)"
+  },
+  "MCP.html": {
+   "c39197795278292c": "Le panneau {0} sur le port 8082 fournit via {1} des exemples pour OpenCode, les clients MCP génériques et curl. Voir {2}. Seuls les utilisateurs ayant le droit {3} voient les clés complètes. Les autres voient des valeurs masquées et {4}."
+  },
+  "PLUGIN-SDK.html": {
+   "0cecad558867390c": "{0} convertit les octets de la pièce jointe en texte."
+  },
+  "PROVIDERS.html": {
+   "1b26a55254dd0002": "L’interface {0} est compatible avec FastEmbed. L’appel à {1} et la vérification des dimensions restent inchangés.",
+   "23fea6c869c929a6": "En cas d’erreur de configuration, le démarrage s’arrête immédiatement, sans basculement automatique.",
+   "64903f3304707d97": "FastEmbed (par défaut)",
+   "6df401b279953b4c": "Vous pouvez remplacer chaque composant de la recherche séparément, par exemple le modèle qui calcule les vecteurs ou le module qui reclasse les résultats. Pour remplacer le moteur de recherche ou en interroger plusieurs à la fois, consultez la section « {0} ». Le module {1} possède son propre registre qui associe un adaptateur à chaque valeur de {2}.",
+   "7cae56a914dd8502": "Vous pouvez remplacer chaque composant de la recherche séparément, par exemple le modèle qui calcule les vecteurs ou le module qui reclasse les résultats. Pour remplacer le moteur de recherche ou en interroger plusieurs à la fois, consultez la section « {0} ». Le module {1} possède son propre registre qui associe un adaptateur à chaque valeur de {2}.",
+   "7f4b23edcb17145b": "{0} — FastEmbed, ONNX Runtime et le paquet API ne sont chargés que lors de l’appel du constructeur ou de la fabrique."
+  },
+  "QUICKSTART.html": {
+   "69137359deae4bb7": "Obligatoire uniquement pour les dépôts privés",
+   "cd31f983b4363ab6": "Accès limité au réseau interne"
+  },
+  "RESOURCES.html": {
+   "5c31e78e9ebe15c3": "Aucune limite définie (Docker → 0)",
+   "dbf0e53f377e9525": "Plage autorisée",
+   "edda19e897d9e62d": "Cache des modèles de plongement vectoriel"
+  },
+  "RETRIEVAL.html": {
+   "8f95cd334e09b58d": "Pour passer à un moteur RAG externe, il suffit de modifier la configuration. Le client et le cœur du système restent inchangés. Le client utilise la même interface quel que soit le moteur."
+  },
+  "SEARCH.html": {
+   "32b5ef67b231f64f": "Correspondance exacte du SHA du commit"
+  },
+  "SECURITY.html": {
+   "066f7cb458013dfc": "Nombre de points dans la collection de vecteurs denses du locataire",
+   "b1cde8c4af5543a4": "Comment le serveur vérifie les droits de la clé API"
+  },
+  "SOURCES.html": {
+   "711f5d1e40645815": "{0} — Sans jeton de bot, la source est désactivée. L’en-tête envoyé est {1}. Le bot doit disposer des deux autorisations (View Channel + Read Message History). Le secret reste uniquement en mémoire. Les secrets ne figurent jamais dans les journaux.",
+   "8ccac137db3b07c2": "{0}, {1}, {2} — Si une valeur manque, la source est désactivée. Pour SSO ou LDAP, privilégiez un mot de passe d’application avec HTTP Basic. Les secrets ne figurent jamais dans les journaux.",
+   "9d59c29959d82a23": "{0}, {1} ({2}), {3} ({4} + {5}), {6} ({7} + {8}), {9} ({10} + {11}, uniquement via HTTPS). Indiquez seulement les noms des variables d’environnement. À la création de la source, l’indexeur lit les valeurs dans son environnement et accepte les secrets Docker via {12}. Les journaux et les erreurs affichent les noms, jamais les valeurs.",
+   "aaa8cb7ff232d959": "{0} / {1} — Ces paramètres sont facultatifs. Si vous les laissez vides, boto3 cherche les identifiants dans l’ordre habituel, notamment dans les variables d’environnement et le profil de l’instance. Les secrets ne figurent jamais dans les journaux.",
+   "d07a5063bd027866": "{0}, {1}, {2} — Si une valeur manque, la source est désactivée. Inscrivez une application dans Entra ID (Azure AD), accordez-lui l’autorisation d’application {3} ou {4} et obtenez le consentement de l’administrateur. Le secret reste uniquement en mémoire. Les secrets ne figurent jamais dans les journaux."
+  },
+  "TESTING.html": {
+   "81c4806b790e2386": "Les deux scripts de mesure pour CI et machines modestes offrent deux modes — {0} (par défaut, vecteurs de hachage déterministes sans paquet externe), {1} (FastEmbed). → {2}",
+   "b3317c2a9c09571c": "Chemin du fichier de résultats lisible par machine",
+   "bf3b83e2940a0c43": "Budget de jetons"
+  },
+  "WEB-PANEL.html": {
+   "11788c9a6ed093e3": "{0} — Sélection rapide des modèles ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). Vous pouvez choisir tout modèle FastEmbed.",
+   "fbfa03a146454c3d": "La liste des routes figure dans {0}. Dans la colonne « Rôle », {1} autorise l’accès sans authentification, {2} accepte toute session valide et {3} exige le rôle {4}."
+  },
+  "adr/0001-per-tenant-index-isolation.html": {
+   "8d3059d5a9f7d510": "Chaque locataire dispose de sa propre collection (option 2)."
+  },
+  "examples/agent-lessons.html": {
+   "397c8c4978b990cf": "Intégrez ces paramètres dans {0} ou {1}",
+   "5883b25e9786234a": "Intégrez ces paramètres dans {0} ou {1}",
+   "5df5cd9345461cc9": "Intégrez ces paramètres dans {0} ou {1}",
+   "63a5b4ec30eb291b": "Utilisez uniquement les outils disponibles et les fonctions prises en charge.",
+   "8728f755bc6234f2": "Base de connaissances et dépôt par défaut pour un retour d’expérience",
+   "90d8151945dfa140": "Intégrez ces paramètres dans {0}"
+  },
+  "examples/rest-api.html": {
+   "d83d4e7f2f4dc484": "Indexation complète (docker compose)"
+  },
+  "integrations.html": {
+   "4cbb2726675d034f": "{0} limite les outils disponibles ou le transport sélectionné est incorrect"
+  }
+ },
+ "units": {
+  "01a6b09a46696365": "— D'où vient le défi?:",
+  "04bdefbf0780732a": "moteur à flexion sqlite",
+  "076bcfe3b7f27b28": "Régénère le secret d'une clé existante (nom et scopes sont enregistrés; le fichier est écrasé par la même clé atomique)",
+  "0fa3060b8501b361": "Qu'est-ce que c'est?",
+  "12c6adff454e5dba": "Il est nécessaire si le moteur sqlite est utilisé",
+  "1822397b97f53059": "(compteurs selon les droits d’accès), quotas, arrêt au démarrage en cas d’erreur, synchronisation et code 404 si la fonction est désactivée),",
+  "1a52a511cecedb01": "Le backend sqlite prend en charge ces filtres (coiffage de la poitrine sur)",
+  "1b04f757f2f0e074": "L’envoi s’effectue sans verrouiller la file. Le processus réserve un événement, l’envoie puis reprend le verrou pour vérifier et enregistrer le résultat. Même si l’API est lente ou inaccessible, les appels à",
+  "24561d40927b3be9": "). Les événements expirés sont supprimés au chargement et à chaque vidage de la file, sans redémarrer le client.",
+  "256b71f268519f44": ", Longueur du mot de passe ≥ 10 caractères, PBKDF2),",
+  "2705b6aa9ea1c939": "(premier résultat pertinent au rang ≤ k),",
+  "29fe8624fea49693": "Il s'agit des fournisseurs de COMPONENTS à l'intérieur du pipeline de recherche (que les embarquations, qui réarranger), remplacer la recherche entière backend — pipeline intégré ou moteur RAG externe dans un contrat — est un autre niveau: l'interface universelle des fournisseurs de recherche,",
+  "2b6ae77d35a122a1": "Vous pouvez remplacer chaque composant de la recherche séparément, par exemple le modèle qui calcule les vecteurs ou le module qui reclasse les résultats. Pour remplacer le moteur de recherche ou en interroger plusieurs à la fois, consultez la section «",
+  "34b1b9f502b7c9f3": "(report masque la note et le nom de l’agent avant l’envoi), corps de la requête",
+  "3c8db959caf577e5": "dans les autres threads. Aucun événement n’est perdu ou dupliqué. Aucune méthode ne propage d’exception.",
+  "3ce48badfe0e6977": ". Le journal d’audit contient le résultat ainsi que des extraits masqués de la note et du nom de l’agent. (",
+  "4d4b3ddefa013465": "Quelle différence y a-t-il entre les deux?",
+  "4e3dc21953d8e957": "Qu'est-ce qui se passe?",
+  "4f2d049f1b1da753": "Dans la configuration de promtail, corriger",
+  "4f63427e74345b56": "— indexer refuse de démarrer; sur le drapeau de backend sqlite est ignoré (avertissement dans log).",
+  "559e8c1d2b13da5b": "Attendez que qdrant et api lancent (les appels de récupération passent par le conteneur API).",
+  "59452797d7c03db9": "(masquage de la note et du nom de l’agent dans le journal), indexation vectorielle à la confirmation, suppression à la révocation, mode dégradé et budget de jetons, section",
+  "5ad2da29de7d95b5": "qdrant;",
+  "5cf4294d5598577f": "— nombre total de fiches, totaux par statut et contradictions à vérifier (fiches liées par",
+  "5e702494f86c9d17": "Aucun nouveau service n'est créé; nous restons sur la ligne actuelle (api, mcp, web, indexer, qdrant)",
+  "64903f3304707d97": "fastembed (par défaut)",
+  "655518ba1c3a890c": "restent possibles dans les autres threads. Les envois simultanés et les nouvelles tentatives après un arrêt brutal ne provoquent ni perte ni doublon.",
+  "6af38fe9ed1f8b9d": "sqlite-backend (cosine de force brute, FTS5, sans instantanés Qdrant)",
+  "6b1ae7ff8e7fd11a": "possède son propre registre qui associe un adaptateur à chaque valeur de",
+  "6ca3ab2b446cc487": "), comme courant, la contrainte s'applique à eux sans aucune logique; les filtres d'historique fonctionnent également sur le moteur sqlite (le match de bool + range sont inclus dans son sous-ensemble)",
+  "6caf0088d55abbd8": ", UTC; la vérification sans changement est un succès. Si la source est défectueuse ou suspendue, c'est ce que vous voyez, pas «tout est bon».",
+  "6d8ddc1471e81d2f": "Chaque prompt renvoie une instruction texte courte (≤ 10 lignes) avec les instruments mentionnés par nom",
+  "6e3ec47d0114dc67": "Est-ce qu'un GPU a besoin d'un GUP?",
+  "6f527c89f11092f4": "Le serveur de clé ne valide pas: c'est une API résolue et elle est forcée par ses scoops -- la clé scoped fonctionne sur MCP exactement comme REST:",
+  "72a9ccdedb8a4fa9": "ne bloque pas",
+  "7a4996e0d5a51dcc": "— schema v1, champs autorisés, masquage des secrets et adresses électroniques, file persistante bornée, délais et limite des tentatives, reprise après redémarrage. Les événements expirés sont supprimés au chargement et à chaque vidage de la file. Envoi sans verrou et nouvelle vérification sous verrou avant validation. Un appel bloqué à",
+  "7c19119f3f6af7cc": "). Les événements expirés sont supprimés au chargement et à chaque vidage de la file (",
+  "7ccebf58072d4618": "Sans modèle de langage. Dans un même périmètre, la similarité de Jaccard des termes doit être ≥",
+  "7f52d3dfd0d66c3e": "Le problème d'extensibilité des services décrit les cas où la multi-ténanie nécessite de nouveaux services en dehors de la composition par défaut actuelle (5 services: api, mcp, web, indexer, qdrant): reclasseur par-ténataire, service d'isolement dédié, etc. La tâche ne commence que si au moins un des trois critères de justification est satisfait (section Extensibilité des Services pour les problèmes de multi-tanataires et de modèles de services).",
+  "7ff0ff7dcefc10aa": "Où est-il?",
+  "82d6b46e43c104cc": "Combien de ressources avez-vous besoin et que faites-vous si le serveur est plus faible?",
+  "8399efd6f20b5b2b": "contient le nom de l’agent et un extrait de la note. Les secrets sont masqués dans les deux champs selon leur format et les valeurs connues. Les originaux ne sont jamais journalisés.",
+  "848c0443125a5bbf": "Rotation secrète: nom et scopes sont enregistrés, un nouveau secret est donné en réponse une fois",
+  "86b0dee1f7b0f587": "— variables d'environnement, y compris les moteurs sqlite",
+  "8709c1c40ff0f8d7": "n’est pas écoulé, le cycle ignore l’instance sans modifier son état. Ignorée ≠ supprimée. Les enregistrements sont conservés.",
+  "874b735220b6c584": "Puis-je recevoir des notifications d'indexation?",
+  "9046f4f76a407c73": "(L’identifiant, le résultat, le nom de l’agent et l’extrait de la note sont expurgés avant journalisation. En cas d’échec) (",
+  "93d6f5a4bbb046d3": "= qdrant/indexer/api/mcp/web; interprète —",
+  "96dc90aae2ddf544": "Qu'est-ce qu'il fait?",
+  "a11a9c8583e61f15": "(Uniquement si le coefficient ≠ 1.0),",
+  "a1d4db125e690a06": "Mémoire manquante: qdrant limite par défaut 2048 Mio; si le conteneur est court, il va redémarrer",
+  "b1cde8c4af5543a4": "Contraintes des scopes basées sur le serveur",
+  "b60ab9b42e521df0": "P. Po",
+  "bb0646a2ed5b26d7": "Assemblages – FastEmbed/ONNX sur CPU",
+  "bcb1487430945ee5": "Quelles sources sont prises en charge? Puis-je ajouter ma propre source?",
+  "bead206a4d2df1f1": "(après masquage des secrets par motif et par valeur connue, ≤ 300 caractères) et",
+  "c1c487fabc763376": "Quoi?",
+  "c4e977d24cd81a5a": "Pourquoi en avez-vous besoin?",
+  "d1ecef20a40106b4": "». Le module",
+  "d4f92e5f96a4079f": "(Classification de séquence XLM-RoBERTa, paramètres 118M, multilingue, Apache-2.0) dans ONNX int8-export SugoLabs. Les poids ne sont pas en git: téléchargés lors de l'assemblage d'une image (voir ci-dessous)",
+  "d6f160e590a48314": "— conversion des événements (Claude Code, Codex, Gemini, generic), event_id, Bash, Gemini, task_id, main(), argv/stdin. détection des erreurs, clés stables, conservation du type pour les identifiants longs, données inchangées ou invalides. Aucun lancement si désactivé, sinon un seul appel avec les arguments et les entrées prévus. Dernière tentative via SessionEnd (",
+  "d98e9fa444062031": "Sans modèle de langage. Dans un même périmètre, la similarité de Jaccard des termes doit être ≥",
+  "db51db3dbf4af906": "). Comme pour les facettes, seuls les enregistrements accessibles avec cette clé sont comptés. En cas d’erreur de lecture ou si la fonction est désactivée, cette section est omise sans modifier le reste de la réponse.",
+  "db8ff3f0cfe5c135": "Comment les secrets sont-ils gérés? La clé peut-elle être indexée?",
+  "df3b1d2de13c06a3": "Le canal lexical a-t-il été utilisé?",
+  "dffcd925df1a5745": ".",
+  "e260a72b7fdeddc2": "avec texte sur qdrant - le service ne voit pas de base de données vectoriels;",
+  "e32e9c1a349ecc25": "Rotation du secret clé: nom et scopes sont sauvegardés, nouveau secret est donné dans la réponse une fois",
+  "e47b33aaf8f3b4ba": "qdrant.",
+  "e4a400af3e69c187": "Deuxième moteur de stockage vectoriel: sqlite (poste 47 du plan)",
+  "e6e16928902360a9": "Recréer l'index: en mode sqlite c'est un fichier séparé, il n'y a pas de données à partir de Qdrant – indexer indexe de nouveau (ce n'est pas la migration, mais le stockage indépendant).",
+  "e904de1e1a68329a": "Qui l'utilise?",
+  "ebfb79feabe0326e": "Il répond à la question: «A-t-on ou n'a pas été pris?.",
+  "f4e8ad7dbb5cbe6a": "L'index est-il obsolète?",
+  "faf4486e335e561b": "Puis-je connecter un moteur RAG externe au lieu d'un moteur de recherche intégré?"
+ }
+}

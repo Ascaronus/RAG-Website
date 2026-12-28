@@ -1,0 +1,212 @@
+{
+ "paragraphs": {
+  "AGENTS.html": {
+   "681efd17a5465c07": "For backward compatibility, a key without scopes grants full access. The server logs a warning at startup ({0}) and lists such keys by name in /status. Unknown fields fail validation so a typo in a scope name cannot silently grant full access.",
+   "748aa79fad5ca071": "Dense search with reranking, December 3",
+   "821e025423bdd8d3": "Change access scopes. At least one scope must remain.",
+   "9f050a1678c3717a": "Disabled sources — {0}",
+   "b167891486af1565": "Search provider plan — {0}",
+   "b3180c21f37715ce": "Workspace issues (kind {0})",
+   "dc6383aee21d3843": "Local agents can use stdio instead. The client runs the same image as a local process ({0}) and connects to the API over the network. No ports are exposed. The key stays in the process environment.",
+   "f7788d5b4085928d": "{0} runs without external packages. It uses hash embeddings and the production chunker {1} if tiktoken is installed, otherwise it falls back to the standard library. {2} requires FastEmbed. The simulated mode measures only CPU work, excluding network calls to Qdrant. Hash embeddings do not capture meaning, so this mode can test structure but not semantic relevance. See {3}."
+  },
+  "API.html": {
+   "4d24790d62dc273b": "If a key restricts {0} or {1} and you omit that field, the server fills it in only if exactly one value is allowed. Otherwise it returns {2} (“explicit kb/repo required”). If you specify a value outside the key’s scope, the server returns {3} before reading from storage.",
+   "5b8685195148e51a": "If you specify {0}, only results from that repository are returned. This excludes external sources such as YouTrack and Kiwi.",
+   "e5faa9c415c9644d": "{0} follows {1} (lexical search is off by default). Set the value to {2} to enable lexical search.",
+   "f27f9e0da9a60196": "Query cache ({0}, default 0 — off). Within the TTL, identical requests reuse results without recomputing embeddings. The cache key includes {1}, {2}, {3}, {4}, {5}, the caller’s scopes ({6}) and, with tenant isolation enabled, the set of collections queried. Results are never shared across different scopes or collection sets. Errors are not cached. Each process has its own in-memory cache that clears on restart. {7} (default 128)."
+  },
+  "BACKUP-RESTORE.html": {
+   "01dd4fb57d7c6011": "What to include in every backup"
+  },
+  "BENCHMARKS.html": {
+   "5e4c62d8f766e530": "60 requests, 0 errors · QPS 1.91 (+25%) · p50 2001 ms · p95 2703 ms · p99 3608 ms"
+  },
+  "CONFIGURATION.html": {
+   "047dc20ee6148e6d": "A draft and a confirmed lesson in the same scope may conflict if the Jaccard similarity of their problem terms is ≥ the threshold but their solutions differ.",
+   "10dad1a51f269821": "Tenant ID — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — If any value is missing, the source is disabled.",
+   "15570523cce1813a": "Endpoints for this instance",
+   "1fb7cdc0d792c0d8": "Recognition languages — Tesseract (eng, rus)",
+   "43e9a742043c5646": "If the Jaccard similarity of the solutions is ≥ the threshold, they are variants of the same fix. No conflict link is created. If either solution is empty, the comparison is skipped.",
+   "4ed48d2073057fed": "Pagination limits for this endpoint",
+   "54d719ffd6888154": "Number ≥ 0",
+   "6f5c04bbbec8922c": "Access scopes",
+   "95d186364b7d06bc": "The secret OAuth token takes precedence over a username and password. ({0})",
+   "b2d4afd5cb3a70ab": "Integer ≥ 1",
+   "d21a2ccc1347e576": "Tenant ID — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — If any value is missing, the source is disabled.",
+   "e2bbd9bdb2169478": "Compose passes the secret Qdrant key through {0}. Qdrant is accessible only on the internal Docker network.",
+   "f05f36fcec46aedf": "API endpoint polling limits",
+   "f55516861781180e": "Separate secret API keys with commas ({0}). MCP forwards the client’s key to the search API. The first key in the environment variable is used only for clients without a key."
+  },
+  "CONNECTORS.html": {
+   "73a40fbf0425fe80": "Chunk sequence number"
+  },
+  "CONTROL.html": {
+   "0d4c0f276d0832e2": "Search provider plan — {0}",
+   "bcf9a64271181f03": "Disabled sources — {0}"
+  },
+  "DEVELOPMENT.html": {
+   "bf3b83e2940a0c43": "Token budget"
+  },
+  "INDEXING.html": {
+   "fed383a34b84a08c": "{0} — Cycle interval in seconds. A positive value takes precedence."
+  },
+  "INSTALLATION.html": {
+   "06be5402b1209e8d": "{0} — Environment variables",
+   "0b0fe4259ae921a9": "Internal network only (Docker)",
+   "dc33380803dbf86c": "Allow disk space for Qdrant data, repository clones, the embedding model cache and the event log. See {0}."
+  },
+  "MCP.html": {
+   "8a7ee578499a5baa": "The client starts the process ({0}) and communicates over stdin/stdout. No ports are exposed. The process connects to the API over the network via {1}.",
+   "c39197795278292c": "The {0} panel on port 8082 provides OpenCode, generic MCP client and curl snippets at {1}. See {2}. Only users with the {3} permission can see full keys. Others see masked previews and {4}."
+  },
+  "PLUGIN-SDK.html": {
+   "0cecad558867390c": "{0} converts attachment bytes to text."
+  },
+  "PROVIDERS.html": {
+   "1b26a55254dd0002": "The {0} interface follows the FastEmbed contract. The call to {1} and the dimension check stay the same.",
+   "23fea6c869c929a6": "A configuration error stops startup immediately. There is no automatic fallback.",
+   "64903f3304707d97": "FastEmbed (default)",
+   "6df401b279953b4c": "You can replace individual search components, such as the model that generates embeddings or the component that reranks results. To replace the entire search engine or query several engines at once, see {0}. The {1} module has its own registry that maps each {2} to an adapter.",
+   "7cae56a914dd8502": "You can replace individual search components, such as the model that generates embeddings or the component that reranks results. To replace the entire search engine or query several engines at once, see {0}. The {1} module has its own registry that maps each {2} to an adapter.",
+   "7f4b23edcb17145b": "{0} — FastEmbed, ONNX Runtime and the API package are loaded only when the corresponding constructor or factory runs.",
+   "e56adca44a08a1c8": "Each replaceable search component implements an interface and is created through a registry. This lets you switch embedding models, rerankers or document processors without changing the search core. By default, RAG uses the same local model, local reranker and built-in text extractors."
+  },
+  "QUICKSTART.html": {
+   "308665ff3e1f5769": "Use a long random string as the vector database secret. It must match {0} in {1}.",
+   "69137359deae4bb7": "Required only for private repositories",
+   "8805294bce23334d": "Do not change {0} or {1} during the first indexing run. Changing the model requires a full reindex. See {2}.",
+   "cd31f983b4363ab6": "Internal network only"
+  },
+  "README.html": {
+   "c0075d6cb8d0bcdf": "Metrics, logs and alerts with Grafana, Prometheus and Loki"
+  },
+  "RESOURCES.html": {
+   "5c31e78e9ebe15c3": "No limit set (Docker → 0)",
+   "dbf0e53f377e9525": "Allowed range",
+   "edda19e897d9e62d": "Embedding model cache"
+  },
+  "RETRIEVAL.html": {
+   "8f95cd334e09b58d": "Switch to an external RAG engine through configuration alone. Neither the client nor the core needs code changes. The client uses the same interface for every engine."
+  },
+  "SEARCH.html": {
+   "32b5ef67b231f64f": "Exact match on the commit SHA",
+   "634ce40d7a0f5791": "How exact_id_boost preserves exact matches after RRF",
+   "cc41f1816a02f303": "RRF alone does not guarantee that an exact match ranks first. An exact match may appear only in lexical search, where first place scores {0} = 2.0/61 ≈ 0.033. The top dense result already scores {1} = 1/21 ≈ 0.048, even before any lexical contribution. In a YouTrack test, searching for {2} returned other issues in the same epic. The path bonus did not help because the parts of the ID ({3} and {4}) were shorter than {5}. A separate step boosts exact IDs after RRF and the path bonus ({6})."
+  },
+  "SECURITY.html": {
+   "066f7cb458013dfc": "Number of points in the tenant’s dense vector collection",
+   "b1cde8c4af5543a4": "How the server enforces API key scopes"
+  },
+  "SOURCES.html": {
+   "0aac10ad92810659": "Send the personal API key as the entire {0} header value, without the {1} prefix. Use {2} only for OAuth tokens. Each issue becomes a document containing the ID, title, state, priority, description and last 20 comments. Cursor pagination stops after 2000 issues. Check the GraphQL response body even for HTTP 200. A {3} error indicates invalid credentials and skips the cycle. Other errors are temporary and prevent cleanup.",
+   "711f5d1e40645815": "{0} — Without a bot token the source is disabled. The request header is {1}. The bot needs both permissions (View Channel + Read Message History). The secret stays in memory only. Secrets are never logged.",
+   "8ccac137db3b07c2": "{0}, {1}, {2} — If any value is missing, the source is disabled. For SSO or LDAP, use an app password with HTTP Basic. Secrets are never logged.",
+   "9d59c29959d82a23": "{0}, {1} ({2}), {3} ({4} + {5}), {6} ({7} + {8}), {9} ({10} + {11}, HTTPS only). Specify environment variable names only. When creating the source, the indexer reads the values from its environment and supports Docker secrets via {12}. Logs and errors show only variable names, never values.",
+   "aaa8cb7ff232d959": "{0} / {1} — Both settings are optional. If left empty, boto3 uses its default credential chain, including environment variables and the instance profile. Secrets are never logged.",
+   "d07a5063bd027866": "{0}, {1}, {2} — If any value is missing, the source is disabled. Register an app in Entra ID (Azure AD), grant the application permission {3} or {4}, and obtain admin consent. The secret stays in memory only. Secrets are never logged."
+  },
+  "TESTING.html": {
+   "81c4806b790e2386": "Both benchmark scripts for CI and low-power hardware support two modes — {0} (default, deterministic hash embeddings without external packages), {1} (FastEmbed). → {2}",
+   "b3317c2a9c09571c": "Path to the machine-readable results file",
+   "bf3b83e2940a0c43": "Token budget"
+  },
+  "WEB-PANEL.html": {
+   "11788c9a6ed093e3": "{0} — Quick model selection ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). You can specify any FastEmbed model.",
+   "4250d7886ec72323": "In {0}, only users with the {2} permission can see unmasked keys. Everyone else sees previews and {1} placeholders. The value of {3} is never disclosed.",
+   "8b150659a883c5ad": "You cannot update or delete an environment-defined user in the panel ({0}). The account is defined in {1}. Edit {2} and restart the panel.",
+   "fbfa03a146454c3d": "See {0} for all routes. In the Role column, {1} allows unauthenticated access, {2} accepts any valid session, and {3} requires the {4} role."
+  },
+  "adr/0001-per-tenant-index-isolation.html": {
+   "8d3059d5a9f7d510": "Each tenant gets a separate collection (option 2)."
+  },
+  "deploy/grafana.html": {
+   "9ff2952189d8afd6": "In the Promtail configuration, set {0} to the actual volume path on the host."
+  },
+  "deploy/k8s.html": {
+   "66aa1e55b228888e": "Enable {0} before increasing {1} above 1. Workers use time-limited claims. Leave {2} unset to use the pod hostname by default."
+  },
+  "eval.html": {
+   "f5dd7c2fcaa2de1c": "— same configuration, measured again after the corpus grew to 12863 chunks"
+  },
+  "examples/agent-lessons.html": {
+   "397c8c4978b990cf": "Merge these settings into {0} or {1}",
+   "5883b25e9786234a": "Merge these settings into {0} or {1}",
+   "5df5cd9345461cc9": "Merge these settings into {0} or {1}",
+   "63a5b4ec30eb291b": "Use only available tools and supported functions.",
+   "6886f62f60f4cddd": "The scope ({0}/{1}) is fixed when you save a lesson. {2} accepts only {3}, and {4} has no {5} or {6} fields. If the owner selects a different scope, use {7} to save the lesson again in that scope and confirm the new record. Revoke the original draft only if a different record was created. If deduplication returns the same ID, just confirm it. The OpenCode plugin reminder and the hook prompt describe these steps. Set the scope in advance with plugin options {8} and {9} or environment variables {10} and {11} to save drafts in the correct scope from the start.",
+   "8728f755bc6234f2": "Default knowledge base and repository for a lesson",
+   "90d8151945dfa140": "Merge these settings into {0}"
+  },
+  "examples/rest-api.html": {
+   "d83d4e7f2f4dc484": "Full indexing (docker compose)"
+  },
+  "examples/retrieval-providers/txtai.html": {
+   "2697db3d140844f2": "The {0} adapter converts a standard {1} request to the format expected by the engine and maps the response back to the common result schema. For txtai, the mapping is straightforward."
+  },
+  "integrations.html": {
+   "4cbb2726675d034f": "{0} limits the available tools, or the wrong transport is selected"
+  }
+ },
+ "units": {
+  "076bcfe3b7f27b28": "Regenerates the secret of an existing key (name and scopes are saved; the file is overwritten by the same atomic key)",
+  "1579760a5ac3a1af": ", and the signature of principal scopes (",
+  "1822397b97f53059": "(counts respect access permissions), quotas, immediate failure on startup errors, reconciliation and 404 when disabled),",
+  "1b04f757f2f0e074": "Delivery runs outside the queue lock. The worker claims an event, sends it, then locks the queue again to verify and save the result. A slow or unavailable API does not block",
+  "24561d40927b3be9": "). Expired events are removed on load and on each flush, without restarting the client.",
+  "256b71f268519f44": ", Password length ≥ 10 characters, PBKDF2),",
+  "2705b6aa9ea1c939": "(first relevant result at position ≤ k),",
+  "29fe8624fea49693": "This is about the providers of COMPONENTS inside the search pipeline (than embeddings, who to rerank), replacing the entire search backend — built-in pipeline or external RAG engine under one contract — is another level: the universal interface of search providers,",
+  "2b6ae77d35a122a1": "You can replace individual search components, such as the model that generates embeddings or the component that reranks results. To replace the entire search engine or query several engines at once, see",
+  "2f4810de6fbc0931": "-scope and memory keys.",
+  "3432556a3a0c0484": "Query cache",
+  "34b1b9f502b7c9f3": "(report masks secrets in the note and agent name before sending), the request body",
+  "3a01e26d9c716182": ". A cooped key without an explicit filter receives only points of its scope (forced clauses in the scow)",
+  "3c8db959caf577e5": "in other threads. Events are neither lost nor duplicated. No method propagates exceptions.",
+  "3ce48badfe0e6977": ". The audit log records the outcome and redacted previews of the note and agent name (",
+  "5925f3ffed0fa647": "-scope",
+  "59452797d7c03db9": "(secrets are masked in the logged note and agent name), dense indexing on confirmation and removal on invalidation, fallback when vector search fails, token limits, the section",
+  "5cf4294d5598577f": "— total records, counts by status and the number of records awaiting review for contradictions (records with links",
+  "5d7486b4c948881a": "/ delta wall-seconds / 1e6 * 100, cap 999 — The multi-core container may exceed 100). First CPU-sample always",
+  "655518ba1c3a890c": "in other threads. Concurrent delivery neither loses nor duplicates events. A retry after a crash during delivery is also safe.",
+  "6b1ae7ff8e7fd11a": "module has its own registry that maps each",
+  "6ca3ab2b446cc487": "), as current, scope coercion applies to them without any logic; history filters also work on the sqlite backend (bool match + range are included in its subset)",
+  "6e3ec47d0114dc67": "Does a GPU need a GPU?",
+  "6f527c89f11092f4": "The key server doesn't validate: it's resolute API and it's forced by its scoops -- the scoped key works on MCP exactly like REST:",
+  "72a9ccdedb8a4fa9": "does not block",
+  "7a4996e0d5a51dcc": "— schema v1 and allowed fields, consistent masking of secrets and email addresses, a bounded persistent queue with expiration, retry delays, retry limits and recovery after restart. Expired events are removed on every flush as well as on load. Delivery runs outside the queue lock. The worker claims the event, sends it and rechecks the state under the lock before committing. A blocked",
+  "7c19119f3f6af7cc": "). Expired events are removed on load and on every flush (",
+  "7ccebf58072d4618": "No language model is used. Within the same scope, the Jaccard similarity of the terms must be ≥",
+  "82d6b46e43c104cc": "How much resources do you need and what do you do if the server is weaker?",
+  "8399efd6f20b5b2b": "contains the agent name and a preview of the note. Both are checked for secret patterns and known secret values. The log never stores the original values.",
+  "845c0218532b49c0": "Switching engines.",
+  "848c0443125a5bbf": "Secret rotation: name and scopes are saved, new secret is given in response once",
+  "8709c1c40ff0f8d7": "has not elapsed, this cycle skips the instance without changing its state. Skipped ≠ deleted. Cleanup retains its records.",
+  "874b735220b6c584": "Can I get indexing notifications?",
+  "9046f4f76a407c73": "(the lesson ID, outcome, agent label and note preview are all checked for secret patterns and known secret values, which are masked). An unsuccessful outcome (",
+  "a11a9c8583e61f15": "(Only if the coefficient ≠ 1.0),",
+  "ac5cf28b584049d7": "— Optionally: explicit credentials; empty - standard chain boto3 (env/instance profile).",
+  "b1cde8c4af5543a4": "Server-based coercion of scopes",
+  "b60ab9b42e521df0": "Po",
+  "bcb1487430945ee5": "What sources are supported? Can I add my own?",
+  "bead206a4d2df1f1": "(after masking secret patterns and known secret values, ≤ 300 characters) and",
+  "c84c8b01373fbb88": "), as current, the scope compulsion applies to them without any separate logic —",
+  "cd70bc36a3bf5175": "Unknown fields are validation error: a typo in a scope name should not silently give full access.",
+  "cf9036902dacbd49": "); document outside of scope is indistinguishable from missing (empty answer, not 404), in tenant mode reading is divided into dense collections (",
+  "d1ecef20a40106b4": ". The",
+  "d6f160e590a48314": "— payload conversion for Claude Code, Codex, Gemini and generic clients. Tests cover event identifiers, Bash error detection, a stable Gemini key for repeated events, preserving the event type suffix for long task identifiers, unchanged and malformed inputs, and the entry point contract. When disabled, it starts nothing. When enabled, it calls the bridge exactly once with the expected arguments and standard input. The final session hook uses (",
+  "d98e9fa444062031": "No language model is used. Within the same scope, the Jaccard similarity of the terms must be ≥",
+  "db51db3dbf4af906": "). Counts include only records the caller can access, just like facet counts. A restricted key sees only its own memory scope. If reading storage fails, the status response omits this section. When the feature is off, the response keeps its original format without this section.",
+  "db8ff3f0cfe5c135": "How are secrets handled? Can the key be indexed?",
+  "de09b8d6c1daa7f6": "-scope",
+  "df682b158b95162a": "; failure",
+  "dfdb85f051b96dae": "(403), scopes",
+  "dffcd925df1a5745": "to an adapter.",
+  "e274308789f9eaba": "The key without a single scope is unscoped (legacy, full access) and marked: warning in the log at start (in the journal)",
+  "e32e9c1a349ecc25": "Rotation of key secret: name and scopes are saved, new secret is given in the answer once",
+  "edda19e897d9e62d": "Cached embeddings models",
+  "ee8b4e03aeb6dc96": "(\"explicit kb/repo required\"); explicit value outside scope —",
+  "f4e8ad7dbb5cbe6a": "Is the index obsolete? How fast is it updated?",
+  "faf4486e335e561b": "Can I connect an external RAG engine instead of a built-in search engine?"
+ }
+}

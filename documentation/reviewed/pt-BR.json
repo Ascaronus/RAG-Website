@@ -1,0 +1,182 @@
+{
+ "paragraphs": {
+  "AGENTS.html": {
+   "821e025423bdd8d3": "Altere os escopos de acesso mantendo pelo menos um.",
+   "9f050a1678c3717a": "Fontes desativadas — {0}",
+   "b167891486af1565": "Plano de provedores de busca — {0}",
+   "b3180c21f37715ce": "Tarefas do espaço de trabalho (kind {0})",
+   "f7788d5b4085928d": "{0} — Os vetores de hash dispensam pacotes externos. A divisão do texto usa {1} quando o tiktoken está instalado e a biblioteca padrão nos demais casos. {2} → FastEmbed. A simulação mede apenas o trabalho da CPU e exclui as chamadas de rede ao Qdrant. Os hashes não representam o significado do texto, portanto só é possível testar a estrutura. → {3}"
+  },
+  "API.html": {
+   "e5faa9c415c9644d": "{0} usa o valor de {1} (busca lexical desativada por padrão). {2} ativa a busca lexical.",
+   "f27f9e0da9a60196": "Cache de consultas ({0}, padrão 0 — desativado). Durante o TTL, consultas idênticas reutilizam resultados sem recalcular vetores. A chave inclui {1}, {2}, {3}, {4}, {5}, as permissões ({6}) e, com o isolamento de locatários, as coleções consultadas. Se as permissões ou coleções mudarem, o resultado não será reutilizado. Erros não entram no cache. Cada processo tem seu próprio cache em memória, esvaziado ao reiniciar. {7} (padrão 128)."
+  },
+  "BACKUP-RESTORE.html": {
+   "01dd4fb57d7c6011": "O que incluir em todo backup"
+  },
+  "BENCHMARKS.html": {
+   "5e4c62d8f766e530": "60 solicitações, 0 erros · QPS 1.91 (+25%) · p50 2001 ms · p95 2703 ms · p99 3608 ms"
+  },
+  "CONFIGURATION.html": {
+   "047dc20ee6148e6d": "Um rascunho e um registro confirmado no mesmo escopo podem entrar em conflito se a similaridade de Jaccard dos termos do problema for ≥ ao limite e as soluções forem diferentes.",
+   "10dad1a51f269821": "ID do locatário — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — Se faltar qualquer valor, a fonte fica desativada.",
+   "1fb7cdc0d792c0d8": "Idiomas de reconhecimento — Tesseract (eng, rus)",
+   "43e9a742043c5646": "Se a similaridade de Jaccard das soluções for ≥ ao limite, elas são variantes da mesma correção e não geram conflito. Se faltar uma solução, a comparação será ignorada.",
+   "54d719ffd6888154": "Número ≥ 0",
+   "6f5c04bbbec8922c": "Escopos de acesso",
+   "95d186364b7d06bc": "O token secreto OAuth tem prioridade sobre o nome de usuário e a senha. ({0})",
+   "b2d4afd5cb3a70ab": "Número inteiro ≥ 1",
+   "d21a2ccc1347e576": "ID do locatário — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — Se faltar qualquer valor, a fonte fica desativada.",
+   "e2bbd9bdb2169478": "O Compose passa a chave secreta do Qdrant por {0}. O Qdrant só está disponível na rede interna do Docker.",
+   "f55516861781180e": "Separe as chaves secretas da API por vírgulas ({0}). O MCP encaminha a chave do cliente. A primeira chave da variável de ambiente só é usada quando o cliente não envia uma chave."
+  },
+  "CONNECTORS.html": {
+   "73a40fbf0425fe80": "Número sequencial do trecho"
+  },
+  "CONTROL.html": {
+   "0d4c0f276d0832e2": "Plano de provedores de busca — {0}",
+   "bcf9a64271181f03": "Fontes desativadas — {0}"
+  },
+  "DEVELOPMENT.html": {
+   "bf3b83e2940a0c43": "Orçamento de tokens"
+  },
+  "INDEXING.html": {
+   "fed383a34b84a08c": "{0} — Intervalo entre ciclos em segundos. Um valor positivo tem prioridade."
+  },
+  "INSTALLATION.html": {
+   "06be5402b1209e8d": "{0} — Variáveis de ambiente",
+   "0b0fe4259ae921a9": "Acesso restrito à rede interna (Docker)"
+  },
+  "MCP.html": {
+   "c39197795278292c": "O painel {0} na porta 8082 fornece exemplos para OpenCode, clientes MCP genéricos e curl em {1}. Consulte {2}. Só usuários com a permissão {3} veem as chaves completas. Os demais veem prévias mascaradas e {4}."
+  },
+  "PLUGIN-SDK.html": {
+   "0cecad558867390c": "{0} converte os bytes do anexo em texto."
+  },
+  "PROVIDERS.html": {
+   "1b26a55254dd0002": "A interface {0} é compatível com o FastEmbed. A chamada a {1} e a verificação de dimensões não mudam.",
+   "23fea6c869c929a6": "Um erro de configuração interrompe a inicialização imediatamente. Não há troca automática de provedor.",
+   "64903f3304707d97": "FastEmbed (padrão)",
+   "6df401b279953b4c": "Você pode substituir componentes individuais da busca, como o modelo que gera os vetores ou o módulo que reordena os resultados. Para trocar todo o mecanismo de busca ou consultar vários mecanismos ao mesmo tempo, veja a seção “{0}”. O módulo {1} tem um registro próprio que associa cada valor de {2} a um adaptador.",
+   "7cae56a914dd8502": "Você pode substituir componentes individuais da busca, como o modelo que gera os vetores ou o módulo que reordena os resultados. Para trocar todo o mecanismo de busca ou consultar vários mecanismos ao mesmo tempo, veja a seção “{0}”. O módulo {1} tem um registro próprio que associa cada valor de {2} a um adaptador.",
+   "7f4b23edcb17145b": "{0} — FastEmbed, ONNX Runtime e o pacote da API só são carregados quando o construtor ou a fábrica é chamado."
+  },
+  "QUICKSTART.html": {
+   "69137359deae4bb7": "Obrigatório apenas para repositórios privados",
+   "cd31f983b4363ab6": "Acesso restrito à rede interna"
+  },
+  "RESOURCES.html": {
+   "5c31e78e9ebe15c3": "Nenhum limite definido (Docker → 0)",
+   "dbf0e53f377e9525": "Intervalo permitido",
+   "edda19e897d9e62d": "Cache de modelos de representação vetorial"
+  },
+  "RETRIEVAL.html": {
+   "8f95cd334e09b58d": "Para usar outro mecanismo de RAG, basta ajustar a configuração. O código do cliente e do núcleo permanece igual. O cliente usa a mesma interface para todos os mecanismos."
+  },
+  "SEARCH.html": {
+   "32b5ef67b231f64f": "Correspondência exata do SHA do commit"
+  },
+  "SECURITY.html": {
+   "066f7cb458013dfc": "Número de pontos na coleção de vetores densos do locatário",
+   "b1cde8c4af5543a4": "Como o servidor verifica as permissões da chave de API"
+  },
+  "SOURCES.html": {
+   "711f5d1e40645815": "{0} — Sem o token do bot, a fonte fica desativada. O cabeçalho enviado é {1}. O bot precisa das duas permissões (View Channel + Read Message History). O segredo fica apenas na memória. Os segredos nunca aparecem nos logs.",
+   "8ccac137db3b07c2": "{0}, {1}, {2} — Se faltar qualquer valor, a fonte fica desativada. Para SSO ou LDAP, recomenda-se uma senha de aplicativo com HTTP Basic. Os segredos nunca aparecem nos logs.",
+   "9d59c29959d82a23": "{0}, {1} ({2}), {3} ({4} + {5}), {6} ({7} + {8}), {9} ({10} + {11}, somente por HTTPS). Informe apenas os nomes das variáveis de ambiente. Ao criar a fonte, o indexador lê os valores do próprio ambiente e aceita segredos do Docker por meio de {12}. Logs e erros mostram os nomes, nunca os valores.",
+   "aaa8cb7ff232d959": "{0} / {1} — Os valores são opcionais. Se estiverem vazios, o boto3 busca credenciais na ordem padrão, incluindo variáveis de ambiente e perfil da instância. Os segredos nunca aparecem nos logs.",
+   "d07a5063bd027866": "{0}, {1}, {2} — Se faltar qualquer valor, a fonte fica desativada. Registre um aplicativo no Entra ID (Azure AD), conceda a permissão de aplicativo {3} ou {4} e obtenha o consentimento do administrador. O segredo fica apenas na memória. Os segredos nunca aparecem nos logs."
+  },
+  "TESTING.html": {
+   "81c4806b790e2386": "Ambos os scripts para CI e máquinas com poucos recursos oferecem dois modos — {0} (padrão, vetores hash determinísticos sem pacotes externos), {1} (FastEmbed). → {2}",
+   "b3317c2a9c09571c": "Caminho do arquivo de resultados em formato legível por máquina",
+   "bf3b83e2940a0c43": "Orçamento de tokens"
+  },
+  "WEB-PANEL.html": {
+   "11788c9a6ed093e3": "{0} — Seleção rápida de modelos ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). É possível indicar qualquer modelo do FastEmbed.",
+   "fbfa03a146454c3d": "Veja todas as rotas em {0}. Na coluna “Função”, {1} permite acesso sem autenticação, {2} aceita qualquer sessão válida e {3} exige a função {4}."
+  },
+  "adr/0001-per-tenant-index-isolation.html": {
+   "8d3059d5a9f7d510": "Cada locatário tem sua própria coleção (opção 2)."
+  },
+  "examples/agent-lessons.html": {
+   "397c8c4978b990cf": "Incorpore as configurações em {0} ou {1}",
+   "5883b25e9786234a": "Incorpore as configurações em {0} ou {1}",
+   "5df5cd9345461cc9": "Incorpore as configurações em {0} ou {1}",
+   "63a5b4ec30eb291b": "Use apenas ferramentas disponíveis e funções compatíveis.",
+   "8728f755bc6234f2": "Base de conhecimento e repositório padrão de uma lição",
+   "90d8151945dfa140": "Incorpore as configurações em {0}"
+  },
+  "examples/rest-api.html": {
+   "d83d4e7f2f4dc484": "Indexação completa (docker compose)"
+  },
+  "integrations.html": {
+   "4cbb2726675d034f": "{0} limita as ferramentas disponíveis ou o transporte selecionado está incorreto"
+  }
+ },
+ "units": {
+  "01a6b09a46696365": "— De onde veio o desafio?:",
+  "076bcfe3b7f27b28": "Regenera o segredo de uma chave existente (o nome e os scopes são salvos; o arquivo é substituído pela mesma chave atômica)",
+  "0fa3060b8501b361": "O que é isso?",
+  "1822397b97f53059": "(contagens por permissão), cotas, interrupção da inicialização em caso de erro, reconciliação e 404 com o recurso desativado),",
+  "1b04f757f2f0e074": "O envio ocorre sem bloquear a fila. O processo reserva um evento, envia os dados e recupera o bloqueio para verificar e salvar o resultado. Mesmo com a API lenta ou indisponível, é possível chamar",
+  "242be60d2b3ddce1": "— Como é que descobres?;",
+  "24561d40927b3be9": "). Os eventos expirados são removidos ao carregar a fila e a cada esvaziamento, sem reiniciar o cliente.",
+  "256b71f268519f44": ", Comprimento da senha ≥ 10 caracteres, PBKDF2),",
+  "2705b6aa9ea1c939": "(primeiro resultado relevante na posição ≤ k),",
+  "29fe8624fea49693": "Trata-se dos fornecedores de COMPONENTES dentro do fluxo de processamento de pesquisa (que incorporam, que rearranjam), substituindo toda a pesquisa backend — pipeline integrado ou motor de RAG externo sob um contrato — é outro nível: a interface universal dos provedores de pesquisa,",
+  "2b6ae77d35a122a1": "Você pode substituir componentes individuais da busca, como o modelo que gera os vetores ou o módulo que reordena os resultados. Para trocar todo o mecanismo de busca ou consultar vários mecanismos ao mesmo tempo, veja a seção “",
+  "2f4810de6fbc0931": "-chaves de memória e scope.",
+  "34b1b9f502b7c9f3": "(report oculta segredos na nota e no nome do agente antes do envio), corpo da solicitação",
+  "3c8db959caf577e5": "em outras threads. Nenhum evento é perdido ou duplicado. Nenhum método propaga exceções.",
+  "3ce48badfe0e6977": ". O registro de auditoria inclui o resultado e prévias da nota e do nome do agente com os segredos ocultos. (",
+  "4e3dc21953d8e957": "O que se passa?",
+  "51c809cbc22d34a5": ": fluxo de processamento incorporado (",
+  "59452797d7c03db9": "(ocultação da nota e do nome do agente no log), indexação vetorial ao confirmar, remoção ao revogar, modo degradado e limite de tokens, seção",
+  "5cf4294d5598577f": "— total de registros, contagem por status e conflitos pendentes de análise (registros com vínculos",
+  "655518ba1c3a890c": "em outras threads. Envios simultâneos e novas tentativas após uma falha não perdem nem duplicam eventos.",
+  "6b1ae7ff8e7fd11a": "tem um registro próprio que associa cada valor de",
+  "6ca3ab2b446cc487": "), como atual, a coerção scope aplica-se a eles sem qualquer lógica; filtros de histórico também funcionam na infraestrutura sqlite (bool match + range estão incluídos em seu subconjunto)",
+  "6e3ec47d0114dc67": "Será que uma GPU precisa de uma GPU?",
+  "72a9ccdedb8a4fa9": "não bloqueia",
+  "7a4996e0d5a51dcc": "— schema v1, campos permitidos, ocultação de segredos e endereços de e-mail, fila persistente limitada, intervalos e limite de tentativas, recuperação após reinício. Os eventos expirados são removidos ao carregar a fila e a cada esvaziamento. Envio sem bloqueio e nova verificação com bloqueio antes de salvar. Uma chamada bloqueada a",
+  "7be0d756607db100": "Quem tem razão?",
+  "7c19119f3f6af7cc": "). Os eventos expirados são removidos ao carregar a fila e a cada esvaziamento (",
+  "7ccebf58072d4618": "Sem modelo de linguagem. No mesmo escopo, a similaridade de Jaccard entre os termos deve ser ≥",
+  "7ff0ff7dcefc10aa": "Onde está?",
+  "82d6b46e43c104cc": "Quantos recursos você precisa e o que você faz se o servidor é mais fraco?",
+  "8399efd6f20b5b2b": "inclui o nome do agente e um trecho da nota. Padrões e valores conhecidos de segredos são mascarados nos dois campos. Os dados originais não aparecem no log.",
+  "848c0443125a5bbf": "Rotação secreta: nome e scopes são salvos, novo segredo é dado em resposta uma vez",
+  "8709c1c40ff0f8d7": "ainda não passou, o ciclo ignora a instância sem alterar seu estado. Ignorar ≠ excluir. Os registros são preservados.",
+  "874b735220b6c584": "Posso obter notificações de indexação?",
+  "895f6949a2bab844": ", Qual é o recorde?;",
+  "9046f4f76a407c73": "(Os segredos são ocultados no identificador, resultado, nome do agente e trecho da nota. Em caso de falha) (",
+  "96dc90aae2ddf544": "O que está ele a fazer?",
+  "9f60f80f4cb02ed3": "Como funciona o saco?",
+  "a11a9c8583e61f15": "(Somente se o coeficiente ≠ 1.0),",
+  "a1b7f67f0c1c185f": ": fluxo de processamento incorporado como fornecedor (em processo)",
+  "b1cde8c4af5543a4": "Coerção baseada no servidor de scopes",
+  "b60ab9b42e521df0": "Po",
+  "bcb1487430945ee5": "Quais fontes são suportadas? Posso adicionar as minhas próprias?",
+  "bead206a4d2df1f1": "(após ocultar segredos por padrão e por valor conhecido, ≤ 300 caracteres) e",
+  "c1c487fabc763376": "O quê?",
+  "c4c3761587228b67": "Todo o fluxo de processamento de indexação está em",
+  "c4e977d24cd81a5a": "Porque é que precisas dele?",
+  "c84c8b01373fbb88": "), como atual, a compulsão scope aplica-se a eles sem qualquer lógica separada —",
+  "cd70bc36a3bf5175": "Campos desconhecidos são erro de validação: um erro de digitação em um nome de scope não deve dar acesso completo silenciosamente.",
+  "d01dea3b981e8f5d": "Qual é o aumento?",
+  "d1ecef20a40106b4": "”. O módulo",
+  "d6f160e590a48314": "— conversão de eventos (Claude Code, Codex, Gemini, generic), event_id, Bash, Gemini, task_id, main(), argv/stdin. detecção de erros, chaves estáveis, preservação do tipo em identificadores longos, entradas diretas ou inválidas. Quando desativado, nada é iniciado. Quando ativado, há uma única chamada com os argumentos e dados previstos. Última tentativa em SessionEnd (",
+  "d96390e235f18bf0": ", O que é isso?:",
+  "d98e9fa444062031": "Sem modelo de linguagem. No mesmo escopo, a similaridade de Jaccard entre os termos deve ser ≥",
+  "db51db3dbf4af906": "). Assim como as facetas, as contagens incluem apenas registros acessíveis pela chave. Se a leitura falhar ou a função estiver desativada, a seção é omitida e o restante da resposta é preservado.",
+  "db8ff3f0cfe5c135": "Como são tratados os segredos? Pode a chave ser indexada?",
+  "dffcd925df1a5745": "a um adaptador.",
+  "e32e9c1a349ecc25": "Rotação do segredo chave: nome e scopes são salvos, novo segredo é dado na resposta uma vez",
+  "e4c2a66024326631": "Porquê?",
+  "e904de1e1a68329a": "Quem está a usá-lo?",
+  "f4e8ad7dbb5cbe6a": "O índice está obsoleto? Quão rápido é atualizado?",
+  "faf4486e335e561b": "Posso conectar um motor de RAG externo em vez de um motor de busca embutido?",
+  "fbf305261a34db69": "— É apenas um fluxo de processamento embutido, uma forma de resposta histórica, e multimodo é adicionado pelo plano ISP, e só visível quando o motor externo está envolvido."
+ }
+}

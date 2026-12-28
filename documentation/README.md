@@ -32,3 +32,18 @@ python website-source/documentation/catalog.py en --apply review.json
 Each key identifies a normalized source segment. Repeated segments share one translation by default. To override a fragment in one guide, add a key of the form `SEARCH.html:<segment hash>` to that language catalog. The review export includes active overrides and validates them on import. Editing Markdown invalidates only matching segments. The regular build falls back to Russian for uncovered text, marks affected translations noindex, and excludes those pages from the sitemap. Strict mode rejects missing translations. Translation updates are reviewed in this repository.
 
 When adding a new guide, add its route to the RAG metadata (or `guides.json` for a subdirectory README) and to `navigation.json`, then add the localized menu labels to `ui.json`. Keep the route sets in sync. Run the strict build and check the guide on mobile and desktop. The verifier compares fenced code to Markdown, checks links, fragments, canonical URLs, language alternates, search coverage and sitemap entries.
+
+## Editing complete sentences
+
+The generator reads `reviewed/<language>.json` alongside the original catalog. The
+`units` map overrides individual source fragments, including metadata. The
+`paragraphs` map takes precedence for whole blocks. Entries are scoped by page
+and by a fingerprint of the original prose, inline content and link destinations.
+A changed source block no longer matches an old override.
+
+Use `paragraphs.flatten(block)` to see the source with numbered slots and
+`paragraphs.identify(block)` for the key. A translator can reorder slots, but
+must use each once. They represent original DOM nodes such as inline code and
+links. Translations are inserted as text. Use fragment edits to preserve inline
+emphasis, as complete paragraph replacements flatten formatting around slots.
+Run `python -m unittest discover -s documentation` before building the site.
