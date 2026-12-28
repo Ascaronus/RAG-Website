@@ -69,11 +69,9 @@ def anchor_ids(tree):
 
 
 def translate(tree, words):
-    missing = set()
     for el, attr, text in units(tree):
         new = words.get(key(text))
         if not new:
-            missing.add(text)
             continue
         src = getattr(el, attr)
         # Punctuation next to inline code often falls outside the translation unit.
@@ -90,7 +88,6 @@ def translate(tree, words):
             + new
             + (" " if src[-1].isspace() else ""),
         )
-    return missing
 
 
 def rewrite_links(tree, lang, route, titles):
@@ -282,13 +279,17 @@ def sidebar(lang, ui, current):
     return links
 
 
-def variants(route):
-    return [(lang, ROOT + route_for(lang, route)) for lang in LANGS] + [
-        ("x-default", ROOT + route_for("en", route))
+def variants(route, available):
+    if not available:
+        return []
+    default = "en" if "en" in available else "ru" if "ru" in available else available[0]
+    return [(lang, ROOT + route_for(lang, route)) for lang in available] + [
+        ("x-default", ROOT + route_for(default, route))
     ]
 
 
-def render(lang, route, tree, words, meta, ui, shared, missing):
+def render(lang, route, tree, words, meta, ui, shared, available):
+    missing = lang not in available
     title, desc = meta[route]
     label = ui["pages"][route]
     quick = route == "QUICKSTART.html"
@@ -309,7 +310,7 @@ def render(lang, route, tree, words, meta, ui, shared, missing):
     path = route_for(lang, route)
     other = "".join(
         f'<link rel="alternate" href="{url}" hreflang="{code}">'
-        for code, url in variants(route)
+        for code, url in variants(route, available)
     )
     languages = "".join(
         f'<a lang="{code}" dir="auto" href="/{route_for(code, route)}"'
@@ -411,35 +412,45 @@ def build(args):
     for node in list(sitemap.getroot()):
         if node.findtext(f"{{{NS}}}loc").removeprefix(ROOT) in generated:
             sitemap.getroot().remove(node)
-    missing_pages = set()
+    # Determine coverage before writing any alternate links, even in Russian.
+    required = {
+        route: {key(text) for _, _, text in units(tree)}
+        for route, tree in trees.items()
+    }
+    for route in PAGES:
+        if route != "QUICKSTART.html":
+            required[route].add(key(meta[route][1]))
+    catalogs = {}
+    available = {route: [] for route in PAGES}
     for lang in args.languages:
-        ui = localized_ui(lang)
-        assert set(ui["pages"]) == set(PAGES)
         words = (
             {}
             if lang == "ru"
             else json.loads((HERE / "i18n" / f"{lang}.json").read_text())
         )
+        catalogs[lang] = words
+        for route, keys in required.items():
+            missing = 0 if lang == "ru" else sum(not words.get(k) for k in keys)
+            if missing:
+                print(
+                    f"{lang}/{route}: {missing} new translation units", file=sys.stderr
+                )
+                if args.strict:
+                    raise ValueError(f"Missing translation in {lang}/{route}")
+            else:
+                available[route].append(lang)
+    for lang, words in catalogs.items():
+        ui = localized_ui(lang)
+        assert set(ui["pages"]) == set(PAGES)
         shared = header(site, lang, ui)
         index = []
         for route in PAGES:
             tree = deepcopy(trees[route])
-            missing = translate(tree, words) if lang != "ru" else set()
-            if (
-                lang != "ru"
-                and route != "QUICKSTART.html"
-                and key(meta[route][1]) not in words
-            ):
-                missing.add(meta[route][1])
-            if missing:
-                missing_pages.add((lang, route))
-                print(
-                    f"{lang}/{route}: {len(missing)} new translation units",
-                    file=sys.stderr,
-                )
-                if args.strict:
-                    raise ValueError(f"Missing translation in {lang}/{route}")
-            result, item = render(lang, route, tree, words, meta, ui, shared, missing)
+            if lang != "ru":
+                translate(tree, words)
+            result, item = render(
+                lang, route, tree, words, meta, ui, shared, available[route]
+            )
             dest = site / route_for(lang, route)
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(result, encoding="utf8")
@@ -459,16 +470,13 @@ def build(args):
         home.write_text(text)
         print(f"{lang}: {len(index)} guides", flush=True)
     for route in PAGES:
-        for lang in args.languages:
-            if (lang, route) in missing_pages:
-                continue
+        for lang in available[route]:
             url = ET.SubElement(sitemap.getroot(), f"{{{NS}}}url")
             ET.SubElement(url, f"{{{NS}}}loc").text = ROOT + route_for(lang, route)
-            for code, href in variants(route):
-                if (code, route) not in missing_pages:
-                    ET.SubElement(
-                        url, f"{{{X}}}link", rel="alternate", hreflang=code, href=href
-                    )
+            for code, href in variants(route, available[route]):
+                ET.SubElement(
+                    url, f"{{{X}}}link", rel="alternate", hreflang=code, href=href
+                )
     ET.indent(sitemap)
     sitemap.write(site / "sitemap.xml", encoding="utf-8", xml_declaration=True)
 

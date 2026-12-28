@@ -15,6 +15,8 @@ def verify(site, docs):
     records = ET.parse(site / "sitemap.xml").getroot()
     urls = [n.text for n in records.findall("{*}url/{*}loc")]
     assert len(urls) == len(set(urls))
+    for link in records.findall("{*}url/{*}link"):
+        assert link.get("href") in urls, link.get("href")
     targets = {}
     pending = set()
     samples = 0
@@ -49,13 +51,19 @@ def verify(site, docs):
             assert doc.xpath('//link[@rel="canonical"]/@href') == [ROOT + path]
             if not doc.xpath('//meta[@name="robots"]'):
                 assert ROOT + path in urls
+            else:
+                assert ROOT + path not in urls
             variants = {
                 el.get("hreflang"): el.get("href")
                 for el in doc.xpath('//link[@rel="alternate"]')
             }
             for other in LANGS:
-                assert variants[other] == ROOT + route_for(other, page)
-            assert variants["x-default"] == ROOT + route_for("en", page)
+                target = ROOT + route_for(other, page)
+                if target in urls:
+                    assert variants[other] == target
+                else:
+                    assert other not in variants
+            assert variants["x-default"] == variants.get("en", variants["ru"])
             assert len(doc.xpath('//*[@id="groups"]//a')) == len(PAGES)
             actual = [c.text_content() for c in doc.xpath("//article//pre/code")]
             assert actual == codes[page], path
