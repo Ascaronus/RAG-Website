@@ -1,10 +1,15 @@
 {
  "paragraphs": {
   "AGENTS.html": {
+   "0bc8c284c607ee83": "Ricerca vettoriale densa, precedente impostazione predefinita (30 risultati, peso 0.6)",
+   "14a4d8ce1fe71eac": "Ultimo aggiornamento per fonte (filtro per sottostringa della chiave)",
+   "705ee4ab8cb5c4e1": "Ricerca ibrida, precedente impostazione predefinita (peso 0.6)",
    "748aa79fad5ca071": "Ricerca vettoriale con riordinamento del 3 dicembre",
    "7580413bfcf0b598": "Percorso assoluto del file",
    "821e025423bdd8d3": "Modifica gli ambiti di accesso mantenendone almeno uno.",
+   "943e3edeec36aec0": "Tutte le opzioni sono facoltative e hanno valori predefiniti sicuri.",
    "9f050a1678c3717a": "Fonti disattivate — {0}",
+   "ad814520f10b6b70": "Chiavi con nome e ambiti di accesso",
    "b167891486af1565": "Piano dei provider di ricerca — {0}",
    "b3180c21f37715ce": "Segnalazioni dell’area di lavoro (kind {0})",
    "dc6383aee21d3843": "Gli agenti locali possono usare stdio. Il client esegue la stessa immagine come processo locale ({0}) e accede all’API in rete. Non viene pubblicata alcuna porta. La chiave resta nell’ambiente del processo.",
@@ -12,35 +17,62 @@
   },
   "API.html": {
    "08b6748e85d76545": "Il percorso del documento deve corrispondere esattamente. Una stringa vuota restituisce {0}.",
+   "23ec93d35b8ab248": "{0} se il file {1} dell’indicizzatore non è accessibile.",
+   "3494e027f93c8d94": "Elenco degli endpoint",
    "5b8685195148e51a": "Specificando {0}, la ricerca si limita al repository selezionato ed esclude fonti esterne come YouTrack e Kiwi.",
    "85068ee45120df0a": "Errore nel calcolo del vettore ({0})",
+   "ad814520f10b6b70": "Chiavi con nome e ambiti di accesso",
+   "df3b1d2de13c06a3": "Indica se è stata effettivamente usata la ricerca lessicale.",
    "e5faa9c415c9644d": "{0} usa il valore di {1} (ricerca lessicale disattivata per impostazione predefinita). {2} attiva la ricerca lessicale.",
    "f27f9e0da9a60196": "Cache delle query ({0}, valore predefinito 0 — disattivata). Durante il TTL, le richieste identiche riutilizzano i risultati senza ricalcolare i vettori. La chiave comprende {1}, {2}, {3}, {4}, {5}, i permessi ({6}) e, con l’isolamento dei tenant, le raccolte interrogate. Se i permessi o le raccolte cambiano, il risultato non viene riutilizzato. Gli errori non vengono memorizzati. Ogni processo ha una cache in memoria separata che si svuota al riavvio. {7} (valore predefinito 128)."
+  },
+  "ARCHITECTURE.html": {
+   "5f70b66aa903aeea": "Piano di controllo"
   },
   "BACKUP-RESTORE.html": {
    "01dd4fb57d7c6011": "Cosa includere in ogni backup",
    "62c4dc4398630dbd": "Come funziona lo script {0}",
+   "c0d542026d8830ef": "Pacchetto di backup per tenant: {0}",
    "cdb25102c8b6e1ac": "{0} e aggiornamento del sistema",
    "fce1bd3720ecef60": "Come funziona lo script {0}"
   },
   "BENCHMARKS.html": {
    "5e4c62d8f766e530": "60 richieste, 0 errori · QPS 1.91 (+25%) · p50 2001 ms · p95 2703 ms · p99 3608 ms",
-   "a166244329c5f5fe": "Test senza risultati pertinenti tra i primi {0}"
+   "a166244329c5f5fe": "Test senza risultati pertinenti tra i primi {0}",
+   "a4040638bea4ee36": "I risultati delle fonti più grandi e di {0} consentono di confrontare le configurazioni. I piccoli gruppi YouTrack e Kiwi servono soltanto a verificare il filtro per fonte e la suddivisione dei risultati. Con pochi casi la variabilità delle metriche supera le differenze tra configurazioni."
   },
   "CONFIGURATION.html": {
    "047dc20ee6148e6d": "Una bozza e una voce confermata dello stesso ambito possono essere in conflitto se la somiglianza di Jaccard tra i termini del problema è ≥ alla soglia e le soluzioni sono diverse.",
    "069d0a83fd5b4a25": "Sostituisci i valori di esempio e imposta i permessi del file su {0}.",
+   "0f4ccc1365eb08ae": "{0} è il valore predefinito nel codice. In {1} è impostato {2}.",
    "10dad1a51f269821": "ID del tenant — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — Se manca un valore, la fonte è disattivata.",
+   "149c2edaa2f1fb3d": "Chiavi dei team separate da virgole. Lascia vuoto per includere l’intero spazio di lavoro.",
    "187cf8cc0f16da48": "Imposta {0} per disattivare l’autenticazione ereditata per questa istanza.",
+   "1bb98c30df898107": "{0} è il valore predefinito nel codice. In {1} è impostato {2}.",
+   "1e5cf1baf9b9a71f": "{0} è il valore predefinito nel codice. In {1} è impostato {2}.",
    "1fb7cdc0d792c0d8": "Lingue di riconoscimento — Tesseract (eng, rus)",
+   "23a305a9509bcac3": "Peso nella modalità blend.",
+   "3164bb1a769a5876": "Dimensione massima di un oggetto in KiB. Viene verificata nell’elenco prima del download. Se il valore non è valido, si usa quello predefinito.",
+   "334a475ff88a507a": "{0} è il valore predefinito nel codice. In {1} è impostato {2}.",
+   "3a6e83bbcc178eb7": "{0} è il valore predefinito nel codice. In {1} è impostato {2}.",
+   "3dc1a7b76f82d032": "{0} è il valore predefinito nel codice. In {1} è impostato {2}.",
    "43e9a742043c5646": "Se la somiglianza di Jaccard tra le soluzioni è ≥ alla soglia, sono varianti della stessa correzione. Non viene creato un collegamento di conflitto. Se manca una soluzione, il confronto viene saltato.",
+   "4d1b62726bc23bbc": "Bonus quando i termini della ricerca corrispondono al percorso del file o al titolo della scheda. Il moltiplicatore è {1}. Per disattivarlo usa {0}.",
    "54d719ffd6888154": "Numero ≥ 0",
    "5864eee777cfd235": "Token segreto del bot. Funziona solo se è impostato anche {0}.",
+   "66f4fdd69a95c319": "{0} è il valore predefinito nel codice. In {1} è impostato {2}.",
+   "69a445ac0bba45ea": "Istanza (voce {0})",
    "6f5c04bbbec8922c": "Ambiti di accesso",
+   "7b27929d623111dd": "Password per l’autenticazione Basic. È un segreto.",
    "95d186364b7d06bc": "Il token segreto OAuth ha la precedenza su nome utente e password. ({0})",
+   "9bb8b43ca27fd246": "Backend dell’archivio vettoriale",
+   "9fe027a6edd4b2db": "{0} — ricerca vettoriale predefinita, ibrida solo se la richiesta include {1}. {2} — ricerca ibrida predefinita.",
+   "a1ff0624e22ce18f": "Numero massimo di punti nella collezione di vettori densi del tenant. Si applica solo con {0}.",
    "b2d4afd5cb3a70ab": "Numero intero ≥ 1",
    "b9fec41bcb80eafb": "Separa con virgole le chiavi segrete dell’API ({0}). MCP inoltra la chiave del client. La prima chiave nella variabile d’ambiente serve solo ai client senza chiave.",
    "d21a2ccc1347e576": "ID del tenant — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — Se manca un valore, la fonte è disattivata.",
+   "d31ba44f35082c34": "Endpoint GraphQL.",
+   "d3cd818b19ee755a": "Numero massimo di pagine per richiesta",
    "e2bbd9bdb2169478": "Compose passa la chiave segreta di Qdrant tramite {0}. Qdrant è accessibile solo nella rete interna Docker.",
    "f05f36fcec46aedf": "Limiti di interrogazione degli endpoint API",
    "f1648584d1742b41": "Il valore della variabile viene inviato nell’intestazione {0}.",
@@ -48,19 +80,29 @@
    "fcf94d119f3f64b0": "ID numerici dei progetti separati da virgole"
   },
   "CONNECTORS.html": {
-   "73a40fbf0425fe80": "Numero progressivo del frammento"
+   "73a40fbf0425fe80": "Numero progressivo del frammento",
+   "a307d487191bf628": "Per l’intero processo di indicizzazione, vedi {0}."
   },
   "CONTROL.html": {
    "0d4c0f276d0832e2": "Piano dei provider di ricerca — {0}",
    "55a2fe07aca7c02a": "File nel volume dei comandi",
-   "bcf9a64271181f03": "Fonti disattivate — {0}"
+   "6512c3937075b80c": "Attivazione e disattivazione del modello di riordinamento",
+   "6e9934a02c7bc6fa": "Avvio del ciclo di indicizzazione",
+   "bcf9a64271181f03": "Fonti disattivate — {0}",
+   "e1bb71a45dd8b8c2": "Pianificazione dell’indicizzazione: {0}"
   },
   "DEVELOPMENT.html": {
    "117b1e2e68aad4dc": "Modelli di embedding",
+   "1bc462be15388858": "Ottimizzazione e test delle prestazioni",
    "bf3b83e2940a0c43": "Budget di token"
+  },
+  "FAQ.html": {
+   "a8ac20d9775f67fd": "Regola i parametri solo tramite le variabili d’ambiente ({0}, {1} e altre), senza ricostruire l’indice. Misura le prestazioni con {2} sull’API in esecuzione."
   },
   "INDEXING.html": {
    "291c5b1ea1cdd5ef": "{0}",
+   "9fd5bbf3fc3ce59f": "Se il segmento finale è più corto di questa soglia, viene unito al precedente.",
+   "fe6824fcf6316824": "Durante l’indicizzazione, l’indicizzatore assegna {0} tramite {1} sia all’indice vettoriale sia a quello lessicale.",
    "fed383a34b84a08c": "{0} — Intervallo tra i cicli in secondi. Un valore positivo ha la precedenza."
   },
   "INSTALLATION.html": {
@@ -68,8 +110,13 @@
    "0b0fe4259ae921a9": "Accesso limitato alla rete interna (Docker)"
   },
   "MCP.html": {
+   "3ec8efa3eaf9ec40": "Stato di aggiornamento dell’indice per fonte (filtro per sottostringa)",
    "8a7ee578499a5baa": "Il client avvia il processo ({0}) e comunica tramite stdin/stdout. Non viene esposta alcuna porta. Il processo accede all’API in rete tramite {1}.",
+   "8f2b934fc0ba04d7": "{0} — nome del repository",
    "c39197795278292c": "Il pannello {0} sulla porta 8082 fornisce esempi per OpenCode, client MCP generici e curl tramite {1}. Vedi {2}. Solo gli utenti con il permesso {3} vedono le chiavi complete. Gli altri vedono anteprime mascherate e {4}."
+  },
+  "MONITORING.html": {
+   "ce63745337f6c862": "Chiamata al modello di embedding durante l’indicizzazione"
   },
   "PLUGIN-SDK.html": {
    "0cecad558867390c": "{0} converte i byte dell’allegato in testo.",
@@ -85,46 +132,76 @@
    "7f4b23edcb17145b": "{0} — FastEmbed, ONNX Runtime e il pacchetto API vengono caricati solo quando si chiama il costruttore o la factory."
   },
   "QUICKSTART.html": {
+   "308665ff3e1f5769": "Stringa casuale lunga usata come segreto del database vettoriale. Deve coincidere con {0} in {1}.",
    "69137359deae4bb7": "Obbligatorio solo per i repository privati",
    "75992dd017f2f5f0": "{0}",
-   "cd31f983b4363ab6": "Accesso limitato alla rete interna"
+   "cd31f983b4363ab6": "Accesso limitato alla rete interna",
+   "cf6a6799d6eacbda": "Database vettoriale (collezioni {0} e {1})"
   },
   "RESOURCES.html": {
+   "5baa08644ca6a7ee": "Per la distribuzione, vedi {0} e {1}.",
    "5c31e78e9ebe15c3": "Nessun limite impostato (Docker → 0)",
+   "8ec60c8964fb2b1b": "I valori sono definiti in {0} ({1}) e riportati come valori consigliati in {2}.",
    "dbf0e53f377e9525": "Intervallo consentito",
    "edda19e897d9e62d": "Cache dei modelli di embedding"
   },
   "RETRIEVAL.html": {
+   "0c3b1e69b70429de": "{0} esegue una ricerca. In caso di errore solleva {1} con la categoria indicata in {2}.",
+   "71f6192d19d1ca1a": "La voce {0} non accetta {1}.",
    "89cd5e2565a9c490": "Per impostazione predefinita si usa solo la ricerca locale.",
-   "8f95cd334e09b58d": "Per passare a un motore RAG esterno basta modificare la configurazione. Il client e il nucleo non richiedono modifiche al codice. Il client usa la stessa interfaccia per tutti i motori."
+   "8f95cd334e09b58d": "Per passare a un motore RAG esterno basta modificare la configurazione. Il client e il nucleo non richiedono modifiche al codice. Il client usa la stessa interfaccia per tutti i motori.",
+   "af9b55d829f38a0a": "Distribuzione di riferimento",
+   "eaf0c986a8c9370a": "Il campo {0} in {1} contiene l’elenco dei nomi definiti nel piano."
   },
   "SEARCH.html": {
+   "01ff7de8f76ce156": "{0} — ricerca vettoriale predefinita, ibrida solo se la richiesta include {1}. {2} — ricerca ibrida predefinita.",
+   "0c414d97ed924899": "Ricerca con vettori densi",
+   "31a149d2dbe4e49a": "Moltiplicatore del bonus. {0} disattiva questa fase.",
    "32b5ef67b231f64f": "Corrispondenza esatta dello SHA del commit",
+   "61702db730620449": "{0} — suddivisione in segmenti, deduplicazione e pianificazione dell’indicizzazione.",
+   "87ada836e2f11b23": "Incremento della frequenza dei termini dell’identificatore ricavati da {0} e {1} della scheda durante l’indicizzazione del vettore sparso. {2} disattiva l’incremento.",
    "cc41f1816a02f303": "RRF da solo non dà priorità agli ID esatti. Se compare solo nella ricerca lessicale, l’ID esatto al primo posto ottiene {0} = 2.0/61 ≈ 0.033. Il primo risultato vettoriale ottiene già {1} = 1/21 ≈ 0.048 e anche un piccolo contributo lessicale ne aumenta il punteggio. Nel test con YouTrack, {2} restituiva altre attività della stessa epic. Il bonus per il percorso non si applica perché {3} e {4} sono più brevi di {5}. Una fase dedicata agli ID esatti ({6}) segue quindi RRF e il bonus per il percorso."
   },
   "SECURITY.html": {
    "066f7cb458013dfc": "Numero di punti nella raccolta di vettori densi del tenant",
+   "1ad72c597dcc1dc3": "Isolamento tra tenant e controllo di accesso",
    "b1cde8c4af5543a4": "Come il server verifica i permessi della chiave API"
   },
   "SOURCES.html": {
    "06be5402b1209e8d": "{0} — Variabili d’ambiente",
+   "489bf93f1c706c10": "{0}, {1} e {2} sono obbligatori. Se ne manca uno, la fonte viene disattivata. Registra l’app in Entra ID (Azure AD) con l’autorizzazione applicazione {3} e il consenso di un amministratore. Il segreto rimane solo in memoria e non viene mai scritto nei log. Il prefisso {4} è riservato a questo connettore.",
    "711f5d1e40645815": "{0} — Senza il token del bot, la fonte è disattivata. L’intestazione inviata è {1}. Il bot richiede entrambi i permessi (View Channel + Read Message History). Il segreto rimane solo in memoria. I segreti non vengono mai scritti nei log.",
    "8ccac137db3b07c2": "{0}, {1}, {2} — Se manca un valore, la fonte è disattivata. Per SSO o LDAP si consiglia una password per applicazioni con HTTP Basic. I segreti non vengono mai scritti nei log.",
    "9d59c29959d82a23": "{0}, {1} ({2}), {3} ({4} + {5}), {6} ({7} + {8}), {9} ({10} + {11}, solo tramite HTTPS). Indica solo i nomi delle variabili d’ambiente. Alla creazione della fonte, l’indicizzatore legge i valori dal proprio ambiente e supporta i segreti Docker tramite {12}. I log e gli errori mostrano i nomi, mai i valori.",
    "aaa8cb7ff232d959": "{0} / {1} — Entrambi i valori sono facoltativi. Se vuoti, boto3 cerca le credenziali nell’ordine predefinito, incluse le variabili d’ambiente e il profilo dell’istanza. I segreti non vengono mai scritti nei log.",
-   "d07a5063bd027866": "{0}, {1}, {2} — Se manca un valore, la fonte è disattivata. Registra un’app in Entra ID (Azure AD), assegna l’autorizzazione applicazione {3} o {4} e ottieni il consenso dell’amministratore. Il segreto rimane solo in memoria. I segreti non vengono mai scritti nei log."
+   "d07a5063bd027866": "{0}, {1}, {2} — Se manca un valore, la fonte è disattivata. Registra un’app in Entra ID (Azure AD), assegna l’autorizzazione applicazione {3} o {4} e ottieni il consenso dell’amministratore. Il segreto rimane solo in memoria. I segreti non vengono mai scritti nei log.",
+   "e5704a6c9cd041fd": "Si indicizza soltanto lo schema del database. Ogni tabella ha una scheda con le colonne, i tipi, la possibilità di usare NULL, i valori predefiniti e i commenti di tabelle e colonne. Le righe contengono dati degli utenti e sono escluse. La stabilità dello schema permette di rilevare le modifiche mediante SHA256."
   },
   "TESTING.html": {
    "117b1e2e68aad4dc": "Modelli di embedding",
+   "1bc462be15388858": "Ottimizzazione e test delle prestazioni",
+   "47d7974c823ef82c": "{0} — processo di ricerca misurato da eval.",
+   "6307851b71fc827c": "Esecuzione nel contenitore dell’indicizzatore",
+   "7e63e21913334d7e": "{0} — velocità di indicizzazione",
    "81c4806b790e2386": "Entrambi gli script per CI e dispositivi poco potenti supportano due modalità — {0} (predefinito, vettori hash deterministici senza pacchetti esterni), {1} (FastEmbed). → {2}",
+   "81f89b56de822112": "{0} (protocollo di assegnazione del lavoro)",
    "a009be7aaf7bb0f8": "Percorso del set di test",
    "b11b22611cd4b928": "{0} — mostra tutti i risultati di ogni test per analizzare gli errori",
    "b3317c2a9c09571c": "Percorso del file dei risultati in formato leggibile da una macchina",
    "bf3b83e2940a0c43": "Budget di token"
   },
   "WEB-PANEL.html": {
+   "076e79f5472082c1": "{0} — fornitori di ricerca, piano di esecuzione e {1}.",
+   "0edfec4997f206bb": "Verifica che il backend sia attivo: {0}",
    "11788c9a6ed093e3": "{0} — Selezione rapida dei modelli ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). Puoi specificare qualsiasi modello FastEmbed.",
    "4250d7886ec72323": "In {0}, chi non ha il permesso {2} vede solo anteprime mascherate e segnaposto {1}. Il valore di {3} non viene mai mostrato.",
+   "49cde0fadc5a56d3": "Creare un pacchetto di snapshot tramite il contenitore api",
+   "6363f4fc74caca18": "Modifica gli ambiti di accesso della chiave. Deve rimanerne almeno uno.",
+   "71b6c762833f0f06": "Sospendere o riprendere l’indicizzazione",
+   "7d9fda307e32f9b9": "Le operazioni CRUD vengono registrate nel log di controllo come {0}, {1} e {2}. Il campo {3} include solo il nome e i ruoli.",
+   "b9093d704a776bf7": "Sospendere o riprendere l’indicizzazione con {0}",
+   "c1afe4442df1a3a1": "Utenti del pannello (unione delle variabili d’ambiente e di {0}), senza hash delle password",
+   "cccdf2d5c93e738d": "Fonti disattivate: {0}",
    "ee508e2760f3f536": "Cambiare la modalità di riordinamento",
    "fbfa03a146454c3d": "Tutte le route sono elencate in {0}. Nella colonna «Ruolo», {1} consente l’accesso senza autenticazione, {2} accetta qualsiasi sessione valida e {3} richiede il ruolo {4}."
   },
@@ -132,7 +209,12 @@
    "8d3059d5a9f7d510": "Ogni tenant ha una raccolta separata (opzione 2)."
   },
   "adr/0004-agent-memory-lessons.html": {
+   "4ec8a06428a31870": "Collezione di vettori densi nell’archivio vettoriale",
    "dc4dc609d4d74c5a": "Un record {0} è immutabile. Non sono consentite né l’operazione {1} né le modifiche automatiche (409). Solo un client autorizzato può correggerlo tramite un’operazione esplicita {2}."
+  },
+  "bench.html": {
+   "b24cfb8a2dfdbdc0": "{0} — velocità di indicizzazione",
+   "c2b89044a8e31fcf": "{0} è la dimensione del corpus comune a tutti i modelli. {1} conta i vettori prodotti. {2} indica l’alias o l’ultimo segmento del nome completo, {3} il nome completo del modello FastEmbed. Se una fase non produce misure di memoria, ad esempio su un host privo di {8}, i campi {4}, {5} e {6} valgono {7} e la prova prosegue. Il codice di uscita è 0 se {9} è vuoto per tutti i modelli, 1 se almeno un modello presenta errori, 2 se lo strumento fallisce per argomenti non validi o durante la preparazione o la suddivisione del corpus."
   },
   "eval.html": {
    "a009be7aaf7bb0f8": "Percorso del set di test",
@@ -146,16 +228,25 @@
    "63a5b4ec30eb291b": "Usa solo strumenti disponibili e funzioni supportate.",
    "6886f62f60f4cddd": "L’ambito ({0}/{1}) non è modificabile dopo il salvataggio. {2} accetta solo {3} e {4} non ha i campi {5}/{6}. Se il proprietario pubblica la bozza in un altro ambito, l’agente vi salva di nuovo la lezione con {7} e conferma il record ottenuto. Ritira la vecchia bozza solo se è stato creato un record diverso. Se la deduplicazione restituisce lo stesso ID, basta confermarlo. Il promemoria del plugin OpenCode e il suggerimento dell’hook descrivono questa procedura. Le opzioni {8}/{9} del plugin o le variabili {10} e {11} consentono di impostare l’ambito già al salvataggio delle bozze.",
    "8728f755bc6234f2": "Base di conoscenza e repository predefiniti per una lezione",
-   "90d8151945dfa140": "Integra le impostazioni in {0}"
+   "90d8151945dfa140": "Integra le impostazioni in {0}",
+   "f0a8fd8338f5ac7c": "Integra il contenuto di {0} in {1} per il progetto o in {2} per il tuo account."
   },
   "examples/lesson-collector.html": {
    "c486f960d3c812a1": "La raccolta automatica è disattivata per impostazione predefinita. Per attivarla passa {0} al costruttore o imposta la variabile {1}."
   },
+  "examples/plugins.html": {
+   "22d45abd68ebd24b": "Come aggiungere un plugin personalizzato"
+  },
   "examples/rest-api.html": {
+   "919f693ca5dd944b": "Ricrea il contenitore dell’indicizzatore con {0}.",
    "d83d4e7f2f4dc484": "Indicizzazione completa (docker compose)"
   },
   "integrations.html": {
-   "4cbb2726675d034f": "{0} limita gli strumenti disponibili oppure il trasporto scelto è errato"
+   "4cbb2726675d034f": "{0} limita gli strumenti disponibili oppure il trasporto scelto è errato",
+   "67423476f046d0b7": "I token vengono usati per il ragionamento.",
+   "924cff05d6adb16f": "(2) Per gestire la connessione manualmente, usa {0} del pacchetto {1} (installazione: {2}).",
+   "c3f3929abe62e090": "Sono previsti due livelli di verifica.",
+   "c97196dc69f98c40": "{0} → contenuto restituito senza errori"
   },
   "sdk/python.html": {
    "de9037a79df24e58": "Filtri basati sull’esempio in {0}"
@@ -163,6 +254,7 @@
  },
  "units": {
   "08aa60121740e60a": "Chiave.",
+  "133595a7bd06acd0": "Licenza",
   "1579760a5ac3a1af": ", e la firma dei principali scopes (",
   "1822397b97f53059": "(conteggi in base ai permessi), quote, arresto immediato in caso di errori all’avvio, riconciliazione e 404 con funzione disattivata),",
   "1b04f757f2f0e074": "L’invio avviene senza bloccare la coda. Il processo riserva un evento, lo invia e riacquisisce il blocco per verificare e salvare il risultato. Anche se l’API è lenta o non risponde, è possibile chiamare",
@@ -176,6 +268,7 @@
   "32f33d12c6425e54": "). MCP inoltra la chiave del client. La prima chiave nella variabile d’ambiente serve solo ai client senza chiave.",
   "34b1b9f502b7c9f3": "(report maschera nota e nome dell’agente prima dell’invio), corpo della richiesta",
   "3a01e26d9c716182": ". Una chiave cooped senza un filtro esplicito riceve solo punti della sua scope (punte forzate nel maglione)",
+  "3ba8eaa5d624cefb": "Informativa sulla privacy",
   "3c8db959caf577e5": "negli altri thread. Nessun evento viene perso o duplicato. Nessun metodo propaga eccezioni.",
   "3ce48badfe0e6977": ". Il registro di audit riporta l’esito e le anteprime della nota e del nome dell’agente con i segreti mascherati. (",
   "4e3dc21953d8e957": "Che succede?",
@@ -190,6 +283,7 @@
   "6f527c89f11092f4": "Il server chiave non convalida: è risoluto API ed è forzato dai suoi cerchi -- la chiave scoped funziona su MCP esattamente come REST:",
   "72a9ccdedb8a4fa9": "non blocca",
   "786b5864450da827": "esterno OCR",
+  "78c15c419f2dff2a": "Politica di sicurezza",
   "7a4996e0d5a51dcc": "— schema v1, campi ammessi, mascheramento di segreti e indirizzi email, coda persistente limitata, ritardi e limite dei tentativi, ripristino dopo il riavvio. Gli eventi scaduti vengono eliminati al caricamento e a ogni svuotamento della coda. Invio senza blocco e seconda verifica sotto blocco prima del salvataggio. Una chiamata bloccata a",
   "7c19119f3f6af7cc": "). Gli eventi scaduti vengono eliminati al caricamento e a ogni svuotamento della coda (",
   "7ccebf58072d4618": "Senza modello linguistico. Nello stesso ambito la similarità di Jaccard tra i termini deve essere ≥",
@@ -201,6 +295,7 @@
   "874b735220b6c584": "Posso ottenere notifiche di indicizzazione?",
   "9046f4f76a407c73": "(I segreti vengono mascherati nell’identificativo, nell’esito, nel nome dell’agente e nell’anteprima della nota. In caso di errore) (",
   "96dc90aae2ddf544": "Che sta facendo?",
+  "9c74281e17ad3c57": "Come contribuire",
   "a11a9c8583e61f15": "(Solo se il coefficiente ≠ 1.0),",
   "a1783f028aa3acc7": "storico",
   "a6ee2ecbc17e08fa": "Separa con virgole le chiavi segrete dell’API (",
@@ -217,8 +312,10 @@
   "d98e9fa444062031": "Senza modello linguistico. Nello stesso ambito la similarità di Jaccard tra i termini deve essere ≥",
   "db51db3dbf4af906": "). Come per i filtri, i conteggi includono solo le voci accessibili alla chiave. In caso di errore di lettura o con la funzione disattivata, la sezione viene omessa senza modificare il resto della risposta.",
   "db8ff3f0cfe5c135": "Come vengono gestiti i segreti? Può la chiave essere indicizzata?",
+  "dfa1e9c6d61bce98": "Piano di sviluppo",
   "dffcd925df1a5745": ".",
   "e274308789f9eaba": "La chiave senza un singolo scope è sfocata (legacy, full access) e segnata: avviso nel log all'inizio (nella rivista)",
+  "e355898cd76ccdd2": "Versioni",
   "e47b33aaf8f3b4ba": "qdrant.",
   "e4c2a66024326631": "Perché?",
   "e545b93e04ea2c6b": "link",

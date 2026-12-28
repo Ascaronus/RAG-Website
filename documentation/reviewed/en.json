@@ -32,6 +32,7 @@
   "CONFIGURATION.html": {
    "047dc20ee6148e6d": "A draft and a confirmed lesson in the same scope may conflict if the Jaccard similarity of their problem terms is ≥ the threshold but their solutions differ.",
    "069d0a83fd5b4a25": "Replace the example values with your own and set the file permissions to {0}.",
+   "0d44fa3aa96c2829": "Embedding model and text chunking",
    "10dad1a51f269821": "Tenant ID — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — If any value is missing, the source is disabled.",
    "15570523cce1813a": "Endpoints for this instance",
    "187cf8cc0f16da48": "Set {0} to disable inherited authentication for this instance.",
@@ -43,6 +44,7 @@
    "6f5c04bbbec8922c": "Access scopes",
    "76b935b4572903da": "Optional HTTP Basic username. Treat this value as a secret.",
    "78729e257be5ad8d": "How long to wait for an available slot before returning HTTP 503",
+   "90021512b1bba28d": "Embedding provider",
    "95d186364b7d06bc": "The secret OAuth token takes precedence over a username and password. ({0})",
    "b2d4afd5cb3a70ab": "Integer ≥ 1",
    "b9fec41bcb80eafb": "Separate secret API keys with commas ({0}). MCP forwards the client’s key to the search API. The first key in the environment variable is used only for clients without a key.",
@@ -68,6 +70,7 @@
   },
   "INDEXING.html": {
    "291c5b1ea1cdd5ef": "{0}",
+   "3846991b849a27b1": "{0} — diagnosing indexing failures",
    "fed383a34b84a08c": "{0} — Cycle interval in seconds. A positive value takes precedence."
   },
   "INSTALLATION.html": {
@@ -91,6 +94,7 @@
    "6df401b279953b4c": "You can replace individual search components, such as the model that generates embeddings or the component that reranks results. To replace the entire search engine or query several engines at once, see {0}. The {1} module has its own registry that maps each {2} to an adapter.",
    "7cae56a914dd8502": "You can replace individual search components, such as the model that generates embeddings or the component that reranks results. To replace the entire search engine or query several engines at once, see {0}. The {1} module has its own registry that maps each {2} to an adapter.",
    "7f4b23edcb17145b": "{0} — FastEmbed, ONNX Runtime and the API package are loaded only when the corresponding constructor or factory runs.",
+   "d5b9310b31b920a0": "Timeout per request, in seconds",
    "e56adca44a08a1c8": "Each replaceable search component implements an interface and is created through a registry. This lets you switch embedding models, rerankers or document processors without changing the search core. By default, RAG uses the same local model, local reranker and built-in text extractors."
   },
   "QUICKSTART.html": {
@@ -190,6 +194,7 @@
  },
  "units": {
   "076bcfe3b7f27b28": "Regenerates the secret of an existing key (name and scopes are saved; the file is overwritten by the same atomic key)",
+  "133595a7bd06acd0": "License",
   "1579760a5ac3a1af": ", and the signature of principal scopes (",
   "1822397b97f53059": "(counts respect access permissions), quotas, immediate failure on startup errors, reconciliation and 404 when disabled),",
   "1b04f757f2f0e074": "Delivery runs outside the queue lock. The worker claims an event, sends it, then locks the queue again to verify and save the result. A slow or unavailable API does not block",
@@ -198,11 +203,13 @@
   "2705b6aa9ea1c939": "(first relevant result at position ≤ k),",
   "29fe8624fea49693": "This is about the providers of COMPONENTS inside the search pipeline (than embeddings, who to rerank), replacing the entire search backend — built-in pipeline or external RAG engine under one contract — is another level: the universal interface of search providers,",
   "2b6ae77d35a122a1": "You can replace individual search components, such as the model that generates embeddings or the component that reranks results. To replace the entire search engine or query several engines at once, see",
+  "2c2571ce622c9abb": "Scripts for measuring latency, throughput and resource usage.",
   "2f4810de6fbc0931": "-scope and memory keys.",
   "32f33d12c6425e54": "). MCP forwards the client’s key to the search API. The first key in the environment variable is used only for clients without a key.",
   "3432556a3a0c0484": "Query cache",
   "34b1b9f502b7c9f3": "(report masks secrets in the note and agent name before sending), the request body",
   "3a01e26d9c716182": ". A cooped key without an explicit filter receives only points of its scope (forced clauses in the scow)",
+  "3ba8eaa5d624cefb": "Privacy policy",
   "3c8db959caf577e5": "in other threads. Events are neither lost nor duplicated. No method propagates exceptions.",
   "3ce48badfe0e6977": ". The audit log records the outcome and redacted previews of the note and agent name (",
   "5925f3ffed0fa647": "-scope",
@@ -215,6 +222,7 @@
   "6e3ec47d0114dc67": "Does a GPU need a GPU?",
   "6f527c89f11092f4": "The key server doesn't validate: it's resolute API and it's forced by its scoops -- the scoped key works on MCP exactly like REST:",
   "72a9ccdedb8a4fa9": "does not block",
+  "78c15c419f2dff2a": "Security policy",
   "7a4996e0d5a51dcc": "— schema v1 and allowed fields, consistent masking of secrets and email addresses, a bounded persistent queue with expiration, retry delays, retry limits and recovery after restart. Expired events are removed on every flush as well as on load. Delivery runs outside the queue lock. The worker claims the event, sends it and rechecks the state under the lock before committing. A blocked",
   "7c19119f3f6af7cc": "). Expired events are removed on load and on every flush (",
   "7ccebf58072d4618": "No language model is used. Within the same scope, the Jaccard similarity of the terms must be ≥",
@@ -225,6 +233,7 @@
   "8709c1c40ff0f8d7": "has not elapsed, this cycle skips the instance without changing its state. Skipped ≠ deleted. Cleanup retains its records.",
   "874b735220b6c584": "Can I get indexing notifications?",
   "9046f4f76a407c73": "(the lesson ID, outcome, agent label and note preview are all checked for secret patterns and known secret values, which are masked). An unsuccessful outcome (",
+  "9c74281e17ad3c57": "Contributing",
   "a11a9c8583e61f15": "(Only if the coefficient ≠ 1.0),",
   "a6ee2ecbc17e08fa": "Separate secret API keys with commas (",
   "ac5cf28b584049d7": "— Optionally: explicit credentials; empty - standard chain boto3 (env/instance profile).",
@@ -243,10 +252,12 @@
   "db8ff3f0cfe5c135": "How are secrets handled? Can the key be indexed?",
   "de09b8d6c1daa7f6": "-scope",
   "df682b158b95162a": "; failure",
+  "dfa1e9c6d61bce98": "Roadmap",
   "dfdb85f051b96dae": "(403), scopes",
   "dffcd925df1a5745": "to an adapter.",
   "e274308789f9eaba": "The key without a single scope is unscoped (legacy, full access) and marked: warning in the log at start (in the journal)",
   "e32e9c1a349ecc25": "Rotation of key secret: name and scopes are saved, new secret is given in the answer once",
+  "e355898cd76ccdd2": "Releases",
   "edda19e897d9e62d": "Cached embeddings models",
   "ee8b4e03aeb6dc96": "(\"explicit kb/repo required\"); explicit value outside scope —",
   "f4e8ad7dbb5cbe6a": "Is the index obsolete? How fast is it updated?",

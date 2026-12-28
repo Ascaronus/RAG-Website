@@ -1,44 +1,75 @@
 {
  "paragraphs": {
   "AGENTS.html": {
+   "0bc8c284c607ee83": "Recherche vectorielle dense, ancien réglage par défaut (30 résultats, poids 0.6)",
+   "289303e688c723f6": "Utilisateurs du tableau de bord : {0}",
+   "379fa2a04c64a80a": "Erreurs possibles : {0} si aucun périmètre n’est défini ou si tous ont été retirés, {1} si la clé est introuvable, {2} si {3} existe déjà et {4} si {5} est vide.",
+   "4fc85a048de721a8": "Notes du coffre (type {0})",
    "748aa79fad5ca071": "Recherche vectorielle avec reclassement du 3 décembre",
    "7580413bfcf0b598": "Chemin absolu du fichier",
+   "7fa79204d8208f7a": "Les options sont vides par défaut pour préserver la compatibilité avec les versions antérieures.",
    "821e025423bdd8d3": "Modifier les périmètres d’accès en conservant au moins un périmètre.",
+   "943e3edeec36aec0": "Toutes les options sont facultatives et leurs valeurs par défaut sont sûres.",
    "9f050a1678c3717a": "Sources désactivées — {0}",
+   "ad814520f10b6b70": "Clés nommées avec périmètres d’accès",
    "b167891486af1565": "Plan des fournisseurs de recherche — {0}",
    "b3180c21f37715ce": "Tickets de l’espace de travail (kind {0})",
-   "f7788d5b4085928d": "{0} — Les vecteurs de hachage ne nécessitent aucun paquet externe. Le découpage utilise {1} si tiktoken est installé, sinon la bibliothèque standard. {2} → FastEmbed. La simulation mesure uniquement le travail du processeur, sans les échanges réseau avec Qdrant. Les empreintes ne représentent pas le sens du texte. Le test vérifie uniquement la structure. → {3}"
+   "b582863129db2857": "Étapes d’activation",
+   "f174dbf3f115dff4": "Le 6 décembre, une nouvelle mesure sur le corpus élargi à 12863 segments a donné r@1 = 23, r@3 = 31, r@5 = 33 et MRR = 0,566. La légère baisse tient à la composition du corpus. La configuration n’a pas changé. Le MRR dépendant du contenu de l’index, comparez les essais sur le même état de l’index.",
+   "f7788d5b4085928d": "{0} — Les vecteurs de hachage ne nécessitent aucun paquet externe. Le découpage utilise {1} si tiktoken est installé, sinon la bibliothèque standard. {2} → FastEmbed. La simulation mesure uniquement le travail du processeur, sans les échanges réseau avec Qdrant. Les empreintes ne représentent pas le sens du texte. Le test vérifie uniquement la structure. → {3}",
+   "fd8ee77d832da837": "Le miroir reprend le nom de la collection de vecteurs denses : {0}."
   },
   "API.html": {
    "08b6748e85d76545": "Le chemin du document doit correspondre exactement. Une chaîne vide renvoie {0}.",
    "5b8685195148e51a": "Si vous indiquez {0}, seul ce dépôt est interrogé. Les sources externes comme YouTrack et Kiwi sont exclues.",
    "85068ee45120df0a": "Échec du calcul du vecteur ({0})",
+   "a48c44ee07c993aa": "Aucun autre routeur ne figure dans {0}. Le fichier {1} enregistre {2}, {3}, {4}, {5}, {6} et {7}. Il ajoute {8} uniquement si {9} est activé. Sinon, les routes {10} restent absentes et renvoient {11}, exactement comme auparavant.",
+   "ad814520f10b6b70": "Clés nommées avec périmètres d’accès",
+   "b8a2ec409cc0edd2": "Codes d’erreur communs à toutes les routes {0}",
+   "bbada2735c4ea7d1": "Source : {0}, {1}, {2}, etc. Une chaîne vide entraîne {3}.",
    "e5faa9c415c9644d": "Avec {0}, le réglage {1} s’applique (recherche lexicale désactivée par défaut). {2} active la recherche lexicale.",
    "f27f9e0da9a60196": "Cache des requêtes ({0}, par défaut 0 — désactivé). Pendant la durée de validité (TTL), les requêtes identiques réutilisent les résultats sans recalcul des vecteurs. La clé comprend {1}, {2}, {3}, {4}, {5}, les droits d’accès ({6}) et, si les locataires sont isolés, les collections interrogées. Aucun résultat n’est réutilisé si les droits ou les collections diffèrent. Les erreurs ne sont pas mises en cache. Chaque processus possède son propre cache en mémoire, vidé au redémarrage. {7} (par défaut 128)."
+  },
+  "ARCHITECTURE.html": {
+   "5f70b66aa903aeea": "Plan de contrôle"
   },
   "BACKUP-RESTORE.html": {
    "01dd4fb57d7c6011": "Éléments indispensables à la sauvegarde",
    "62c4dc4398630dbd": "Fonctionnement du script {0}",
+   "62d36096ca411ddb": "Les scripts restaurent les données dans une installation déjà déployée. Pour un nouvel hôte, procédez dans l’ordre suivant.",
    "cdb25102c8b6e1ac": "{0} et mise à jour du système",
    "fce1bd3720ecef60": "Fonctionnement du script {0}"
   },
   "BENCHMARKS.html": {
    "5e4c62d8f766e530": "60 requêtes, 0 erreur · QPS 1.91 (+25%) · p50 2001 ms · p95 2703 ms · p99 3608 ms",
-   "a166244329c5f5fe": "Tests sans résultat pertinent parmi les {0} premiers"
+   "a166244329c5f5fe": "Tests sans résultat pertinent parmi les {0} premiers",
+   "bb1ce3e27d689dfa": "Vitesse de calcul des vecteurs",
+   "c170d615d8a1cc5c": "Arrêtez rag-indexer pendant les mesures afin de garder le même corpus d’un essai à l’autre. La qualité des résultats en dépend."
   },
   "CONFIGURATION.html": {
    "047dc20ee6148e6d": "Un brouillon et une fiche confirmée du même périmètre peuvent se contredire si la similarité de Jaccard des termes du problème est ≥ au seuil et que les solutions diffèrent.",
    "069d0a83fd5b4a25": "Remplacez les valeurs d’exemple et attribuez au fichier les permissions {0}.",
+   "0d44fa3aa96c2829": "Modèle de plongement vectoriel et découpage du texte",
+   "0e7326eb221dcae6": "Délai maximal indiqué par {0}",
    "10dad1a51f269821": "Identifiant du locataire — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — Si une valeur manque, la source est désactivée.",
+   "149c2edaa2f1fb3d": "Clés des équipes à inclure, séparées par des virgules. Laissez le champ vide pour inclure tout l’espace de travail.",
    "187cf8cc0f16da48": "Définissez {0} pour désactiver l’authentification héritée pour cette instance.",
    "1fb7cdc0d792c0d8": "Langues de reconnaissance — Tesseract (eng, rus)",
+   "2e43dfa582166f8d": "Vide (l’exemple ci-dessus utilise une valeur fictive).",
+   "43c370b55c13de70": "Si le champ est vide, la valeur par défaut du code est {0}.",
    "43e9a742043c5646": "Si la similarité de Jaccard des solutions est ≥ au seuil, elles sont considérées comme des variantes du même correctif. Aucun conflit n’est signalé. Si une solution est vide, la comparaison est ignorée.",
    "54d719ffd6888154": "Nombre ≥ 0",
    "5864eee777cfd235": "Jeton secret du bot. Il ne fonctionne que si {0} est également défini.",
+   "68d348753a497357": "Adresse du serveur du tableau de bord en mode développement.",
    "6f5c04bbbec8922c": "Périmètres d’accès",
+   "938c054fbbdac05a": "Référence HttpPolicy (clés {0})",
    "95d186364b7d06bc": "Le jeton secret OAuth est prioritaire sur le nom d’utilisateur et le mot de passe. ({0})",
+   "b1a0b1180bc73df3": "Fichiers journaux locaux",
    "b2d4afd5cb3a70ab": "Entier ≥ 1",
+   "b582863129db2857": "Étapes d’activation",
    "b9fec41bcb80eafb": "Séparez les clés secrètes de l’API par des virgules ({0}). MCP transmet la clé du client. La première clé de la variable d’environnement ne sert qu’aux clients sans clé.",
+   "c953d8ac1b4da6e5": "Variables définies directement dans docker-compose et non dans .env",
+   "cd5077702b7fcbfc": "Chemins ou dossiers séparés par des virgules. {0} désigne tout le disque de l’utilisateur. Les barres obliques successives sont fusionnées et les chemins en double supprimés.",
    "d21a2ccc1347e576": "Identifiant du locataire — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — Si une valeur manque, la source est désactivée.",
    "e2bbd9bdb2169478": "Compose transmet la clé secrète Qdrant via {0}. Qdrant est accessible uniquement sur le réseau interne Docker.",
    "f05f36fcec46aedf": "Limites d’interrogation des points de terminaison de l’API",
@@ -47,16 +78,22 @@
    "fcf94d119f3f64b0": "Identifiants numériques des projets séparés par des virgules"
   },
   "CONNECTORS.html": {
-   "73a40fbf0425fe80": "Numéro d’ordre du fragment"
+   "73a40fbf0425fe80": "Numéro d’ordre du fragment",
+   "aa4e71cb8dd00501": "{0} (une chaîne vide indique que la source externe n’est liée à aucun commit)",
+   "ed813a5874e41a93": "Empreinte SHA256 du contenu initial de {0}, avant le découpage et le retrait des données sensibles"
   },
   "CONTROL.html": {
    "0d4c0f276d0832e2": "Plan des fournisseurs de recherche — {0}",
    "55a2fe07aca7c02a": "Fichiers du volume de commandes",
+   "9a8ecf382536dcc3": "Utilisateurs du tableau de bord : {0}",
    "bcf9a64271181f03": "Sources désactivées — {0}"
   },
   "DEVELOPMENT.html": {
    "117b1e2e68aad4dc": "Modèles de vectorisation",
    "bf3b83e2940a0c43": "Budget de jetons"
+  },
+  "FAQ.html": {
+   "b488cec0442fe45e": "Le serveur MCP (port 8081, Streamable HTTP) permet à l’agent de consulter le code, les tickets, les cas de test, les documents, les journaux, les sources et l’état de l’index. Si la mémoire est activée, il peut aussi enregistrer et retrouver des leçons. Au total, 19 outils, 2 ressources et 2 modèles de requête sont disponibles ({0}). Dans le tableau de bord, {1} fournit des configurations à copier pour OpenCode, un client MCP générique et curl. Pour éviter d’exposer le port, utilisez stdio. Le client démarre alors le conteneur et communique par stdin/stdout. Voir {2}."
   },
   "INDEXING.html": {
    "291c5b1ea1cdd5ef": "{0}",
@@ -67,7 +104,12 @@
    "0b0fe4259ae921a9": "Accès limité au réseau interne (Docker)"
   },
   "MCP.html": {
+   "8be4c38e17a885d6": "{0} — toutes les variables d’environnement des services.",
    "c39197795278292c": "Le panneau {0} sur le port 8082 fournit via {1} des exemples pour OpenCode, les clients MCP génériques et curl. Voir {2}. Seuls les utilisateurs ayant le droit {3} voient les clés complètes. Les autres voient des valeurs masquées et {4}."
+  },
+  "MONITORING.html": {
+   "127680dd5de6bf43": "Promtail peut transmettre le journal des événements à Loki avec la configuration du dépôt. Déployez Loki et Grafana séparément, car docker-compose ne les inclut pas.",
+   "bbe8747474717140": "Le dépôt ne fournit pas de pile Loki prête à l’emploi. {0} ne contient ni Loki, ni Promtail, ni Grafana. Voici les fichiers disponibles pour les intégrer vous-même."
   },
   "PLUGIN-SDK.html": {
    "0cecad558867390c": "{0} convertit les octets de la pièce jointe en texte.",
@@ -80,6 +122,7 @@
    "64903f3304707d97": "FastEmbed (par défaut)",
    "6df401b279953b4c": "Vous pouvez remplacer chaque composant de la recherche séparément, par exemple le modèle qui calcule les vecteurs ou le module qui reclasse les résultats. Pour remplacer le moteur de recherche ou en interroger plusieurs à la fois, consultez la section « {0} ». Le module {1} possède son propre registre qui associe un adaptateur à chaque valeur de {2}.",
    "7cae56a914dd8502": "Vous pouvez remplacer chaque composant de la recherche séparément, par exemple le modèle qui calcule les vecteurs ou le module qui reclasse les résultats. Pour remplacer le moteur de recherche ou en interroger plusieurs à la fois, consultez la section « {0} ». Le module {1} possède son propre registre qui associe un adaptateur à chaque valeur de {2}.",
+   "7ef55b50decc1f59": "Fournisseurs de modèles de plongement vectoriel",
    "7f4b23edcb17145b": "{0} — FastEmbed, ONNX Runtime et le paquet API ne sont chargés que lors de l’appel du constructeur ou de la fabrique.",
    "a46aaae8a8a9292e": "La dimension du vecteur est comparée à {0}. Si elle diffère, le système signale « endpoint model and config diverged ». L’indexeur n’écrit aucun vecteur de dimension incorrecte."
   },
@@ -89,11 +132,13 @@
    "cd31f983b4363ab6": "Accès limité au réseau interne"
   },
   "RESOURCES.html": {
+   "39ed3ff7211d9b8f": "Dans la plage autorisée",
    "5c31e78e9ebe15c3": "Aucune limite définie (Docker → 0)",
    "dbf0e53f377e9525": "Plage autorisée",
    "edda19e897d9e62d": "Cache des modèles de plongement vectoriel"
   },
   "RETRIEVAL.html": {
+   "5263d8f33765bf7e": "Compteurs de routage propres à chaque processus",
    "89cd5e2565a9c490": "Par défaut, seule la recherche locale est utilisée.",
    "8f95cd334e09b58d": "Pour passer à un moteur RAG externe, il suffit de modifier la configuration. Le client et le cœur du système restent inchangés. Le client utilise la même interface quel que soit le moteur."
   },
@@ -104,27 +149,40 @@
   },
   "SECURITY.html": {
    "066f7cb458013dfc": "Nombre de points dans la collection de vecteurs denses du locataire",
-   "b1cde8c4af5543a4": "Comment le serveur vérifie les droits de la clé API"
+   "3dc7bb851eb288ee": "{0} — toutes les variables d’environnement des services.",
+   "b1cde8c4af5543a4": "Comment le serveur vérifie les droits de la clé API",
+   "b9b06b2fcd55c384": "Si l’option est désactivée, la sortie reste identique à l’octet près."
   },
   "SOURCES.html": {
    "06be5402b1209e8d": "{0} — Variables d’environnement",
    "0aac10ad92810659": "La clé API personnelle constitue toute la valeur de l’en-tête {0}, sans préfixe {1}. Le préfixe {2} est réservé aux jetons OAuth. Chaque ticket produit un document avec son identifiant, son titre, son état, sa priorité, sa description et les 20 derniers commentaires. La pagination par curseur est limitée à 2000 tickets. Même avec HTTP 200, le corps de la réponse peut contenir des erreurs GraphQL. En cas d’erreur d’authentification ({3}), le cycle est ignoré. Les autres erreurs sont temporaires et bloquent le nettoyage.",
+   "0f57a7f49914f04f": "Fichiers journaux locaux sélectionnés par motifs glob et découpés en intervalles de temps",
    "711f5d1e40645815": "{0} — Sans jeton de bot, la source est désactivée. L’en-tête envoyé est {1}. Le bot doit disposer des deux autorisations (View Channel + Read Message History). Le secret reste uniquement en mémoire. Les secrets ne figurent jamais dans les journaux.",
    "8ccac137db3b07c2": "{0}, {1}, {2} — Si une valeur manque, la source est désactivée. Pour SSO ou LDAP, privilégiez un mot de passe d’application avec HTTP Basic. Les secrets ne figurent jamais dans les journaux.",
    "9d59c29959d82a23": "{0}, {1} ({2}), {3} ({4} + {5}), {6} ({7} + {8}), {9} ({10} + {11}, uniquement via HTTPS). Indiquez seulement les noms des variables d’environnement. À la création de la source, l’indexeur lit les valeurs dans son environnement et accepte les secrets Docker via {12}. Les journaux et les erreurs affichent les noms, jamais les valeurs.",
    "aaa8cb7ff232d959": "{0} / {1} — Ces paramètres sont facultatifs. Si vous les laissez vides, boto3 cherche les identifiants dans l’ordre habituel, notamment dans les variables d’environnement et le profil de l’instance. Les secrets ne figurent jamais dans les journaux.",
-   "d07a5063bd027866": "{0}, {1}, {2} — Si une valeur manque, la source est désactivée. Inscrivez une application dans Entra ID (Azure AD), accordez-lui l’autorisation d’application {3} ou {4} et obtenez le consentement de l’administrateur. Le secret reste uniquement en mémoire. Les secrets ne figurent jamais dans les journaux."
+   "d07a5063bd027866": "{0}, {1}, {2} — Si une valeur manque, la source est désactivée. Inscrivez une application dans Entra ID (Azure AD), accordez-lui l’autorisation d’application {3} ou {4} et obtenez le consentement de l’administrateur. Le secret reste uniquement en mémoire. Les secrets ne figurent jamais dans les journaux.",
+   "e0c233703620a0fe": "Pour chaque site, le connecteur obtient un jeton client credentials par cycle, répertorie les bibliothèques et parcourt chaque lecteur en largeur depuis la racine. Il suit les liens de pagination {0} tels quels. Dès que la limite {1} ou {2} est atteinte, le parcours s’arrête et le motif est consigné. Les extensions et les extracteurs sont traités comme pour S3, Nextcloud et les fichiers locaux. Le champ space reprend le nom de la bibliothèque ou, à défaut, son identifiant. Un code 401 ou 403 de Graph ou un échec de l’obtention du jeton interrompt le cycle avec un message sur les variables d’environnement et les autorisations. Un site ou dossier introuvable (404) est ignoré avec une entrée dans le journal. Les erreurs réseau, 429 et 5xx suspendent le nettoyage jusqu’au prochain cycle. Un échec de téléchargement isolé ne concerne que le fichier en cause.",
+   "e5704a6c9cd041fd": "Seul le schéma de la base est indexé. Chaque table a une fiche décrivant les colonnes, leurs types, les valeurs NULL autorisées, les valeurs par défaut et les commentaires des tables et colonnes. Les lignes de données des utilisateurs sont exclues. La stabilité du schéma permet de repérer les changements par empreinte SHA256."
   },
   "TESTING.html": {
    "117b1e2e68aad4dc": "Modèles de vectorisation",
+   "265b975c93c6de4a": "{0} (format des résultats et déduplication pour ne garder qu’un extrait par document)",
+   "2a512e9cc47079a5": "{0} (envoi par webhook et nouvelles tentatives)",
+   "47d7974c823ef82c": "{0} — chaîne de recherche évaluée par l’outil eval.",
    "81c4806b790e2386": "Les deux scripts de mesure pour CI et machines modestes offrent deux modes — {0} (par défaut, vecteurs de hachage déterministes sans paquet externe), {1} (FastEmbed). → {2}",
    "a009be7aaf7bb0f8": "Chemin du jeu de tests",
    "b11b22611cd4b928": "{0} — afficher tous les résultats de chaque test pour analyser les échecs",
    "b3317c2a9c09571c": "Chemin du fichier de résultats lisible par machine",
    "bf3b83e2940a0c43": "Budget de jetons"
   },
+  "TROUBLESHOOTING.html": {
+   "316091ab0089c414": "{0} renvoie {1} avec un message concernant Qdrant. {2} renvoie {3}. Les journaux de {4} et {5} signalent des erreurs de connexion ou d’authentification."
+  },
   "WEB-PANEL.html": {
+   "0edfec4997f206bb": "Vérification de l’activité du serveur : {0}",
    "11788c9a6ed093e3": "{0} — Sélection rapide des modèles ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). Vous pouvez choisir tout modèle FastEmbed.",
+   "6363f4fc74caca18": "Modifier les périmètres d’accès de la clé. Il faut en conserver au moins un.",
    "b6ff5cc88eb8bed1": "{0} ({1}) exige le corps {2}, sinon le serveur renvoie {3}. Le nom doit respecter {4}. Une tentative de traversée de répertoires renvoie {5}, un manifeste absent {6} et une erreur Docker {7}.",
    "ee508e2760f3f536": "Changer le mode de reclassement",
    "fbfa03a146454c3d": "La liste des routes figure dans {0}. Dans la colonne « Rôle », {1} autorise l’accès sans authentification, {2} accepte toute session valide et {3} exige le rôle {4}."
@@ -132,13 +190,22 @@
   "adr/0001-per-tenant-index-isolation.html": {
    "8d3059d5a9f7d510": "Chaque locataire dispose de sa propre collection (option 2)."
   },
+  "bench.html": {
+   "1b0e5b52df81309c": "{0} utilise FastEmbed. Les commandes {3} et {4} lisent {1} dans {2}. La commande {6} lit la liste des modèles dans {5}. Si FastEmbed n’est pas installé, le message d’erreur suggère {7}."
+  },
+  "deploy/grafana.html": {
+   "89c61f8d4a1fe7c4": "Exemples d’alertes"
+  },
   "eval.html": {
    "a009be7aaf7bb0f8": "Chemin du jeu de tests",
+   "ab899ec8a8701073": "Utilitaires de la suite ({0})",
    "b11b22611cd4b928": "{0} — afficher tous les résultats de chaque test pour analyser les échecs",
    "b5970cb8ca07441e": "Latence /search"
   },
   "examples/agent-lessons.html": {
+   "2665101334560449": "Outil ou mécanisme",
    "397c8c4978b990cf": "Intégrez ces paramètres dans {0} ou {1}",
+   "489d4e6de71c6686": "Dépend de l’environnement d’exécution de l’agent",
    "5883b25e9786234a": "Intégrez ces paramètres dans {0} ou {1}",
    "5df5cd9345461cc9": "Intégrez ces paramètres dans {0} ou {1}",
    "63a5b4ec30eb291b": "Utilisez uniquement les outils disponibles et les fonctions prises en charge.",
@@ -152,13 +219,23 @@
    "c486f960d3c812a1": "La collecte automatique est désactivée par défaut. Pour l’activer, passez {0} au constructeur ou définissez la variable {1}."
   },
   "examples/rest-api.html": {
+   "2fd3a92ece45f78f": "Démarrez le serveur de test simulé.",
    "d83d4e7f2f4dc484": "Indexation complète (docker compose)"
   },
   "integrations.html": {
-   "4cbb2726675d034f": "{0} limite les outils disponibles ou le transport sélectionné est incorrect"
+   "2a2a0b4d1e0bb4f5": "{0} doit renvoyer un tableau non vide ({1}, {2}).",
+   "4cbb2726675d034f": "{0} limite les outils disponibles ou le transport sélectionné est incorrect",
+   "51bc9fcbfcc30e65": "L’ancien format {0} est obsolète.",
+   "70cae647150cd463": "Tableau vide → WARN",
+   "924cff05d6adb16f": "(2) Pour gérer la connexion manuellement, utilisez {0} du paquet {1} (installation : {2}).",
+   "a830b6c7324bf79b": "Chaque élément de {0} contient trois champs de premier niveau : {1}, {2} et {3}.",
+   "ab9f2060327745b1": "Liste des outils obtenue via {0} et appel vérifié.",
+   "c75946a05a538de2": "{0} doit renvoyer un tableau non vide ({1}, {2}).",
+   "c97196dc69f98c40": "{0} → contenu renvoyé sans erreur"
   },
   "sdk/python.html": {
-   "de9037a79df24e58": "Filtres inspirés de l’exemple de {0}"
+   "de9037a79df24e58": "Filtres inspirés de l’exemple de {0}",
+   "f9d184f81bb6d957": "La clé d’idempotence {0} permet de refuser un doublon dans la file ({1}). Si de nouveaux événements arrivent pour une tâche déjà transmise, une nouvelle révision est envoyée avec un autre {2}, calculé par SHA256 à partir de {3}. Le serveur considère deux envois portant le même {4} comme un seul événement. Relancer un envoi est donc sans effet supplémentaire."
   }
  },
  "units": {
@@ -167,6 +244,7 @@
   "076bcfe3b7f27b28": "Régénère le secret d'une clé existante (nom et scopes sont enregistrés; le fichier est écrasé par la même clé atomique)",
   "0fa3060b8501b361": "Qu'est-ce que c'est?",
   "12c6adff454e5dba": "Il est nécessaire si le moteur sqlite est utilisé",
+  "133595a7bd06acd0": "Licence",
   "1822397b97f53059": "(compteurs selon les droits d’accès), quotas, arrêt au démarrage en cas d’erreur, synchronisation et code 404 si la fonction est désactivée),",
   "1a52a511cecedb01": "Le backend sqlite prend en charge ces filtres (coiffage de la poitrine sur)",
   "1b04f757f2f0e074": "L’envoi s’effectue sans verrouiller la file. Le processus réserve un événement, l’envoie puis reprend le verrou pour vérifier et enregistrer le résultat. Même si l’API est lente ou inaccessible, les appels à",
@@ -177,6 +255,7 @@
   "2b6ae77d35a122a1": "Vous pouvez remplacer chaque composant de la recherche séparément, par exemple le modèle qui calcule les vecteurs ou le module qui reclasse les résultats. Pour remplacer le moteur de recherche ou en interroger plusieurs à la fois, consultez la section «",
   "32f33d12c6425e54": "). MCP transmet la clé du client. La première clé de la variable d’environnement ne sert qu’aux clients sans clé.",
   "34b1b9f502b7c9f3": "(report masque la note et le nom de l’agent avant l’envoi), corps de la requête",
+  "3ba8eaa5d624cefb": "Politique de confidentialité",
   "3c8db959caf577e5": "dans les autres threads. Aucun événement n’est perdu ou dupliqué. Aucune méthode ne propage d’exception.",
   "3ce48badfe0e6977": ". Le journal d’audit contient le résultat ainsi que des extraits masqués de la note et du nom de l’agent. (",
   "4d4b3ddefa013465": "Quelle différence y a-t-il entre les deux?",
@@ -198,6 +277,7 @@
   "6e3ec47d0114dc67": "Est-ce qu'un GPU a besoin d'un GUP?",
   "6f527c89f11092f4": "Le serveur de clé ne valide pas: c'est une API résolue et elle est forcée par ses scoops -- la clé scoped fonctionne sur MCP exactement comme REST:",
   "72a9ccdedb8a4fa9": "ne bloque pas",
+  "78c15c419f2dff2a": "Politique de sécurité",
   "7a4996e0d5a51dcc": "— schema v1, champs autorisés, masquage des secrets et adresses électroniques, file persistante bornée, délais et limite des tentatives, reprise après redémarrage. Les événements expirés sont supprimés au chargement et à chaque vidage de la file. Envoi sans verrou et nouvelle vérification sous verrou avant validation. Un appel bloqué à",
   "7c19119f3f6af7cc": "). Les événements expirés sont supprimés au chargement et à chaque vidage de la file (",
   "7ccebf58072d4618": "Sans modèle de langage. Dans un même périmètre, la similarité de Jaccard des termes doit être ≥",
@@ -212,6 +292,7 @@
   "9046f4f76a407c73": "(L’identifiant, le résultat, le nom de l’agent et l’extrait de la note sont expurgés avant journalisation. En cas d’échec) (",
   "93d6f5a4bbb046d3": "= qdrant/indexer/api/mcp/web; interprète —",
   "96dc90aae2ddf544": "Qu'est-ce qu'il fait?",
+  "9c74281e17ad3c57": "Contribuer",
   "a11a9c8583e61f15": "(Uniquement si le coefficient ≠ 1.0),",
   "a1d4db125e690a06": "Mémoire manquante: qdrant limite par défaut 2048 Mio; si le conteneur est court, il va redémarrer",
   "a6ee2ecbc17e08fa": "Séparez les clés secrètes de l’API par des virgules (",
@@ -230,9 +311,11 @@
   "db51db3dbf4af906": "). Comme pour les facettes, seuls les enregistrements accessibles avec cette clé sont comptés. En cas d’erreur de lecture ou si la fonction est désactivée, cette section est omise sans modifier le reste de la réponse.",
   "db8ff3f0cfe5c135": "Comment les secrets sont-ils gérés? La clé peut-elle être indexée?",
   "df3b1d2de13c06a3": "Le canal lexical a-t-il été utilisé?",
+  "dfa1e9c6d61bce98": "Feuille de route",
   "dffcd925df1a5745": ".",
   "e260a72b7fdeddc2": "avec texte sur qdrant - le service ne voit pas de base de données vectoriels;",
   "e32e9c1a349ecc25": "Rotation du secret clé: nom et scopes sont sauvegardés, nouveau secret est donné dans la réponse une fois",
+  "e355898cd76ccdd2": "Versions",
   "e47b33aaf8f3b4ba": "qdrant.",
   "e4a400af3e69c187": "Deuxième moteur de stockage vectoriel: sqlite (poste 47 du plan)",
   "e6e16928902360a9": "Recréer l'index: en mode sqlite c'est un fichier séparé, il n'y a pas de données à partir de Qdrant – indexer indexe de nouveau (ce n'est pas la migration, mais le stockage indépendant).",

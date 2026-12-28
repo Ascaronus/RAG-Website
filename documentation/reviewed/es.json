@@ -3,55 +3,90 @@
   "AGENTS.html": {
    "748aa79fad5ca071": "Búsqueda vectorial con reordenación del 3 de diciembre",
    "7580413bfcf0b598": "Ruta absoluta del archivo",
+   "7fa79204d8208f7a": "Las opciones están vacías por defecto para mantener la compatibilidad con versiones anteriores.",
    "821e025423bdd8d3": "Cambia los ámbitos de acceso. Debe quedar al menos uno.",
+   "943e3edeec36aec0": "Todas las opciones son voluntarias y tienen valores seguros por defecto.",
    "9f050a1678c3717a": "Fuentes desactivadas — {0}",
+   "acb806e2f01ea028": "Si {0} coincide exactamente con {1} (minúsculas, sin espacios), se usa {2}.",
    "ad814520f10b6b70": "Claves con nombre y ámbitos de acceso",
    "b167891486af1565": "Plan de proveedores de búsqueda — {0}",
    "b3180c21f37715ce": "Incidencias del espacio de trabajo (kind {0})",
+   "b582863129db2857": "Pasos para activar la función",
    "dc6383aee21d3843": "Los agentes locales pueden usar stdio. El cliente ejecuta la misma imagen como proceso local ({0}) y accede a la API por la red. No se publica ningún puerto. La clave permanece en el entorno del proceso.",
    "f7788d5b4085928d": "{0} — Los vectores hash no requieren paquetes externos. Se usa {1} para dividir el texto si está instalado tiktoken. En caso contrario se usa la biblioteca estándar. {2} → FastEmbed. La simulación mide solo el trabajo de la CPU y excluye las llamadas de red a Qdrant. Los hashes no representan el significado del texto, por lo que solo se comprueba la estructura. → {3}"
   },
   "API.html": {
    "08b6748e85d76545": "La ruta debe coincidir exactamente con la del documento. Una cadena vacía devuelve {0}.",
+   "116da00ad7144dd2": "Consulta original sin expansión",
    "5b8685195148e51a": "Al especificar {0}, la búsqueda se limita al repositorio indicado y excluye fuentes externas como YouTrack y Kiwi.",
    "85068ee45120df0a": "Error al calcular el vector ({0})",
+   "9a29746a80935d58": "En la búsqueda solo con vectores densos, {0} y {1} valen {2} mientras no intervenga el canal léxico. El campo {3} solo aparece si se activa {4}, y {5} solo cuando está activo el modelo de reordenación.",
    "ad814520f10b6b70": "Claves con nombre y ámbitos de acceso",
    "e5faa9c415c9644d": "{0} aplica el ajuste de {1} (búsqueda léxica desactivada por defecto). {2} activa la búsqueda léxica.",
+   "eaa6235b52359467": "La función está desactivada porque no se ha definido {0}.",
    "f27f9e0da9a60196": "Caché de consultas ({0}, por defecto 0 — desactivada). Durante el TTL, las consultas idénticas reutilizan los resultados sin recalcular los vectores. La clave incluye {1}, {2}, {3}, {4}, {5}, los permisos ({6}) y, si hay aislamiento entre inquilinos, las colecciones consultadas. Si cambian los permisos o las colecciones, el resultado no se reutiliza. No se almacenan errores. Cada proceso tiene su propia caché en memoria, que se vacía al reiniciar. {7} (por defecto 128)."
+  },
+  "ARCHITECTURE.html": {
+   "27a7b3f43e3fe186": "Registro de auditoría de solo anexado con autor, hora, comando, parámetros y resultado.",
+   "491217e290f5ee43": "El rol {0} permite leer datos. El rol {1} permite ejecutar comandos del plano de control, operar con Docker y aplicar límites. El permiso independiente {2} muestra las consultas completas y los detalles de errores en el registro. Sin él, aparece {3}. El servidor comprueba los permisos en cada solicitud ({4}).",
+   "5f70b66aa903aeea": "Plano de control"
   },
   "BACKUP-RESTORE.html": {
    "01dd4fb57d7c6011": "Qué incluir siempre en la copia de seguridad",
    "62c4dc4398630dbd": "Cómo funciona el script {0}",
+   "9f523f88e57f80f8": "Un único archivo de base de datos {0} al usar {1}",
+   "c0d542026d8830ef": "Paquete de copia de seguridad por inquilino: {0}",
    "cdb25102c8b6e1ac": "{0} y actualización del sistema",
    "fce1bd3720ecef60": "Cómo funciona el script {0}"
   },
   "BENCHMARKS.html": {
+   "0a6b28904a478108": "Métricas del servidor",
    "5e4c62d8f766e530": "60 solicitudes, 0 errores · QPS 1.91 (+25%) · p50 2001 ms · p95 2703 ms · p99 3608 ms",
-   "a166244329c5f5fe": "Pruebas sin resultados relevantes entre los primeros {0}"
+   "76f0f1b8b88459af": "El grupo «any», sin filtros, obtuvo el mejor MRR (0,70–0,78). Los grupos filtrados son pequeños: 2 casos de YouTrack y 1 de Kiwi. En el conjunto de 172 casos, 153 carecen del campo {0}. Para mejorar el conjunto de pruebas hay que completar {1} y ampliar los grupos filtrados.",
+   "a166244329c5f5fe": "Pruebas sin resultados relevantes entre los primeros {0}",
+   "a4040638bea4ee36": "Los resultados de las fuentes grandes y de {0} permiten comparar configuraciones. Los grupos pequeños de YouTrack y Kiwi solo sirven para comprobar que funcionan el filtro por fuente y el desglose. Con tan pocos casos, la variabilidad de las métricas supera las diferencias entre configuraciones.",
+   "c170d615d8a1cc5c": "Detén rag-indexer durante las mediciones. Usa el mismo corpus en todas las pruebas, ya que su contenido influye en la calidad de los resultados."
   },
   "CONFIGURATION.html": {
    "047dc20ee6148e6d": "Un borrador y un registro confirmado del mismo ámbito pueden entrar en conflicto si la similitud de Jaccard de los términos del problema es ≥ al umbral y las soluciones difieren.",
+   "04d1b7bda5d38d78": "Patrones glob separados por comas. Se comparan con la ruta completa o con el nombre del archivo.",
    "069d0a83fd5b4a25": "Sustituye los valores de ejemplo y asigna al archivo los permisos {0}.",
+   "0f4ccc1365eb08ae": "{0} por defecto en el código. En {1} se usa {2}.",
    "10dad1a51f269821": "Id. del inquilino — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — Si falta un valor, se desactiva la fuente.",
    "187cf8cc0f16da48": "Define {0} para desactivar la autenticación heredada en esta instancia.",
+   "1bb98c30df898107": "{0} por defecto en el código. En {1} se usa {2}.",
+   "1d496e0f96ddafe8": "Colección del canal léxico (vectores dispersos).",
+   "1e5cf1baf9b9a71f": "{0} por defecto en el código. En {1} se usa {2}.",
    "1fb7cdc0d792c0d8": "Idiomas de reconocimiento — Tesseract (eng, rus)",
+   "2e43dfa582166f8d": "Vacío (el ejemplo usa un valor de muestra, véase arriba)",
+   "334a475ff88a507a": "{0} por defecto en el código. En {1} se usa {2}.",
+   "3a6e83bbcc178eb7": "{0} por defecto en el código. En {1} se usa {2}.",
+   "3dc1a7b76f82d032": "{0} por defecto en el código. En {1} se usa {2}.",
+   "43c370b55c13de70": "Si se deja vacío, se usa {0} (valor predeterminado del código).",
    "43e9a742043c5646": "Si la similitud de Jaccard de las soluciones es ≥ al umbral, se consideran variantes de la misma solución y no se vinculan como contradictorias. Si falta una solución, se omite la comparación.",
    "4cab0390e8e9d4d5": "Separa las URL permitidas con comas. Solo se descargan esas direcciones dentro del host y la ruta autorizados. No se permite rastrear otros sitios ni rutas.",
+   "4ed48d2073057fed": "Límites de recorrido de este endpoint",
    "54d719ffd6888154": "Número ≥ 0",
    "5864eee777cfd235": "Token secreto del bot. Solo funciona si también se define {0}.",
+   "66f4fdd69a95c319": "{0} por defecto en el código. En {1} se usa {2}.",
    "6f5c04bbbec8922c": "Ámbitos de acceso",
    "95d186364b7d06bc": "El token secreto OAuth tiene prioridad sobre el usuario y la contraseña. ({0})",
+   "9fe027a6edd4b2db": "{0} — búsqueda vectorial por defecto. Para usar la búsqueda híbrida, incluye {1} en la consulta. {2} — búsqueda híbrida por defecto.",
    "b2d4afd5cb3a70ab": "Entero ≥ 1",
+   "b582863129db2857": "Pasos para activar la función",
    "b9fec41bcb80eafb": "Separa las claves secretas de la API con comas ({0}). MCP transmite la clave del cliente. La primera clave de la variable de entorno se usa solo si el cliente no aporta una.",
    "d21a2ccc1347e576": "Id. del inquilino — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — Si falta un valor, se desactiva la fuente.",
    "e2bbd9bdb2169478": "Compose pasa la clave secreta de Qdrant mediante {0}. Qdrant solo está disponible en la red interna de Docker.",
+   "e8dfbc8cd0ab2a0c": "Parámetros de consulta fijos (valores escalares)",
+   "ea34e7ea0b1725f3": "Paginación (véase la tabla siguiente)",
    "f05f36fcec46aedf": "Límites de consulta de los endpoints de la API",
    "f1648584d1742b41": "El valor de la variable se envía en la cabecera {0}.",
    "f55516861781180e": "Separa las claves secretas de la API con comas ({0}). MCP transmite la clave del cliente. La primera clave de la variable de entorno se usa solo si el cliente no aporta una.",
    "fcf94d119f3f64b0": "Identificadores numéricos de los proyectos separados por comas"
   },
   "CONNECTORS.html": {
-   "73a40fbf0425fe80": "Número de secuencia del fragmento"
+   "73a40fbf0425fe80": "Número de secuencia del fragmento",
+   "fd5c9bda6b2917ec": "{0} — identificador derivado del contenido mediante UUID5 sobre el hash SHA256 del texto del fragmento"
   },
   "CONTROL.html": {
    "0d4c0f276d0832e2": "Plan de proveedores de búsqueda — {0}",
@@ -60,10 +95,19 @@
   },
   "DEVELOPMENT.html": {
    "117b1e2e68aad4dc": "Modelos de representación vectorial",
+   "1bc462be15388858": "Ajuste y pruebas de rendimiento",
+   "61c13063db54a198": "Aislamiento entre inquilinos",
    "bf3b83e2940a0c43": "Presupuesto de tokens"
+  },
+  "FAQ.html": {
+   "5c767e7c5a2f51b6": "{0} expone métricas en formato Prometheus: tráfico de búsqueda, tasa de errores, p50/p95, tokens entregados, aciertos de caché y señal de actividad del indexador. En {1} encontrarás un panel, la configuración de Promtail para enviar eventos a Loki y las instrucciones de conexión.",
+   "b488cec0442fe45e": "El servidor MCP (puerto 8081, Streamable HTTP) permite al agente buscar en código, tareas, casos de prueba, documentos y registros, y consultar las fuentes y el estado del índice. Con la memoria activada también puede guardar y buscar lecciones. En total hay 19 herramientas, 2 recursos y 2 plantillas de instrucciones ({0}). Desde {1} en el panel puedes copiar configuraciones para OpenCode, un cliente MCP genérico y curl. Si prefieres no exponer el puerto, usa stdio. El cliente iniciará el contenedor y se comunicará por stdin/stdout. Consulta {2}.",
+   "ffc0d7c51b32475e": "Consulta el apartado {0} de {1} para ver qué parámetros de clasificación están activos."
   },
   "INDEXING.html": {
    "291c5b1ea1cdd5ef": "{0}",
+   "3cf1d1b8d66afe79": "Intervalo entre consultas periódicas",
+   "c9f5ca4959c51497": "Desplazamiento permitido del punto de corte en modo adaptativo (en tokens)",
    "fed383a34b84a08c": "{0} — Intervalo entre ciclos en segundos. Un valor positivo tiene prioridad."
   },
   "INSTALLATION.html": {
@@ -74,12 +118,18 @@
    "8a7ee578499a5baa": "El cliente inicia el proceso ({0}) y se comunica por stdin/stdout. No se expone ningún puerto al exterior. El proceso accede a la API por la red mediante {1}.",
    "c39197795278292c": "El panel {0} en el puerto 8082 ofrece ejemplos para OpenCode, clientes MCP genéricos y curl en {1}. Consulta {2}. Solo los usuarios con el permiso {3} ven las claves completas. Los demás ven valores enmascarados y {4}."
   },
+  "MONITORING.html": {
+   "127680dd5de6bf43": "Puedes enviar el registro de eventos a Loki mediante Promtail con la configuración del repositorio. Despliega Loki y Grafana por separado, ya que no se incluyen en docker-compose.",
+   "bbe8747474717140": "El repositorio no incluye un entorno Loki listo para usar. {0} no contiene los servicios Loki, Promtail ni Grafana. Para conectarlos por tu cuenta, se incluyen los siguientes archivos."
+  },
   "PLUGIN-SDK.html": {
    "0cecad558867390c": "{0} convierte los bytes del archivo adjunto en texto.",
+   "2d0eff67cf639129": "¿Qué es un complemento?",
    "622dceb54fbb2cda": "Control de versiones de la interfaz"
   },
   "PROVIDERS.html": {
    "04d7a8776d202f73": "Complementos de terceros (entry points)",
+   "086fdddc7efe6805": "API externa compatible con OpenAI",
    "1b26a55254dd0002": "La interfaz {0} es compatible con FastEmbed. La llamada a {1} y la comprobación de dimensiones no cambian.",
    "23fea6c869c929a6": "Si hay un error de configuración, el inicio se interrumpe de inmediato. No se cambia de proveedor automáticamente.",
    "64903f3304707d97": "FastEmbed (por defecto)",
@@ -94,7 +144,9 @@
   },
   "RESOURCES.html": {
    "5c31e78e9ebe15c3": "Sin límite definido (Docker → 0)",
+   "bc8c5232e81d4a51": "Indexación distribuida entre varios procesos",
    "dbf0e53f377e9525": "Intervalo permitido",
+   "e09ff8e67b91c9fe": "El espacio en disco depende del corpus y de los modelos. Estos elementos ocupan espacio:",
    "edda19e897d9e62d": "Caché de modelos de representación vectorial"
   },
   "RETRIEVAL.html": {
@@ -102,7 +154,10 @@
    "8f95cd334e09b58d": "Para cambiar a un motor RAG externo basta con ajustar la configuración. El cliente y el núcleo no requieren cambios de código. El cliente usa la misma interfaz con cualquier motor."
   },
   "SEARCH.html": {
+   "01ff7de8f76ce156": "{0} — búsqueda vectorial por defecto. Para usar la búsqueda híbrida, incluye {1} en la consulta. {2} — búsqueda híbrida por defecto.",
    "32b5ef67b231f64f": "Coincidencia exacta del SHA del commit",
+   "436cc058b896807c": "Número mínimo de términos coincidentes para aplicar la bonificación",
+   "7c19aa5a3e4323a4": "{0} (búsqueda vectorial densa por defecto)",
    "cc41f1816a02f303": "RRF por sí solo no da prioridad al identificador exacto. Si solo aparece en la búsqueda léxica, el primer puesto aporta {0} = 2.0/61 ≈ 0.033. El primer resultado vectorial ya obtiene {1} = 1/21 ≈ 0.048 y cualquier aporte léxico aumenta su puntuación. En la prueba con YouTrack, {2} devolvía otras tareas de la misma épica. La bonificación por ruta tampoco se aplica porque {3} y {4} son más cortos que {5}. Por eso las coincidencias exactas de identificadores se procesan por separado ({6}) después de RRF y de la bonificación por ruta."
   },
   "SECURITY.html": {
@@ -112,14 +167,19 @@
   "SOURCES.html": {
    "06be5402b1209e8d": "{0} — Variables de entorno",
    "1a369f1e51239bce": "Solo se descargan las URL de {0}. Los enlaces se siguen únicamente dentro del host y el prefijo de ruta permitidos. No se admite el rastreo libre. Si una redirección sale de la lista permitida, se omite y se registra un error en el ciclo.",
+   "489bf93f1c706c10": "{0}, {1} y {2} son obligatorios. Si falta alguno, se desactiva la fuente. Registra la aplicación en Entra ID (Azure AD) con el permiso de aplicación {3} y el consentimiento de un administrador. El secreto solo se guarda en memoria y nunca se registra en los logs. El prefijo {4} es exclusivo de este conector.",
    "711f5d1e40645815": "{0} — Sin el token del bot, la fuente se desactiva. La cabecera enviada es {1}. El bot necesita ambos permisos (View Channel + Read Message History). El secreto solo se guarda en memoria. Los secretos nunca se escriben en los registros.",
    "8ccac137db3b07c2": "{0}, {1}, {2} — Si falta un valor, se desactiva la fuente. Para SSO o LDAP se recomienda una contraseña de aplicación con HTTP Basic. Los secretos nunca se escriben en los registros.",
    "9d59c29959d82a23": "{0}, {1} ({2}), {3} ({4} + {5}), {6} ({7} + {8}), {9} ({10} + {11}, solo por HTTPS). Indica solo los nombres de las variables de entorno. Al crear la fuente, el indexador lee sus valores del entorno y admite secretos de Docker mediante {12}. Los registros y errores muestran los nombres, nunca los valores.",
    "aaa8cb7ff232d959": "{0} / {1} — Ambos valores son opcionales. Si se dejan en blanco, boto3 busca las credenciales en el orden habitual, incluidas las variables de entorno y el perfil de instancia. Los secretos nunca se escriben en los registros.",
-   "d07a5063bd027866": "{0}, {1}, {2} — Si falta un valor, se desactiva la fuente. Registra la aplicación en Entra ID (Azure AD), concédele el permiso de aplicación {3} o {4} y obtén el consentimiento del administrador. El secreto solo se guarda en memoria. Los secretos nunca se escriben en los registros."
+   "d07a5063bd027866": "{0}, {1}, {2} — Si falta un valor, se desactiva la fuente. Registra la aplicación en Entra ID (Azure AD), concédele el permiso de aplicación {3} o {4} y obtén el consentimiento del administrador. El secreto solo se guarda en memoria. Los secretos nunca se escriben en los registros.",
+   "dd0567d883d646a3": "{0} — identificadores numéricos de los proyectos separados por comas."
   },
   "TESTING.html": {
    "117b1e2e68aad4dc": "Modelos de representación vectorial",
+   "1bc462be15388858": "Ajuste y pruebas de rendimiento",
+   "47d7974c823ef82c": "{0} — proceso de búsqueda que mide eval.",
+   "61c13063db54a198": "Aislamiento entre inquilinos",
    "81c4806b790e2386": "Los dos scripts para CI y equipos de pocos recursos admiten dos modos — {0} (por defecto, vectores hash deterministas sin paquetes externos), {1} (FastEmbed). → {2}",
    "a009be7aaf7bb0f8": "Ruta del conjunto de pruebas",
    "b11b22611cd4b928": "{0} — mostrar todos los resultados de cada prueba para investigar los fallos",
@@ -129,6 +189,10 @@
   "WEB-PANEL.html": {
    "11788c9a6ed093e3": "{0} — Selección rápida de modelos ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). Puedes indicar cualquier modelo de FastEmbed.",
    "4250d7886ec72323": "En {0}, quienes no tienen el permiso {2} solo ven claves enmascaradas y marcadores {1}. El valor de {3} nunca se revela.",
+   "49cde0fadc5a56d3": "Crear un paquete de instantáneas desde el contenedor api",
+   "62266a78ff052739": "La lista de permisos de {0} admite las operaciones {1}, {2}, {3} y {4} para los servicios {5}, {6}, {7}, {8} y {9} (contenedores {10}). El panel no permite ejecutar comandos arbitrarios de Docker. Cualquier operación fuera de la lista devuelve {11}.",
+   "6b9b6b566f07db7c": "Registro de auditoría de solo anexado con autor, hora, comando, parámetros y resultado.",
+   "e69afbe6f5f91529": "Copias de seguridad",
    "ee508e2760f3f536": "Cambiar el modo de reordenación",
    "fbfa03a146454c3d": "Consulta todas las rutas en {0}. En la columna «Rol», {1} permite acceder sin autenticación, {2} admite cualquier sesión válida y {3} exige el rol {4}."
   },
@@ -139,30 +203,43 @@
    "dc4dc609d4d74c5a": "Un registro {0} es inmutable. No se permiten {1} ni las modificaciones automáticas (409). Solo un cliente autorizado puede corregirlo mediante una operación explícita {2}."
   },
   "bench.html": {
+   "b643d87311c48c10": "Opciones de {0}. En {1}, separa con comas los alias {2}, {3} y {4} del catálogo {5} o los nombres completos de los modelos FastEmbed. Por defecto se usan los tres alias en el orden del catálogo. {6} fija la cantidad de archivos sintéticos (20), {7} el tamaño aproximado del corpus en KB (256), {8} la semilla de generación (20261210), {9} el intervalo de muestreo (1.0) y {10} el ámbito (auto). También están disponibles {11} y {12}. Si el alias es desconocido se muestran los válidos. El nombre completo se usa sin cambios y la dimensión se calcula a partir del primer vector.",
    "c756e7bced5148a1": "La prueba del cliente envía solicitudes a la API activa ({0} con la cabecera {1}, mismo formato que {2}). Mide la latencia HTTP de ida y vuelta (min/p50/p95/p99/mean/max, percentiles por rango más próximo), QPS (solicitudes por segundo de tiempo real durante la fase de consultas) y la tasa de errores con carga paralela ({3}). Los estados HTTP ≥ 400, los tiempos de espera de 120 s agotados, los fallos de red y las respuestas que no sean JSON cuentan como errores y se excluyen del cálculo de latencia."
   },
   "eval.html": {
    "a009be7aaf7bb0f8": "Ruta del conjunto de pruebas",
    "b11b22611cd4b928": "{0} — mostrar todos los resultados de cada prueba para investigar los fallos",
-   "b5970cb8ca07441e": "Latencia /search"
+   "b5970cb8ca07441e": "Latencia /search",
+   "f5dd7c2fcaa2de1c": "Nueva medición con la misma configuración y un conjunto de documentos más grande (12863 fragmentos)"
   },
   "examples/agent-lessons.html": {
+   "2665101334560449": "Herramienta o mecanismo",
    "397c8c4978b990cf": "Incorpora la configuración en {0} o {1}",
+   "489d4e6de71c6686": "Depende del entorno de ejecución del agente",
    "5883b25e9786234a": "Incorpora la configuración en {0} o {1}",
    "5df5cd9345461cc9": "Incorpora la configuración en {0} o {1}",
    "63a5b4ec30eb291b": "Usa solo herramientas disponibles y funciones compatibles.",
    "6886f62f60f4cddd": "El ámbito ({0}/{1}) queda fijado al guardar. {2} solo acepta {3} y {4} no incluye los campos {5}/{6}. Si el propietario publica el borrador en otro ámbito, el agente vuelve a guardar la lección allí con {7} y confirma el registro resultante. Solo retira el borrador anterior si se creó un registro distinto. Si la deduplicación devuelve el mismo identificador, basta con confirmarlo. El recordatorio del complemento de OpenCode y la sugerencia del hook explican este proceso. Las opciones {8}/{9} del complemento o las variables {10} y {11} permiten fijar el ámbito desde que se guarda el borrador.",
    "8728f755bc6234f2": "Base de conocimientos y repositorio predeterminados para una lección",
-   "90d8151945dfa140": "Incorpora la configuración en {0}"
+   "90d8151945dfa140": "Incorpora la configuración en {0}",
+   "f0a8fd8338f5ac7c": "Integra el contenido de {0} en {1} para el proyecto o en {2} para tu cuenta. Ten en cuenta lo siguiente."
   },
   "examples/lesson-collector.html": {
    "c486f960d3c812a1": "La recopilación automática está desactivada por defecto. Para activarla, pasa {0} al constructor o define la variable {1}."
   },
+  "examples/plugins.html": {
+   "2d0eff67cf639129": "¿Qué es un complemento?",
+   "9ec800c24561711e": "echo-source — conector de datos"
+  },
   "examples/rest-api.html": {
    "d83d4e7f2f4dc484": "Indexación completa (docker compose)"
   },
+  "examples/retrieval-providers/txtai.html": {
+   "2697db3d140844f2": "El adaptador {0} convierte la consulta unificada {1} en una petición al endpoint del motor y transforma su respuesta al formato común de resultados. En txtai la correspondencia es directa."
+  },
   "integrations.html": {
-   "4cbb2726675d034f": "{0} limita las herramientas disponibles o se ha elegido un transporte incorrecto"
+   "4cbb2726675d034f": "{0} limita las herramientas disponibles o se ha elegido un transporte incorrecto",
+   "c3f3929abe62e090": "Hay dos niveles de verificación del estado de la conexión."
   },
   "sdk/python.html": {
    "de9037a79df24e58": "Filtros basados en el ejemplo de {0}"
@@ -172,6 +249,7 @@
   "01a6b09a46696365": "— ¿De dónde salió el desafío?:",
   "076bcfe3b7f27b28": "Regenera el secreto de una llave existente (nombre y scopes se guardan; el archivo es sobrescrito por la misma clave atómica)",
   "0fa3060b8501b361": "¿Qué es eso?",
+  "133595a7bd06acd0": "Licencia",
   "1579760a5ac3a1af": ", y la firma de los principales scopes (",
   "1822397b97f53059": "(recuentos según permisos), cuotas, interrupción del inicio si hay errores, conciliación y 404 si la función está desactivada),",
   "1b04f757f2f0e074": "El envío se realiza sin bloquear la cola. El proceso reserva un evento, lo envía y vuelve a tomar el bloqueo para verificar y guardar el resultado. Si la API tarda o no responde, se puede seguir llamando a",
@@ -186,6 +264,7 @@
   "32f33d12c6425e54": "). MCP transmite la clave del cliente. La primera clave de la variable de entorno se usa solo si el cliente no aporta una.",
   "34b1b9f502b7c9f3": "(report oculta los secretos de la nota y del nombre del agente antes de enviar), cuerpo de la solicitud",
   "3a01e26d9c716182": ". Una clave cooped sin un filtro explícito recibe sólo puntos de su scope (cláusulas forzadas en la garra)",
+  "3ba8eaa5d624cefb": "Política de privacidad",
   "3c8db959caf577e5": "en otros hilos. No se pierden ni se duplican eventos. Ningún método propaga excepciones.",
   "3ce48badfe0e6977": ". El registro de auditoría incluye el resultado y extractos de la nota y del nombre del agente con los secretos ocultos. (",
   "4d4b3ddefa013465": "¿Qué tan diferente es?",
@@ -198,6 +277,7 @@
   "6ca3ab2b446cc487": "), como actual, coacción de scope se aplica a ellos sin ninguna lógica; los filtros de historia también trabajan en el backend sqlite (bool match + rango se incluyen en su subconjunto)",
   "6e3ec47d0114dc67": "¿Necesita una GPU?",
   "72a9ccdedb8a4fa9": "no bloquea",
+  "78c15c419f2dff2a": "Política de seguridad",
   "7a4996e0d5a51dcc": "— schema v1, campos permitidos, ocultación de secretos y correos, cola persistente limitada, límites e intervalos de reintento y recuperación tras reiniciar. Los eventos caducados se eliminan al cargar la cola y en cada vaciado. Envío sin bloqueo y nueva comprobación bajo bloqueo antes de guardar. Una llamada bloqueada a",
   "7be0d756607db100": "¿Quién tiene razón?",
   "7c19119f3f6af7cc": "). Los eventos caducados se eliminan al cargar la cola y en cada vaciado (",
@@ -210,6 +290,7 @@
   "895f6949a2bab844": ", ¿Qué disco tiene?;",
   "9046f4f76a407c73": "(Se ocultan los secretos del identificador, resultado, nombre del agente y extracto de la nota. En caso de fallo) (",
   "96dc90aae2ddf544": "¿Qué está haciendo?",
+  "9c74281e17ad3c57": "Cómo contribuir",
   "9f60f80f4cb02ed3": "¿Cómo funciona el saco?",
   "a11a9c8583e61f15": "(Solo si el coeficiente ≠ 1.0),",
   "a6ee2ecbc17e08fa": "Separa las claves secretas de la API con comas (",
@@ -231,10 +312,12 @@
   "db51db3dbf4af906": "). Al igual que las facetas, los recuentos solo incluyen registros accesibles con esta clave. Si falla la lectura o se desactiva la función, se omite la sección y el resto de la respuesta no cambia.",
   "db8ff3f0cfe5c135": "¿Cómo se manejan los secretos? Puede la clave ser indexada?",
   "de09b8d6c1daa7f6": "-scope",
+  "dfa1e9c6d61bce98": "Hoja de ruta",
   "dfdb85f051b96dae": "(403), scopes",
   "dffcd925df1a5745": ".",
   "e274308789f9eaba": "La clave sin un solo scope es sinoptada (legado, acceso completo) y marcada: advertencia en el registro al inicio (en la revista)",
   "e32e9c1a349ecc25": "Rotación de secreto clave: nombre y scopes se salvan, nuevo secreto se da en la respuesta una vez",
+  "e355898cd76ccdd2": "Versiones",
   "e4c2a66024326631": "¿Por qué?",
   "e904de1e1a68329a": "¿Quién lo usa?",
   "ebfb79feabe0326e": "Responde a la pregunta: ¿Ha o no ha sido atrapado?.",
