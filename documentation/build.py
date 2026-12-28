@@ -14,6 +14,8 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
 from lxml import html
+from paragraphs import boundaries, overrides
+from paragraphs import replace as replace_paragraph
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import get_lexer_by_name
@@ -80,18 +82,10 @@ def translate(tree, words, lang, route):
         if not new:
             continue
         src = getattr(el, attr)
-        # Punctuation next to inline code often falls outside the translation unit.
-        if not edited and text.endswith("(") and not new.endswith(("(", "（")):
-            new = new.rstrip() + " ("
-        if not edited and text.startswith(")") and not new.startswith((")", "）")):
-            new = ") " + new.lstrip()
-        if (
-            not edited
-            and text.endswith(")")
-            and new.endswith("))")
-            and not text.endswith("))")
-        ):
-            new = new[:-1]
+        new = boundaries(text, new)
+        if not new:
+            setattr(el, attr, " " if src.strip() else src)
+            continue
         # Inline emphasis, code and links split text nodes at word boundaries.
         start = src[0].isspace()
         end = src[-1].isspace()
@@ -455,12 +449,17 @@ def build(args):
             required[route].add(key(meta[route][1]))
     catalogs = {}
     available = {route: [] for route in PAGES}
+    reviews = {}
     for lang in args.languages:
+        reviews[lang] = json.loads(
+            (HERE / "reviewed" / f"{lang}.json").read_text(encoding="utf8")
+        )
         words = (
             {}
             if lang == "ru"
             else json.loads((HERE / "i18n" / f"{lang}.json").read_text())
         )
+        words.update(reviews[lang]["units"])
         catalogs[lang] = words
         for route, keys in required.items():
             missing = 0 if lang == "ru" else sum(not words.get(k) for k in keys)
@@ -473,14 +472,17 @@ def build(args):
             else:
                 available[route].append(lang)
     for lang, words in catalogs.items():
+        reviewed = reviews[lang]["paragraphs"]
         ui = localized_ui(lang)
         assert set(ui["pages"]) == set(PAGES)
         shared = header(site, lang, ui)
         index = []
         for route in PAGES:
             tree = deepcopy(trees[route])
-            if lang != "ru":
-                translate(tree, words, lang, route)
+            edits = overrides(tree, route, reviewed)
+            translate(tree, words, lang, route)
+            for node, value in edits:
+                replace_paragraph(node, value)
             result, item = render(
                 lang, route, tree, words, meta, ui, shared, available[route]
             )

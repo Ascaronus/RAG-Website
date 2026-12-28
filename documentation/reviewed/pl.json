@@ -1,0 +1,237 @@
+{
+ "paragraphs": {
+  "AGENTS.html": {
+   "821e025423bdd8d3": "Zmień zakresy dostępu. Musi pozostać co najmniej jeden zakres.",
+   "9f050a1678c3717a": "Wyłączone źródła — {0}",
+   "b167891486af1565": "Plan dostawców wyszukiwania — {0}",
+   "b3180c21f37715ce": "Zgłoszenia w obszarze roboczym (kind {0})",
+   "f7788d5b4085928d": "{0} — Wektory oparte na skrótach nie wymagają dodatkowych pakietów. Jeśli zainstalowano tiktoken, tekst dzieli {1}, w przeciwnym razie biblioteka standardowa. {2} → FastEmbed. Symulacja mierzy wyłącznie pracę procesora bez połączeń sieciowych z Qdrant. Skróty nie odzwierciedlają znaczenia tekstu, więc można sprawdzić tylko strukturę. → {3}"
+  },
+  "API.html": {
+   "e5faa9c415c9644d": "Wartość {0} stosuje ustawienie {1} (domyślnie wyszukiwanie leksykalne jest wyłączone). Wartość {2} włącza wyszukiwanie leksykalne.",
+   "f27f9e0da9a60196": "Pamięć podręczna zapytań ({0}, domyślnie 0 — wyłączona). W czasie TTL identyczne zapytania nie wymagają ponownego obliczania wektorów. Klucz obejmuje {1}, {2}, {3}, {4}, {5}, uprawnienia ({6}) i przy izolacji dzierżawców zestaw przeszukiwanych kolekcji. Zmiana uprawnień lub kolekcji wyklucza ponowne użycie wyniku. Błędy nie są zapisywane. Każdy proces ma własną pamięć podręczną czyszczoną przy ponownym uruchomieniu. {7} (domyślnie 128)."
+  },
+  "BACKUP-RESTORE.html": {
+   "01dd4fb57d7c6011": "Co musi zawierać kopia zapasowa"
+  },
+  "BENCHMARKS.html": {
+   "5e4c62d8f766e530": "60 zapytań, 0 błędów · QPS 1.91 (+25%) · p50 2001 ms · p95 2703 ms · p99 3608 ms"
+  },
+  "CONFIGURATION.html": {
+   "047dc20ee6148e6d": "Możliwa sprzeczność występuje, gdy szkic i zatwierdzony wpis w tym samym zakresie mają różne rozwiązania, a współczynnik Jaccarda dla terminów opisujących problem jest ≥ wartości progowej.",
+   "10dad1a51f269821": "Identyfikator dzierżawcy — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — Brak dowolnej wartości wyłącza źródło.",
+   "1fb7cdc0d792c0d8": "Języki rozpoznawania — Tesseract (eng, rus)",
+   "43e9a742043c5646": "Gdy współczynnik Jaccarda dla rozwiązań jest ≥ wartości progowej, są one wariantami tej samej poprawki. System nie tworzy powiązania sprzeczności. Brak jednego rozwiązania powoduje pominięcie porównania.",
+   "54d719ffd6888154": "Liczba ≥ 0",
+   "6f5c04bbbec8922c": "Zakresy dostępu",
+   "95d186364b7d06bc": "Tajny token OAuth ma pierwszeństwo przed nazwą użytkownika i hasłem. ({0})",
+   "b2d4afd5cb3a70ab": "Liczba całkowita ≥ 1",
+   "d21a2ccc1347e576": "Identyfikator dzierżawcy — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — Brak dowolnej wartości wyłącza źródło.",
+   "e2bbd9bdb2169478": "Compose przekazuje tajny klucz Qdrant przez {0}. Usługa Qdrant jest dostępna tylko w sieci wewnętrznej Docker.",
+   "f55516861781180e": "Oddziel tajne klucze API przecinkami ({0}). MCP przekazuje klucz klienta. Pierwszy klucz ze zmiennej środowiskowej jest używany tylko wtedy, gdy klient nie poda klucza."
+  },
+  "CONNECTORS.html": {
+   "73a40fbf0425fe80": "Numer kolejny fragmentu"
+  },
+  "CONTROL.html": {
+   "0d4c0f276d0832e2": "Plan dostawców wyszukiwania — {0}",
+   "bcf9a64271181f03": "Wyłączone źródła — {0}"
+  },
+  "DEVELOPMENT.html": {
+   "bf3b83e2940a0c43": "Budżet tokenów"
+  },
+  "INDEXING.html": {
+   "fed383a34b84a08c": "{0} — Odstęp między cyklami w sekundach. Wartość dodatnia ma pierwszeństwo."
+  },
+  "INSTALLATION.html": {
+   "06be5402b1209e8d": "{0} — Zmienne środowiskowe",
+   "0b0fe4259ae921a9": "Dostęp tylko z sieci wewnętrznej (Docker)"
+  },
+  "MCP.html": {
+   "c39197795278292c": "Panel {0} na porcie 8082 udostępnia pod adresem {1} przykłady dla OpenCode, klientów MCP i curl. Zobacz {2}. Pełne klucze widzą tylko osoby z uprawnieniem {3}. Pozostali widzą zamaskowane wartości i {4}."
+  },
+  "PLUGIN-SDK.html": {
+   "0cecad558867390c": "{0} przekształca bajty załącznika w tekst."
+  },
+  "PROVIDERS.html": {
+   "1b26a55254dd0002": "Interfejs {0} jest zgodny z FastEmbed. Wywołanie {1} i sprawdzanie wymiarów pozostają bez zmian.",
+   "23fea6c869c929a6": "Błąd konfiguracji natychmiast przerywa uruchamianie. System nie przełącza się sam na innego dostawcę.",
+   "64903f3304707d97": "FastEmbed (domyślnie)",
+   "6df401b279953b4c": "Możesz wymienić poszczególne elementy wyszukiwarki, na przykład model tworzący wektory lub moduł zmieniający kolejność wyników. Aby zastąpić cały silnik wyszukiwania lub przeszukiwać kilka silników jednocześnie, zobacz sekcję „{0}”. Moduł {1} ma własny rejestr, który przypisuje adapter każdej wartości {2}.",
+   "7cae56a914dd8502": "Możesz wymienić poszczególne elementy wyszukiwarki, na przykład model tworzący wektory lub moduł zmieniający kolejność wyników. Aby zastąpić cały silnik wyszukiwania lub przeszukiwać kilka silników jednocześnie, zobacz sekcję „{0}”. Moduł {1} ma własny rejestr, który przypisuje adapter każdej wartości {2}.",
+   "7f4b23edcb17145b": "{0} — FastEmbed, ONNX Runtime i pakiet API są ładowane dopiero podczas wywołania konstruktora lub fabryki."
+  },
+  "QUICKSTART.html": {
+   "69137359deae4bb7": "Wymagane tylko w przypadku prywatnych repozytoriów",
+   "cd31f983b4363ab6": "Dostęp tylko z sieci wewnętrznej"
+  },
+  "RESOURCES.html": {
+   "5c31e78e9ebe15c3": "Nie ustawiono limitu (Docker → 0)",
+   "dbf0e53f377e9525": "Dozwolony zakres",
+   "edda19e897d9e62d": "Pamięć podręczna modeli wektorowych"
+  },
+  "RETRIEVAL.html": {
+   "8f95cd334e09b58d": "Aby przejść na zewnętrzny silnik RAG, wystarczy zmienić konfigurację. Kod klienta i rdzenia pozostaje bez zmian. Klient używa tego samego interfejsu niezależnie od silnika."
+  },
+  "SEARCH.html": {
+   "32b5ef67b231f64f": "Dokładne dopasowanie SHA zatwierdzenia"
+  },
+  "SECURITY.html": {
+   "066f7cb458013dfc": "Liczba punktów w kolekcji wektorów gęstych danego dzierżawcy",
+   "b1cde8c4af5543a4": "Jak serwer sprawdza uprawnienia klucza API"
+  },
+  "SOURCES.html": {
+   "711f5d1e40645815": "{0} — Bez tokenu bota źródło jest wyłączone. Nagłówek żądania to {1}. Bot potrzebuje obu uprawnień (View Channel + Read Message History). Sekret jest przechowywany tylko w pamięci. Sekrety nigdy nie trafiają do dzienników.",
+   "8ccac137db3b07c2": "{0}, {1}, {2} — Brak dowolnej wartości wyłącza źródło. W przypadku SSO lub LDAP zalecamy hasło aplikacji i HTTP Basic. Sekrety nigdy nie trafiają do dzienników.",
+   "9d59c29959d82a23": "{0}, {1} ({2}), {3} ({4} + {5}), {6} ({7} + {8}), {9} ({10} + {11}, tylko przez HTTPS). Podaj tylko nazwy zmiennych środowiskowych. Przy tworzeniu źródła indeksator odczytuje wartości ze swojego środowiska i obsługuje sekrety Dockera przez {12}. Dzienniki i komunikaty błędów zawierają tylko nazwy, nigdy wartości.",
+   "aaa8cb7ff232d959": "{0} / {1} — Obie wartości są opcjonalne. Gdy są puste, boto3 szuka danych logowania w standardowej kolejności, m.in. w zmiennych środowiskowych i profilu instancji. Sekrety nigdy nie trafiają do dzienników.",
+   "d07a5063bd027866": "{0}, {1}, {2} — Brak dowolnej wartości wyłącza źródło. Zarejestruj aplikację w Entra ID (Azure AD), nadaj jej uprawnienie aplikacji {3} lub {4} i uzyskaj zgodę administratora. Sekret jest przechowywany tylko w pamięci. Sekrety nigdy nie trafiają do dzienników."
+  },
+  "TESTING.html": {
+   "81c4806b790e2386": "Oba skrypty pomiarowe do CI i słabszych komputerów obsługują dwa tryby — {0} (domyślnie, deterministyczne wektory skrótów bez zewnętrznych pakietów), {1} (FastEmbed). → {2}",
+   "b3317c2a9c09571c": "Ścieżka do pliku wyników w formacie do odczytu maszynowego",
+   "bf3b83e2940a0c43": "Budżet tokenów"
+  },
+  "WEB-PANEL.html": {
+   "11788c9a6ed093e3": "{0} — Szybki wybór modeli ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). Można podać dowolny model FastEmbed.",
+   "fbfa03a146454c3d": "Lista tras znajduje się w {0}. W kolumnie „Rola” symbol {1} oznacza dostęp bez uwierzytelnienia, {2} wymaga dowolnej ważnej sesji, a {3} wymaga roli {4}."
+  },
+  "adr/0001-per-tenant-index-isolation.html": {
+   "8d3059d5a9f7d510": "Każdy dzierżawca ma osobną kolekcję (wariant 2)."
+  },
+  "bench.html": {
+   "c756e7bced5148a1": "Klient wysyła żądania do działającego API ({0} z nagłówkiem {1}, format jak w {2}). Mierzy pełny czas odpowiedzi HTTP (min/p50/p95/p99/mean/max, percentyle metodą najbliższej rangi), QPS (liczba żądań podzielona przez rzeczywisty czas fazy zapytań w sekundach) i odsetek błędów przy obciążeniu równoległym ({3}). Kody HTTP ≥ 400, przekroczenie limitu 120 s, awarie sieci i odpowiedzi inne niż JSON są błędami i nie wchodzą do pomiarów opóźnień."
+  },
+  "examples/agent-lessons.html": {
+   "397c8c4978b990cf": "Dodaj ustawienia do {0} lub {1}",
+   "5883b25e9786234a": "Dodaj ustawienia do {0} lub {1}",
+   "5df5cd9345461cc9": "Dodaj ustawienia do {0} lub {1}",
+   "63a5b4ec30eb291b": "Korzystaj wyłącznie z dostępnych narzędzi i obsługiwanych funkcji.",
+   "8728f755bc6234f2": "Domyślna baza wiedzy i repozytorium dla zapisu doświadczenia",
+   "90d8151945dfa140": "Dodaj ustawienia do {0}"
+  },
+  "examples/rest-api.html": {
+   "d83d4e7f2f4dc484": "Pełne indeksowanie (docker compose)"
+  },
+  "integrations.html": {
+   "4cbb2726675d034f": "Parametr {0} ogranicza zestaw narzędzi lub wybrano niewłaściwy transport"
+  }
+ },
+ "units": {
+  "00317b09f4d093de": "nieznana nazwa modelu, oba parametry jednocześnie, połączenie z izolacją lokatora lub wielopłaszczyzną oparcia openai - 400 z jasnym przesłaniem (lista znanych nazw);",
+  "003252001ddbdf57": "Jak panel internetowy zarządza indeksowaniem RAG i usługami: polecenia kanału plików, pauza / wznawianie indeksowania, reindeksowanie, przełączanie rerankera, ograniczenia CPU / RAM i operacje dockerów na allow- list. folderu panela końcowego - w",
+  "01a6b09a46696365": "— Skąd to wyzwanie?:",
+  "076bcfe3b7f27b28": "Regeneruje tajemnicę istniejącego klucza (zapisana jest nazwa i scopes; plik jest nadpisany tym samym kluczem atomowym)",
+  "086fdddc7efe6805": "Zewnętrzne API (openai-kompatybilne)",
+  "0b0fe4259ae921a9": "Nieopublikowana (tylko wewnętrzna sieć dockerów)",
+  "0fa3060b8501b361": "Co to jest?",
+  "1085f18ce262e30d": "— Ile wektorów wyprodukował ten model?.",
+  "127680dd5de6bf43": "Podsumowując: dzienniki zdarzeń mogą być wysyłane do Loki za pośrednictwem promtail, ale stos Loki / Grafana jest rozmieszczony oddzielnie, ponieważ nie jest on zawarty w docker- komponowanie dostaw.",
+  "1822397b97f53059": "(liczniki według uprawnień), limity, przerwanie uruchamiania w razie błędu, uzgadnianie stanu i 404 przy wyłączonej funkcji),",
+  "1b04f757f2f0e074": "Wysyłka nie wymaga blokowania kolejki. Proces rezerwuje zdarzenie, wysyła je i ponownie blokuje kolejkę, by sprawdzić i zapisać wynik. Nawet przy powolnym lub niedostępnym API można wywołać",
+  "1fa9e0abddeddf1d": "Panel nigdy nie otrzymuje \"surowego\" połączenia dockerów.",
+  "242be60d2b3ddce1": "— Jak się dowiedziałeś?;",
+  "24561d40927b3be9": "). Wygasłe zdarzenia są usuwane podczas wczytywania kolejki i przy każdym jej opróżnianiu, bez ponownego uruchamiania klienta.",
+  "24c3fb5b7589faaf": "Co to jest, a co nie?",
+  "24d95467f1ecf5d7": ": proces",
+  "256b71f268519f44": ", Długość hasła ≥ 10 znaków, PBKDF2),",
+  "2705b6aa9ea1c939": "(pierwszy trafny wynik na pozycji ≤ k),",
+  "29fe8624fea49693": "Chodzi o dostawców COMPONENT wewnątrz procesu poszukiwawczego (niż osadzenia, którzy do ponownego wykorzystania), zastępując całe poszukiwania backend budynku w procesu lub zewnętrznego silnika RAG w ramach jednego zamówienia jest inny poziom: uniwersalny interfejs dostawców wyszukiwania,",
+  "2b6ae77d35a122a1": "Możesz wymienić poszczególne elementy wyszukiwarki, na przykład model tworzący wektory lub moduł zmieniający kolejność wyników. Aby zastąpić cały silnik wyszukiwania lub przeszukiwać kilka silników jednocześnie, zobacz sekcję „",
+  "2f19fb134dd896c3": "(operacje dockerów przez allow- list): na hostach bez gniazda dokującego lub w przypadku problemów z nim, panel kontenera nie może się uruchomić; dla wyszukiwania nie jest to krytyczne - API i indekser nie zależą od gniazda.",
+  "2f4810de6fbc0931": "-klawisze scope i pamięci.",
+  "34b1b9f502b7c9f3": "(report maskuje notatkę i nazwę agenta przed wysłaniem), treść żądania",
+  "3c8db959caf577e5": "w innych wątkach. Zdarzenia nie giną i nie są powielane. Żadna metoda nie przekazuje wyjątków do kodu wywołującego.",
+  "3ce48badfe0e6977": ". Dziennik audytu zawiera wynik oraz podgląd notatki i nazwy agenta z ukrytymi sekretami. (",
+  "439efcccb018fa13": "Adres API wewnątrz sieci dockerów",
+  "4d42f6b3305906bd": "Adres Qdrant wewnątrz sieci dockerów",
+  "4d4b3ddefa013465": "Jak bardzo się różni?",
+  "4e3dc21953d8e957": "Co się dzieje?",
+  "4f2d049f1b1da753": "W konfiguracji promtail, poprawna",
+  "51c809cbc22d34a5": ": budowa procesu (",
+  "59452797d7c03db9": "(maskowanie notatki i nazwy agenta w dzienniku), indeksowanie wektorów po zatwierdzeniu, usuwanie po wycofaniu, tryb awaryjny i limit tokenów, sekcja",
+  "5cf4294d5598577f": "— łączna liczba wpisów, liczby według stanu i konflikty do sprawdzenia (wpisy z powiązaniami",
+  "6359bafe5af9954a": "dokumenty pokrewne: sąsiedzi na wykresie linków (git) + podobne za pośrednictwem procesu poszukiwawczego",
+  "655518ba1c3a890c": "w innych wątkach. Wysyłka równoległa i ponowne próby po awarii nie powodują utraty ani powielenia zdarzeń.",
+  "674b9149297f8636": "Uniwersalny interfejs: budowa procesów i zewnętrzne silniki RAG w ramach jednego kontraktu",
+  "67e5e4d0d99ff759": ". Historia (komitety / oddziały) mieszka w domyślnej kolekcji rekordów. Wielokrotna rejestracja jest niezgodna z izolacją lokatora i oparciem openai (indeksator odmawia rozpoczęcia z tą kombinacją). Porównanie modelu nie wymaga przestoju",
+  "6b1ae7ff8e7fd11a": "ma własny rejestr, który przypisuje adapter każdej wartości",
+  "6c47d75c82da08d2": "— latencja (p50 / p95 / średnia) pełnego procesu do wyszukiwania w pamięci; jakość (recall @ k, MRR) jest brana pod uwagę tylko wtedy, gdy istnieje złoty zestaw (patrz poniżej)",
+  "6ca3ab2b446cc487": "), jak obecnie, scope przymus stosuje się do nich bez żadnej logiki; filtry historii działają również na oparcie sqlite (bool mecz + zakres są zawarte w jego podzbioru)",
+  "6e3ec47d0114dc67": "Czy GPU potrzebuje GPU?",
+  "6f5d1f78874d4a96": "zawiera kolejkę sieciową i serwerową, nie tylko proces wyszukiwania; percentyle dziennika serwera",
+  "72a9ccdedb8a4fa9": "nie blokuje",
+  "72ca0979df5ca40c": "— Jest on zbudowany w procesu jako dostawca. Działa w procesie: nie HTTP do własnego API, bieżąca weryfikacja praw, budżet i ranking są ponownie wykorzystywane jak jest. Zachowuje historyczne zachowanie lokalne i sprawia, że jest selekcjonowalny / mergerable jak silnik zewnętrzny. Lokalny dostawca nigdy nie jest wykluczony: to zmusza ACL wewnątrz przenośnika.",
+  "7a4996e0d5a51dcc": "— schema v1, dozwolone pola, maskowanie sekretów i adresów e-mail, trwała kolejka o ograniczonej pojemności, odstępy i limit prób, odtworzenie po restarcie. Wygasłe zdarzenia są usuwane podczas wczytywania kolejki i przy każdym jej opróżnianiu. Wysyłka bez blokady i ponowna kontrola pod blokadą przed zapisem. Zablokowane wywołanie",
+  "7be0d756607db100": "Kto ma rację?",
+  "7c19119f3f6af7cc": "). Wygasłe zdarzenia są usuwane podczas wczytywania kolejki i przy każdym jej opróżnianiu (",
+  "7ccebf58072d4618": "Bez modelu językowego. W tym samym zakresie podobieństwo Jaccarda dla terminów musi być ≥",
+  "7f617ee0688818f2": "— Panel działa w API REST tylko w wewnętrznej sieci dockerów;",
+  "7ff0ff7dcefc10aa": "Gdzie to jest?",
+  "82d6b46e43c104cc": "Ile zasobów potrzebujesz i co robisz, jeśli serwer jest słabszy?",
+  "832ecd13010bde73": "Nie ma Loki, nie ma promtail, nie ma Grafana -- nie są one zawarte w zaopatrzeniu. Repozytorium daje artefakty do połączenia z:",
+  "8399efd6f20b5b2b": "zawiera nazwę agenta i podgląd notatki. W obu polach sekrety są maskowane na podstawie wzorców i znanych wartości. Oryginały nie trafiają do dziennika.",
+  "848c0443125a5bbf": "Tajna rotacja: nazwisko i scopes są zapisywane, nowy sekret jest podawany w odpowiedzi raz",
+  "8709c1c40ff0f8d7": "jeszcze nie upłynął, cykl pomija instancję bez zmiany jej stanu. Pominięcie ≠ usunięcie. Rekordy zostają zachowane.",
+  "874b735220b6c584": "Czy mogę dostać powiadomienia indeksujące?",
+  "87a55cf8f863afd8": "— Wartości odniesienia dla CPU- procesu (",
+  "895f6949a2bab844": ", Jaki jest rekord?;",
+  "8a4345333b115ba4": "plus operacje kontrolne: pauza / synchronizacja / reranker, operacje dockerów, audyt, zarządzanie kluczami API, stosowanie limitów zasobów",
+  "8bd2cd404d1a35c9": "— proces,",
+  "9046f4f76a407c73": "(Sekrety są maskowane w identyfikatorze, wyniku, nazwie agenta i podglądzie notatki. W razie niepowodzenia) (",
+  "92dadc3de3994a89": "Dla stdio poza siecią dockerów jest ważne:",
+  "96dc90aae2ddf544": "Co on robi?",
+  "9842a063cadc268f": ". Qdrant nie jest rejestrowany: jest to ławka CPU- proces.",
+  "9c6cadfab8824ae0": "): każda mutacja przez panel (pauza, synchronizacja, reranker, operacje dockerów, aplikacja zasobów, zarządzanie kluczami) —",
+  "9e3eee5ed216d54c": "(tylko budynek w procesu);",
+  "a11a9c8583e61f15": "(Tylko gdy współczynnik ≠ 1.0),",
+  "a1b7f67f0c1c185f": ": budowa procesu jako dostawcy (w procesie)",
+  "a3008769fb31a61b": "CPU / RAM (Aktualizacja dockerów)",
+  "a35635386aa3ac5d": "dla operacji dockerów z listy dopuszczalnej (zob. PLAN kontroli lotniska).",
+  "a389f37a637b0f4f": "panele i jego API: sesje, przegląd stanu stosu, dziennik zdarzeń, zarządzanie indeksowaniem, reranker, zasoby i usługi dockerów, wycięcia wykonane na potrzeby podłączenia klienta.",
+  "ac7c022ec323bf36": "— Konfiguracja promtail dla kolekcji magazynu JSONL w Loki;",
+  "b06c944d31f754bf": "Wnioski są realizowane przez samodzielny proces, który powtarza kolejność etapów",
+  "b60ab9b42e521df0": "Po",
+  "bcb1487430945ee5": "Jakie źródła są obsługiwane? Czy mogę dodać własne?",
+  "bead206a4d2df1f1": "(po zamaskowaniu sekretów według wzorców i znanych wartości, ≤ 300 znaków) i",
+  "c1c487fabc763376": "Co?",
+  "c2a973d9211c2691": "Powiązane dokumenty: Linki Wykres (git) + podobne dokumenty za pośrednictwem procesu poszukiwawczego",
+  "c4c3761587228b67": "Cały proces indeksujący jest w",
+  "c4e977d24cd81a5a": "Po co ci to?",
+  "c84c8b01373fbb88": "), jako obecny, scope kompulsja odnosi się do nich bez żadnej odrębnej logiki —",
+  "c9c1738306c6bf15": "— Proces indexing: jak dokumenty plugin wchodzą w indeks.",
+  "cc56e68597e561a6": ", niepowodzenie dockerów —",
+  "cd70bc36a3bf5175": "Nieznane pola to błąd w walidacji: literówka w nazwie scope nie powinna po cichu dawać pełnego dostępu.",
+  "cf9036902dacbd49": "); dokument poza scope jest nie do odróżnienia od brakujących (pusta odpowiedź, nie 404), w trybie lokatora czytanie jest podzielone na gęste zbiory (",
+  "d01dea3b981e8f5d": "Jaki jest wzrost?",
+  "d1ecef20a40106b4": "”. Moduł",
+  "d29baa1acf0b8cc2": ", awaria zespołu dockerów —",
+  "d6f160e590a48314": "— mapowanie zdarzeń (Claude Code, Codex, Gemini, generic), event_id, Bash, Gemini, task_id, main(), argv/stdin. wykrywanie błędów, stabilne klucze, zachowanie typu dla długich identyfikatorów oraz niezmienione i błędne dane. Po wyłączeniu nic nie jest uruchamiane, po włączeniu następuje jedno wywołanie z właściwymi argumentami i danymi. Ostatnia próba przez SessionEnd (",
+  "d83d4e7f2f4dc484": "Pełne indeksowanie (komponowanie dockerów)",
+  "d96390e235f18bf0": ", Co jest z pamięcią?:",
+  "d98e9fa444062031": "Bez modelu językowego. W tym samym zakresie podobieństwo Jaccarda dla terminów musi być ≥",
+  "d9fff2c3835192e6": ", best- emplement), zalecane wartości z umowy komponowania dockerów i status dopuszczalności:",
+  "db51db3dbf4af906": "). Tak jak w przypadku filtrów liczone są tylko wpisy dostępne dla klucza. Przy błędzie odczytu lub wyłączonej funkcji sekcja jest pomijana, a pozostała część odpowiedzi pozostaje bez zmian.",
+  "db8ff3f0cfe5c135": "Jak są obsługiwane tajemnice? Czy klucz może być indeksowany?",
+  "de09b8d6c1daa7f6": "-scope",
+  "dffcd925df1a5745": ".",
+  "e1610384f45ba24a": "indeksowanie przepustowości: pliki / kawałki / osadzenia na sekundę (proces CPU- bez zapisu na Qdrant)",
+  "e32e9c1a349ecc25": "Rotacja klucza: nazwa i scopes są zapisywane, nowy sekret jest podany w odpowiedzi raz",
+  "e4c2a66024326631": "Dlaczego?",
+  "e7d25c8fee27f50e": "— Proces indexingowy: kawałki, odtworzenie, harmonogram.",
+  "e88e90d618efa165": "— Prędkość indexingu (CPU- etapowe odłuszczanie + osadzanie);",
+  "e904de1e1a68329a": "Kto go używa?",
+  "ebfb79feabe0326e": "Odpowiada na pytanie, czy został złapany czy nie?.",
+  "ee8b4e03aeb6dc96": "(\"explicit kb / repo required\"); wartość wyraźna poza scope —",
+  "f1d5d024e065c6fb": "(operacje dockerów);",
+  "f2486cd37e6352a2": "Co jest w odpowiedzi?",
+  "f2877e7f98f22aa7": "w procesu, w zewnętrznym silniku RAG z trzeciej strony lub w wielu silnikach jednocześnie",
+  "f2f328bc549195ac": ": Jest to ławka CPU- proces, sieci i części dysków ścieżki nagrywania nie są zawarte w pomiarach (ustalone w docstring)",
+  "f36b57ab18b914a8": "Oddzielnie o gniazdku dockerów:",
+  "f3e7d3cbc1dfc89d": "tylko lokalny proces",
+  "f4e8ad7dbb5cbe6a": "Czy indeks jest przestarzały? Jak szybko jest aktualizowany?",
+  "faf4486e335e561b": "Czy mogę podłączyć zewnętrzny silnik RAG zamiast built- w wyszukiwarce?",
+  "fbf305261a34db69": "— To tylko budowa procesu, historyczny formularz odpowiedzi, a multimode jest dodawany przez ISP plan, i tylko widoczne, gdy silnik zewnętrzny jest zaangażowany.",
+  "ffb2963f1c93c628": "Konfiguracja promtail ("
+ }
+}

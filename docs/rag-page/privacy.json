@@ -582,7 +582,7 @@
   {
     "tag": "p",
     "en": "• scoped API keys with knowledge base, source and repository restrictions (RAG_ACL_FILE); an optional per-key rights field (read/write/confirm/revoke) in the same file restricts the agent-memory operations a key may perform — without the field a key holds all rights;",
-    "ru": "• API-ключи со скоупами с ограничениями по базе знаний, источнику и репозиторию (RAG_ACL_FILE); опциональное поле rights ключа (read/write/confirm/revoke) в том же файле ограничивает операции памяти агентов, которые может выполнять ключ, — без поля ключ обладает всеми правами;"
+    "ru": "• API-ключи с ограничениями по базе знаний, источнику и репозиторию (RAG_ACL_FILE); опциональное поле rights ключа (read/write/confirm/revoke) в том же файле ограничивает операции памяти агентов, которые может выполнять ключ, — без поля ключ обладает всеми правами;"
   },
   {
     "tag": "p",
@@ -647,7 +647,7 @@
   {
     "tag": "p",
     "en": "• Access management: creating and rotating API keys, panel users and connector credentials; restricting who can reach the API, MCP and panel; enabling optional mechanisms (scoped keys, tenant isolation, rate limits, MCP key requirement) as needed.",
-    "ru": "• Управление доступом: создание и ротацию API-ключей, пользователей панели и учётных данных коннекторов; ограничение круга лиц, имеющих доступ к API, MCP и панели; включение опциональных механизмов (скоупованные ключи, изоляция арендаторов, лимиты частоты, требование ключа MCP) по мере необходимости."
+    "ru": "• Управление доступом: создание и ротацию API-ключей, пользователей панели и учётных данных коннекторов; ограничение круга лиц, имеющих доступ к API, MCP и панели; включение опциональных механизмов (ключи с ограничениями доступа, изоляция арендаторов, лимиты частоты, требование ключа MCP) по мере необходимости."
   },
   {
     "tag": "p",
