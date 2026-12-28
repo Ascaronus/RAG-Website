@@ -13,6 +13,7 @@
    "fd8ee77d832da837": "Ayna koleksiyonun adı yoğun vektör koleksiyonunun adından türetilir ({0})."
   },
   "API.html": {
+   "08b6748e85d76545": "Belge yolu tam olarak eşleşmelidir. Boş dize {0} hatası döndürür.",
    "5b8685195148e51a": "{0} belirtilirse yalnızca bu depoda arama yapılır. YouTrack ve Kiwi gibi harici kaynaklar hariç tutulur.",
    "85068ee45120df0a": "Vektör hesaplanamadı ({0})",
    "e5faa9c415c9644d": "{0} seçildiğinde {1} ayarı geçerlidir (sözcüksel arama varsayılan olarak kapalıdır). {2} sözcüksel aramayı açar.",
@@ -22,23 +23,32 @@
    "5f70b66aa903aeea": "Kontrol düzlemi"
   },
   "BACKUP-RESTORE.html": {
-   "01dd4fb57d7c6011": "Her yedeğe eklenmesi gerekenler"
+   "01dd4fb57d7c6011": "Her yedeğe eklenmesi gerekenler",
+   "62c4dc4398630dbd": "{0} betiğinin çalışma şekli",
+   "cdb25102c8b6e1ac": "{0} ve sistem güncellemesi",
+   "fce1bd3720ecef60": "{0} betiğinin çalışma şekli"
   },
   "BENCHMARKS.html": {
-   "5e4c62d8f766e530": "60 istek, 0 hata · QPS 1.91 (+25%) · p50 2001 ms · p95 2703 ms · p99 3608 ms"
+   "5e4c62d8f766e530": "60 istek, 0 hata · QPS 1.91 (+25%) · p50 2001 ms · p95 2703 ms · p99 3608 ms",
+   "a166244329c5f5fe": "İlk {0} sonuç arasında ilgili kaydı bulamayan testler"
   },
   "CONFIGURATION.html": {
    "047dc20ee6148e6d": "Aynı kapsamdaki bir taslak ve onaylanmış kayıt farklı çözümler öneriyorsa ve sorun terimleri için Jaccard benzerliği ≥ eşik değeri ise olası bir çelişki işaretlenir.",
+   "069d0a83fd5b4a25": "Örnek değerleri kendi değerlerinizle değiştirin ve dosya izinlerini {0} olarak ayarlayın.",
    "10dad1a51f269821": "Kiracı kimliği — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — Herhangi bir değer eksikse kaynak devre dışıdır.",
+   "187cf8cc0f16da48": "Bu örnekte devralınan kimlik doğrulamayı kapatmak için {0} ayarını kullanın.",
    "1fb7cdc0d792c0d8": "Tanıma dilleri — Tesseract (eng, rus)",
    "43e9a742043c5646": "Çözümler için Jaccard benzerliği ≥ eşik değeri ise aynı düzeltmenin farklı biçimleri kabul edilir ve çelişki bağlantısı kurulmaz. Çözümlerden biri boşsa karşılaştırma atlanır.",
    "54d719ffd6888154": "Sayı ≥ 0",
+   "5864eee777cfd235": "Gizli bot belirteci. Yalnızca {0} da ayarlandığında çalışır.",
    "6f5c04bbbec8922c": "Erişim kapsamları",
    "95d186364b7d06bc": "Gizli OAuth belirteci kullanıcı adı ve parola çiftinden önceliklidir. ({0})",
    "b2d4afd5cb3a70ab": "Tam sayı ≥ 1",
+   "b9fec41bcb80eafb": "Gizli API anahtarlarını virgülle ayırın ({0}). MCP istemcinin anahtarını iletir. Ortam değişkenindeki ilk anahtar yalnızca kendi anahtarı olmayan istemciler için kullanılır.",
    "d21a2ccc1347e576": "Kiracı kimliği — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — Herhangi bir değer eksikse kaynak devre dışıdır.",
    "e2bbd9bdb2169478": "Compose, gizli Qdrant anahtarını {0} üzerinden iletir. Qdrant yalnızca Docker iç ağından erişilebilir.",
    "f05f36fcec46aedf": "API uç noktalarının sorgu sınırları",
+   "f1648584d1742b41": "Değişkenin değeri {0} başlığında gönderilir.",
    "f55516861781180e": "Gizli API anahtarlarını virgülle ayırın ({0}). MCP istemcinin anahtarını iletir. Ortam değişkenindeki ilk anahtar yalnızca kendi anahtarı olmayan istemciler için kullanılır.",
    "fcf94d119f3f64b0": "Virgülle ayrılmış sayısal proje kimlikleri"
   },
@@ -56,6 +66,7 @@
    "bf3b83e2940a0c43": "Token bütçesi"
   },
   "INDEXING.html": {
+   "291c5b1ea1cdd5ef": "{0}",
    "fed383a34b84a08c": "{0} — Döngü aralığını saniye olarak belirtir. Pozitif değer önceliklidir."
   },
   "INSTALLATION.html": {
@@ -81,6 +92,7 @@
   },
   "QUICKSTART.html": {
    "69137359deae4bb7": "Yalnızca özel depolar için gereklidir",
+   "75992dd017f2f5f0": "{0}",
    "cd31f983b4363ab6": "Yalnızca iç ağdan erişilebilir"
   },
   "RESOURCES.html": {
@@ -113,6 +125,7 @@
    "117b1e2e68aad4dc": "Vektörleştirme modelleri",
    "81c4806b790e2386": "CI ve düşük güçlü donanımlar için iki ölçüm betiği de iki modu destekler — {0} (varsayılan, harici paket gerektirmeyen deterministik özet vektörleri), {1} (FastEmbed). → {2}",
    "a009be7aaf7bb0f8": "Test veri kümesinin yolu",
+   "b11b22611cd4b928": "{0} — hataları incelemek için her testin tüm sonuçlarını yazdır",
    "b3317c2a9c09571c": "Makine tarafından okunabilen sonuç dosyasının yolu",
    "bf3b83e2940a0c43": "Token bütçesi"
   },
@@ -137,6 +150,7 @@
   "eval.html": {
    "7e05f67a1bdb8be8": "{0} sonuç dosyası {1}, {2}, {3}, {4} ve {5} alanlarını içeren bir JSON dosyasıdır. {6} bölümü çalıştırmayı tanımlar. {7} saniye duyarlığında UTC zamanıdır. {8} ve {9} veri kümesini tanımlar. Dosya baytlarının MD5 toplamı {10} başlığındaki kuralla hesaplanır ve eski kopyaları saptamaya yarar. {11} yerel ve harici ölçümleri ayıran API adresidir. {12}, {13}, {14} ve {15} ölçüm ayarlarıdır. API anahtarı {16} içinde saklanmaz ve günlüklere yazılmaz. {17} eklenmeden önceki sonuçları {18} hâlâ okuyabilir. Eksik alanlarda çizgi gösterilir.",
    "a009be7aaf7bb0f8": "Test veri kümesinin yolu",
+   "b11b22611cd4b928": "{0} — hataları incelemek için her testin tüm sonuçlarını yazdır",
    "b5970cb8ca07441e": "Gecikme /search",
    "d58bc9c28da0124a": "Ölçüm yapmadan hibrit aramayı ayarlamak zordur. Sözcüksel kanalın ağırlığını ve terim seçimini sınamak için 234 örnekten oluşan kümeyi kullanın. Aynı sorgu ve aynı {0} ile değişiklik öncesi ve sonrası {1} ile {2} değerlerini karşılaştırın."
   },
@@ -164,6 +178,9 @@
    "642f41202597ef36": "{0} — CLI ajanları için bağdaştırıcılar (Claude Code, Codex ve Gemini CLI kancaları ile OpenCode eklentisi), ortak köprü ve uyumluluk tablosu.",
    "67423476f046d0b7": "Tokenlar akıl yürütme için harcanıyor.",
    "93b58ab22433656c": "{0} alanı var ancak {1} eksik (Claude Code, Roo Code) veya {2} için büyük ve küçük harfler yanlış (Cline için {3})."
+  },
+  "sdk/python.html": {
+   "de9037a79df24e58": "{0} örneğine dayalı filtreler"
   },
   "sdk/typescript.html": {
    "e0421a87b4e087a6": "Ajan belleği, edinilen deneyimleri saklar. {0} uç noktaları yalnızca sunucuda bu özellik etkinse ({1}) çalışır. Yeni kayıt taslak olarak kaydedilir ve ancak açıkça onaylandıktan sonra arama sonuçlarında görünür."
@@ -213,6 +230,7 @@
   "30eab315be4201c7": "Kendi kendine ait",
   "312f5620fdb07656": "(Anahtar; boş değer: başlık talepleri yok, sunucu cevap verir 401, Hangi ölçüm verileri, bir kullanım başarısızlığı değil) Anahtar, ortamdan okunuyor ve asla baskıya girmiyor veya girilmedi JSON Sonuç.",
   "313dbc68cdf1af52": "birleşme",
+  "32f33d12c6425e54": "). MCP istemcinin anahtarını iletir. Ortam değişkenindeki ilk anahtar yalnızca kendi anahtarı olmayan istemciler için kullanılır.",
   "34b1b9f502b7c9f3": "(report göndermeden önce not ve ajan adını maskeler), istek gövdesi",
   "3770a9b5bca721d1": ", Sonuç",
   "39b6049071806aeb": "alt",
@@ -319,6 +337,7 @@
   "a3a34cb3492dffad": "in içeri in in in CLI Ve kancaya güven",
   "a4ca35618329142a": "Detaylar - In Details - in",
   "a58905a798a1d5d0": "Bilinmeyen (153 Of Of of Of 234, 65%) en zayıf kalır (MRR 0.577, nDCG 0.573): alan fullness",
+  "a6ee2ecbc17e08fa": "Gizli API anahtarlarını virgülle ayırın (",
   "a72a3c3445da20fd": "(Qase'in temel formu, değil,",
   "a8a5ca7c08c077c8": "Kendisi",
   "a956840f26105d38": "in içeri in in in",

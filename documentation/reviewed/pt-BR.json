@@ -10,29 +10,39 @@
    "f7788d5b4085928d": "{0} — Os vetores de hash dispensam pacotes externos. A divisão do texto usa {1} quando o tiktoken está instalado e a biblioteca padrão nos demais casos. {2} → FastEmbed. A simulação mede apenas o trabalho da CPU e exclui as chamadas de rede ao Qdrant. Os hashes não representam o significado do texto, portanto só é possível testar a estrutura. → {3}"
   },
   "API.html": {
+   "08b6748e85d76545": "O caminho do documento deve corresponder exatamente. Uma string vazia retorna {0}.",
    "5b8685195148e51a": "Ao informar {0}, a busca fica restrita ao repositório indicado e exclui fontes externas como YouTrack e Kiwi.",
    "85068ee45120df0a": "Falha ao calcular o vetor ({0})",
    "e5faa9c415c9644d": "{0} usa o valor de {1} (busca lexical desativada por padrão). {2} ativa a busca lexical.",
    "f27f9e0da9a60196": "Cache de consultas ({0}, padrão 0 — desativado). Durante o TTL, consultas idênticas reutilizam resultados sem recalcular vetores. A chave inclui {1}, {2}, {3}, {4}, {5}, as permissões ({6}) e, com o isolamento de locatários, as coleções consultadas. Se as permissões ou coleções mudarem, o resultado não será reutilizado. Erros não entram no cache. Cada processo tem seu próprio cache em memória, esvaziado ao reiniciar. {7} (padrão 128)."
   },
   "BACKUP-RESTORE.html": {
-   "01dd4fb57d7c6011": "O que incluir em todo backup"
+   "01dd4fb57d7c6011": "O que incluir em todo backup",
+   "62c4dc4398630dbd": "Como funciona o script {0}",
+   "cdb25102c8b6e1ac": "{0} e atualização do sistema",
+   "fce1bd3720ecef60": "Como funciona o script {0}"
   },
   "BENCHMARKS.html": {
-   "5e4c62d8f766e530": "60 solicitações, 0 erros · QPS 1.91 (+25%) · p50 2001 ms · p95 2703 ms · p99 3608 ms"
+   "5e4c62d8f766e530": "60 solicitações, 0 erros · QPS 1.91 (+25%) · p50 2001 ms · p95 2703 ms · p99 3608 ms",
+   "a166244329c5f5fe": "Testes sem resultados relevantes entre os primeiros {0}"
   },
   "CONFIGURATION.html": {
    "047dc20ee6148e6d": "Um rascunho e um registro confirmado no mesmo escopo podem entrar em conflito se a similaridade de Jaccard dos termos do problema for ≥ ao limite e as soluções forem diferentes.",
+   "069d0a83fd5b4a25": "Substitua os valores de exemplo e defina as permissões do arquivo como {0}.",
    "10dad1a51f269821": "ID do locatário — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — Se faltar qualquer valor, a fonte fica desativada.",
+   "187cf8cc0f16da48": "Defina {0} para desativar a autenticação herdada nesta instância.",
    "1fb7cdc0d792c0d8": "Idiomas de reconhecimento — Tesseract (eng, rus)",
    "43e9a742043c5646": "Se a similaridade de Jaccard das soluções for ≥ ao limite, elas são variantes da mesma correção e não geram conflito. Se faltar uma solução, a comparação será ignorada.",
    "54d719ffd6888154": "Número ≥ 0",
+   "5864eee777cfd235": "Token secreto do bot. Só funciona se {0} também estiver definido.",
    "6f5c04bbbec8922c": "Escopos de acesso",
    "95d186364b7d06bc": "O token secreto OAuth tem prioridade sobre o nome de usuário e a senha. ({0})",
    "b2d4afd5cb3a70ab": "Número inteiro ≥ 1",
+   "b9fec41bcb80eafb": "Separe as chaves secretas da API por vírgulas ({0}). O MCP encaminha a chave do cliente. A primeira chave da variável de ambiente só é usada quando o cliente não envia uma chave.",
    "d21a2ccc1347e576": "ID do locatário — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — Se faltar qualquer valor, a fonte fica desativada.",
    "e2bbd9bdb2169478": "O Compose passa a chave secreta do Qdrant por {0}. O Qdrant só está disponível na rede interna do Docker.",
    "f05f36fcec46aedf": "Limites de consulta dos endpoints da API",
+   "f1648584d1742b41": "O valor da variável é enviado no cabeçalho {0}.",
    "f55516861781180e": "Separe as chaves secretas da API por vírgulas ({0}). O MCP encaminha a chave do cliente. A primeira chave da variável de ambiente só é usada quando o cliente não envia uma chave.",
    "fcf94d119f3f64b0": "IDs numéricos dos projetos separados por vírgulas"
   },
@@ -49,6 +59,7 @@
    "bf3b83e2940a0c43": "Orçamento de tokens"
   },
   "INDEXING.html": {
+   "291c5b1ea1cdd5ef": "{0}",
    "fed383a34b84a08c": "{0} — Intervalo entre ciclos em segundos. Um valor positivo tem prioridade."
   },
   "INSTALLATION.html": {
@@ -73,6 +84,7 @@
   },
   "QUICKSTART.html": {
    "69137359deae4bb7": "Obrigatório apenas para repositórios privados",
+   "75992dd017f2f5f0": "{0}",
    "cd31f983b4363ab6": "Acesso restrito à rede interna"
   },
   "RESOURCES.html": {
@@ -103,6 +115,7 @@
    "117b1e2e68aad4dc": "Modelos de representação vetorial",
    "81c4806b790e2386": "Ambos os scripts para CI e máquinas com poucos recursos oferecem dois modos — {0} (padrão, vetores hash determinísticos sem pacotes externos), {1} (FastEmbed). → {2}",
    "a009be7aaf7bb0f8": "Caminho do conjunto de testes",
+   "b11b22611cd4b928": "{0} — mostrar todos os resultados de cada teste para analisar as falhas",
    "b3317c2a9c09571c": "Caminho do arquivo de resultados em formato legível por máquina",
    "bf3b83e2940a0c43": "Orçamento de tokens"
   },
@@ -117,6 +130,7 @@
   },
   "eval.html": {
    "a009be7aaf7bb0f8": "Caminho do conjunto de testes",
+   "b11b22611cd4b928": "{0} — mostrar todos os resultados de cada teste para analisar as falhas",
    "b5970cb8ca07441e": "Latência /search"
   },
   "examples/agent-lessons.html": {
@@ -135,6 +149,9 @@
   },
   "integrations.html": {
    "4cbb2726675d034f": "{0} limita as ferramentas disponíveis ou o transporte selecionado está incorreto"
+  },
+  "sdk/python.html": {
+   "de9037a79df24e58": "Filtros com base no exemplo em {0}"
   }
  },
  "units": {
@@ -150,6 +167,7 @@
   "29fe8624fea49693": "Trata-se dos fornecedores de COMPONENTES dentro do fluxo de processamento de pesquisa (que incorporam, que rearranjam), substituindo toda a pesquisa backend — pipeline integrado ou motor de RAG externo sob um contrato — é outro nível: a interface universal dos provedores de pesquisa,",
   "2b6ae77d35a122a1": "Você pode substituir componentes individuais da busca, como o modelo que gera os vetores ou o módulo que reordena os resultados. Para trocar todo o mecanismo de busca ou consultar vários mecanismos ao mesmo tempo, veja a seção “",
   "2f4810de6fbc0931": "-chaves de memória e scope.",
+  "32f33d12c6425e54": "). O MCP encaminha a chave do cliente. A primeira chave da variável de ambiente só é usada quando o cliente não envia uma chave.",
   "34b1b9f502b7c9f3": "(report oculta segredos na nota e no nome do agente antes do envio), corpo da solicitação",
   "3c8db959caf577e5": "em outras threads. Nenhum evento é perdido ou duplicado. Nenhum método propaga exceções.",
   "3ce48badfe0e6977": ". O registro de auditoria inclui o resultado e prévias da nota e do nome do agente com os segredos ocultos. (",
@@ -178,6 +196,7 @@
   "9f60f80f4cb02ed3": "Como funciona o saco?",
   "a11a9c8583e61f15": "(Somente se o coeficiente ≠ 1.0),",
   "a1b7f67f0c1c185f": ": fluxo de processamento incorporado como fornecedor (em processo)",
+  "a6ee2ecbc17e08fa": "Separe as chaves secretas da API por vírgulas (",
   "b1cde8c4af5543a4": "Coerção baseada no servidor de scopes",
   "b60ab9b42e521df0": "Po",
   "bcb1487430945ee5": "Quais fontes são suportadas? Posso adicionar as minhas próprias?",

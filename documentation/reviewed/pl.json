@@ -10,29 +10,39 @@
    "f7788d5b4085928d": "{0} — Wektory oparte na skrótach nie wymagają dodatkowych pakietów. Jeśli zainstalowano tiktoken, tekst dzieli {1}, w przeciwnym razie biblioteka standardowa. {2} → FastEmbed. Symulacja mierzy wyłącznie pracę procesora bez połączeń sieciowych z Qdrant. Skróty nie odzwierciedlają znaczenia tekstu, więc można sprawdzić tylko strukturę. → {3}"
   },
   "API.html": {
+   "08b6748e85d76545": "Ścieżka dokumentu musi być identyczna. Pusty ciąg powoduje błąd {0}.",
    "5b8685195148e51a": "Podanie {0} ogranicza wyszukiwanie do tego repozytorium i wyklucza źródła zewnętrzne, takie jak YouTrack i Kiwi.",
    "85068ee45120df0a": "Nie udało się obliczyć wektora ({0})",
    "e5faa9c415c9644d": "Wartość {0} stosuje ustawienie {1} (domyślnie wyszukiwanie leksykalne jest wyłączone). Wartość {2} włącza wyszukiwanie leksykalne.",
    "f27f9e0da9a60196": "Pamięć podręczna zapytań ({0}, domyślnie 0 — wyłączona). W czasie TTL identyczne zapytania nie wymagają ponownego obliczania wektorów. Klucz obejmuje {1}, {2}, {3}, {4}, {5}, uprawnienia ({6}) i przy izolacji dzierżawców zestaw przeszukiwanych kolekcji. Zmiana uprawnień lub kolekcji wyklucza ponowne użycie wyniku. Błędy nie są zapisywane. Każdy proces ma własną pamięć podręczną czyszczoną przy ponownym uruchomieniu. {7} (domyślnie 128)."
   },
   "BACKUP-RESTORE.html": {
-   "01dd4fb57d7c6011": "Co musi zawierać kopia zapasowa"
+   "01dd4fb57d7c6011": "Co musi zawierać kopia zapasowa",
+   "62c4dc4398630dbd": "Jak działa skrypt {0}",
+   "cdb25102c8b6e1ac": "{0} i aktualizacja systemu",
+   "fce1bd3720ecef60": "Jak działa skrypt {0}"
   },
   "BENCHMARKS.html": {
-   "5e4c62d8f766e530": "60 zapytań, 0 błędów · QPS 1.91 (+25%) · p50 2001 ms · p95 2703 ms · p99 3608 ms"
+   "5e4c62d8f766e530": "60 zapytań, 0 błędów · QPS 1.91 (+25%) · p50 2001 ms · p95 2703 ms · p99 3608 ms",
+   "a166244329c5f5fe": "Testy bez trafienia wśród pierwszych {0} wyników"
   },
   "CONFIGURATION.html": {
    "047dc20ee6148e6d": "Możliwa sprzeczność występuje, gdy szkic i zatwierdzony wpis w tym samym zakresie mają różne rozwiązania, a współczynnik Jaccarda dla terminów opisujących problem jest ≥ wartości progowej.",
+   "069d0a83fd5b4a25": "Zastąp przykładowe wartości własnymi i ustaw uprawnienia pliku na {0}.",
    "10dad1a51f269821": "Identyfikator dzierżawcy — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — Brak dowolnej wartości wyłącza źródło.",
+   "187cf8cc0f16da48": "Ustaw {0}, aby wyłączyć odziedziczone uwierzytelnianie tej instancji.",
    "1fb7cdc0d792c0d8": "Języki rozpoznawania — Tesseract (eng, rus)",
    "43e9a742043c5646": "Gdy współczynnik Jaccarda dla rozwiązań jest ≥ wartości progowej, są one wariantami tej samej poprawki. System nie tworzy powiązania sprzeczności. Brak jednego rozwiązania powoduje pominięcie porównania.",
    "54d719ffd6888154": "Liczba ≥ 0",
+   "5864eee777cfd235": "Tajny token bota. Działa tylko wtedy, gdy podano również {0}.",
    "6f5c04bbbec8922c": "Zakresy dostępu",
    "95d186364b7d06bc": "Tajny token OAuth ma pierwszeństwo przed nazwą użytkownika i hasłem. ({0})",
    "b2d4afd5cb3a70ab": "Liczba całkowita ≥ 1",
+   "b9fec41bcb80eafb": "Oddziel tajne klucze API przecinkami ({0}). MCP przekazuje klucz klienta. Pierwszy klucz ze zmiennej środowiskowej jest używany tylko wtedy, gdy klient nie poda klucza.",
    "d21a2ccc1347e576": "Identyfikator dzierżawcy — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — Brak dowolnej wartości wyłącza źródło.",
    "e2bbd9bdb2169478": "Compose przekazuje tajny klucz Qdrant przez {0}. Usługa Qdrant jest dostępna tylko w sieci wewnętrznej Docker.",
    "f05f36fcec46aedf": "Limity odpytywania punktów końcowych API",
+   "f1648584d1742b41": "Wartość zmiennej jest wysyłana w nagłówku {0}.",
    "f55516861781180e": "Oddziel tajne klucze API przecinkami ({0}). MCP przekazuje klucz klienta. Pierwszy klucz ze zmiennej środowiskowej jest używany tylko wtedy, gdy klient nie poda klucza.",
    "fcf94d119f3f64b0": "Numeryczne identyfikatory projektów oddzielone przecinkami"
   },
@@ -49,6 +59,7 @@
    "bf3b83e2940a0c43": "Budżet tokenów"
   },
   "INDEXING.html": {
+   "291c5b1ea1cdd5ef": "{0}",
    "fed383a34b84a08c": "{0} — Odstęp między cyklami w sekundach. Wartość dodatnia ma pierwszeństwo."
   },
   "INSTALLATION.html": {
@@ -73,6 +84,7 @@
   },
   "QUICKSTART.html": {
    "69137359deae4bb7": "Wymagane tylko w przypadku prywatnych repozytoriów",
+   "75992dd017f2f5f0": "{0}",
    "cd31f983b4363ab6": "Dostęp tylko z sieci wewnętrznej"
   },
   "RESOURCES.html": {
@@ -104,6 +116,7 @@
    "2a512e9cc47079a5": "{0} (dostarczanie powiadomień przez webhook i ponawianie prób)",
    "81c4806b790e2386": "Oba skrypty pomiarowe do CI i słabszych komputerów obsługują dwa tryby — {0} (domyślnie, deterministyczne wektory skrótów bez zewnętrznych pakietów), {1} (FastEmbed). → {2}",
    "a009be7aaf7bb0f8": "Ścieżka do zestawu testów",
+   "b11b22611cd4b928": "{0} — wyświetl wszystkie wyniki każdego testu, aby przeanalizować błędy",
    "b3317c2a9c09571c": "Ścieżka do pliku wyników w formacie do odczytu maszynowego",
    "bf3b83e2940a0c43": "Budżet tokenów"
   },
@@ -120,6 +133,7 @@
   },
   "eval.html": {
    "a009be7aaf7bb0f8": "Ścieżka do zestawu testów",
+   "b11b22611cd4b928": "{0} — wyświetl wszystkie wyniki każdego testu, aby przeanalizować błędy",
    "b5970cb8ca07441e": "Opóźnienie /search"
   },
   "examples/agent-lessons.html": {
@@ -138,6 +152,9 @@
   },
   "integrations.html": {
    "4cbb2726675d034f": "Parametr {0} ogranicza zestaw narzędzi lub wybrano niewłaściwy transport"
+  },
+  "sdk/python.html": {
+   "de9037a79df24e58": "Filtry według przykładu w {0}"
   }
  },
  "units": {
@@ -163,6 +180,7 @@
   "2b6ae77d35a122a1": "Możesz wymienić poszczególne elementy wyszukiwarki, na przykład model tworzący wektory lub moduł zmieniający kolejność wyników. Aby zastąpić cały silnik wyszukiwania lub przeszukiwać kilka silników jednocześnie, zobacz sekcję „",
   "2f19fb134dd896c3": "(operacje dockerów przez allow- list): na hostach bez gniazda dokującego lub w przypadku problemów z nim, panel kontenera nie może się uruchomić; dla wyszukiwania nie jest to krytyczne - API i indekser nie zależą od gniazda.",
   "2f4810de6fbc0931": "-klawisze scope i pamięci.",
+  "32f33d12c6425e54": "). MCP przekazuje klucz klienta. Pierwszy klucz ze zmiennej środowiskowej jest używany tylko wtedy, gdy klient nie poda klucza.",
   "34b1b9f502b7c9f3": "(report maskuje notatkę i nazwę agenta przed wysłaniem), treść żądania",
   "3c8db959caf577e5": "w innych wątkach. Zdarzenia nie giną i nie są powielane. Żadna metoda nie przekazuje wyjątków do kodu wywołującego.",
   "3ce48badfe0e6977": ". Dziennik audytu zawiera wynik oraz podgląd notatki i nazwy agenta z ukrytymi sekretami. (",
@@ -212,6 +230,7 @@
   "a3008769fb31a61b": "CPU / RAM (Aktualizacja dockerów)",
   "a35635386aa3ac5d": "dla operacji dockerów z listy dopuszczalnej (zob. PLAN kontroli lotniska).",
   "a389f37a637b0f4f": "panele i jego API: sesje, przegląd stanu stosu, dziennik zdarzeń, zarządzanie indeksowaniem, reranker, zasoby i usługi dockerów, wycięcia wykonane na potrzeby podłączenia klienta.",
+  "a6ee2ecbc17e08fa": "Oddziel tajne klucze API przecinkami (",
   "ac7c022ec323bf36": "— Konfiguracja promtail dla kolekcji magazynu JSONL w Loki;",
   "b06c944d31f754bf": "Wnioski są realizowane przez samodzielny proces, który powtarza kolejność etapów",
   "b60ab9b42e521df0": "Po",
