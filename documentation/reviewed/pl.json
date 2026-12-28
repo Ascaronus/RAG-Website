@@ -7,6 +7,7 @@
    "9f050a1678c3717a": "Wyłączone źródła — {0}",
    "b167891486af1565": "Plan dostawców wyszukiwania — {0}",
    "b3180c21f37715ce": "Zgłoszenia w obszarze roboczym (kind {0})",
+   "d06984bd7900faf0": "Klucz pamięci podręcznej wyników zawiera nazwę podmiotu. Wyniki zapisane dla klucza z pełnym dostępem nie są zwracane przy użyciu klucza o ograniczonym zakresie i odwrotnie.",
    "f7788d5b4085928d": "{0} — Wektory oparte na skrótach nie wymagają dodatkowych pakietów. Jeśli zainstalowano tiktoken, tekst dzieli {1}, w przeciwnym razie biblioteka standardowa. {2} → FastEmbed. Symulacja mierzy wyłącznie pracę procesora bez połączeń sieciowych z Qdrant. Skróty nie odzwierciedlają znaczenia tekstu, więc można sprawdzić tylko strukturę. → {3}"
   },
   "API.html": {
@@ -32,6 +33,7 @@
    "10dad1a51f269821": "Identyfikator dzierżawcy — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — Brak dowolnej wartości wyłącza źródło.",
    "187cf8cc0f16da48": "Ustaw {0}, aby wyłączyć odziedziczone uwierzytelnianie tej instancji.",
    "1fb7cdc0d792c0d8": "Języki rozpoznawania — Tesseract (eng, rus)",
+   "29fd67bf76670871": "Bez tej zmiennej FastEmbed zapisuje model w {0} i pobiera go ponownie przy każdym odtworzeniu kontenera. Wolumin {1} pozwala zachować pamięć podręczną.",
    "43e9a742043c5646": "Gdy współczynnik Jaccarda dla rozwiązań jest ≥ wartości progowej, są one wariantami tej samej poprawki. System nie tworzy powiązania sprzeczności. Brak jednego rozwiązania powoduje pominięcie porównania.",
    "54d719ffd6888154": "Liczba ≥ 0",
    "5864eee777cfd235": "Tajny token bota. Działa tylko wtedy, gdy podano również {0}.",
@@ -56,6 +58,7 @@
   },
   "DEVELOPMENT.html": {
    "117b1e2e68aad4dc": "Modele osadzania",
+   "55fd42f52d907757": "Wartości domyślne w kodzie ({0}, {1}) mogą różnić się od dobranych ustawień w {2}. Dla {3} wartość {4} w kodzie oznacza wyszukiwanie wektorowe, a w {5} wartość {6} zawsze włącza wyszukiwanie hybrydowe. Podobnie jest z {7}, {8} i {9}. Nie myl sprawdzonych ustawień z {10} z ostrożnymi wartościami zapasowymi w kodzie.",
    "bf3b83e2940a0c43": "Budżet tokenów"
   },
   "INDEXING.html": {
@@ -88,6 +91,7 @@
    "cd31f983b4363ab6": "Dostęp tylko z sieci wewnętrznej"
   },
   "RESOURCES.html": {
+   "4ad5ff6dc76536a9": "Baza wektorowa z kolekcjami {0} i {1}. Nie jest dostępna z zewnątrz.",
    "5c31e78e9ebe15c3": "Nie ustawiono limitu (Docker → 0)",
    "dbf0e53f377e9525": "Dozwolony zakres",
    "edda19e897d9e62d": "Pamięć podręczna modeli wektorowych"
@@ -97,14 +101,20 @@
    "8f95cd334e09b58d": "Aby przejść na zewnętrzny silnik RAG, wystarczy zmienić konfigurację. Kod klienta i rdzenia pozostaje bez zmian. Klient używa tego samego interfejsu niezależnie od silnika."
   },
   "SEARCH.html": {
-   "32b5ef67b231f64f": "Dokładne dopasowanie SHA zatwierdzenia"
+   "32b5ef67b231f64f": "Dokładne dopasowanie SHA zatwierdzenia",
+   "825652816b49fbb9": "Zbiór referencyjny zawiera obecnie 234 przypadki. Początkowo było ich 48. Wersję ze 172 przypadkami zachowano do porównań historycznych. Plik jest prywatny i nie jest przechowywany w Git. Ścieżkę określa {0}. Format opisano w {1}.",
+   "9145e387e0eb12f5": "Pozycję wyniku w danym kanale liczy się od 0. Waga {0} dotyczy składnika leksykalnego. Stałe we wzorze:",
+   "cc41f1816a02f303": "Sam RRF nie wyróżnia dokładnego dopasowania identyfikatora. Pierwsze miejsce wyłącznie w wyszukiwaniu leksykalnym daje {0} = 2.0/61 ≈ 0.033. Pierwszy wynik wektorowy już ma {1} = 1/21 ≈ 0.048, a nawet niewielki wkład leksykalny zwiększa tę wartość. W teście z YouTrack zapytanie {2} zwracało inne zadania z tego samego epiku. Premia za ścieżkę nie działa, bo {3} i {4} są krótsze niż {5}. Dlatego po RRF i naliczeniu premii za ścieżkę następuje osobny etap dla dokładnych dopasowań ID ({6})."
   },
   "SECURITY.html": {
    "066f7cb458013dfc": "Liczba punktów w kolekcji wektorów gęstych danego dzierżawcy",
-   "b1cde8c4af5543a4": "Jak serwer sprawdza uprawnienia klucza API"
+   "12f5d39a79e0edc3": "Liczniki według {0} i {1} w {2} uwzględniają tylko zakres dostępny dla danego klucza, dzięki czemu nie ujawniają struktury innych zbiorów danych.",
+   "b1cde8c4af5543a4": "Jak serwer sprawdza uprawnienia klucza API",
+   "c844905ae4c96784": "Filtrowanie według ścieżki i nazwy pliku. Pliki z sekretami, takie jak {0}, {1}, {2} i {3}, nie są indeksowane."
   },
   "SOURCES.html": {
    "06be5402b1209e8d": "{0} — Zmienne środowiskowe",
+   "0aac10ad92810659": "Wartością nagłówka {0} jest sam osobisty klucz API, bez przedrostka {1}. Przedrostek {2} dotyczy tokenów OAuth. Dla każdego zgłoszenia powstaje dokument zawierający identyfikator, tytuł, stan, priorytet, opis i 20 ostatnich komentarzy. Paginacja korzysta z kursora, a limit to 2000 zgłoszeń. Błędy GraphQL mogą wystąpić w treści odpowiedzi HTTP 200. Błąd uwierzytelnienia ({3}) powoduje pominięcie cyklu. Pozostałe błędy są tymczasowe i blokują usuwanie danych.",
    "711f5d1e40645815": "{0} — Bez tokenu bota źródło jest wyłączone. Nagłówek żądania to {1}. Bot potrzebuje obu uprawnień (View Channel + Read Message History). Sekret jest przechowywany tylko w pamięci. Sekrety nigdy nie trafiają do dzienników.",
    "8ccac137db3b07c2": "{0}, {1}, {2} — Brak dowolnej wartości wyłącza źródło. W przypadku SSO lub LDAP zalecamy hasło aplikacji i HTTP Basic. Sekrety nigdy nie trafiają do dzienników.",
    "9d59c29959d82a23": "{0}, {1} ({2}), {3} ({4} + {5}), {6} ({7} + {8}), {9} ({10} + {11}, tylko przez HTTPS). Podaj tylko nazwy zmiennych środowiskowych. Przy tworzeniu źródła indeksator odczytuje wartości ze swojego środowiska i obsługuje sekrety Dockera przez {12}. Dzienniki i komunikaty błędów zawierają tylko nazwy, nigdy wartości.",
@@ -122,6 +132,8 @@
   },
   "WEB-PANEL.html": {
    "11788c9a6ed093e3": "{0} — Szybki wybór modeli ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). Można podać dowolny model FastEmbed.",
+   "4250d7886ec72323": "W {0} użytkownicy bez uprawnienia {2} widzą tylko zamaskowane klucze i symbole zastępcze {1}. Wartość {3} nigdy nie jest ujawniana.",
+   "6d51b2d721ee0a2a": "Przed przywróceniem danych wstrzymaj indeksowanie. Po przywróceniu wznów je i uruchom synchronizację. Wartości kluczy nigdy nie są wyświetlane ani zapisywane w manifeście. Operacje trafiają do dziennika audytu jako {0} i {1}. Format archiwum opisano w {2}.",
    "ee508e2760f3f536": "Zmień tryb ponownego rankingu",
    "fbfa03a146454c3d": "Lista tras znajduje się w {0}. W kolumnie „Rola” symbol {1} oznacza dostęp bez uwierzytelnienia, {2} wymaga dowolnej ważnej sesji, a {3} wymaga roli {4}."
   },
@@ -141,7 +153,9 @@
    "5883b25e9786234a": "Dodaj ustawienia do {0} lub {1}",
    "5df5cd9345461cc9": "Dodaj ustawienia do {0} lub {1}",
    "63a5b4ec30eb291b": "Korzystaj wyłącznie z dostępnych narzędzi i obsługiwanych funkcji.",
+   "6886f62f60f4cddd": "Zakres ({0}/{1}) ustala się przy zapisie i nie można go później zmienić. {2} przyjmuje tylko {3}, a {4} nie ma pól {5}/{6}. Jeśli właściciel publikuje szkic w innym zakresie, agent ponownie zapisuje w nim lekcję za pomocą {7} i zatwierdza zwrócony wpis. Wycofuje poprzedni szkic tylko wtedy, gdy powstał inny wpis. Jeśli po deduplikacji identyfikator jest ten sam, wystarczy zatwierdzić wpis. Opisują to przypomnienie wtyczki OpenCode i podpowiedź z hooka. Opcje wtyczki {8}/{9} lub zmienne {10} i {11} pozwalają ustalić zakres już przy zapisie szkiców.",
    "8728f755bc6234f2": "Domyślna baza wiedzy i repozytorium dla zapisu doświadczenia",
+   "8a49708774ef22a2": "Agent pyta w trakcie sesji, co zrobić ze szkicem, bez otwierania okien systemowych. Korzysta z narzędzia do zadawania pytań w danym CLI (OpenCode — {0}, Claude Code — {1}, Codex — {2}, Gemini CLI — {3}). Jeśli narzędzie jest niedostępne, zadaje pytanie z opcjami odpowiedzi na czacie sesji. Hooki i most nie uruchamiają dodatkowych procesów ani nie wymagają sesji graficznej.",
    "90d8151945dfa140": "Dodaj ustawienia do {0}"
   },
   "examples/lesson-collector.html": {
@@ -232,6 +246,7 @@
   "a389f37a637b0f4f": "panele i jego API: sesje, przegląd stanu stosu, dziennik zdarzeń, zarządzanie indeksowaniem, reranker, zasoby i usługi dockerów, wycięcia wykonane na potrzeby podłączenia klienta.",
   "a6ee2ecbc17e08fa": "Oddziel tajne klucze API przecinkami (",
   "ac7c022ec323bf36": "— Konfiguracja promtail dla kolekcji magazynu JSONL w Loki;",
+  "b05d343a028d7139": "— mapowanie zdarzeń (Claude Code, Codex, Gemini, generic), event_id, Bash, Gemini, task_id, main(), argv/stdin. wykrywanie błędów, stabilne klucze, zachowanie typu dla długich identyfikatorów oraz niezmienione i błędne dane. Po wyłączeniu nic nie jest uruchamiane, po włączeniu następuje jedno wywołanie z właściwymi argumentami i danymi. Ostatnia próba przez SessionEnd (",
   "b06c944d31f754bf": "Wnioski są realizowane przez samodzielny proces, który powtarza kolejność etapów",
   "b60ab9b42e521df0": "Po",
   "bcb1487430945ee5": "Jakie źródła są obsługiwane? Czy mogę dodać własne?",

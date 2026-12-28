@@ -15,6 +15,7 @@
   "API.html": {
    "08b6748e85d76545": "Belge yolu tam olarak eşleşmelidir. Boş dize {0} hatası döndürür.",
    "5b8685195148e51a": "{0} belirtilirse yalnızca bu depoda arama yapılır. YouTrack ve Kiwi gibi harici kaynaklar hariç tutulur.",
+   "81e6eb704fcbfd8e": "Bağlam olarak döndürülen gerçek token sayısı. {0} sınırını aşmaz.",
    "85068ee45120df0a": "Vektör hesaplanamadı ({0})",
    "e5faa9c415c9644d": "{0} seçildiğinde {1} ayarı geçerlidir (sözcüksel arama varsayılan olarak kapalıdır). {2} sözcüksel aramayı açar.",
    "f27f9e0da9a60196": "Sorgu önbelleği ({0}, varsayılan 0 — kapalı). TTL süresince aynı sorgular için vektörler yeniden hesaplanmaz. Anahtar şu alanları içerir {1}, {2}, {3}, {4}, {5}, erişim yetkileri ({6}) ve kiracı yalıtımı açıksa aranan koleksiyonlar. Yetkiler veya koleksiyonlar farklıysa sonuç yeniden kullanılmaz. Hatalar önbelleğe alınmaz. Her işlemin kendi bellek önbelleği vardır ve yeniden başlatıldığında temizlenir. {7} (varsayılan 128)."
@@ -38,7 +39,9 @@
    "10dad1a51f269821": "Kiracı kimliği — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — Herhangi bir değer eksikse kaynak devre dışıdır.",
    "187cf8cc0f16da48": "Bu örnekte devralınan kimlik doğrulamayı kapatmak için {0} ayarını kullanın.",
    "1fb7cdc0d792c0d8": "Tanıma dilleri — Tesseract (eng, rus)",
+   "29fd67bf76670871": "Bu değişken ayarlanmazsa FastEmbed modeli {0} dizinine kaydeder ve kapsayıcı her yeniden oluşturulduğunda tekrar indirir. {1} birimi önbelleği kalıcı hale getirir.",
    "43e9a742043c5646": "Çözümler için Jaccard benzerliği ≥ eşik değeri ise aynı düzeltmenin farklı biçimleri kabul edilir ve çelişki bağlantısı kurulmaz. Çözümlerden biri boşsa karşılaştırma atlanır.",
+   "4ed48d2073057fed": "Bu uç nokta için tarama sınırları",
    "54d719ffd6888154": "Sayı ≥ 0",
    "5864eee777cfd235": "Gizli bot belirteci. Yalnızca {0} da ayarlandığında çalışır.",
    "6f5c04bbbec8922c": "Erişim kapsamları",
@@ -49,11 +52,13 @@
    "e2bbd9bdb2169478": "Compose, gizli Qdrant anahtarını {0} üzerinden iletir. Qdrant yalnızca Docker iç ağından erişilebilir.",
    "f05f36fcec46aedf": "API uç noktalarının sorgu sınırları",
    "f1648584d1742b41": "Değişkenin değeri {0} başlığında gönderilir.",
+   "f228ea3114370ea0": "JSON gövdesi {0} için zorunludur. {1} için gövde göndermek yasaktır.",
    "f55516861781180e": "Gizli API anahtarlarını virgülle ayırın ({0}). MCP istemcinin anahtarını iletir. Ortam değişkenindeki ilk anahtar yalnızca kendi anahtarı olmayan istemciler için kullanılır.",
    "fcf94d119f3f64b0": "Virgülle ayrılmış sayısal proje kimlikleri"
   },
   "CONNECTORS.html": {
    "73a40fbf0425fe80": "Parçanın sıra numarası",
+   "b3fb52af0ad1df49": "Kalıcı olarak kaldırılan sayfalara ait noktalar da silinir. HTTP 404 ve 410 yanıtları belge olarak döndürülmez. Temizleme aşamasında bu sayfaların noktaları dizinden kaldırılır.",
    "ed813a5874e41a93": "Parçalara ayırmadan ve hassas verileri temizlemeden önce {0} için hesaplanan SHA256 özeti"
   },
   "CONTROL.html": {
@@ -75,6 +80,9 @@
   },
   "MCP.html": {
    "c39197795278292c": "8082 bağlantı noktasındaki {0} paneli, {1} üzerinden OpenCode, genel MCP istemcileri ve curl için örnekler sunar. Ayrıntılar için {2} bölümüne bakın. Anahtarları yalnızca {3} yetkisi olanlar tam olarak görebilir. Diğerleri maskelenmiş değerleri ve {4} yer tutucusunu görür."
+  },
+  "MONITORING.html": {
+   "eae58384a4d5e264": "OCR API anahtarı ve Telegram bot belirteci hiçbir zaman uygulama veya olay günlüklerine yazılmaz. Webhook adresleri kaydedilmeden önce kimlik bilgileri kaldırılır."
   },
   "PLUGIN-SDK.html": {
    "0cecad558867390c": "{0} ekin baytlarını metne dönüştürür.",
@@ -105,15 +113,21 @@
    "8f95cd334e09b58d": "Harici bir RAG motoruna geçmek için yapılandırmayı değiştirmeniz yeterlidir. İstemci ve çekirdek kodu değişmez. İstemci her motor için aynı arayüzü kullanır."
   },
   "SEARCH.html": {
+   "00317b09f4d093de": "Model adı bilinmiyorsa, iki parametre birlikte kullanılırsa veya seçenek kiracı yalıtımıyla ya da OpenAI arka ucunun çoklu plan moduyla birleştirilirse sunucu 400 döndürür. Yanıtta açıklama ve bilinen adların listesi yer alır.",
    "32b5ef67b231f64f": "Commit SHA değeriyle tam eşleşme",
+   "9053648758d1c9f0": "Seyrek vektör dizini oluşturulurken {0} ve {1} alanlarındaki kimlik terimlerinin sıklığına eklenen değer. {2} bu özelliği kapatır. Değişiklik dizin yeniden oluşturulduğunda uygulanır. Sistem kayıtlı ayarların değiştiğini saptarsa seyrek dizini yoğun vektörlerden yeniden oluşturur. Yoğun dizinin yeniden oluşturulması gerekmez. Ayarlar değişmeden yeniden başlatmak bu işlemi tetiklemez.",
+   "9145e387e0eb12f5": "Sıra, sonucun kendi kanalındaki konumudur ve 0’dan başlar. {0} ağırlığı formülün sözcüksel bileşenine uygulanır. Kullanılan sabitler:",
+   "cc41f1816a02f303": "RRF tek başına tam kimlik eşleşmesine öncelik vermez. Yalnızca sözcüksel aramada bulunan tam eşleşmenin ilk sıradaki puanı {0} = 2.0/61 ≈ 0.033 olur. Vektör aramasındaki ilk sonuç zaten {1} = 1/21 ≈ 0.048 puan alır ve küçük bir sözcüksel katkı bile puanı artırır. YouTrack testinde {2} sorgusu aynı epikteki diğer görevleri döndürdü. {3} ve {4}, {5} sınırından kısa olduğu için yol bonusu da uygulanmaz. Bu yüzden RRF ve yol bonusundan sonra tam kimlik eşleşmeleri ayrı bir adımda işlenir ({6}).",
    "ff691b9cdae54b51": "Varsayılan modu {0} belirler. Kodda {1} yoğun vektör aramasını, örnekte {2} hibrit aramayı seçer. İstekteki {3} bayrağı varsayılan ayarı geçersiz kılar. Yanıttaki {4} hangi kanalların çalıştığını gösterir. Sözcüksel kanal kullanılamıyorsa {5} alanı {6} değerini alır ve durum günlüğe yazılır. Sözcüksel arama sonuç bulamazsa veya filtreler tüm sonuçları elerse sistem yalnızca yoğun vektör aramasını kullanır. Bu durum kayda geçer, ancak hata dönmez."
   },
   "SECURITY.html": {
    "066f7cb458013dfc": "Kiracının yoğun vektör koleksiyonundaki nokta sayısı",
+   "12f5d39a79e0edc3": "{2} içindeki {0} ve {1} sayaçları yalnızca anahtarın erişim kapsamındaki verileri içerir. Diğer veri kümelerinin yapısı açıklanmaz.",
    "b1cde8c4af5543a4": "Sunucu API anahtarının yetkilerini nasıl denetler?"
   },
   "SOURCES.html": {
    "06be5402b1209e8d": "{0} — Ortam değişkenleri",
+   "0aac10ad92810659": "{0} başlığının değeri yalnızca kişisel API anahtarıdır. Başına {1} eklemeyin. {2} öneki OAuth belirteçleri içindir. Her kayıt için kimlik, başlık, durum, öncelik, açıklama ve son 20 yorumu içeren bir belge oluşturulur. İmleçle sayfalama yapılır ve en fazla 2000 kayıt alınır. HTTP 200 yanıtının gövdesinde GraphQL hataları bulunabilir. {3} kimlik bilgilerinin geçersiz olduğunu gösterir ve bu döngü atlanır. Diğer hatalar geçici sayılır ve temizliği engeller.",
    "3a1fdbb837ddc23d": "YouTrack ekleri",
    "711f5d1e40645815": "{0} — Bot belirteci yoksa kaynak devre dışıdır. İstek başlığı {1} şeklindedir. Botun iki izne de ihtiyacı vardır (View Channel + Read Message History). Gizli değer yalnızca bellekte tutulur. Gizli değerler hiçbir zaman günlüklere yazılmaz.",
    "8ccac137db3b07c2": "{0}, {1}, {2} — Herhangi bir değer eksikse kaynak devre dışıdır. SSO veya LDAP için HTTP Basic ile uygulama parolası kullanılması önerilir. Gizli değerler hiçbir zaman günlüklere yazılmaz.",
@@ -159,9 +173,12 @@
    "5883b25e9786234a": "Ayarları şu dosyaya ekleyin {0} veya {1}",
    "5df5cd9345461cc9": "Ayarları şu dosyaya ekleyin {0} veya {1}",
    "63a5b4ec30eb291b": "Yalnızca mevcut araçları ve desteklenen işlevleri kullanın.",
+   "6886f62f60f4cddd": "Kapsam ({0}/{1}) kayıt sırasında belirlenir ve sonradan değiştirilemez. {2} yalnızca {3} kabul eder. {4} içinde {5}/{6} alanları yoktur. Sahibi taslağı başka bir kapsamda yayımlarsa aracı, dersi seçilen kapsamda {7} ile yeniden kaydeder ve dönen kaydı onaylar. Önceki taslağı yalnızca farklı bir kayıt oluştuysa geri çeker. Yinelenen kayıt denetimi aynı kimliği döndürürse kaydı onaylamak yeterlidir. OpenCode eklentisinin hatırlatması ve kancanın önerisi bu işlemi açıklar. Eklentinin {8}/{9} seçenekleri veya {10} ve {11} değişkenleriyle taslakların kapsamı önceden belirlenebilir.",
    "8728f755bc6234f2": "Deneyim kaydı için varsayılan bilgi tabanı ve kod deposu",
    "90d8151945dfa140": "Ayarları şu dosyaya ekleyin {0}",
-   "e4a15540a97e93fa": "Kancanın stdout çıktısı CLI için JSON biçiminde olmalıdır. CLI diğer çıktıları {0} olarak yorumlar. Böylece sahibi, etkileşimli soru önerisini ({1}) ve seçenekleri görür. Seçenekler yayımlamak, geri çekmek veya olduğu gibi bırakmak ve kapsamı ({2}/{3}) belirlemektir."
+   "c0591f92ea99e4f7": "Kaydedilen dersin onaylanması",
+   "e4a15540a97e93fa": "Kancanın stdout çıktısı CLI için JSON biçiminde olmalıdır. CLI diğer çıktıları {0} olarak yorumlar. Böylece sahibi, etkileşimli soru önerisini ({1}) ve seçenekleri görür. Seçenekler yayımlamak, geri çekmek veya olduğu gibi bırakmak ve kapsamı ({2}/{3}) belirlemektir.",
+   "f0a8fd8338f5ac7c": "{0} içeriğini proje için {1} dosyasıyla veya kullanıcı hesabınız için {2} dosyasıyla birleştirin. Şu noktalara dikkat edin:"
   },
   "examples/lesson-collector.html": {
    "c486f960d3c812a1": "Otomatik toplama varsayılan olarak kapalıdır. Etkinleştirmek için oluşturucuya {0} değerini iletin veya {1} ortam değişkenini ayarlayın."
@@ -177,7 +194,9 @@
    "4cbb2726675d034f": "{0} kullanılabilir araçları sınırlıyor veya yanlış aktarım yöntemi seçilmiş",
    "642f41202597ef36": "{0} — CLI ajanları için bağdaştırıcılar (Claude Code, Codex ve Gemini CLI kancaları ile OpenCode eklentisi), ortak köprü ve uyumluluk tablosu.",
    "67423476f046d0b7": "Tokenlar akıl yürütme için harcanıyor.",
-   "93b58ab22433656c": "{0} alanı var ancak {1} eksik (Claude Code, Roo Code) veya {2} için büyük ve küçük harfler yanlış (Cline için {3})."
+   "85e4291f67325df1": "{1} içindeki {0} değeri ortamdan alınır. Anahtarı Git’e kaydedilen dosyada saklamayın.",
+   "93b58ab22433656c": "{0} alanı var ancak {1} eksik (Claude Code, Roo Code) veya {2} için büyük ve küçük harfler yanlış (Cline için {3}).",
+   "9a020c31d58c7e70": "{0} için Node.js 18 veya üzeri gerekir. Gerekirse anahtarı köprünün ortam değişkenleriyle iletin. Anahtar gönderilmezse hizmetin varsayılan anahtarı kullanılır. Resmî belgeler https://support.claude.com/en/articles/11175166 ve https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers"
   },
   "sdk/python.html": {
    "de9037a79df24e58": "{0} örneğine dayalı filtreler"
@@ -343,6 +362,7 @@
   "a956840f26105d38": "in içeri in in in",
   "aee68b3793312c7f": "sağlayıcı",
   "b05b2fe807423633": "Eğer if if if ifIf if",
+  "b05d343a028d7139": "— olay dönüşümü (Claude Code, Codex, Gemini, generic), event_id, Bash, Gemini, task_id, main(), argv/stdin. hata algılama, sabit anahtarlar, uzun kimliklerde olay türünü koruma, doğrudan ve geçersiz girdiler. Özellik kapalıysa işlem başlatılmaz. Açıksa köprü doğru argümanlarla ve girdilerle yalnızca bir kez çağrılır. Son deneme SessionEnd (",
   "b06c944d31f754bf": "İstekler, aşamalarını tekrarlayan kendi kendine özgü bir işlem hattı aracılığıyla çalıştırılır",
   "b082494e563f998d": "adaptörü",
   "b0df28d0fd43d18e": "stdout kanca – JSON protokol protokolü CLI; olmayan olmayan olmayanlar-JSON Çıktı CLI yorumlar",

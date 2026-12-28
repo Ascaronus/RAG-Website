@@ -7,6 +7,7 @@
    "9f050a1678c3717a": "Fonti disattivate — {0}",
    "b167891486af1565": "Piano dei provider di ricerca — {0}",
    "b3180c21f37715ce": "Segnalazioni dell’area di lavoro (kind {0})",
+   "dc6383aee21d3843": "Gli agenti locali possono usare stdio. Il client esegue la stessa immagine come processo locale ({0}) e accede all’API in rete. Non viene pubblicata alcuna porta. La chiave resta nell’ambiente del processo.",
    "f7788d5b4085928d": "{0} — I vettori hash non richiedono pacchetti esterni. Se tiktoken è installato, il testo viene suddiviso con {1}, altrimenti con la libreria standard. {2} → FastEmbed. La simulazione misura solo il lavoro della CPU ed esclude le chiamate di rete a Qdrant. Gli hash non rappresentano il significato del testo, quindi si verifica solo la struttura. → {3}"
   },
   "API.html": {
@@ -67,6 +68,7 @@
    "0b0fe4259ae921a9": "Accesso limitato alla rete interna (Docker)"
   },
   "MCP.html": {
+   "8a7ee578499a5baa": "Il client avvia il processo ({0}) e comunica tramite stdin/stdout. Non viene esposta alcuna porta. Il processo accede all’API in rete tramite {1}.",
    "c39197795278292c": "Il pannello {0} sulla porta 8082 fornisce esempi per OpenCode, client MCP generici e curl tramite {1}. Vedi {2}. Solo gli utenti con il permesso {3} vedono le chiavi complete. Gli altri vedono anteprime mascherate e {4}."
   },
   "PLUGIN-SDK.html": {
@@ -97,7 +99,8 @@
    "8f95cd334e09b58d": "Per passare a un motore RAG esterno basta modificare la configurazione. Il client e il nucleo non richiedono modifiche al codice. Il client usa la stessa interfaccia per tutti i motori."
   },
   "SEARCH.html": {
-   "32b5ef67b231f64f": "Corrispondenza esatta dello SHA del commit"
+   "32b5ef67b231f64f": "Corrispondenza esatta dello SHA del commit",
+   "cc41f1816a02f303": "RRF da solo non dà priorità agli ID esatti. Se compare solo nella ricerca lessicale, l’ID esatto al primo posto ottiene {0} = 2.0/61 ≈ 0.033. Il primo risultato vettoriale ottiene già {1} = 1/21 ≈ 0.048 e anche un piccolo contributo lessicale ne aumenta il punteggio. Nel test con YouTrack, {2} restituiva altre attività della stessa epic. Il bonus per il percorso non si applica perché {3} e {4} sono più brevi di {5}. Una fase dedicata agli ID esatti ({6}) segue quindi RRF e il bonus per il percorso."
   },
   "SECURITY.html": {
    "066f7cb458013dfc": "Numero di punti nella raccolta di vettori densi del tenant",
@@ -121,11 +124,15 @@
   },
   "WEB-PANEL.html": {
    "11788c9a6ed093e3": "{0} — Selezione rapida dei modelli ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). Puoi specificare qualsiasi modello FastEmbed.",
+   "4250d7886ec72323": "In {0}, chi non ha il permesso {2} vede solo anteprime mascherate e segnaposto {1}. Il valore di {3} non viene mai mostrato.",
    "ee508e2760f3f536": "Cambiare la modalità di riordinamento",
    "fbfa03a146454c3d": "Tutte le route sono elencate in {0}. Nella colonna «Ruolo», {1} consente l’accesso senza autenticazione, {2} accetta qualsiasi sessione valida e {3} richiede il ruolo {4}."
   },
   "adr/0001-per-tenant-index-isolation.html": {
    "8d3059d5a9f7d510": "Ogni tenant ha una raccolta separata (opzione 2)."
+  },
+  "adr/0004-agent-memory-lessons.html": {
+   "dc4dc609d4d74c5a": "Un record {0} è immutabile. Non sono consentite né l’operazione {1} né le modifiche automatiche (409). Solo un client autorizzato può correggerlo tramite un’operazione esplicita {2}."
   },
   "eval.html": {
    "a009be7aaf7bb0f8": "Percorso del set di test",
@@ -137,6 +144,7 @@
    "5883b25e9786234a": "Integra le impostazioni in {0} o {1}",
    "5df5cd9345461cc9": "Integra le impostazioni in {0} o {1}",
    "63a5b4ec30eb291b": "Usa solo strumenti disponibili e funzioni supportate.",
+   "6886f62f60f4cddd": "L’ambito ({0}/{1}) non è modificabile dopo il salvataggio. {2} accetta solo {3} e {4} non ha i campi {5}/{6}. Se il proprietario pubblica la bozza in un altro ambito, l’agente vi salva di nuovo la lezione con {7} e conferma il record ottenuto. Ritira la vecchia bozza solo se è stato creato un record diverso. Se la deduplicazione restituisce lo stesso ID, basta confermarlo. Il promemoria del plugin OpenCode e il suggerimento dell’hook descrivono questa procedura. Le opzioni {8}/{9} del plugin o le variabili {10} e {11} consentono di impostare l’ambito già al salvataggio delle bozze.",
    "8728f755bc6234f2": "Base di conoscenza e repository predefiniti per una lezione",
    "90d8151945dfa140": "Integra le impostazioni in {0}"
   },
@@ -196,6 +204,7 @@
   "a11a9c8583e61f15": "(Solo se il coefficiente ≠ 1.0),",
   "a1783f028aa3acc7": "storico",
   "a6ee2ecbc17e08fa": "Separa con virgole le chiavi segrete dell’API (",
+  "b05d343a028d7139": "— conversione degli eventi (Claude Code, Codex, Gemini, generic), event_id, Bash, Gemini, task_id, main(), argv/stdin. rilevamento degli errori, chiavi stabili, conservazione del tipo con identificativi lunghi e dati diretti o non validi. Se disattivato non avvia nulla, altrimenti chiama il ponte una sola volta con gli argomenti e i dati previsti. Ultimo tentativo con SessionEnd (",
   "bcb1487430945ee5": "Quali fonti sono supportate? Posso aggiungere la mia?",
   "bead206a4d2df1f1": "(dopo aver mascherato i segreti in base a formati e valori noti, ≤ 300 caratteri) e",
   "c1c487fabc763376": "Cosa?",

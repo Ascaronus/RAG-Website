@@ -5,14 +5,17 @@
    "7580413bfcf0b598": "Ruta absoluta del archivo",
    "821e025423bdd8d3": "Cambia los ámbitos de acceso. Debe quedar al menos uno.",
    "9f050a1678c3717a": "Fuentes desactivadas — {0}",
+   "ad814520f10b6b70": "Claves con nombre y ámbitos de acceso",
    "b167891486af1565": "Plan de proveedores de búsqueda — {0}",
    "b3180c21f37715ce": "Incidencias del espacio de trabajo (kind {0})",
+   "dc6383aee21d3843": "Los agentes locales pueden usar stdio. El cliente ejecuta la misma imagen como proceso local ({0}) y accede a la API por la red. No se publica ningún puerto. La clave permanece en el entorno del proceso.",
    "f7788d5b4085928d": "{0} — Los vectores hash no requieren paquetes externos. Se usa {1} para dividir el texto si está instalado tiktoken. En caso contrario se usa la biblioteca estándar. {2} → FastEmbed. La simulación mide solo el trabajo de la CPU y excluye las llamadas de red a Qdrant. Los hashes no representan el significado del texto, por lo que solo se comprueba la estructura. → {3}"
   },
   "API.html": {
    "08b6748e85d76545": "La ruta debe coincidir exactamente con la del documento. Una cadena vacía devuelve {0}.",
    "5b8685195148e51a": "Al especificar {0}, la búsqueda se limita al repositorio indicado y excluye fuentes externas como YouTrack y Kiwi.",
    "85068ee45120df0a": "Error al calcular el vector ({0})",
+   "ad814520f10b6b70": "Claves con nombre y ámbitos de acceso",
    "e5faa9c415c9644d": "{0} aplica el ajuste de {1} (búsqueda léxica desactivada por defecto). {2} activa la búsqueda léxica.",
    "f27f9e0da9a60196": "Caché de consultas ({0}, por defecto 0 — desactivada). Durante el TTL, las consultas idénticas reutilizan los resultados sin recalcular los vectores. La clave incluye {1}, {2}, {3}, {4}, {5}, los permisos ({6}) y, si hay aislamiento entre inquilinos, las colecciones consultadas. Si cambian los permisos o las colecciones, el resultado no se reutiliza. No se almacenan errores. Cada proceso tiene su propia caché en memoria, que se vacía al reiniciar. {7} (por defecto 128)."
   },
@@ -33,6 +36,7 @@
    "187cf8cc0f16da48": "Define {0} para desactivar la autenticación heredada en esta instancia.",
    "1fb7cdc0d792c0d8": "Idiomas de reconocimiento — Tesseract (eng, rus)",
    "43e9a742043c5646": "Si la similitud de Jaccard de las soluciones es ≥ al umbral, se consideran variantes de la misma solución y no se vinculan como contradictorias. Si falta una solución, se omite la comparación.",
+   "4cab0390e8e9d4d5": "Separa las URL permitidas con comas. Solo se descargan esas direcciones dentro del host y la ruta autorizados. No se permite rastrear otros sitios ni rutas.",
    "54d719ffd6888154": "Número ≥ 0",
    "5864eee777cfd235": "Token secreto del bot. Solo funciona si también se define {0}.",
    "6f5c04bbbec8922c": "Ámbitos de acceso",
@@ -67,6 +71,7 @@
    "0b0fe4259ae921a9": "Acceso limitado a la red interna (Docker)"
   },
   "MCP.html": {
+   "8a7ee578499a5baa": "El cliente inicia el proceso ({0}) y se comunica por stdin/stdout. No se expone ningún puerto al exterior. El proceso accede a la API por la red mediante {1}.",
    "c39197795278292c": "El panel {0} en el puerto 8082 ofrece ejemplos para OpenCode, clientes MCP genéricos y curl en {1}. Consulta {2}. Solo los usuarios con el permiso {3} ven las claves completas. Los demás ven valores enmascarados y {4}."
   },
   "PLUGIN-SDK.html": {
@@ -97,7 +102,8 @@
    "8f95cd334e09b58d": "Para cambiar a un motor RAG externo basta con ajustar la configuración. El cliente y el núcleo no requieren cambios de código. El cliente usa la misma interfaz con cualquier motor."
   },
   "SEARCH.html": {
-   "32b5ef67b231f64f": "Coincidencia exacta del SHA del commit"
+   "32b5ef67b231f64f": "Coincidencia exacta del SHA del commit",
+   "cc41f1816a02f303": "RRF por sí solo no da prioridad al identificador exacto. Si solo aparece en la búsqueda léxica, el primer puesto aporta {0} = 2.0/61 ≈ 0.033. El primer resultado vectorial ya obtiene {1} = 1/21 ≈ 0.048 y cualquier aporte léxico aumenta su puntuación. En la prueba con YouTrack, {2} devolvía otras tareas de la misma épica. La bonificación por ruta tampoco se aplica porque {3} y {4} son más cortos que {5}. Por eso las coincidencias exactas de identificadores se procesan por separado ({6}) después de RRF y de la bonificación por ruta."
   },
   "SECURITY.html": {
    "066f7cb458013dfc": "Número de puntos en la colección de vectores densos del inquilino",
@@ -105,6 +111,7 @@
   },
   "SOURCES.html": {
    "06be5402b1209e8d": "{0} — Variables de entorno",
+   "1a369f1e51239bce": "Solo se descargan las URL de {0}. Los enlaces se siguen únicamente dentro del host y el prefijo de ruta permitidos. No se admite el rastreo libre. Si una redirección sale de la lista permitida, se omite y se registra un error en el ciclo.",
    "711f5d1e40645815": "{0} — Sin el token del bot, la fuente se desactiva. La cabecera enviada es {1}. El bot necesita ambos permisos (View Channel + Read Message History). El secreto solo se guarda en memoria. Los secretos nunca se escriben en los registros.",
    "8ccac137db3b07c2": "{0}, {1}, {2} — Si falta un valor, se desactiva la fuente. Para SSO o LDAP se recomienda una contraseña de aplicación con HTTP Basic. Los secretos nunca se escriben en los registros.",
    "9d59c29959d82a23": "{0}, {1} ({2}), {3} ({4} + {5}), {6} ({7} + {8}), {9} ({10} + {11}, solo por HTTPS). Indica solo los nombres de las variables de entorno. Al crear la fuente, el indexador lee sus valores del entorno y admite secretos de Docker mediante {12}. Los registros y errores muestran los nombres, nunca los valores.",
@@ -121,11 +128,15 @@
   },
   "WEB-PANEL.html": {
    "11788c9a6ed093e3": "{0} — Selección rápida de modelos ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). Puedes indicar cualquier modelo de FastEmbed.",
+   "4250d7886ec72323": "En {0}, quienes no tienen el permiso {2} solo ven claves enmascaradas y marcadores {1}. El valor de {3} nunca se revela.",
    "ee508e2760f3f536": "Cambiar el modo de reordenación",
    "fbfa03a146454c3d": "Consulta todas las rutas en {0}. En la columna «Rol», {1} permite acceder sin autenticación, {2} admite cualquier sesión válida y {3} exige el rol {4}."
   },
   "adr/0001-per-tenant-index-isolation.html": {
    "8d3059d5a9f7d510": "Cada inquilino tiene su propia colección (opción 2)."
+  },
+  "adr/0004-agent-memory-lessons.html": {
+   "dc4dc609d4d74c5a": "Un registro {0} es inmutable. No se permiten {1} ni las modificaciones automáticas (409). Solo un cliente autorizado puede corregirlo mediante una operación explícita {2}."
   },
   "bench.html": {
    "c756e7bced5148a1": "La prueba del cliente envía solicitudes a la API activa ({0} con la cabecera {1}, mismo formato que {2}). Mide la latencia HTTP de ida y vuelta (min/p50/p95/p99/mean/max, percentiles por rango más próximo), QPS (solicitudes por segundo de tiempo real durante la fase de consultas) y la tasa de errores con carga paralela ({3}). Los estados HTTP ≥ 400, los tiempos de espera de 120 s agotados, los fallos de red y las respuestas que no sean JSON cuentan como errores y se excluyen del cálculo de latencia."
@@ -140,6 +151,7 @@
    "5883b25e9786234a": "Incorpora la configuración en {0} o {1}",
    "5df5cd9345461cc9": "Incorpora la configuración en {0} o {1}",
    "63a5b4ec30eb291b": "Usa solo herramientas disponibles y funciones compatibles.",
+   "6886f62f60f4cddd": "El ámbito ({0}/{1}) queda fijado al guardar. {2} solo acepta {3} y {4} no incluye los campos {5}/{6}. Si el propietario publica el borrador en otro ámbito, el agente vuelve a guardar la lección allí con {7} y confirma el registro resultante. Solo retira el borrador anterior si se creó un registro distinto. Si la deduplicación devuelve el mismo identificador, basta con confirmarlo. El recordatorio del complemento de OpenCode y la sugerencia del hook explican este proceso. Las opciones {8}/{9} del complemento o las variables {10} y {11} permiten fijar el ámbito desde que se guarda el borrador.",
    "8728f755bc6234f2": "Base de conocimientos y repositorio predeterminados para una lección",
    "90d8151945dfa140": "Incorpora la configuración en {0}"
   },
@@ -201,6 +213,7 @@
   "9f60f80f4cb02ed3": "¿Cómo funciona el saco?",
   "a11a9c8583e61f15": "(Solo si el coeficiente ≠ 1.0),",
   "a6ee2ecbc17e08fa": "Separa las claves secretas de la API con comas (",
+  "b05d343a028d7139": "— conversión de eventos (Claude Code, Codex, Gemini, generic), event_id, Bash, Gemini, task_id, main(), argv/stdin. detección de errores, claves estables, conservación del tipo con identificadores largos y entradas directas o no válidas. Si se desactiva, no se inicia nada. Si se activa, se llama al puente una sola vez con los argumentos y datos esperados. Último intento en SessionEnd (",
   "b1cde8c4af5543a4": "Coacción basada en el servidor de scopes",
   "b60ab9b42e521df0": "Po",
   "bcb1487430945ee5": "¿Qué fuentes son soportadas? ¿Puedo añadir mi propia?",
