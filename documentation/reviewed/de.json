@@ -1,6 +1,8 @@
 {
  "paragraphs": {
   "AGENTS.html": {
+   "748aa79fad5ca071": "Vektorsuche mit erneuter Sortierung, 3. Dezember",
+   "7580413bfcf0b598": "Absoluter Dateipfad",
    "821e025423bdd8d3": "Zugriffsbereiche ändern. Mindestens einer muss erhalten bleiben.",
    "9f050a1678c3717a": "Deaktivierte Quellen — {0}",
    "a7265ff2faac04d4": "Dateipfad im Repository",
@@ -9,6 +11,8 @@
    "f7788d5b4085928d": "{0} — Hashvektoren benötigen keine externen Pakete. Mit tiktoken übernimmt {1} die Textaufteilung, sonst die Standardbibliothek. {2} → FastEmbed. Die Simulation misst nur die CPU-Zeit ohne Netzwerkzugriffe auf Qdrant. Hashwerte bilden keine Bedeutung ab. Der Test prüft daher nur die Struktur. → {3}"
   },
   "API.html": {
+   "5b8685195148e51a": "Mit {0} wird nur dieses Repository durchsucht. Externe Quellen wie YouTrack und Kiwi sind ausgeschlossen.",
+   "85068ee45120df0a": "Fehler bei der Vektorberechnung ({0})",
    "e5faa9c415c9644d": "Bei {0} gilt {1} (lexikalische Suche standardmäßig aus). {2} aktiviert die lexikalische Suche.",
    "f27f9e0da9a60196": "Abfragecache ({0}, Standard 0 — aus). Während der TTL erfordern identische Anfragen keine erneute Vektorberechnung. Der Schlüssel umfasst {1}, {2}, {3}, {4}, {5}, die Zugriffsrechte ({6}) und bei Mandantentrennung die abgefragten Sammlungen. Bei abweichenden Rechten oder Sammlungen wird das Ergebnis nicht wiederverwendet. Fehler werden nicht gespeichert. Jeder Prozess hat einen eigenen Cache im Arbeitsspeicher, der beim Neustart geleert wird. {7} (Standard 128)."
   },
@@ -29,16 +33,20 @@
    "b2d4afd5cb3a70ab": "Ganzzahl ≥ 1",
    "d21a2ccc1347e576": "Mandanten-ID — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — Fehlt ein Wert, bleibt die Quelle deaktiviert.",
    "e2bbd9bdb2169478": "Compose übergibt den geheimen Qdrant-Schlüssel über {0}. Qdrant ist nur im internen Docker-Netz erreichbar.",
-   "f55516861781180e": "Geheime API-Schlüssel durch Kommas trennen ({0}). MCP reicht den Schlüssel des Clients weiter. Nur wenn er fehlt, wird der erste Schlüssel aus der Umgebungsvariablen verwendet."
+   "f05f36fcec46aedf": "Abfragelimits für API-Endpunkte",
+   "f55516861781180e": "Geheime API-Schlüssel durch Kommas trennen ({0}). MCP reicht den Schlüssel des Clients weiter. Nur wenn er fehlt, wird der erste Schlüssel aus der Umgebungsvariablen verwendet.",
+   "fcf94d119f3f64b0": "Durch Kommas getrennte numerische Projekt-IDs"
   },
   "CONNECTORS.html": {
    "73a40fbf0425fe80": "Laufende Nummer des Textabschnitts"
   },
   "CONTROL.html": {
    "0d4c0f276d0832e2": "Plan für Suchanbieter — {0}",
+   "55a2fe07aca7c02a": "Dateien auf dem Befehlsvolume",
    "bcf9a64271181f03": "Deaktivierte Quellen — {0}"
   },
   "DEVELOPMENT.html": {
+   "117b1e2e68aad4dc": "Einbettungsmodelle",
    "bf3b83e2940a0c43": "Token-Budget"
   },
   "INDEXING.html": {
@@ -52,9 +60,11 @@
    "c39197795278292c": "Das Dashboard {0} auf Port 8082 bietet unter {1} Beispiele für OpenCode, allgemeine MCP-Clients und curl. Siehe {2}. Nur Nutzer mit dem Recht {3} sehen vollständige Schlüssel. Alle anderen sehen maskierte Werte und {4}."
   },
   "PLUGIN-SDK.html": {
-   "0cecad558867390c": "{0} wandelt die Bytes des Anhangs in Text um."
+   "0cecad558867390c": "{0} wandelt die Bytes des Anhangs in Text um.",
+   "622dceb54fbb2cda": "Versionierung der Schnittstelle"
   },
   "PROVIDERS.html": {
+   "04d7a8776d202f73": "Plugins von Drittanbietern (entry points)",
    "1b26a55254dd0002": "Die Schnittstelle {0} ist mit FastEmbed kompatibel. Der Aufruf von {1} und die Dimensionsprüfung bleiben unverändert.",
    "23fea6c869c929a6": "Bei einem Konfigurationsfehler bricht der Start sofort ab. Das System wechselt nicht automatisch zu einem anderen Anbieter.",
    "64903f3304707d97": "FastEmbed (Standard)",
@@ -72,6 +82,7 @@
    "edda19e897d9e62d": "Cache für Einbettungsmodelle"
   },
   "RETRIEVAL.html": {
+   "89cd5e2565a9c490": "Standardmäßig wird nur die lokale Suche verwendet.",
    "8f95cd334e09b58d": "Für den Wechsel zu einer externen RAG-Engine genügt eine Konfigurationsänderung. Client und Kern bleiben unverändert. Der Client verwendet für alle Engines dieselbe Schnittstelle."
   },
   "SEARCH.html": {
@@ -82,6 +93,7 @@
    "b1cde8c4af5543a4": "So prüft der Server die Zugriffsrechte des API-Schlüssels"
   },
   "SOURCES.html": {
+   "06be5402b1209e8d": "{0} — Umgebungsvariablen",
    "711f5d1e40645815": "{0} — Ohne Bot-Token bleibt die Quelle deaktiviert. Der HTTP-Header lautet {1}. Der Bot benötigt beide Berechtigungen (View Channel + Read Message History). Das Geheimnis bleibt nur im Arbeitsspeicher. Geheimnisse werden nie protokolliert.",
    "8ccac137db3b07c2": "{0}, {1}, {2} — Fehlt ein Wert, bleibt die Quelle deaktiviert. Für SSO oder LDAP empfiehlt sich ein App-Passwort mit HTTP Basic. Geheimnisse werden nie protokolliert.",
    "9d59c29959d82a23": "{0}, {1} ({2}), {3} ({4} + {5}), {6} ({7} + {8}), {9} ({10} + {11}, nur über HTTPS). Geben Sie nur Namen von Umgebungsvariablen an. Beim Anlegen der Quelle liest der Indexer die Werte aus seiner Umgebung und unterstützt Docker Secrets über {12}. Protokolle und Fehlermeldungen enthalten nur Variablennamen, nie die Werte.",
@@ -89,16 +101,23 @@
    "d07a5063bd027866": "{0}, {1}, {2} — Fehlt ein Wert, bleibt die Quelle deaktiviert. Registrieren Sie eine App in Entra ID (Azure AD), erteilen Sie die Anwendungsberechtigung {3} oder {4} und holen Sie die Zustimmung des Administrators ein. Das Geheimnis bleibt nur im Arbeitsspeicher. Geheimnisse werden nie protokolliert."
   },
   "TESTING.html": {
+   "117b1e2e68aad4dc": "Einbettungsmodelle",
    "81c4806b790e2386": "Beide Testskripte für CI und schwächere Rechner unterstützen zwei Modi — {0} (Standard, deterministische Hashvektoren ohne externe Pakete), {1} (FastEmbed). → {2}",
+   "a009be7aaf7bb0f8": "Pfad zum Testdatensatz",
    "b3317c2a9c09571c": "Pfad zur maschinenlesbaren Ergebnisdatei",
    "bf3b83e2940a0c43": "Token-Budget"
   },
   "WEB-PANEL.html": {
    "11788c9a6ed093e3": "{0} — Schnellauswahl für Modelle ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). Jedes FastEmbed-Modell kann angegeben werden.",
+   "ee508e2760f3f536": "Modus für die Neusortierung wechseln",
    "fbfa03a146454c3d": "Alle Routen stehen in {0}. In der Spalte „Rolle“ bedeutet {1} Zugriff ohne Anmeldung, {2} eine beliebige gültige Sitzung und {3} die erforderliche Rolle {4}."
   },
   "adr/0001-per-tenant-index-isolation.html": {
    "8d3059d5a9f7d510": "Jeder Mandant erhält eine eigene Sammlung (Variante 2)."
+  },
+  "eval.html": {
+   "a009be7aaf7bb0f8": "Pfad zum Testdatensatz",
+   "b5970cb8ca07441e": "Latenz /search"
   },
   "examples/agent-lessons.html": {
    "397c8c4978b990cf": "Ergänzen Sie die Einstellungen in {0} oder {1}",
@@ -107,6 +126,9 @@
    "63a5b4ec30eb291b": "Verwenden Sie nur verfügbare Werkzeuge und unterstützte Funktionen.",
    "8728f755bc6234f2": "Standardwerte für Wissensbasis und Repository eines Erfahrungsberichts",
    "90d8151945dfa140": "Ergänzen Sie die Einstellungen in {0}"
+  },
+  "examples/lesson-collector.html": {
+   "c486f960d3c812a1": "Die automatische Erfassung ist standardmäßig deaktiviert. Verwenden Sie {0} im Konstruktor oder setzen Sie die Umgebungsvariable {1}."
   },
   "examples/rest-api.html": {
    "d83d4e7f2f4dc484": "Vollständige Indexierung (docker compose)"
