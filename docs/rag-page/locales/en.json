@@ -138,8 +138,9 @@
   "memory": "Shared agent memory",
   "memoryBenefit": "Agents can find saved solutions in a new chat.",
   "memoryExample": "Tests failing only in CI again? Last time, updating Node.js fixed it. Your agent can find that note and suggest checking the version first.",
-  "collector": "After a task, RAG automatically drafts a note describing the problem and the solution. You decide what becomes searchable in the shared knowledge base.",
+  "collector": "When capture is enabled, the agent drafts a note and asks in the same session whether to publish it, revoke it or keep it for later. You choose who can find it. Only confirmed notes appear in search.",
   "collectorLink": "See the integration example",
   "verified": "Verified integrations",
-  "cliSetup": "Capture is off by default. Connect other CLIs via hooks, a wrapper, or MCP with agent instructions. RAG flags conflicting solutions and agents can report whether a fix helped."
+  "cliSetup": "Capture is off by default. Connect other CLIs via hooks, a wrapper, or MCP with agent instructions. RAG flags conflicting solutions and agents can report whether a fix helped.",
+  "cliLink": "Connect a CLI"
 }

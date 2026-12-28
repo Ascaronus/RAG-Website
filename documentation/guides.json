@@ -1,0 +1,46 @@
+{
+  "examples/lesson-collector.html": [
+    "Пример подключения | RAG Engine",
+    "Как агент записывает события задачи, создаёт черновик и находит сохранённое решение. Запуск локально и через API."
+  ],
+  "examples/agent-lessons.html": [
+    "Адаптеры для CLI | RAG Engine",
+    "Подключение общей памяти к Claude Code, Codex, Gemini CLI, OpenCode и DeepSeek Harness."
+  ],
+  "sdk/python.html": [
+    "Python SDK | RAG Engine",
+    "Установка клиента Python, запросы к API, поиск документов и работа с памятью агентов."
+  ],
+  "sdk/typescript.html": [
+    "TypeScript SDK | RAG Engine",
+    "Как использовать клиент TypeScript для запросов к RAG Engine."
+  ],
+  "examples/rest-api.html": [
+    "REST API | RAG Engine",
+    "Примеры настройки коннектора для загрузки данных из REST API."
+  ],
+  "examples/plugins.html": [
+    "Плагины | RAG Engine",
+    "Примеры плагинов для подключения новых источников и расширения поиска."
+  ],
+  "examples/retrieval-providers/txtai.html": [
+    "Поиск с txtai | RAG Engine",
+    "Как подключить txtai к RAG Engine для поиска по внешнему индексу."
+  ],
+  "deploy/k8s.html": [
+    "Kubernetes | RAG Engine",
+    "Развёртывание RAG Engine в Kubernetes с помощью Helm."
+  ],
+  "deploy/grafana.html": [
+    "Grafana и Loki | RAG Engine",
+    "Как настроить мониторинг RAG Engine с помощью Grafana и Loki."
+  ],
+  "bench.html": [
+    "Измерение производительности | RAG Engine",
+    "Скрипты для измерения задержки, пропускной способности и потребления ресурсов."
+  ],
+  "eval.html": [
+    "Качество поиска | RAG Engine",
+    "Как оценить качество поиска по эталонным запросам и сравнить результаты."
+  ]
+}

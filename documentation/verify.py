@@ -6,9 +6,9 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree as ET
 
-from build import LANGS, PAGES, ROOT, landing, route_for
+from build import LANGS, PAGES, REPO, ROOT, SOURCES, landing, route_for
 from lxml import html
-from source import read_article
+from source import article_path, read_article
 
 
 def verify(site, docs):
@@ -22,7 +22,7 @@ def verify(site, docs):
     samples = 0
     codes = {}
     for page in PAGES:
-        tree = read_article(docs / page.replace(".html", ".md"))
+        tree = read_article(article_path(docs, page))
         codes[page] = [
             c.text_content().removesuffix("\n") for c in tree.xpath(".//pre/code")
         ]
@@ -30,6 +30,17 @@ def verify(site, docs):
         home = site / landing(lang).lstrip("/") / "index.html"
         homepage = html.fromstring(home.read_text())
         assert ROOT + route_for(lang, "README.html") in homepage.xpath("//a/@href")
+        assert homepage.xpath('//*[@id="memory"]//a/@href') == [
+            ROOT + route_for(lang, "examples/lesson-collector.html"),
+            ROOT + route_for(lang, "examples/agent-lessons.html"),
+        ]
+        for href in homepage.xpath("//a/@href"):
+            if href.startswith(ROOT) and urlsplit(href).path.endswith(".html"):
+                assert href.split("#")[0] in {
+                    ROOT + route_for(lang, p) for p in PAGES
+                }, (lang, href)
+            if href.startswith("#") and href != "#":
+                assert homepage.xpath("//*[@id=$id]", id=href[1:]), (lang, href)
         index = json.loads(
             (site / "doc-assets" / (lang + ".js"))
             .read_text()
@@ -42,6 +53,16 @@ def verify(site, docs):
             path = route_for(lang, page)
             doc = html.fromstring((site / path).read_text())
             assert doc.get("lang") == lang
+            article = doc.xpath("//article")[0]
+            text = article.text_content()
+            if lang == "uk":
+                for typo in ("шкіпець", "хіппет", "меасураці", "генативн", "повередення"):
+                    assert typo not in text.lower(), (path, typo)
+            if page == "examples/agent-lessons.html":
+                for token in ("Claude Code", "Codex", "OpenCode", "Gemini CLI", "DeepSeek Harness"):
+                    assert token in text, (path, token)
+            for fragment in article.xpath(".//text()[not(ancestor::code or ancestor::pre)]"):
+                assert not any(bad in fragment for bad in ("�", "▁", "<0xF0>", "□")), path
             assert len(doc.xpath("//article//h1")) == 1, path
             assert (
                 len(doc.xpath("//head/title"))
@@ -74,6 +95,13 @@ def verify(site, docs):
             for href in doc.xpath(
                 '//a/@href|//script/@src|//img/@src|//link[@rel="stylesheet"]/@href'
             ):
+                if href.startswith(
+                    (REPO + "/blob/main/", REPO + "/tree/main/")
+                ) and href in doc.xpath("//article//a/@href"):
+                    assert href.split("/main/", 1)[1].rstrip("/") not in SOURCES, (
+                        path,
+                        href,
+                    )
                 u = urlsplit(href)
                 if u.netloc or u.scheme or u.path.endswith("/"):
                     continue

@@ -138,8 +138,9 @@
   "memory": "Memória compartilhada",
   "memoryBenefit": "Os agentes encontram soluções salvas em novas conversas.",
   "memoryExample": "Os testes voltaram a falhar só na CI? Da última vez, atualizar o Node.js resolveu. O agente pode recuperar a anotação e sugerir que você confira a versão.",
-  "collector": "Ao final da tarefa, o RAG cria automaticamente um rascunho com o problema e a solução. Você decide o que entra na busca da base compartilhada.",
+  "collector": "Com a coleta ativada, o agente cria um rascunho e pergunta na mesma sessão se você quer publicá-lo, retirá-lo ou guardá-lo para depois. Você escolhe quem terá acesso. Só as notas confirmadas aparecem na busca.",
   "collectorLink": "Ver exemplo de integração",
   "verified": "Testado com",
-  "cliSetup": "A coleta vem desativada. Conecte outras CLIs via hooks, scripts intermediários ou MCP com instruções para o agente. O RAG sinaliza contradições e o agente pode informar se a solução ajudou."
+  "cliSetup": "A coleta vem desativada. Conecte outras CLIs via hooks, scripts intermediários ou MCP com instruções para o agente. O RAG sinaliza contradições e o agente pode informar se a solução ajudou.",
+  "cliLink": "Conectar uma CLI"
 }

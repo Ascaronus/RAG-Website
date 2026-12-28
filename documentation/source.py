@@ -1,10 +1,28 @@
 """Markdown parsing and translation units shared with the translation exporter."""
 
 import hashlib
+import json
 import re
+from pathlib import Path
 
 from lxml import html
 from markdown_it import MarkdownIt
+
+GUIDES = json.loads(Path(__file__).with_name("guides.json").read_text())
+
+
+def source_for(route):
+    if route in GUIDES:
+        return route.removesuffix(".html") + "/README.md"
+    return "docs/" + route.removesuffix(".html") + ".md"
+
+
+def article_path(docs, route):
+    source = source_for(route)
+    return (
+        docs.parent / source if route in GUIDES else docs / source.removeprefix("docs/")
+    )
+
 
 parser = MarkdownIt("commonmark", {"html": False}).enable(["table", "strikethrough"])
 cyrillic = re.compile("[а-яё]", re.IGNORECASE)
@@ -45,10 +63,13 @@ def key(s):
 
 def corpus(docs, metadata):
     result = {}
-    for file in sorted(docs.rglob("*.md")):
+    for file in [
+        *sorted(docs.rglob("*.md")),
+        *(article_path(docs, route) for route in GUIDES),
+    ]:
         for _, _, s in units(read_article(file)):
             result[key(s)] = s
-    for title, desc in metadata.values():
+    for title, desc in (metadata | GUIDES).values():
         for s in [title.split(" | ")[0], desc]:
             result[key(s)] = s
     return result

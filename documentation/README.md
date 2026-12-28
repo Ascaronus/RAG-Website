@@ -1,6 +1,6 @@
 # RAG documentation
 
-The source of truth is the Russian Markdown in Ascaronus/RAG under `docs/`, with metadata in `scripts/docs-seo.json`. This directory owns the reader, translation catalogs, layout and checks. Generated pages and search data belong to the Pages artifact. Do not commit them to either repository.
+The source of truth is the Russian Markdown in Ascaronus/RAG under `docs/` and the selected subdirectory READMEs listed in `guides.json`. Metadata for the former lives in `scripts/docs-seo.json`. The latter use their repository directory as the page path with an `.html` extension. This directory owns the reader, translation catalogs, layout and checks. Generated pages and search data belong to the Pages artifact. Do not commit them to either repository.
 
 ## Build from the RAG repository root
 
@@ -20,7 +20,7 @@ The production Pages workflow in Ascaronus/RAG calls `scripts/docs-seo.py` after
 
 ## Review translations
 
-The initial translations are drafts made locally with Argos models using CTranslate2. English is the pivot language. The Brazilian Portuguese catalog starts with a general Portuguese model. Traditional Chinese was converted from Simplified Chinese with OpenCC. Some terms and the quick-start instructions have been edited. Have technical reviewers check terminology, negations and instructions before relying on these drafts.
+The initial translations are drafts made locally with Argos models using CTranslate2. Most languages use English as a pivot. The Ukrainian catalog was rebuilt directly from Russian using Helsinki-NLP/opus-mt-ru-uk, with editorial corrections. The Brazilian Portuguese catalog starts with a general Portuguese model. Traditional Chinese was converted from Simplified Chinese with OpenCC. Some terms and the quick-start instructions have been edited. Have technical reviewers check terminology, negations and instructions before relying on these drafts.
 
 From the RAG root, install the dependencies in `website-source/documentation/requirements.txt` into a virtual environment. Export a language for review, edit the translated values and import the result. Use `--missing` on export to limit the file to untranslated text.
 
@@ -29,6 +29,6 @@ python website-source/documentation/catalog.py en > review.json
 python website-source/documentation/catalog.py en --apply review.json
 ```
 
-Each key identifies a normalized source segment. Repeated segments share one translation. Editing Markdown invalidates only matching segments. The regular build falls back to Russian for uncovered text, marks affected translations noindex, and excludes those pages from the sitemap. Strict mode rejects missing translations. Translation updates are reviewed in this repository.
+Each key identifies a normalized source segment. Repeated segments share one translation by default. To override a fragment in one guide, add a key of the form `SEARCH.html:<segment hash>` to that language catalog. The review export includes active overrides and validates them on import. Editing Markdown invalidates only matching segments. The regular build falls back to Russian for uncovered text, marks affected translations noindex, and excludes those pages from the sitemap. Strict mode rejects missing translations. Translation updates are reviewed in this repository.
 
-When adding a new guide, add its route to the RAG metadata and to `navigation.json`, then add the localized menu labels to `ui.json`. Keep the route sets in sync. Run the strict build and check the guide on mobile and desktop. The verifier compares fenced code to Markdown, checks links, fragments, canonical URLs, language alternates, search coverage and sitemap entries.
+When adding a new guide, add its route to the RAG metadata (or `guides.json` for a subdirectory README) and to `navigation.json`, then add the localized menu labels to `ui.json`. Keep the route sets in sync. Run the strict build and check the guide on mobile and desktop. The verifier compares fenced code to Markdown, checks links, fragments, canonical URLs, language alternates, search coverage and sitemap entries.

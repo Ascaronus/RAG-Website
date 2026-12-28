@@ -138,8 +138,9 @@
   "memory": "Ortak ajan belleği",
   "memoryBenefit": "Ajanlar kayıtlı çözümleri yeni bir sohbette de bulabilir.",
   "memoryExample": "Testler yine yalnızca CI ortamında mı başarısız oluyor? Geçen sefer Node.js güncellemesi işe yaramıştı. Ajan bu kaydı bulup önce sürümü kontrol etmenizi önerebilir.",
-  "collector": "Görev bittiğinde RAG sorunu ve çözümü otomatik olarak bir taslağa kaydeder. Ortak bilgi tabanında hangi kayıtların aranacağına siz karar verirsiniz.",
+  "collector": "Kayıt etkinse aracı bir taslak hazırlar ve aynı oturumda taslağı yayımlamak, geri çekmek veya saklamak isteyip istemediğinizi sorar. Kimlerin erişebileceğini siz seçersiniz. Aramada yalnızca onayladığınız notlar görünür.",
   "collectorLink": "Entegrasyon örneği",
   "verified": "Test edilenler",
-  "cliSetup": "Kayıt varsayılan olarak kapalıdır. Başka CLI araçlarını kancalar, sarmalayıcılar veya ajan talimatlarıyla MCP üzerinden bağlayın. RAG çelişkileri işaretler, ajan çözümün işe yarayıp yaramadığını bildirebilir."
+  "cliSetup": "Kayıt varsayılan olarak kapalıdır. Başka CLI araçlarını kancalar, sarmalayıcılar veya ajan talimatlarıyla MCP üzerinden bağlayın. RAG çelişkileri işaretler, ajan çözümün işe yarayıp yaramadığını bildirebilir.",
+  "cliLink": "CLI bağlantısı"
 }

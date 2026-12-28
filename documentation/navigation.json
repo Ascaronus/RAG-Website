@@ -90,6 +90,66 @@
   ]
  ],
  [
+  "Примеры и SDK",
+  [
+   [
+    "examples/lesson-collector.html",
+    "code",
+    "Пример подключения"
+   ],
+   [
+    "examples/agent-lessons.html",
+    "code",
+    "Адаптеры для CLI"
+   ],
+   [
+    "sdk/python.html",
+    "code",
+    "Python SDK"
+   ],
+   [
+    "sdk/typescript.html",
+    "code",
+    "TypeScript SDK"
+   ],
+   [
+    "examples/rest-api.html",
+    "code",
+    "REST API · JSON"
+   ],
+   [
+    "examples/plugins.html",
+    "code",
+    "Плагины"
+   ],
+   [
+    "examples/retrieval-providers/txtai.html",
+    "code",
+    "Поиск с txtai"
+   ],
+   [
+    "deploy/k8s.html",
+    "code",
+    "Kubernetes"
+   ],
+   [
+    "deploy/grafana.html",
+    "code",
+    "Grafana и Loki"
+   ],
+   [
+    "bench.html",
+    "code",
+    "Измерение производительности"
+   ],
+   [
+    "eval.html",
+    "code",
+    "Качество поиска"
+   ]
+  ]
+ ],
+ [
   "Эксплуатация",
   [
    [
