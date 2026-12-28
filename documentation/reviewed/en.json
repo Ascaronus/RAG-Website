@@ -169,7 +169,8 @@
    "6886f62f60f4cddd": "The scope ({0}/{1}) is fixed when you save a lesson. {2} accepts only {3}, and {4} has no {5} or {6} fields. If the owner selects a different scope, use {7} to save the lesson again in that scope and confirm the new record. Revoke the original draft only if a different record was created. If deduplication returns the same ID, just confirm it. The OpenCode plugin reminder and the hook prompt describe these steps. Set the scope in advance with plugin options {8} and {9} or environment variables {10} and {11} to save drafts in the correct scope from the start.",
    "8728f755bc6234f2": "Default knowledge base and repository for a lesson",
    "90d8151945dfa140": "Merge these settings into {0}",
-   "c0591f92ea99e4f7": "Confirming a lesson"
+   "c0591f92ea99e4f7": "Confirming a lesson",
+   "f0a8fd8338f5ac7c": "Merge the contents of {0} into {1} for this project or {2} for your user account. Keep the following in mind."
   },
   "examples/lesson-collector.html": {
    "c486f960d3c812a1": "Automatic collection is off by default. Pass {0} to the constructor or set the environment variable {1} to enable it."

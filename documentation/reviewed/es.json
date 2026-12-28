@@ -5,6 +5,7 @@
    "7580413bfcf0b598": "Ruta absoluta del archivo",
    "821e025423bdd8d3": "Cambia los ámbitos de acceso. Debe quedar al menos uno.",
    "9f050a1678c3717a": "Fuentes desactivadas — {0}",
+   "ad814520f10b6b70": "Claves con nombre y ámbitos de acceso",
    "b167891486af1565": "Plan de proveedores de búsqueda — {0}",
    "b3180c21f37715ce": "Incidencias del espacio de trabajo (kind {0})",
    "dc6383aee21d3843": "Los agentes locales pueden usar stdio. El cliente ejecuta la misma imagen como proceso local ({0}) y accede a la API por la red. No se publica ningún puerto. La clave permanece en el entorno del proceso.",
@@ -14,6 +15,7 @@
    "08b6748e85d76545": "La ruta debe coincidir exactamente con la del documento. Una cadena vacía devuelve {0}.",
    "5b8685195148e51a": "Al especificar {0}, la búsqueda se limita al repositorio indicado y excluye fuentes externas como YouTrack y Kiwi.",
    "85068ee45120df0a": "Error al calcular el vector ({0})",
+   "ad814520f10b6b70": "Claves con nombre y ámbitos de acceso",
    "e5faa9c415c9644d": "{0} aplica el ajuste de {1} (búsqueda léxica desactivada por defecto). {2} activa la búsqueda léxica.",
    "f27f9e0da9a60196": "Caché de consultas ({0}, por defecto 0 — desactivada). Durante el TTL, las consultas idénticas reutilizan los resultados sin recalcular los vectores. La clave incluye {1}, {2}, {3}, {4}, {5}, los permisos ({6}) y, si hay aislamiento entre inquilinos, las colecciones consultadas. Si cambian los permisos o las colecciones, el resultado no se reutiliza. No se almacenan errores. Cada proceso tiene su propia caché en memoria, que se vacía al reiniciar. {7} (por defecto 128)."
   },

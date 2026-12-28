@@ -7,6 +7,7 @@
    "9f050a1678c3717a": "Wyłączone źródła — {0}",
    "b167891486af1565": "Plan dostawców wyszukiwania — {0}",
    "b3180c21f37715ce": "Zgłoszenia w obszarze roboczym (kind {0})",
+   "d06984bd7900faf0": "Klucz pamięci podręcznej wyników zawiera nazwę podmiotu. Wyniki zapisane dla klucza z pełnym dostępem nie są zwracane przy użyciu klucza o ograniczonym zakresie i odwrotnie.",
    "f7788d5b4085928d": "{0} — Wektory oparte na skrótach nie wymagają dodatkowych pakietów. Jeśli zainstalowano tiktoken, tekst dzieli {1}, w przeciwnym razie biblioteka standardowa. {2} → FastEmbed. Symulacja mierzy wyłącznie pracę procesora bez połączeń sieciowych z Qdrant. Skróty nie odzwierciedlają znaczenia tekstu, więc można sprawdzić tylko strukturę. → {3}"
   },
   "API.html": {
@@ -102,10 +103,12 @@
   "SEARCH.html": {
    "32b5ef67b231f64f": "Dokładne dopasowanie SHA zatwierdzenia",
    "825652816b49fbb9": "Zbiór referencyjny zawiera obecnie 234 przypadki. Początkowo było ich 48. Wersję ze 172 przypadkami zachowano do porównań historycznych. Plik jest prywatny i nie jest przechowywany w Git. Ścieżkę określa {0}. Format opisano w {1}.",
+   "9145e387e0eb12f5": "Pozycję wyniku w danym kanale liczy się od 0. Waga {0} dotyczy składnika leksykalnego. Stałe we wzorze:",
    "cc41f1816a02f303": "Sam RRF nie wyróżnia dokładnego dopasowania identyfikatora. Pierwsze miejsce wyłącznie w wyszukiwaniu leksykalnym daje {0} = 2.0/61 ≈ 0.033. Pierwszy wynik wektorowy już ma {1} = 1/21 ≈ 0.048, a nawet niewielki wkład leksykalny zwiększa tę wartość. W teście z YouTrack zapytanie {2} zwracało inne zadania z tego samego epiku. Premia za ścieżkę nie działa, bo {3} i {4} są krótsze niż {5}. Dlatego po RRF i naliczeniu premii za ścieżkę następuje osobny etap dla dokładnych dopasowań ID ({6})."
   },
   "SECURITY.html": {
    "066f7cb458013dfc": "Liczba punktów w kolekcji wektorów gęstych danego dzierżawcy",
+   "12f5d39a79e0edc3": "Liczniki według {0} i {1} w {2} uwzględniają tylko zakres dostępny dla danego klucza, dzięki czemu nie ujawniają struktury innych zbiorów danych.",
    "b1cde8c4af5543a4": "Jak serwer sprawdza uprawnienia klucza API",
    "c844905ae4c96784": "Filtrowanie według ścieżki i nazwy pliku. Pliki z sekretami, takie jak {0}, {1}, {2} i {3}, nie są indeksowane."
   },
@@ -152,6 +155,7 @@
    "63a5b4ec30eb291b": "Korzystaj wyłącznie z dostępnych narzędzi i obsługiwanych funkcji.",
    "6886f62f60f4cddd": "Zakres ({0}/{1}) ustala się przy zapisie i nie można go później zmienić. {2} przyjmuje tylko {3}, a {4} nie ma pól {5}/{6}. Jeśli właściciel publikuje szkic w innym zakresie, agent ponownie zapisuje w nim lekcję za pomocą {7} i zatwierdza zwrócony wpis. Wycofuje poprzedni szkic tylko wtedy, gdy powstał inny wpis. Jeśli po deduplikacji identyfikator jest ten sam, wystarczy zatwierdzić wpis. Opisują to przypomnienie wtyczki OpenCode i podpowiedź z hooka. Opcje wtyczki {8}/{9} lub zmienne {10} i {11} pozwalają ustalić zakres już przy zapisie szkiców.",
    "8728f755bc6234f2": "Domyślna baza wiedzy i repozytorium dla zapisu doświadczenia",
+   "8a49708774ef22a2": "Agent pyta w trakcie sesji, co zrobić ze szkicem, bez otwierania okien systemowych. Korzysta z narzędzia do zadawania pytań w danym CLI (OpenCode — {0}, Claude Code — {1}, Codex — {2}, Gemini CLI — {3}). Jeśli narzędzie jest niedostępne, zadaje pytanie z opcjami odpowiedzi na czacie sesji. Hooki i most nie uruchamiają dodatkowych procesów ani nie wymagają sesji graficznej.",
    "90d8151945dfa140": "Dodaj ustawienia do {0}"
   },
   "examples/lesson-collector.html": {

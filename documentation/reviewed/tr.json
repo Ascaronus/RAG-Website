@@ -41,6 +41,7 @@
    "1fb7cdc0d792c0d8": "Tanıma dilleri — Tesseract (eng, rus)",
    "29fd67bf76670871": "Bu değişken ayarlanmazsa FastEmbed modeli {0} dizinine kaydeder ve kapsayıcı her yeniden oluşturulduğunda tekrar indirir. {1} birimi önbelleği kalıcı hale getirir.",
    "43e9a742043c5646": "Çözümler için Jaccard benzerliği ≥ eşik değeri ise aynı düzeltmenin farklı biçimleri kabul edilir ve çelişki bağlantısı kurulmaz. Çözümlerden biri boşsa karşılaştırma atlanır.",
+   "4ed48d2073057fed": "Bu uç nokta için tarama sınırları",
    "54d719ffd6888154": "Sayı ≥ 0",
    "5864eee777cfd235": "Gizli bot belirteci. Yalnızca {0} da ayarlandığında çalışır.",
    "6f5c04bbbec8922c": "Erişim kapsamları",
@@ -115,11 +116,13 @@
    "00317b09f4d093de": "Model adı bilinmiyorsa, iki parametre birlikte kullanılırsa veya seçenek kiracı yalıtımıyla ya da OpenAI arka ucunun çoklu plan moduyla birleştirilirse sunucu 400 döndürür. Yanıtta açıklama ve bilinen adların listesi yer alır.",
    "32b5ef67b231f64f": "Commit SHA değeriyle tam eşleşme",
    "9053648758d1c9f0": "Seyrek vektör dizini oluşturulurken {0} ve {1} alanlarındaki kimlik terimlerinin sıklığına eklenen değer. {2} bu özelliği kapatır. Değişiklik dizin yeniden oluşturulduğunda uygulanır. Sistem kayıtlı ayarların değiştiğini saptarsa seyrek dizini yoğun vektörlerden yeniden oluşturur. Yoğun dizinin yeniden oluşturulması gerekmez. Ayarlar değişmeden yeniden başlatmak bu işlemi tetiklemez.",
+   "9145e387e0eb12f5": "Sıra, sonucun kendi kanalındaki konumudur ve 0’dan başlar. {0} ağırlığı formülün sözcüksel bileşenine uygulanır. Kullanılan sabitler:",
    "cc41f1816a02f303": "RRF tek başına tam kimlik eşleşmesine öncelik vermez. Yalnızca sözcüksel aramada bulunan tam eşleşmenin ilk sıradaki puanı {0} = 2.0/61 ≈ 0.033 olur. Vektör aramasındaki ilk sonuç zaten {1} = 1/21 ≈ 0.048 puan alır ve küçük bir sözcüksel katkı bile puanı artırır. YouTrack testinde {2} sorgusu aynı epikteki diğer görevleri döndürdü. {3} ve {4}, {5} sınırından kısa olduğu için yol bonusu da uygulanmaz. Bu yüzden RRF ve yol bonusundan sonra tam kimlik eşleşmeleri ayrı bir adımda işlenir ({6}).",
    "ff691b9cdae54b51": "Varsayılan modu {0} belirler. Kodda {1} yoğun vektör aramasını, örnekte {2} hibrit aramayı seçer. İstekteki {3} bayrağı varsayılan ayarı geçersiz kılar. Yanıttaki {4} hangi kanalların çalıştığını gösterir. Sözcüksel kanal kullanılamıyorsa {5} alanı {6} değerini alır ve durum günlüğe yazılır. Sözcüksel arama sonuç bulamazsa veya filtreler tüm sonuçları elerse sistem yalnızca yoğun vektör aramasını kullanır. Bu durum kayda geçer, ancak hata dönmez."
   },
   "SECURITY.html": {
    "066f7cb458013dfc": "Kiracının yoğun vektör koleksiyonundaki nokta sayısı",
+   "12f5d39a79e0edc3": "{2} içindeki {0} ve {1} sayaçları yalnızca anahtarın erişim kapsamındaki verileri içerir. Diğer veri kümelerinin yapısı açıklanmaz.",
    "b1cde8c4af5543a4": "Sunucu API anahtarının yetkilerini nasıl denetler?"
   },
   "SOURCES.html": {
@@ -173,7 +176,9 @@
    "6886f62f60f4cddd": "Kapsam ({0}/{1}) kayıt sırasında belirlenir ve sonradan değiştirilemez. {2} yalnızca {3} kabul eder. {4} içinde {5}/{6} alanları yoktur. Sahibi taslağı başka bir kapsamda yayımlarsa aracı, dersi seçilen kapsamda {7} ile yeniden kaydeder ve dönen kaydı onaylar. Önceki taslağı yalnızca farklı bir kayıt oluştuysa geri çeker. Yinelenen kayıt denetimi aynı kimliği döndürürse kaydı onaylamak yeterlidir. OpenCode eklentisinin hatırlatması ve kancanın önerisi bu işlemi açıklar. Eklentinin {8}/{9} seçenekleri veya {10} ve {11} değişkenleriyle taslakların kapsamı önceden belirlenebilir.",
    "8728f755bc6234f2": "Deneyim kaydı için varsayılan bilgi tabanı ve kod deposu",
    "90d8151945dfa140": "Ayarları şu dosyaya ekleyin {0}",
-   "e4a15540a97e93fa": "Kancanın stdout çıktısı CLI için JSON biçiminde olmalıdır. CLI diğer çıktıları {0} olarak yorumlar. Böylece sahibi, etkileşimli soru önerisini ({1}) ve seçenekleri görür. Seçenekler yayımlamak, geri çekmek veya olduğu gibi bırakmak ve kapsamı ({2}/{3}) belirlemektir."
+   "c0591f92ea99e4f7": "Kaydedilen dersin onaylanması",
+   "e4a15540a97e93fa": "Kancanın stdout çıktısı CLI için JSON biçiminde olmalıdır. CLI diğer çıktıları {0} olarak yorumlar. Böylece sahibi, etkileşimli soru önerisini ({1}) ve seçenekleri görür. Seçenekler yayımlamak, geri çekmek veya olduğu gibi bırakmak ve kapsamı ({2}/{3}) belirlemektir.",
+   "f0a8fd8338f5ac7c": "{0} içeriğini proje için {1} dosyasıyla veya kullanıcı hesabınız için {2} dosyasıyla birleştirin. Şu noktalara dikkat edin:"
   },
   "examples/lesson-collector.html": {
    "c486f960d3c812a1": "Otomatik toplama varsayılan olarak kapalıdır. Etkinleştirmek için oluşturucuya {0} değerini iletin veya {1} ortam değişkenini ayarlayın."

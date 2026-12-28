@@ -99,6 +99,7 @@
   },
   "SEARCH.html": {
    "32b5ef67b231f64f": "Correspondance exacte du SHA du commit",
+   "9145e387e0eb12f5": "Le rang correspond à la position du résultat dans son canal, à partir de 0. Le coefficient {0} s’applique à la composante lexicale. Constantes utilisées :",
    "cc41f1816a02f303": "RRF seul ne favorise pas les identifiants exacts. Le résultat exact, premier en recherche lexicale uniquement, obtient {0} = 2.0/61 ≈ 0.033. Le premier résultat vectoriel obtient déjà {1} = 1/21 ≈ 0.048, et même une faible contribution lexicale augmente ce score. Lors du test sur YouTrack, {2} renvoyait d’autres tickets de la même épopée. Le bonus de chemin ne s’applique pas car {3} et {4} sont plus courts que {5}. Une étape dédiée aux identifiants exacts ({6}) suit donc RRF et le bonus de chemin."
   },
   "SECURITY.html": {
@@ -143,7 +144,9 @@
    "63a5b4ec30eb291b": "Utilisez uniquement les outils disponibles et les fonctions prises en charge.",
    "6886f62f60f4cddd": "Le périmètre ({0}/{1}) est fixé à l’enregistrement. {2} accepte uniquement {3} et {4} ne propose pas les champs {5}/{6}. Si le propriétaire publie le brouillon dans un autre périmètre, l’agent y enregistre la leçon avec {7} et confirme la fiche obtenue. Il ne retire le brouillon initial que si une nouvelle fiche a été créée. Si la déduplication renvoie le même identifiant, il suffit de le confirmer. Le rappel du module OpenCode et la suggestion du hook décrivent cette procédure. Les options {8}/{9} du module ou les variables {10} et {11} permettent de définir le périmètre dès la création des brouillons.",
    "8728f755bc6234f2": "Base de connaissances et dépôt par défaut pour un retour d’expérience",
-   "90d8151945dfa140": "Intégrez ces paramètres dans {0}"
+   "8a49708774ef22a2": "L’agent demande dans la session ce qu’il faut faire du brouillon, sans ouvrir de fenêtre système. Il utilise l’outil interactif de son CLI (OpenCode — {0}, Claude Code — {1}, Codex — {2}, Gemini CLI — {3}) ou, à défaut, pose une question structurée dans la conversation. Les hooks et la passerelle ne lancent aucun processus supplémentaire et ne nécessitent pas de session graphique.",
+   "90d8151945dfa140": "Intégrez ces paramètres dans {0}",
+   "f0a8fd8338f5ac7c": "Intégrez le contenu de {0} dans {1} pour le projet ou dans {2} pour votre compte utilisateur. Points à retenir :"
   },
   "examples/lesson-collector.html": {
    "c486f960d3c812a1": "La collecte automatique est désactivée par défaut. Pour l’activer, passez {0} au constructeur ou définissez la variable {1}."

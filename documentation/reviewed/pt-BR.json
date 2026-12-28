@@ -5,6 +5,7 @@
    "7580413bfcf0b598": "Caminho absoluto do arquivo",
    "821e025423bdd8d3": "Altere os escopos de acesso mantendo pelo menos um.",
    "9f050a1678c3717a": "Fontes desativadas — {0}",
+   "ad814520f10b6b70": "Chaves nomeadas com escopos de acesso",
    "b167891486af1565": "Plano de provedores de busca — {0}",
    "b3180c21f37715ce": "Tarefas do espaço de trabalho (kind {0})",
    "dc6383aee21d3843": "Agentes locais podem usar stdio. O cliente executa a mesma imagem como processo local ({0}) e acessa a API pela rede. Nenhuma porta é publicada. A chave permanece no ambiente do processo.",
@@ -14,6 +15,7 @@
    "08b6748e85d76545": "O caminho do documento deve corresponder exatamente. Uma string vazia retorna {0}.",
    "5b8685195148e51a": "Ao informar {0}, a busca fica restrita ao repositório indicado e exclui fontes externas como YouTrack e Kiwi.",
    "85068ee45120df0a": "Falha ao calcular o vetor ({0})",
+   "ad814520f10b6b70": "Chaves nomeadas com escopos de acesso",
    "e5faa9c415c9644d": "{0} usa o valor de {1} (busca lexical desativada por padrão). {2} ativa a busca lexical.",
    "f27f9e0da9a60196": "Cache de consultas ({0}, padrão 0 — desativado). Durante o TTL, consultas idênticas reutilizam resultados sem recalcular vetores. A chave inclui {1}, {2}, {3}, {4}, {5}, as permissões ({6}) e, com o isolamento de locatários, as coleções consultadas. Se as permissões ou coleções mudarem, o resultado não será reutilizado. Erros não entram no cache. Cada processo tem seu próprio cache em memória, esvaziado ao reiniciar. {7} (padrão 128)."
   },
@@ -100,6 +102,7 @@
   },
   "SEARCH.html": {
    "32b5ef67b231f64f": "Correspondência exata do SHA do commit",
+   "9145e387e0eb12f5": "A posição de cada resultado no seu canal é contada a partir de 0. O peso {0} se aplica à parcela lexical da fórmula. Constantes usadas:",
    "cc41f1816a02f303": "O RRF sozinho não prioriza o identificador exato. Quando ele aparece apenas na busca lexical, a primeira posição rende {0} = 2.0/61 ≈ 0.033. O primeiro resultado vetorial já recebe {1} = 1/21 ≈ 0.048 e qualquer contribuição lexical aumenta essa pontuação. No teste com o YouTrack, {2} retornava outras tarefas do mesmo épico. O bônus de caminho não se aplica porque {3} e {4} são menores que {5}. Por isso, há uma etapa específica para identificadores exatos ({6}) após o RRF e o bônus de caminho."
   },
   "SECURITY.html": {
@@ -144,7 +147,8 @@
    "63a5b4ec30eb291b": "Use apenas ferramentas disponíveis e funções compatíveis.",
    "6886f62f60f4cddd": "O escopo ({0}/{1}) não pode ser alterado depois que o registro é salvo. {2} aceita apenas {3} e {4} não tem os campos {5}/{6}. Se o proprietário publicar o rascunho em outro escopo, o agente salva a lição novamente nesse escopo com {7} e confirma o registro retornado. Só revoga o rascunho anterior se um registro diferente tiver sido criado. Se a deduplicação retornar o mesmo ID, basta confirmá-lo. O lembrete do plugin do OpenCode e a sugestão do hook descrevem esse procedimento. As opções {8}/{9} do plugin ou as variáveis {10} e {11} definem o escopo já ao salvar os rascunhos.",
    "8728f755bc6234f2": "Base de conhecimento e repositório padrão de uma lição",
-   "90d8151945dfa140": "Incorpore as configurações em {0}"
+   "90d8151945dfa140": "Incorpore as configurações em {0}",
+   "f0a8fd8338f5ac7c": "Incorpore o conteúdo de {0} a {1} para configurar o projeto ou a {2} para configurar sua conta de usuário. Observe os seguintes pontos:"
   },
   "examples/lesson-collector.html": {
    "c486f960d3c812a1": "A coleta automática vem desativada. Para ativá-la, passe {0} ao construtor ou defina a variável {1}."
