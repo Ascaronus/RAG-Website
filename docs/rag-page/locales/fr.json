@@ -138,8 +138,9 @@
   "memory": "Mémoire partagée",
   "memoryBenefit": "Les agents retrouvent les solutions enregistrées dans un nouveau chat.",
   "memoryExample": "Les tests échouent encore uniquement en CI ? La dernière fois, une mise à jour de Node.js a suffi. L’agent peut retrouver cette note et suggérer de vérifier la version.",
-  "collector": "À la fin de la tâche, RAG prépare automatiquement un brouillon décrivant le problème et la solution. Vous décidez ce qui devient consultable dans la base partagée.",
+  "collector": "Si la collecte est activée, l’agent prépare un brouillon. Pendant la session, vous décidez de le publier, de le retirer ou de le conserver et vous choisissez qui peut le consulter. Seules les notes confirmées apparaissent dans les résultats.",
   "collectorLink": "Voir un exemple d’intégration",
   "verified": "Testé avec",
-  "cliSetup": "La collecte est désactivée par défaut. Reliez d’autres CLI via des hooks, un script intermédiaire ou MCP avec des consignes pour l’agent. RAG signale les contradictions et l’agent peut indiquer si la solution a aidé."
+  "cliSetup": "La collecte est désactivée par défaut. Reliez d’autres CLI via des hooks, un script intermédiaire ou MCP avec des consignes pour l’agent. RAG signale les contradictions et l’agent peut indiquer si la solution a aidé.",
+  "cliLink": "Connecter une CLI"
 }

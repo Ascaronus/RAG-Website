@@ -24,4 +24,4 @@ See [the RAG project](https://github.com/Ascaronus/RAG) for installation, docume
 
 ## Release badge
 
-Pages builds fetch the latest published RAG release from GitHub once and render [release.svg](https://ragengine.dev/release.svg) for both project READMEs. The production build refreshes it daily or on a manual Pages run. Offline builds and failed lookups use a generic GitHub releases badge. Visitors never need to call the GitHub API.
+Pages builds fetch the latest published RAG release from GitHub once and render [release.svg](https://ragengine.dev/release.svg) for compatibility. Both project READMEs use the Shields.io GitHub release badge directly, so they can refresh independently of Pages. The production build refreshes it daily or on a manual Pages run. Offline builds and failed lookups use a generic GitHub releases badge. Visitors never need to call the GitHub API.

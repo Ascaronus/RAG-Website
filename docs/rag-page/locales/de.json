@@ -138,8 +138,9 @@
   "memory": "Gemeinsamer Speicher",
   "memoryBenefit": "Agenten finden gespeicherte Lösungen auch in neuen Chats.",
   "memoryExample": "Die Tests schlagen wieder nur in der CI fehl? Letztes Mal half ein Node.js-Update. Der Agent kann den Eintrag finden und vorschlagen, zuerst die Version zu prüfen.",
-  "collector": "Nach der Aufgabe erstellt RAG automatisch einen Entwurf mit Problem und Lösung. Sie entscheiden, was in der gemeinsamen Wissensbasis durchsuchbar wird.",
+  "collector": "Bei aktivierter Erfassung erstellt der Agent einen Entwurf. Noch in derselben Sitzung entscheiden Sie, ob Sie ihn veröffentlichen, zurückziehen oder behalten und wer ihn sehen darf. Erst nach Ihrer Bestätigung erscheint er in der Suche.",
   "collectorLink": "Beispiel zur Einrichtung",
   "verified": "Getestet mit",
-  "cliSetup": "Die Erfassung ist standardmäßig aus. Weitere CLIs lassen sich per Hooks, Wrapper oder MCP mit Agentenanweisungen anbinden. RAG markiert Widersprüche. Agenten können melden, ob die Lösung half."
+  "cliSetup": "Die Erfassung ist standardmäßig aus. Weitere CLIs lassen sich per Hooks, Wrapper oder MCP mit Agentenanweisungen anbinden. RAG markiert Widersprüche. Agenten können melden, ob die Lösung half.",
+  "cliLink": "CLI anbinden"
 }

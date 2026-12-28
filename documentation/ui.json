@@ -18,6 +18,7 @@
       "Начало работы",
       "Данные и поиск",
       "Интеграции",
+      "Примеры и SDK",
       "Эксплуатация",
       "Разработка",
       "Решения ADR"
@@ -53,7 +54,18 @@
       "adr/0001-per-tenant-index-isolation.html": "Изоляция индексов",
       "adr/0002-no-new-services-for-multi-tenancy.html": "Мультиарендность",
       "adr/0003-universal-retrieval-providers.html": "Провайдеры поиска",
-      "adr/0004-agent-memory-lessons.html": "Память агентов"
+      "adr/0004-agent-memory-lessons.html": "Память агентов",
+      "examples/lesson-collector.html": "Пример подключения",
+      "examples/agent-lessons.html": "Адаптеры для CLI",
+      "sdk/python.html": "Python SDK",
+      "sdk/typescript.html": "TypeScript SDK",
+      "examples/rest-api.html": "REST API · JSON",
+      "examples/plugins.html": "Плагины",
+      "examples/retrieval-providers/txtai.html": "Поиск с txtai",
+      "deploy/k8s.html": "Kubernetes",
+      "deploy/grafana.html": "Grafana и Loki",
+      "bench.html": "Измерение производительности",
+      "eval.html": "Качество поиска"
     }
   },
   "en": {
@@ -75,6 +87,7 @@
       "Getting started",
       "Data and search",
       "Integrations",
+      "Examples and SDKs",
       "Operations",
       "Development",
       "Architecture decisions"
@@ -110,7 +123,18 @@
       "adr/0001-per-tenant-index-isolation.html": "Index isolation",
       "adr/0002-no-new-services-for-multi-tenancy.html": "Multi-tenancy",
       "adr/0003-universal-retrieval-providers.html": "Search adapters",
-      "adr/0004-agent-memory-lessons.html": "Agent memory"
+      "adr/0004-agent-memory-lessons.html": "Agent memory",
+      "examples/lesson-collector.html": "Agent memory example",
+      "examples/agent-lessons.html": "CLI adapters",
+      "sdk/python.html": "Python SDK",
+      "sdk/typescript.html": "TypeScript SDK",
+      "examples/rest-api.html": "REST API · JSON",
+      "examples/plugins.html": "Plugins",
+      "examples/retrieval-providers/txtai.html": "Search with txtai",
+      "deploy/k8s.html": "Kubernetes",
+      "deploy/grafana.html": "Grafana and Loki",
+      "bench.html": "Performance tests",
+      "eval.html": "Search quality"
     }
   },
   "de": {
@@ -132,6 +156,7 @@
       "Erste Schritte",
       "Daten und Suche",
       "Integrationen",
+      "Beispiele und SDKs",
       "Betrieb",
       "Entwicklung",
       "Architekturentscheidungen"
@@ -167,7 +192,18 @@
       "adr/0001-per-tenant-index-isolation.html": "Indexisolierung",
       "adr/0002-no-new-services-for-multi-tenancy.html": "Mandantenfähigkeit",
       "adr/0003-universal-retrieval-providers.html": "Suchadapter",
-      "adr/0004-agent-memory-lessons.html": "Agentenspeicher"
+      "adr/0004-agent-memory-lessons.html": "Agentenspeicher",
+      "examples/lesson-collector.html": "Beispiel für Agentenspeicher",
+      "examples/agent-lessons.html": "CLI-Adapter",
+      "sdk/python.html": "Python SDK",
+      "sdk/typescript.html": "TypeScript SDK",
+      "examples/rest-api.html": "REST API · JSON",
+      "examples/plugins.html": "Plug-ins",
+      "examples/retrieval-providers/txtai.html": "Suche mit txtai",
+      "deploy/k8s.html": "Kubernetes",
+      "deploy/grafana.html": "Grafana und Loki",
+      "bench.html": "Leistungstests",
+      "eval.html": "Suchqualität"
     }
   },
   "fr": {
@@ -189,6 +225,7 @@
       "Prise en main",
       "Données et recherche",
       "Intégrations",
+      "Exemples et SDK",
       "Exploitation",
       "Développement",
       "Décisions d’architecture"
@@ -224,7 +261,18 @@
       "adr/0001-per-tenant-index-isolation.html": "Isolation des index",
       "adr/0002-no-new-services-for-multi-tenancy.html": "Multitenance",
       "adr/0003-universal-retrieval-providers.html": "Adaptateurs",
-      "adr/0004-agent-memory-lessons.html": "Mémoire des agents"
+      "adr/0004-agent-memory-lessons.html": "Mémoire des agents",
+      "examples/lesson-collector.html": "Exemple de mémoire des agents",
+      "examples/agent-lessons.html": "Adaptateurs CLI",
+      "sdk/python.html": "Python SDK",
+      "sdk/typescript.html": "TypeScript SDK",
+      "examples/rest-api.html": "REST API · JSON",
+      "examples/plugins.html": "Extensions",
+      "examples/retrieval-providers/txtai.html": "Recherche avec txtai",
+      "deploy/k8s.html": "Kubernetes",
+      "deploy/grafana.html": "Grafana et Loki",
+      "bench.html": "Tests de performance",
+      "eval.html": "Qualité de la recherche"
     }
   },
   "es": {
@@ -246,6 +294,7 @@
       "Primeros pasos",
       "Datos y búsqueda",
       "Integraciones",
+      "Ejemplos y SDK",
       "Operaciones",
       "Desarrollo",
       "Decisiones de arquitectura"
@@ -281,7 +330,18 @@
       "adr/0001-per-tenant-index-isolation.html": "Aislamiento de índices",
       "adr/0002-no-new-services-for-multi-tenancy.html": "Multitenencia",
       "adr/0003-universal-retrieval-providers.html": "Adaptadores",
-      "adr/0004-agent-memory-lessons.html": "Memoria de agentes"
+      "adr/0004-agent-memory-lessons.html": "Memoria de agentes",
+      "examples/lesson-collector.html": "Ejemplo de memoria de agentes",
+      "examples/agent-lessons.html": "Adaptadores de CLI",
+      "sdk/python.html": "Python SDK",
+      "sdk/typescript.html": "TypeScript SDK",
+      "examples/rest-api.html": "REST API · JSON",
+      "examples/plugins.html": "Complementos",
+      "examples/retrieval-providers/txtai.html": "Búsqueda con txtai",
+      "deploy/k8s.html": "Kubernetes",
+      "deploy/grafana.html": "Grafana y Loki",
+      "bench.html": "Pruebas de rendimiento",
+      "eval.html": "Calidad de búsqueda"
     }
   },
   "it": {
@@ -303,6 +363,7 @@
       "Primi passi",
       "Dati e ricerca",
       "Integrazioni",
+      "Esempi e SDK",
       "Operazioni",
       "Sviluppo",
       "Decisioni architetturali"
@@ -338,7 +399,18 @@
       "adr/0001-per-tenant-index-isolation.html": "Isolamento indici",
       "adr/0002-no-new-services-for-multi-tenancy.html": "Multitenancy",
       "adr/0003-universal-retrieval-providers.html": "Adattatori",
-      "adr/0004-agent-memory-lessons.html": "Memoria degli agenti"
+      "adr/0004-agent-memory-lessons.html": "Memoria degli agenti",
+      "examples/lesson-collector.html": "Esempio di memoria degli agenti",
+      "examples/agent-lessons.html": "Adattatori CLI",
+      "sdk/python.html": "Python SDK",
+      "sdk/typescript.html": "TypeScript SDK",
+      "examples/rest-api.html": "REST API · JSON",
+      "examples/plugins.html": "Plugin",
+      "examples/retrieval-providers/txtai.html": "Ricerca con txtai",
+      "deploy/k8s.html": "Kubernetes",
+      "deploy/grafana.html": "Grafana e Loki",
+      "bench.html": "Test delle prestazioni",
+      "eval.html": "Qualità della ricerca"
     }
   },
   "pt-BR": {
@@ -360,6 +432,7 @@
       "Primeiros passos",
       "Dados e busca",
       "Integrações",
+      "Exemplos e SDKs",
       "Operação",
       "Desenvolvimento",
       "Decisões de arquitetura"
@@ -395,7 +468,18 @@
       "adr/0001-per-tenant-index-isolation.html": "Isolamento de índices",
       "adr/0002-no-new-services-for-multi-tenancy.html": "Multilocação",
       "adr/0003-universal-retrieval-providers.html": "Adaptadores",
-      "adr/0004-agent-memory-lessons.html": "Memória dos agentes"
+      "adr/0004-agent-memory-lessons.html": "Memória dos agentes",
+      "examples/lesson-collector.html": "Exemplo de memória dos agentes",
+      "examples/agent-lessons.html": "Adaptadores de CLI",
+      "sdk/python.html": "Python SDK",
+      "sdk/typescript.html": "TypeScript SDK",
+      "examples/rest-api.html": "REST API · JSON",
+      "examples/plugins.html": "Plugins",
+      "examples/retrieval-providers/txtai.html": "Busca com txtai",
+      "deploy/k8s.html": "Kubernetes",
+      "deploy/grafana.html": "Grafana e Loki",
+      "bench.html": "Testes de desempenho",
+      "eval.html": "Qualidade da busca"
     }
   },
   "uk": {
@@ -417,6 +501,7 @@
       "Початок роботи",
       "Дані та пошук",
       "Інтеграції",
+      "Приклади та SDK",
       "Експлуатація",
       "Розробка",
       "Архітектурні рішення"
@@ -452,7 +537,18 @@
       "adr/0001-per-tenant-index-isolation.html": "Ізоляція індексів",
       "adr/0002-no-new-services-for-multi-tenancy.html": "Мультиорендність",
       "adr/0003-universal-retrieval-providers.html": "Адаптери пошуку",
-      "adr/0004-agent-memory-lessons.html": "Пам’ять агентів"
+      "adr/0004-agent-memory-lessons.html": "Пам’ять агентів",
+      "examples/lesson-collector.html": "Приклад підключення",
+      "examples/agent-lessons.html": "Адаптери для CLI",
+      "sdk/python.html": "Python SDK",
+      "sdk/typescript.html": "TypeScript SDK",
+      "examples/rest-api.html": "REST API · JSON",
+      "examples/plugins.html": "Плагіни",
+      "examples/retrieval-providers/txtai.html": "Пошук через txtai",
+      "deploy/k8s.html": "Kubernetes",
+      "deploy/grafana.html": "Grafana та Loki",
+      "bench.html": "Вимірювання продуктивності",
+      "eval.html": "Якість пошуку"
     }
   },
   "pl": {
@@ -474,6 +570,7 @@
       "Pierwsze kroki",
       "Dane i wyszukiwanie",
       "Integracje",
+      "Przykłady i SDK",
       "Obsługa",
       "Rozwój",
       "Decyzje architektoniczne"
@@ -509,7 +606,18 @@
       "adr/0001-per-tenant-index-isolation.html": "Izolacja indeksów",
       "adr/0002-no-new-services-for-multi-tenancy.html": "Wielodostępność",
       "adr/0003-universal-retrieval-providers.html": "Adaptery",
-      "adr/0004-agent-memory-lessons.html": "Pamięć agentów"
+      "adr/0004-agent-memory-lessons.html": "Pamięć agentów",
+      "examples/lesson-collector.html": "Przykład pamięci agentów",
+      "examples/agent-lessons.html": "Adaptery CLI",
+      "sdk/python.html": "Python SDK",
+      "sdk/typescript.html": "TypeScript SDK",
+      "examples/rest-api.html": "REST API · JSON",
+      "examples/plugins.html": "Wtyczki",
+      "examples/retrieval-providers/txtai.html": "Wyszukiwanie z txtai",
+      "deploy/k8s.html": "Kubernetes",
+      "deploy/grafana.html": "Grafana i Loki",
+      "bench.html": "Testy wydajności",
+      "eval.html": "Jakość wyszukiwania"
     }
   },
   "tr": {
@@ -531,6 +639,7 @@
       "Başlangıç",
       "Veriler ve arama",
       "Entegrasyonlar",
+      "Örnekler ve SDK’lar",
       "İşletim",
       "Geliştirme",
       "Mimari kararlar"
@@ -566,7 +675,18 @@
       "adr/0001-per-tenant-index-isolation.html": "Dizin yalıtımı",
       "adr/0002-no-new-services-for-multi-tenancy.html": "Çok kiracılı yapı",
       "adr/0003-universal-retrieval-providers.html": "Arama adaptörleri",
-      "adr/0004-agent-memory-lessons.html": "Ajan belleği"
+      "adr/0004-agent-memory-lessons.html": "Ajan belleği",
+      "examples/lesson-collector.html": "Ajan belleği örneği",
+      "examples/agent-lessons.html": "CLI bağdaştırıcıları",
+      "sdk/python.html": "Python SDK",
+      "sdk/typescript.html": "TypeScript SDK",
+      "examples/rest-api.html": "REST API · JSON",
+      "examples/plugins.html": "Eklentiler",
+      "examples/retrieval-providers/txtai.html": "txtai ile arama",
+      "deploy/k8s.html": "Kubernetes",
+      "deploy/grafana.html": "Grafana ve Loki",
+      "bench.html": "Performans testleri",
+      "eval.html": "Arama kalitesi"
     }
   },
   "ja": {
@@ -588,6 +708,7 @@
       "はじめに",
       "データと検索",
       "連携",
+      "使用例と SDK",
       "運用",
       "開発",
       "設計上の決定"
@@ -623,7 +744,18 @@
       "adr/0001-per-tenant-index-isolation.html": "インデックス分離",
       "adr/0002-no-new-services-for-multi-tenancy.html": "マルチテナント",
       "adr/0003-universal-retrieval-providers.html": "検索アダプター",
-      "adr/0004-agent-memory-lessons.html": "エージェントメモリ"
+      "adr/0004-agent-memory-lessons.html": "エージェントメモリ",
+      "examples/lesson-collector.html": "エージェントの記憶の使用例",
+      "examples/agent-lessons.html": "CLI アダプター",
+      "sdk/python.html": "Python SDK",
+      "sdk/typescript.html": "TypeScript SDK",
+      "examples/rest-api.html": "REST API · JSON",
+      "examples/plugins.html": "プラグイン",
+      "examples/retrieval-providers/txtai.html": "txtai による検索",
+      "deploy/k8s.html": "Kubernetes",
+      "deploy/grafana.html": "Grafana と Loki",
+      "bench.html": "性能テスト",
+      "eval.html": "検索品質"
     }
   },
   "ko": {
@@ -645,6 +777,7 @@
       "시작하기",
       "데이터 및 검색",
       "통합",
+      "예제 및 SDK",
       "운영",
       "개발",
       "아키텍처 결정"
@@ -680,7 +813,18 @@
       "adr/0001-per-tenant-index-isolation.html": "인덱스 격리",
       "adr/0002-no-new-services-for-multi-tenancy.html": "멀티테넌시",
       "adr/0003-universal-retrieval-providers.html": "검색 어댑터",
-      "adr/0004-agent-memory-lessons.html": "에이전트 메모리"
+      "adr/0004-agent-memory-lessons.html": "에이전트 메모리",
+      "examples/lesson-collector.html": "에이전트 메모리 예제",
+      "examples/agent-lessons.html": "CLI 어댑터",
+      "sdk/python.html": "Python SDK",
+      "sdk/typescript.html": "TypeScript SDK",
+      "examples/rest-api.html": "REST API · JSON",
+      "examples/plugins.html": "플러그인",
+      "examples/retrieval-providers/txtai.html": "txtai 검색",
+      "deploy/k8s.html": "Kubernetes",
+      "deploy/grafana.html": "Grafana 및 Loki",
+      "bench.html": "성능 테스트",
+      "eval.html": "검색 품질"
     }
   },
   "zh-CN": {
@@ -702,6 +846,7 @@
       "入门",
       "数据与搜索",
       "集成",
+      "示例与 SDK",
       "运维",
       "开发",
       "架构决策"
@@ -737,7 +882,18 @@
       "adr/0001-per-tenant-index-isolation.html": "索引隔离",
       "adr/0002-no-new-services-for-multi-tenancy.html": "多租户",
       "adr/0003-universal-retrieval-providers.html": "搜索适配器",
-      "adr/0004-agent-memory-lessons.html": "智能体记忆"
+      "adr/0004-agent-memory-lessons.html": "智能体记忆",
+      "examples/lesson-collector.html": "智能体记忆示例",
+      "examples/agent-lessons.html": "CLI 适配器",
+      "sdk/python.html": "Python SDK",
+      "sdk/typescript.html": "TypeScript SDK",
+      "examples/rest-api.html": "REST API · JSON",
+      "examples/plugins.html": "插件",
+      "examples/retrieval-providers/txtai.html": "使用 txtai 搜索",
+      "deploy/k8s.html": "Kubernetes",
+      "deploy/grafana.html": "Grafana 和 Loki",
+      "bench.html": "性能测试",
+      "eval.html": "搜索质量"
     }
   },
   "zh-TW": {
@@ -759,6 +915,7 @@
       "入門",
       "資料與搜尋",
       "整合",
+      "範例與 SDK",
       "維運",
       "開發",
       "架構決策"
@@ -794,7 +951,18 @@
       "adr/0001-per-tenant-index-isolation.html": "索引隔離",
       "adr/0002-no-new-services-for-multi-tenancy.html": "多租戶",
       "adr/0003-universal-retrieval-providers.html": "搜尋介面卡",
-      "adr/0004-agent-memory-lessons.html": "代理程式記憶"
+      "adr/0004-agent-memory-lessons.html": "代理程式記憶",
+      "examples/lesson-collector.html": "AI 代理記憶範例",
+      "examples/agent-lessons.html": "CLI 介接器",
+      "sdk/python.html": "Python SDK",
+      "sdk/typescript.html": "TypeScript SDK",
+      "examples/rest-api.html": "REST API · JSON",
+      "examples/plugins.html": "外掛程式",
+      "examples/retrieval-providers/txtai.html": "使用 txtai 搜尋",
+      "deploy/k8s.html": "Kubernetes",
+      "deploy/grafana.html": "Grafana 和 Loki",
+      "bench.html": "效能測試",
+      "eval.html": "搜尋品質"
     }
   },
   "ar": {
@@ -816,6 +984,7 @@
       "البدء",
       "البيانات والبحث",
       "عمليات التكامل",
+      "الأمثلة وحزم التطوير",
       "التشغيل",
       "التطوير",
       "القرارات المعمارية"
@@ -851,7 +1020,18 @@
       "adr/0001-per-tenant-index-isolation.html": "عزل الفهارس",
       "adr/0002-no-new-services-for-multi-tenancy.html": "تعدد المستأجرين",
       "adr/0003-universal-retrieval-providers.html": "محولات البحث",
-      "adr/0004-agent-memory-lessons.html": "ذاكرة الوكلاء"
+      "adr/0004-agent-memory-lessons.html": "ذاكرة الوكلاء",
+      "examples/lesson-collector.html": "مثال على ذاكرة الوكلاء",
+      "examples/agent-lessons.html": "محوّلات CLI",
+      "sdk/python.html": "Python SDK",
+      "sdk/typescript.html": "TypeScript SDK",
+      "examples/rest-api.html": "REST API · JSON",
+      "examples/plugins.html": "الإضافات",
+      "examples/retrieval-providers/txtai.html": "البحث باستخدام txtai",
+      "deploy/k8s.html": "Kubernetes",
+      "deploy/grafana.html": "Grafana وLoki",
+      "bench.html": "اختبارات الأداء",
+      "eval.html": "جودة البحث"
     }
   }
 }

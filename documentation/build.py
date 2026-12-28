@@ -18,7 +18,7 @@ from pygments import highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import get_lexer_by_name
 from pygments.util import ClassNotFound
-from source import key, read_article, units
+from source import GUIDES, article_path, key, read_article, source_for, units
 
 HERE = Path(__file__).resolve().parent
 ROOT = "https://ragengine.dev/"
@@ -28,6 +28,10 @@ ICONS = json.loads((HERE / "icons.json").read_text())
 UI = json.loads((HERE / "ui.json").read_text())
 LANGS = list(UI)
 PAGES = {route: (n, icon) for n, (_, rows) in enumerate(NAV) for route, icon, _ in rows}
+SOURCES = {source_for(route): route for route in PAGES}
+SOURCES.update(
+    {source_for(route).removesuffix("/README.md"): route for route in GUIDES}
+)
 ART = (HERE / "art.svg").read_text()
 TEMPLATE = (HERE / "template.html").read_text()
 esc = ht.escape
@@ -68,53 +72,82 @@ def anchor_ids(tree):
         h.set("id", ident)
 
 
-def translate(tree, words):
+def translate(tree, words, lang, route):
     for el, attr, text in units(tree):
-        new = words.get(key(text))
+        item = key(text)
+        edited = words.get(route + ":" + item)
+        new = edited or words.get(item)
         if not new:
             continue
         src = getattr(el, attr)
         # Punctuation next to inline code often falls outside the translation unit.
-        if text.endswith("(") and not new.endswith(("(", "（")):
+        if not edited and text.endswith("(") and not new.endswith(("(", "（")):
             new = new.rstrip() + " ("
-        if text.startswith(")") and not new.startswith((")", "）")):
+        if not edited and text.startswith(")") and not new.startswith((")", "）")):
             new = ") " + new.lstrip()
-        if text.endswith(")") and new.endswith("))") and not text.endswith("))"):
+        if (
+            not edited
+            and text.endswith(")")
+            and new.endswith("))")
+            and not text.endswith("))")
+        ):
             new = new[:-1]
-        setattr(
-            el,
-            attr,
-            (" " if src[0].isspace() else "")
-            + new
-            + (" " if src[-1].isspace() else ""),
-        )
+        # Inline emphasis, code and links split text nodes at word boundaries.
+        start = src[0].isspace()
+        end = src[-1].isspace()
+        if lang in {"zh-CN", "zh-TW", "ja"}:
+            start = start and new[0].isascii()
+            end = end and new[-1].isascii()
+        else:
+            if attr == "tail" and src[0] in ",;:." and new[0].isalnum():
+                start = True
+            if new[0] in ",.;:!?)]}，。；、！？）»":
+                start = False
+            if new[-1] in "([{（«":
+                end = False
+        setattr(el, attr, (" " if start else "") + new + (" " if end else ""))
 
 
 def rewrite_links(tree, lang, route, titles):
+    # Some guides use inline repository paths instead of Markdown links.
+    for code in tree.xpath(".//code[not(ancestor::a or ancestor::pre)]"):
+        target = code.text_content().rstrip("/")
+        if target in SOURCES and SOURCES[target] in GUIDES and SOURCES[target] != route:
+            code.tag = "a"
+            code.set("href", "/" + route_for(lang, SOURCES[target]))
     for a in tree.xpath(".//a[@href]"):
         link = a.get("href")
-        if link.startswith(ROOT) and link[len(ROOT) :].split("#")[0] in PAGES:
-            a.set("href", "/" + route_for(lang, link[len(ROOT) :]))
+        file, sep, frag = link.partition("#")
+        if file.startswith(ROOT + "ru/"):
+            a.set("href", landing(lang) + file[len(ROOT + "ru/") :] + sep + frag)
             continue
-        if link.startswith(ROOT + "ru/"):
-            a.set("href", landing(lang) + link[len(ROOT + "ru/") :])
+        if file.startswith(ROOT) and file[len(ROOT) :] in PAGES:
+            a.set("href", "/" + route_for(lang, file[len(ROOT) :]) + sep + frag)
             continue
-        if link.startswith(("#", "/")) or urlsplit(link).scheme:
+        if file.startswith((REPO + "/tree/main/", REPO + "/blob/main/")):
+            target = file.split("/main/", 1)[1].rstrip("/")
+        elif not file or file.startswith("/") or urlsplit(file).scheme:
             continue
-        file, _, frag = link.partition("#")
-        target = posixpath.normpath(
-            posixpath.join("docs", posixpath.dirname(route), file)
-        )
-        page = target.removeprefix("docs/").removesuffix(".md") + ".html"
-        if target.startswith("docs/") and page in PAGES:
-            a.set("href", "/" + route_for(lang, page) + ("#" + frag if frag else ""))
-            if a.text_content().endswith(".md") or route == "README.html":
+        else:
+            target = posixpath.normpath(
+                posixpath.join(posixpath.dirname(source_for(route)), file)
+            )
+        page = SOURCES.get(target)
+        if page:
+            a.set("href", "/" + route_for(lang, page) + sep + frag)
+            if a.text_content().endswith((".md", "/")) or route == "README.html":
                 for child in list(a):
                     a.remove(child)
                 a.text = titles[page]
         else:
-            kind = "tree" if file.endswith("/") else "blob"
-            a.set("href", f"{REPO}/{kind}/main/{target}" + ("#" + frag if frag else ""))
+            kind = (
+                "tree"
+                if file.endswith("/")
+                or target == "examples/plugins/echo-source"
+                or "/tree/main/" in file
+                else "blob"
+            )
+            a.set("href", f"{REPO}/{kind}/main/{target}" + sep + frag)
     for img in tree.xpath(".//img[@src]"):
         path = img.get("src")
         if path.startswith("../assets/brand/"):
@@ -374,7 +407,7 @@ def render(lang, route, tree, words, meta, ui, shared, available):
         pager=pager,
         sidebar=sidebar(lang, ui, route),
         overview="/" + route_for(lang, "README.html"),
-        github=REPO + "/blob/main/docs/" + route.replace(".html", ".md"),
+        github=REPO + "/blob/main/" + source_for(route),
         repo=REPO,
         js=json.dumps(js, ensure_ascii=False).replace("<", r"\u003c"),
         schema=json.dumps(schema, ensure_ascii=False).replace("<", r"\u003c"),
@@ -389,11 +422,11 @@ def render(lang, route, tree, words, meta, ui, shared, available):
 
 def build(args):
     docs, site = args.docs, args.site
-    meta = json.loads(args.metadata.read_text())
+    meta = json.loads(args.metadata.read_text()) | GUIDES
     assert set(PAGES) == set(meta), "Sync navigation.json and docs-seo.json"
     assert {
         str(p.relative_to(docs).with_suffix(".html")) for p in docs.rglob("*.md")
-    } == set(PAGES), "Unlisted documents"
+    } == set(PAGES) - GUIDES.keys(), "Unlisted documents"
     assets = site / "doc-assets"
     assets.mkdir(exist_ok=True)
     for name in ["actions.js", "layout.css"]:
@@ -404,7 +437,7 @@ def build(args):
             shutil.copyfile(docs.parent / "assets/brand" / name, assets / name)
     trees = {}
     for route in PAGES:
-        tree = read_article(docs / route.replace(".html", ".md"))
+        tree = read_article(article_path(docs, route))
         anchor_ids(tree)
         trees[route] = tree
     sitemap = ET.parse(site / "sitemap.xml")
@@ -447,7 +480,7 @@ def build(args):
         for route in PAGES:
             tree = deepcopy(trees[route])
             if lang != "ru":
-                translate(tree, words)
+                translate(tree, words, lang, route)
             result, item = render(
                 lang, route, tree, words, meta, ui, shared, available[route]
             )

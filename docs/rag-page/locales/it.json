@@ -138,8 +138,9 @@
   "memory": "Memoria condivisa",
   "memoryBenefit": "Gli agenti ritrovano le soluzioni salvate anche in una nuova chat.",
   "memoryExample": "I test falliscono di nuovo solo in CI? L’ultima volta è bastato aggiornare Node.js. L’agente può ritrovare la nota e suggerire di controllare la versione.",
-  "collector": "Al termine dell’attività, RAG prepara automaticamente una bozza con il problema e la soluzione. Decidi tu cosa rendere ricercabile nella base condivisa.",
+  "collector": "Se attivi la raccolta, l’agente prepara una bozza e ti chiede nella stessa sessione se vuoi pubblicarla, ritirarla o conservarla. Decidi tu chi può leggerla. Solo le note confermate compaiono nei risultati di ricerca.",
   "collectorLink": "Esempio di integrazione",
   "verified": "Testato con",
-  "cliSetup": "La raccolta è disattivata per impostazione predefinita. Collega altre CLI tramite hook, wrapper o MCP con istruzioni per l’agente. RAG segnala le contraddizioni e l’agente può indicare se la soluzione è stata utile."
+  "cliSetup": "La raccolta è disattivata per impostazione predefinita. Collega altre CLI tramite hook, wrapper o MCP con istruzioni per l’agente. RAG segnala le contraddizioni e l’agente può indicare se la soluzione è stata utile.",
+  "cliLink": "Collega una CLI"
 }

@@ -138,8 +138,9 @@
   "memory": "Wspólna pamięć agentów",
   "memoryBenefit": "Agenci mogą znaleźć zapisane rozwiązania także w nowym czacie.",
   "memoryExample": "Testy znów zawodzą tylko w CI? Ostatnio pomogła aktualizacja Node.js. Agent może znaleźć tę notatkę i zasugerować sprawdzenie wersji.",
-  "collector": "Po zadaniu RAG automatycznie tworzy szkic z opisem problemu i rozwiązania. Ty decydujesz, co trafi do wyszukiwarki wspólnej bazy wiedzy.",
+  "collector": "Gdy zbieranie danych jest włączone, agent tworzy szkic i w tej samej sesji pyta, czy go opublikować, wycofać czy zachować na później. Ty wybierasz, kto ma do niego dostęp. W wynikach wyszukiwania pojawiają się tylko zatwierdzone wpisy.",
   "collectorLink": "Przykład integracji",
   "verified": "Sprawdzono z",
-  "cliSetup": "Zbieranie danych jest domyślnie wyłączone. Inne CLI podłączysz przez hooki, skrypt pośredniczący lub MCP z instrukcjami dla agenta. RAG oznacza sprzeczności, a agent może zgłosić, czy rozwiązanie pomogło."
+  "cliSetup": "Zbieranie danych jest domyślnie wyłączone. Inne CLI podłączysz przez hooki, skrypt pośredniczący lub MCP z instrukcjami dla agenta. RAG oznacza sprzeczności, a agent może zgłosić, czy rozwiązanie pomogło.",
+  "cliLink": "Podłącz CLI"
 }

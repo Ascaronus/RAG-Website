@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from source import corpus
+from source import article_path, corpus, key, read_article, units
 
 folder = Path(__file__).resolve().parent / "i18n"
 parser = argparse.ArgumentParser(description=__doc__)
@@ -17,6 +17,15 @@ args = parser.parse_args()
 source = corpus(args.docs, json.loads(args.metadata.read_text()))
 target = folder / (args.language + ".json")
 words = json.loads(target.read_text())
+# Include only overrides that still occur on their original page.
+for route in json.loads((folder.parent / "navigation.json").read_text()):
+    for page, _, _ in route[1]:
+        prefix = page + ":"
+        if any(k.startswith(prefix) for k in words):
+            for _, _, text in units(read_article(article_path(args.docs, page))):
+                scoped = prefix + key(text)
+                if scoped in words:
+                    source[scoped] = text
 if args.apply:
     rows = json.loads(args.apply.read_text())
     for k, row in rows.items():
