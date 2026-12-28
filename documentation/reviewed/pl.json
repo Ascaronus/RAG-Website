@@ -1,6 +1,8 @@
 {
  "paragraphs": {
   "AGENTS.html": {
+   "748aa79fad5ca071": "Wyszukiwanie wektorowe z ponownym rankingiem z 3 grudnia",
+   "7580413bfcf0b598": "Bezwzględna ścieżka pliku",
    "821e025423bdd8d3": "Zmień zakresy dostępu. Musi pozostać co najmniej jeden zakres.",
    "9f050a1678c3717a": "Wyłączone źródła — {0}",
    "b167891486af1565": "Plan dostawców wyszukiwania — {0}",
@@ -8,6 +10,8 @@
    "f7788d5b4085928d": "{0} — Wektory oparte na skrótach nie wymagają dodatkowych pakietów. Jeśli zainstalowano tiktoken, tekst dzieli {1}, w przeciwnym razie biblioteka standardowa. {2} → FastEmbed. Symulacja mierzy wyłącznie pracę procesora bez połączeń sieciowych z Qdrant. Skróty nie odzwierciedlają znaczenia tekstu, więc można sprawdzić tylko strukturę. → {3}"
   },
   "API.html": {
+   "5b8685195148e51a": "Podanie {0} ogranicza wyszukiwanie do tego repozytorium i wyklucza źródła zewnętrzne, takie jak YouTrack i Kiwi.",
+   "85068ee45120df0a": "Nie udało się obliczyć wektora ({0})",
    "e5faa9c415c9644d": "Wartość {0} stosuje ustawienie {1} (domyślnie wyszukiwanie leksykalne jest wyłączone). Wartość {2} włącza wyszukiwanie leksykalne.",
    "f27f9e0da9a60196": "Pamięć podręczna zapytań ({0}, domyślnie 0 — wyłączona). W czasie TTL identyczne zapytania nie wymagają ponownego obliczania wektorów. Klucz obejmuje {1}, {2}, {3}, {4}, {5}, uprawnienia ({6}) i przy izolacji dzierżawców zestaw przeszukiwanych kolekcji. Zmiana uprawnień lub kolekcji wyklucza ponowne użycie wyniku. Błędy nie są zapisywane. Każdy proces ma własną pamięć podręczną czyszczoną przy ponownym uruchomieniu. {7} (domyślnie 128)."
   },
@@ -28,16 +32,20 @@
    "b2d4afd5cb3a70ab": "Liczba całkowita ≥ 1",
    "d21a2ccc1347e576": "Identyfikator dzierżawcy — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — Brak dowolnej wartości wyłącza źródło.",
    "e2bbd9bdb2169478": "Compose przekazuje tajny klucz Qdrant przez {0}. Usługa Qdrant jest dostępna tylko w sieci wewnętrznej Docker.",
-   "f55516861781180e": "Oddziel tajne klucze API przecinkami ({0}). MCP przekazuje klucz klienta. Pierwszy klucz ze zmiennej środowiskowej jest używany tylko wtedy, gdy klient nie poda klucza."
+   "f05f36fcec46aedf": "Limity odpytywania punktów końcowych API",
+   "f55516861781180e": "Oddziel tajne klucze API przecinkami ({0}). MCP przekazuje klucz klienta. Pierwszy klucz ze zmiennej środowiskowej jest używany tylko wtedy, gdy klient nie poda klucza.",
+   "fcf94d119f3f64b0": "Numeryczne identyfikatory projektów oddzielone przecinkami"
   },
   "CONNECTORS.html": {
    "73a40fbf0425fe80": "Numer kolejny fragmentu"
   },
   "CONTROL.html": {
    "0d4c0f276d0832e2": "Plan dostawców wyszukiwania — {0}",
+   "55a2fe07aca7c02a": "Pliki na woluminie poleceń",
    "bcf9a64271181f03": "Wyłączone źródła — {0}"
   },
   "DEVELOPMENT.html": {
+   "117b1e2e68aad4dc": "Modele osadzania",
    "bf3b83e2940a0c43": "Budżet tokenów"
   },
   "INDEXING.html": {
@@ -51,9 +59,11 @@
    "c39197795278292c": "Panel {0} na porcie 8082 udostępnia pod adresem {1} przykłady dla OpenCode, klientów MCP i curl. Zobacz {2}. Pełne klucze widzą tylko osoby z uprawnieniem {3}. Pozostali widzą zamaskowane wartości i {4}."
   },
   "PLUGIN-SDK.html": {
-   "0cecad558867390c": "{0} przekształca bajty załącznika w tekst."
+   "0cecad558867390c": "{0} przekształca bajty załącznika w tekst.",
+   "622dceb54fbb2cda": "Wersjonowanie interfejsu"
   },
   "PROVIDERS.html": {
+   "04d7a8776d202f73": "Wtyczki zewnętrzne (entry points)",
    "1b26a55254dd0002": "Interfejs {0} jest zgodny z FastEmbed. Wywołanie {1} i sprawdzanie wymiarów pozostają bez zmian.",
    "23fea6c869c929a6": "Błąd konfiguracji natychmiast przerywa uruchamianie. System nie przełącza się sam na innego dostawcę.",
    "64903f3304707d97": "FastEmbed (domyślnie)",
@@ -71,6 +81,7 @@
    "edda19e897d9e62d": "Pamięć podręczna modeli wektorowych"
   },
   "RETRIEVAL.html": {
+   "89cd5e2565a9c490": "Domyślnie działa tylko wyszukiwanie lokalne.",
    "8f95cd334e09b58d": "Aby przejść na zewnętrzny silnik RAG, wystarczy zmienić konfigurację. Kod klienta i rdzenia pozostaje bez zmian. Klient używa tego samego interfejsu niezależnie od silnika."
   },
   "SEARCH.html": {
@@ -81,6 +92,7 @@
    "b1cde8c4af5543a4": "Jak serwer sprawdza uprawnienia klucza API"
   },
   "SOURCES.html": {
+   "06be5402b1209e8d": "{0} — Zmienne środowiskowe",
    "711f5d1e40645815": "{0} — Bez tokenu bota źródło jest wyłączone. Nagłówek żądania to {1}. Bot potrzebuje obu uprawnień (View Channel + Read Message History). Sekret jest przechowywany tylko w pamięci. Sekrety nigdy nie trafiają do dzienników.",
    "8ccac137db3b07c2": "{0}, {1}, {2} — Brak dowolnej wartości wyłącza źródło. W przypadku SSO lub LDAP zalecamy hasło aplikacji i HTTP Basic. Sekrety nigdy nie trafiają do dzienników.",
    "9d59c29959d82a23": "{0}, {1} ({2}), {3} ({4} + {5}), {6} ({7} + {8}), {9} ({10} + {11}, tylko przez HTTPS). Podaj tylko nazwy zmiennych środowiskowych. Przy tworzeniu źródła indeksator odczytuje wartości ze swojego środowiska i obsługuje sekrety Dockera przez {12}. Dzienniki i komunikaty błędów zawierają tylko nazwy, nigdy wartości.",
@@ -88,12 +100,16 @@
    "d07a5063bd027866": "{0}, {1}, {2} — Brak dowolnej wartości wyłącza źródło. Zarejestruj aplikację w Entra ID (Azure AD), nadaj jej uprawnienie aplikacji {3} lub {4} i uzyskaj zgodę administratora. Sekret jest przechowywany tylko w pamięci. Sekrety nigdy nie trafiają do dzienników."
   },
   "TESTING.html": {
+   "117b1e2e68aad4dc": "Modele osadzania",
+   "2a512e9cc47079a5": "{0} (dostarczanie powiadomień przez webhook i ponawianie prób)",
    "81c4806b790e2386": "Oba skrypty pomiarowe do CI i słabszych komputerów obsługują dwa tryby — {0} (domyślnie, deterministyczne wektory skrótów bez zewnętrznych pakietów), {1} (FastEmbed). → {2}",
+   "a009be7aaf7bb0f8": "Ścieżka do zestawu testów",
    "b3317c2a9c09571c": "Ścieżka do pliku wyników w formacie do odczytu maszynowego",
    "bf3b83e2940a0c43": "Budżet tokenów"
   },
   "WEB-PANEL.html": {
    "11788c9a6ed093e3": "{0} — Szybki wybór modeli ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). Można podać dowolny model FastEmbed.",
+   "ee508e2760f3f536": "Zmień tryb ponownego rankingu",
    "fbfa03a146454c3d": "Lista tras znajduje się w {0}. W kolumnie „Rola” symbol {1} oznacza dostęp bez uwierzytelnienia, {2} wymaga dowolnej ważnej sesji, a {3} wymaga roli {4}."
   },
   "adr/0001-per-tenant-index-isolation.html": {
@@ -102,6 +118,10 @@
   "bench.html": {
    "c756e7bced5148a1": "Klient wysyła żądania do działającego API ({0} z nagłówkiem {1}, format jak w {2}). Mierzy pełny czas odpowiedzi HTTP (min/p50/p95/p99/mean/max, percentyle metodą najbliższej rangi), QPS (liczba żądań podzielona przez rzeczywisty czas fazy zapytań w sekundach) i odsetek błędów przy obciążeniu równoległym ({3}). Kody HTTP ≥ 400, przekroczenie limitu 120 s, awarie sieci i odpowiedzi inne niż JSON są błędami i nie wchodzą do pomiarów opóźnień."
   },
+  "eval.html": {
+   "a009be7aaf7bb0f8": "Ścieżka do zestawu testów",
+   "b5970cb8ca07441e": "Opóźnienie /search"
+  },
   "examples/agent-lessons.html": {
    "397c8c4978b990cf": "Dodaj ustawienia do {0} lub {1}",
    "5883b25e9786234a": "Dodaj ustawienia do {0} lub {1}",
@@ -109,6 +129,9 @@
    "63a5b4ec30eb291b": "Korzystaj wyłącznie z dostępnych narzędzi i obsługiwanych funkcji.",
    "8728f755bc6234f2": "Domyślna baza wiedzy i repozytorium dla zapisu doświadczenia",
    "90d8151945dfa140": "Dodaj ustawienia do {0}"
+  },
+  "examples/lesson-collector.html": {
+   "c486f960d3c812a1": "Automatyczne zbieranie jest domyślnie wyłączone. Aby je włączyć, przekaż konstruktorowi {0} lub ustaw zmienną {1}."
   },
   "examples/rest-api.html": {
    "d83d4e7f2f4dc484": "Pełne indeksowanie (docker compose)"

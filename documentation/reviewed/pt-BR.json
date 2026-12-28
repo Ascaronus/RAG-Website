@@ -1,6 +1,8 @@
 {
  "paragraphs": {
   "AGENTS.html": {
+   "748aa79fad5ca071": "Busca vetorial com reordenação em 3 de dezembro",
+   "7580413bfcf0b598": "Caminho absoluto do arquivo",
    "821e025423bdd8d3": "Altere os escopos de acesso mantendo pelo menos um.",
    "9f050a1678c3717a": "Fontes desativadas — {0}",
    "b167891486af1565": "Plano de provedores de busca — {0}",
@@ -8,6 +10,8 @@
    "f7788d5b4085928d": "{0} — Os vetores de hash dispensam pacotes externos. A divisão do texto usa {1} quando o tiktoken está instalado e a biblioteca padrão nos demais casos. {2} → FastEmbed. A simulação mede apenas o trabalho da CPU e exclui as chamadas de rede ao Qdrant. Os hashes não representam o significado do texto, portanto só é possível testar a estrutura. → {3}"
   },
   "API.html": {
+   "5b8685195148e51a": "Ao informar {0}, a busca fica restrita ao repositório indicado e exclui fontes externas como YouTrack e Kiwi.",
+   "85068ee45120df0a": "Falha ao calcular o vetor ({0})",
    "e5faa9c415c9644d": "{0} usa o valor de {1} (busca lexical desativada por padrão). {2} ativa a busca lexical.",
    "f27f9e0da9a60196": "Cache de consultas ({0}, padrão 0 — desativado). Durante o TTL, consultas idênticas reutilizam resultados sem recalcular vetores. A chave inclui {1}, {2}, {3}, {4}, {5}, as permissões ({6}) e, com o isolamento de locatários, as coleções consultadas. Se as permissões ou coleções mudarem, o resultado não será reutilizado. Erros não entram no cache. Cada processo tem seu próprio cache em memória, esvaziado ao reiniciar. {7} (padrão 128)."
   },
@@ -28,16 +32,20 @@
    "b2d4afd5cb3a70ab": "Número inteiro ≥ 1",
    "d21a2ccc1347e576": "ID do locatário — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — Se faltar qualquer valor, a fonte fica desativada.",
    "e2bbd9bdb2169478": "O Compose passa a chave secreta do Qdrant por {0}. O Qdrant só está disponível na rede interna do Docker.",
-   "f55516861781180e": "Separe as chaves secretas da API por vírgulas ({0}). O MCP encaminha a chave do cliente. A primeira chave da variável de ambiente só é usada quando o cliente não envia uma chave."
+   "f05f36fcec46aedf": "Limites de consulta dos endpoints da API",
+   "f55516861781180e": "Separe as chaves secretas da API por vírgulas ({0}). O MCP encaminha a chave do cliente. A primeira chave da variável de ambiente só é usada quando o cliente não envia uma chave.",
+   "fcf94d119f3f64b0": "IDs numéricos dos projetos separados por vírgulas"
   },
   "CONNECTORS.html": {
    "73a40fbf0425fe80": "Número sequencial do trecho"
   },
   "CONTROL.html": {
    "0d4c0f276d0832e2": "Plano de provedores de busca — {0}",
+   "55a2fe07aca7c02a": "Arquivos no volume de comandos",
    "bcf9a64271181f03": "Fontes desativadas — {0}"
   },
   "DEVELOPMENT.html": {
+   "117b1e2e68aad4dc": "Modelos de representação vetorial",
    "bf3b83e2940a0c43": "Orçamento de tokens"
   },
   "INDEXING.html": {
@@ -51,9 +59,11 @@
    "c39197795278292c": "O painel {0} na porta 8082 fornece exemplos para OpenCode, clientes MCP genéricos e curl em {1}. Consulte {2}. Só usuários com a permissão {3} veem as chaves completas. Os demais veem prévias mascaradas e {4}."
   },
   "PLUGIN-SDK.html": {
-   "0cecad558867390c": "{0} converte os bytes do anexo em texto."
+   "0cecad558867390c": "{0} converte os bytes do anexo em texto.",
+   "622dceb54fbb2cda": "Controle de versões da interface"
   },
   "PROVIDERS.html": {
+   "04d7a8776d202f73": "Plugins de terceiros (entry points)",
    "1b26a55254dd0002": "A interface {0} é compatível com o FastEmbed. A chamada a {1} e a verificação de dimensões não mudam.",
    "23fea6c869c929a6": "Um erro de configuração interrompe a inicialização imediatamente. Não há troca automática de provedor.",
    "64903f3304707d97": "FastEmbed (padrão)",
@@ -71,6 +81,7 @@
    "edda19e897d9e62d": "Cache de modelos de representação vetorial"
   },
   "RETRIEVAL.html": {
+   "89cd5e2565a9c490": "Por padrão, apenas a busca local é usada.",
    "8f95cd334e09b58d": "Para usar outro mecanismo de RAG, basta ajustar a configuração. O código do cliente e do núcleo permanece igual. O cliente usa a mesma interface para todos os mecanismos."
   },
   "SEARCH.html": {
@@ -81,6 +92,7 @@
    "b1cde8c4af5543a4": "Como o servidor verifica as permissões da chave de API"
   },
   "SOURCES.html": {
+   "06be5402b1209e8d": "{0} — Variáveis de ambiente",
    "711f5d1e40645815": "{0} — Sem o token do bot, a fonte fica desativada. O cabeçalho enviado é {1}. O bot precisa das duas permissões (View Channel + Read Message History). O segredo fica apenas na memória. Os segredos nunca aparecem nos logs.",
    "8ccac137db3b07c2": "{0}, {1}, {2} — Se faltar qualquer valor, a fonte fica desativada. Para SSO ou LDAP, recomenda-se uma senha de aplicativo com HTTP Basic. Os segredos nunca aparecem nos logs.",
    "9d59c29959d82a23": "{0}, {1} ({2}), {3} ({4} + {5}), {6} ({7} + {8}), {9} ({10} + {11}, somente por HTTPS). Informe apenas os nomes das variáveis de ambiente. Ao criar a fonte, o indexador lê os valores do próprio ambiente e aceita segredos do Docker por meio de {12}. Logs e erros mostram os nomes, nunca os valores.",
@@ -88,16 +100,24 @@
    "d07a5063bd027866": "{0}, {1}, {2} — Se faltar qualquer valor, a fonte fica desativada. Registre um aplicativo no Entra ID (Azure AD), conceda a permissão de aplicativo {3} ou {4} e obtenha o consentimento do administrador. O segredo fica apenas na memória. Os segredos nunca aparecem nos logs."
   },
   "TESTING.html": {
+   "117b1e2e68aad4dc": "Modelos de representação vetorial",
    "81c4806b790e2386": "Ambos os scripts para CI e máquinas com poucos recursos oferecem dois modos — {0} (padrão, vetores hash determinísticos sem pacotes externos), {1} (FastEmbed). → {2}",
+   "a009be7aaf7bb0f8": "Caminho do conjunto de testes",
    "b3317c2a9c09571c": "Caminho do arquivo de resultados em formato legível por máquina",
    "bf3b83e2940a0c43": "Orçamento de tokens"
   },
   "WEB-PANEL.html": {
+   "0edfec4997f206bb": "Verificação de atividade do servidor ({0})",
    "11788c9a6ed093e3": "{0} — Seleção rápida de modelos ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). É possível indicar qualquer modelo do FastEmbed.",
+   "ee508e2760f3f536": "Alterar o modo de reordenação",
    "fbfa03a146454c3d": "Veja todas as rotas em {0}. Na coluna “Função”, {1} permite acesso sem autenticação, {2} aceita qualquer sessão válida e {3} exige a função {4}."
   },
   "adr/0001-per-tenant-index-isolation.html": {
    "8d3059d5a9f7d510": "Cada locatário tem sua própria coleção (opção 2)."
+  },
+  "eval.html": {
+   "a009be7aaf7bb0f8": "Caminho do conjunto de testes",
+   "b5970cb8ca07441e": "Latência /search"
   },
   "examples/agent-lessons.html": {
    "397c8c4978b990cf": "Incorpore as configurações em {0} ou {1}",
@@ -106,6 +126,9 @@
    "63a5b4ec30eb291b": "Use apenas ferramentas disponíveis e funções compatíveis.",
    "8728f755bc6234f2": "Base de conhecimento e repositório padrão de uma lição",
    "90d8151945dfa140": "Incorpore as configurações em {0}"
+  },
+  "examples/lesson-collector.html": {
+   "c486f960d3c812a1": "A coleta automática vem desativada. Para ativá-la, passe {0} ao construtor ou defina a variável {1}."
   },
   "examples/rest-api.html": {
    "d83d4e7f2f4dc484": "Indexação completa (docker compose)"

@@ -3,6 +3,8 @@
   "AGENTS.html": {
    "2e63f17ec9a0b8aa": "Komut satırı ajanları için ortak köprü ({0}) tüm CLI kancaları ve eklentileri için tek giriş noktasıdır. v1 olaylarını stdin veya seçeneklerle alır ve kalıcı kuyruğa ekler. Taslağı varsayılan olarak MCP aracı {1} ve {2} istemcisiyle ya da REST ile iletir. Köprü her zaman 0 koduyla çıkar ve olay içeriğini yazdırmaz. OpenCode V2 eklentisi, Claude Code, Codex, Gemini CLI ve diğer komut kancaları için dönüştürücü, ayar örnekleri ve uyumluluk tablosu {3} altında bulunur. Taslak otomatik kaydedilir. Ajan {4} aracını ancak sahibinin açık onayıyla çağırır. Kapsam ({5}/{6}) kayıt anında sabitlenir. Başka kapsamda yayımlamak için yeni kayıt gerekir. Ajan oturum içinde OpenCode question, Claude Code {7} veya Gemini CLI {8} aracını kullanır. Kanca aracın adını belirtir. Araç yoksa soru sohbette gösterilir. Sahibi yayımlamayı, geri çekmeyi veya bekletmeyi ve erişim kapsamını ({9}/{10}) seçer. Ajan bu işlemler için MCP araçlarını yalnızca açık onayla çağırır. İşletim sistemine özgü pencere veya bileşen gerekmez. CLI uyumluluğu için {11}, bağlantı örneği için {12} bölümüne bakın.",
    "4fc85a048de721a8": "Kasadaki notlar (kind {0})",
+   "748aa79fad5ca071": "Yeniden sıralamalı vektör araması, 3 Aralık",
+   "7580413bfcf0b598": "Dosyanın mutlak yolu",
    "821e025423bdd8d3": "Erişim kapsamlarını değiştirin. En az bir kapsam kalmalıdır.",
    "9f050a1678c3717a": "Devre dışı kaynaklar — {0}",
    "b167891486af1565": "Arama sağlayıcıları planı — {0}",
@@ -11,6 +13,8 @@
    "fd8ee77d832da837": "Ayna koleksiyonun adı yoğun vektör koleksiyonunun adından türetilir ({0})."
   },
   "API.html": {
+   "5b8685195148e51a": "{0} belirtilirse yalnızca bu depoda arama yapılır. YouTrack ve Kiwi gibi harici kaynaklar hariç tutulur.",
+   "85068ee45120df0a": "Vektör hesaplanamadı ({0})",
    "e5faa9c415c9644d": "{0} seçildiğinde {1} ayarı geçerlidir (sözcüksel arama varsayılan olarak kapalıdır). {2} sözcüksel aramayı açar.",
    "f27f9e0da9a60196": "Sorgu önbelleği ({0}, varsayılan 0 — kapalı). TTL süresince aynı sorgular için vektörler yeniden hesaplanmaz. Anahtar şu alanları içerir {1}, {2}, {3}, {4}, {5}, erişim yetkileri ({6}) ve kiracı yalıtımı açıksa aranan koleksiyonlar. Yetkiler veya koleksiyonlar farklıysa sonuç yeniden kullanılmaz. Hatalar önbelleğe alınmaz. Her işlemin kendi bellek önbelleği vardır ve yeniden başlatıldığında temizlenir. {7} (varsayılan 128)."
   },
@@ -34,7 +38,9 @@
    "b2d4afd5cb3a70ab": "Tam sayı ≥ 1",
    "d21a2ccc1347e576": "Kiracı kimliği — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — Herhangi bir değer eksikse kaynak devre dışıdır.",
    "e2bbd9bdb2169478": "Compose, gizli Qdrant anahtarını {0} üzerinden iletir. Qdrant yalnızca Docker iç ağından erişilebilir.",
-   "f55516861781180e": "Gizli API anahtarlarını virgülle ayırın ({0}). MCP istemcinin anahtarını iletir. Ortam değişkenindeki ilk anahtar yalnızca kendi anahtarı olmayan istemciler için kullanılır."
+   "f05f36fcec46aedf": "API uç noktalarının sorgu sınırları",
+   "f55516861781180e": "Gizli API anahtarlarını virgülle ayırın ({0}). MCP istemcinin anahtarını iletir. Ortam değişkenindeki ilk anahtar yalnızca kendi anahtarı olmayan istemciler için kullanılır.",
+   "fcf94d119f3f64b0": "Virgülle ayrılmış sayısal proje kimlikleri"
   },
   "CONNECTORS.html": {
    "73a40fbf0425fe80": "Parçanın sıra numarası",
@@ -42,9 +48,11 @@
   },
   "CONTROL.html": {
    "0d4c0f276d0832e2": "Arama sağlayıcıları planı — {0}",
+   "55a2fe07aca7c02a": "Komut birimindeki dosyalar",
    "bcf9a64271181f03": "Devre dışı kaynaklar — {0}"
   },
   "DEVELOPMENT.html": {
+   "117b1e2e68aad4dc": "Vektörleştirme modelleri",
    "bf3b83e2940a0c43": "Token bütçesi"
   },
   "INDEXING.html": {
@@ -58,9 +66,11 @@
    "c39197795278292c": "8082 bağlantı noktasındaki {0} paneli, {1} üzerinden OpenCode, genel MCP istemcileri ve curl için örnekler sunar. Ayrıntılar için {2} bölümüne bakın. Anahtarları yalnızca {3} yetkisi olanlar tam olarak görebilir. Diğerleri maskelenmiş değerleri ve {4} yer tutucusunu görür."
   },
   "PLUGIN-SDK.html": {
-   "0cecad558867390c": "{0} ekin baytlarını metne dönüştürür."
+   "0cecad558867390c": "{0} ekin baytlarını metne dönüştürür.",
+   "622dceb54fbb2cda": "Arayüz sürümlerinin yönetimi"
   },
   "PROVIDERS.html": {
+   "04d7a8776d202f73": "Üçüncü taraf eklentileri (entry points)",
    "1b26a55254dd0002": "{0} arayüzü FastEmbed ile uyumludur. {1} çağrısı ve boyut denetimi değişmez.",
    "23fea6c869c929a6": "Yapılandırma hatası başlatmayı hemen durdurur. Sistem otomatik olarak başka bir sağlayıcıya geçmez.",
    "64903f3304707d97": "FastEmbed (varsayılan)",
@@ -79,6 +89,7 @@
    "edda19e897d9e62d": "Vektörleştirme modellerinin önbelleği"
   },
   "RETRIEVAL.html": {
+   "89cd5e2565a9c490": "Varsayılan olarak yalnızca yerel arama kullanılır.",
    "8f95cd334e09b58d": "Harici bir RAG motoruna geçmek için yapılandırmayı değiştirmeniz yeterlidir. İstemci ve çekirdek kodu değişmez. İstemci her motor için aynı arayüzü kullanır."
   },
   "SEARCH.html": {
@@ -90,6 +101,7 @@
    "b1cde8c4af5543a4": "Sunucu API anahtarının yetkilerini nasıl denetler?"
   },
   "SOURCES.html": {
+   "06be5402b1209e8d": "{0} — Ortam değişkenleri",
    "3a1fdbb837ddc23d": "YouTrack ekleri",
    "711f5d1e40645815": "{0} — Bot belirteci yoksa kaynak devre dışıdır. İstek başlığı {1} şeklindedir. Botun iki izne de ihtiyacı vardır (View Channel + Read Message History). Gizli değer yalnızca bellekte tutulur. Gizli değerler hiçbir zaman günlüklere yazılmaz.",
    "8ccac137db3b07c2": "{0}, {1}, {2} — Herhangi bir değer eksikse kaynak devre dışıdır. SSO veya LDAP için HTTP Basic ile uygulama parolası kullanılması önerilir. Gizli değerler hiçbir zaman günlüklere yazılmaz.",
@@ -98,7 +110,9 @@
    "d07a5063bd027866": "{0}, {1}, {2} — Herhangi bir değer eksikse kaynak devre dışıdır. Entra ID (Azure AD) içinde bir uygulama kaydedin, uygulamaya {3} veya {4} izni verin ve yönetici onayı alın. Gizli değer yalnızca bellekte tutulur. Gizli değerler hiçbir zaman günlüklere yazılmaz."
   },
   "TESTING.html": {
+   "117b1e2e68aad4dc": "Vektörleştirme modelleri",
    "81c4806b790e2386": "CI ve düşük güçlü donanımlar için iki ölçüm betiği de iki modu destekler — {0} (varsayılan, harici paket gerektirmeyen deterministik özet vektörleri), {1} (FastEmbed). → {2}",
+   "a009be7aaf7bb0f8": "Test veri kümesinin yolu",
    "b3317c2a9c09571c": "Makine tarafından okunabilen sonuç dosyasının yolu",
    "bf3b83e2940a0c43": "Token bütçesi"
   },
@@ -108,6 +122,7 @@
   },
   "WEB-PANEL.html": {
    "11788c9a6ed093e3": "{0} — Hızlı model seçimi ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). Herhangi bir FastEmbed modeli belirtilebilir.",
+   "ee508e2760f3f536": "Yeniden sıralama modunu değiştir",
    "fbfa03a146454c3d": "Tüm yollar için {0} dosyasına bakın. Rol sütununda {1} kimlik doğrulaması gerekmediğini, {2} herhangi bir geçerli oturumun yeterli olduğunu, {3} ise {4} rolünün gerektiğini belirtir."
   },
   "adr/0001-per-tenant-index-isolation.html": {
@@ -121,6 +136,8 @@
   },
   "eval.html": {
    "7e05f67a1bdb8be8": "{0} sonuç dosyası {1}, {2}, {3}, {4} ve {5} alanlarını içeren bir JSON dosyasıdır. {6} bölümü çalıştırmayı tanımlar. {7} saniye duyarlığında UTC zamanıdır. {8} ve {9} veri kümesini tanımlar. Dosya baytlarının MD5 toplamı {10} başlığındaki kuralla hesaplanır ve eski kopyaları saptamaya yarar. {11} yerel ve harici ölçümleri ayıran API adresidir. {12}, {13}, {14} ve {15} ölçüm ayarlarıdır. API anahtarı {16} içinde saklanmaz ve günlüklere yazılmaz. {17} eklenmeden önceki sonuçları {18} hâlâ okuyabilir. Eksik alanlarda çizgi gösterilir.",
+   "a009be7aaf7bb0f8": "Test veri kümesinin yolu",
+   "b5970cb8ca07441e": "Gecikme /search",
    "d58bc9c28da0124a": "Ölçüm yapmadan hibrit aramayı ayarlamak zordur. Sözcüksel kanalın ağırlığını ve terim seçimini sınamak için 234 örnekten oluşan kümeyi kullanın. Aynı sorgu ve aynı {0} ile değişiklik öncesi ve sonrası {1} ile {2} değerlerini karşılaştırın."
   },
   "examples/agent-lessons.html": {
@@ -131,6 +148,9 @@
    "8728f755bc6234f2": "Deneyim kaydı için varsayılan bilgi tabanı ve kod deposu",
    "90d8151945dfa140": "Ayarları şu dosyaya ekleyin {0}",
    "e4a15540a97e93fa": "Kancanın stdout çıktısı CLI için JSON biçiminde olmalıdır. CLI diğer çıktıları {0} olarak yorumlar. Böylece sahibi, etkileşimli soru önerisini ({1}) ve seçenekleri görür. Seçenekler yayımlamak, geri çekmek veya olduğu gibi bırakmak ve kapsamı ({2}/{3}) belirlemektir."
+  },
+  "examples/lesson-collector.html": {
+   "c486f960d3c812a1": "Otomatik toplama varsayılan olarak kapalıdır. Etkinleştirmek için oluşturucuya {0} değerini iletin veya {1} ortam değişkenini ayarlayın."
   },
   "examples/plugins.html": {
    "9ec800c24561711e": "echo-source veri kaynağı bağlayıcısı"

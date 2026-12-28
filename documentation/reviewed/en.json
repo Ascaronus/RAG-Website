@@ -3,6 +3,7 @@
   "AGENTS.html": {
    "681efd17a5465c07": "For backward compatibility, a key without scopes grants full access. The server logs a warning at startup ({0}) and lists such keys by name in /status. Unknown fields fail validation so a typo in a scope name cannot silently grant full access.",
    "748aa79fad5ca071": "Dense search with reranking, December 3",
+   "7580413bfcf0b598": "Absolute file path",
    "821e025423bdd8d3": "Change access scopes. At least one scope must remain.",
    "9f050a1678c3717a": "Disabled sources — {0}",
    "b167891486af1565": "Search provider plan — {0}",
@@ -12,7 +13,8 @@
   },
   "API.html": {
    "4d24790d62dc273b": "If a key restricts {0} or {1} and you omit that field, the server fills it in only if exactly one value is allowed. Otherwise it returns {2} (“explicit kb/repo required”). If you specify a value outside the key’s scope, the server returns {3} before reading from storage.",
-   "5b8685195148e51a": "If you specify {0}, only results from that repository are returned. This excludes external sources such as YouTrack and Kiwi.",
+   "5b8685195148e51a": "Setting {0} restricts results to that repository and excludes external sources such as YouTrack and Kiwi.",
+   "85068ee45120df0a": "Failed to compute the embedding ({0})",
    "e5faa9c415c9644d": "{0} follows {1} (lexical search is off by default). Set the value to {2} to enable lexical search.",
    "f27f9e0da9a60196": "Query cache ({0}, default 0 — off). Within the TTL, identical requests reuse results without recomputing embeddings. The cache key includes {1}, {2}, {3}, {4}, {5}, the caller’s scopes ({6}) and, with tenant isolation enabled, the set of collections queried. Results are never shared across different scopes or collection sets. Errors are not cached. Each process has its own in-memory cache that clears on restart. {7} (default 128)."
   },
@@ -36,16 +38,19 @@
    "d21a2ccc1347e576": "Tenant ID — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — If any value is missing, the source is disabled.",
    "e2bbd9bdb2169478": "Compose passes the secret Qdrant key through {0}. Qdrant is accessible only on the internal Docker network.",
    "f05f36fcec46aedf": "API endpoint polling limits",
-   "f55516861781180e": "Separate secret API keys with commas ({0}). MCP forwards the client’s key to the search API. The first key in the environment variable is used only for clients without a key."
+   "f55516861781180e": "Separate secret API keys with commas ({0}). MCP forwards the client’s key to the search API. The first key in the environment variable is used only for clients without a key.",
+   "fcf94d119f3f64b0": "Comma-separated numeric project IDs"
   },
   "CONNECTORS.html": {
    "73a40fbf0425fe80": "Chunk sequence number"
   },
   "CONTROL.html": {
    "0d4c0f276d0832e2": "Search provider plan — {0}",
+   "55a2fe07aca7c02a": "Files on the command volume",
    "bcf9a64271181f03": "Disabled sources — {0}"
   },
   "DEVELOPMENT.html": {
+   "117b1e2e68aad4dc": "Embedding models",
    "bf3b83e2940a0c43": "Token budget"
   },
   "INDEXING.html": {
@@ -61,9 +66,11 @@
    "c39197795278292c": "The {0} panel on port 8082 provides OpenCode, generic MCP client and curl snippets at {1}. See {2}. Only users with the {3} permission can see full keys. Others see masked previews and {4}."
   },
   "PLUGIN-SDK.html": {
-   "0cecad558867390c": "{0} converts attachment bytes to text."
+   "0cecad558867390c": "{0} converts attachment bytes to text.",
+   "622dceb54fbb2cda": "Interface versioning"
   },
   "PROVIDERS.html": {
+   "04d7a8776d202f73": "Third-party plugins (entry points)",
    "1b26a55254dd0002": "The {0} interface follows the FastEmbed contract. The call to {1} and the dimension check stay the same.",
    "23fea6c869c929a6": "A configuration error stops startup immediately. There is no automatic fallback.",
    "64903f3304707d97": "FastEmbed (default)",
@@ -87,6 +94,7 @@
    "edda19e897d9e62d": "Embedding model cache"
   },
   "RETRIEVAL.html": {
+   "89cd5e2565a9c490": "The default configuration uses only local search.",
    "8f95cd334e09b58d": "Switch to an external RAG engine through configuration alone. Neither the client nor the core needs code changes. The client uses the same interface for every engine."
   },
   "SEARCH.html": {
@@ -99,6 +107,7 @@
    "b1cde8c4af5543a4": "How the server enforces API key scopes"
   },
   "SOURCES.html": {
+   "06be5402b1209e8d": "{0} — Environment variables",
    "0aac10ad92810659": "Send the personal API key as the entire {0} header value, without the {1} prefix. Use {2} only for OAuth tokens. Each issue becomes a document containing the ID, title, state, priority, description and last 20 comments. Cursor pagination stops after 2000 issues. Check the GraphQL response body even for HTTP 200. A {3} error indicates invalid credentials and skips the cycle. Other errors are temporary and prevent cleanup.",
    "711f5d1e40645815": "{0} — Without a bot token the source is disabled. The request header is {1}. The bot needs both permissions (View Channel + Read Message History). The secret stays in memory only. Secrets are never logged.",
    "8ccac137db3b07c2": "{0}, {1}, {2} — If any value is missing, the source is disabled. For SSO or LDAP, use an app password with HTTP Basic. Secrets are never logged.",
@@ -107,7 +116,9 @@
    "d07a5063bd027866": "{0}, {1}, {2} — If any value is missing, the source is disabled. Register an app in Entra ID (Azure AD), grant the application permission {3} or {4}, and obtain admin consent. The secret stays in memory only. Secrets are never logged."
   },
   "TESTING.html": {
+   "117b1e2e68aad4dc": "Embedding models",
    "81c4806b790e2386": "Both benchmark scripts for CI and low-power hardware support two modes — {0} (default, deterministic hash embeddings without external packages), {1} (FastEmbed). → {2}",
+   "a009be7aaf7bb0f8": "Path to the test dataset",
    "b3317c2a9c09571c": "Path to the machine-readable results file",
    "bf3b83e2940a0c43": "Token budget"
   },
@@ -115,6 +126,7 @@
    "11788c9a6ed093e3": "{0} — Quick model selection ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). You can specify any FastEmbed model.",
    "4250d7886ec72323": "In {0}, only users with the {2} permission can see unmasked keys. Everyone else sees previews and {1} placeholders. The value of {3} is never disclosed.",
    "8b150659a883c5ad": "You cannot update or delete an environment-defined user in the panel ({0}). The account is defined in {1}. Edit {2} and restart the panel.",
+   "ee508e2760f3f536": "Switch the reranking mode",
    "fbfa03a146454c3d": "See {0} for all routes. In the Role column, {1} allows unauthenticated access, {2} accepts any valid session, and {3} requires the {4} role."
   },
   "adr/0001-per-tenant-index-isolation.html": {
@@ -127,6 +139,8 @@
    "66aa1e55b228888e": "Enable {0} before increasing {1} above 1. Workers use time-limited claims. Leave {2} unset to use the pod hostname by default."
   },
   "eval.html": {
+   "a009be7aaf7bb0f8": "Path to the test dataset",
+   "b5970cb8ca07441e": "Latency /search",
    "f5dd7c2fcaa2de1c": "— same configuration, measured again after the corpus grew to 12863 chunks"
   },
   "examples/agent-lessons.html": {
@@ -137,6 +151,9 @@
    "6886f62f60f4cddd": "The scope ({0}/{1}) is fixed when you save a lesson. {2} accepts only {3}, and {4} has no {5} or {6} fields. If the owner selects a different scope, use {7} to save the lesson again in that scope and confirm the new record. Revoke the original draft only if a different record was created. If deduplication returns the same ID, just confirm it. The OpenCode plugin reminder and the hook prompt describe these steps. Set the scope in advance with plugin options {8} and {9} or environment variables {10} and {11} to save drafts in the correct scope from the start.",
    "8728f755bc6234f2": "Default knowledge base and repository for a lesson",
    "90d8151945dfa140": "Merge these settings into {0}"
+  },
+  "examples/lesson-collector.html": {
+   "c486f960d3c812a1": "Automatic collection is off by default. Pass {0} to the constructor or set the environment variable {1} to enable it."
   },
   "examples/rest-api.html": {
    "d83d4e7f2f4dc484": "Full indexing (docker compose)"

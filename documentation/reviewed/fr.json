@@ -1,6 +1,8 @@
 {
  "paragraphs": {
   "AGENTS.html": {
+   "748aa79fad5ca071": "Recherche vectorielle avec reclassement du 3 décembre",
+   "7580413bfcf0b598": "Chemin absolu du fichier",
    "821e025423bdd8d3": "Modifier les périmètres d’accès en conservant au moins un périmètre.",
    "9f050a1678c3717a": "Sources désactivées — {0}",
    "b167891486af1565": "Plan des fournisseurs de recherche — {0}",
@@ -8,6 +10,8 @@
    "f7788d5b4085928d": "{0} — Les vecteurs de hachage ne nécessitent aucun paquet externe. Le découpage utilise {1} si tiktoken est installé, sinon la bibliothèque standard. {2} → FastEmbed. La simulation mesure uniquement le travail du processeur, sans les échanges réseau avec Qdrant. Les empreintes ne représentent pas le sens du texte. Le test vérifie uniquement la structure. → {3}"
   },
   "API.html": {
+   "5b8685195148e51a": "Si vous indiquez {0}, seul ce dépôt est interrogé. Les sources externes comme YouTrack et Kiwi sont exclues.",
+   "85068ee45120df0a": "Échec du calcul du vecteur ({0})",
    "e5faa9c415c9644d": "Avec {0}, le réglage {1} s’applique (recherche lexicale désactivée par défaut). {2} active la recherche lexicale.",
    "f27f9e0da9a60196": "Cache des requêtes ({0}, par défaut 0 — désactivé). Pendant la durée de validité (TTL), les requêtes identiques réutilisent les résultats sans recalcul des vecteurs. La clé comprend {1}, {2}, {3}, {4}, {5}, les droits d’accès ({6}) et, si les locataires sont isolés, les collections interrogées. Aucun résultat n’est réutilisé si les droits ou les collections diffèrent. Les erreurs ne sont pas mises en cache. Chaque processus possède son propre cache en mémoire, vidé au redémarrage. {7} (par défaut 128)."
   },
@@ -28,16 +32,20 @@
    "b2d4afd5cb3a70ab": "Entier ≥ 1",
    "d21a2ccc1347e576": "Identifiant du locataire — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — Si une valeur manque, la source est désactivée.",
    "e2bbd9bdb2169478": "Compose transmet la clé secrète Qdrant via {0}. Qdrant est accessible uniquement sur le réseau interne Docker.",
-   "f55516861781180e": "Séparez les clés secrètes de l’API par des virgules ({0}). MCP transmet la clé du client. La première clé de la variable d’environnement ne sert qu’aux clients sans clé."
+   "f05f36fcec46aedf": "Limites d’interrogation des points de terminaison de l’API",
+   "f55516861781180e": "Séparez les clés secrètes de l’API par des virgules ({0}). MCP transmet la clé du client. La première clé de la variable d’environnement ne sert qu’aux clients sans clé.",
+   "fcf94d119f3f64b0": "Identifiants numériques des projets séparés par des virgules"
   },
   "CONNECTORS.html": {
    "73a40fbf0425fe80": "Numéro d’ordre du fragment"
   },
   "CONTROL.html": {
    "0d4c0f276d0832e2": "Plan des fournisseurs de recherche — {0}",
+   "55a2fe07aca7c02a": "Fichiers du volume de commandes",
    "bcf9a64271181f03": "Sources désactivées — {0}"
   },
   "DEVELOPMENT.html": {
+   "117b1e2e68aad4dc": "Modèles de vectorisation",
    "bf3b83e2940a0c43": "Budget de jetons"
   },
   "INDEXING.html": {
@@ -51,9 +59,11 @@
    "c39197795278292c": "Le panneau {0} sur le port 8082 fournit via {1} des exemples pour OpenCode, les clients MCP génériques et curl. Voir {2}. Seuls les utilisateurs ayant le droit {3} voient les clés complètes. Les autres voient des valeurs masquées et {4}."
   },
   "PLUGIN-SDK.html": {
-   "0cecad558867390c": "{0} convertit les octets de la pièce jointe en texte."
+   "0cecad558867390c": "{0} convertit les octets de la pièce jointe en texte.",
+   "622dceb54fbb2cda": "Gestion des versions de l’interface"
   },
   "PROVIDERS.html": {
+   "04d7a8776d202f73": "Extensions tierces (entry points)",
    "1b26a55254dd0002": "L’interface {0} est compatible avec FastEmbed. L’appel à {1} et la vérification des dimensions restent inchangés.",
    "23fea6c869c929a6": "En cas d’erreur de configuration, le démarrage s’arrête immédiatement, sans basculement automatique.",
    "64903f3304707d97": "FastEmbed (par défaut)",
@@ -71,6 +81,7 @@
    "edda19e897d9e62d": "Cache des modèles de plongement vectoriel"
   },
   "RETRIEVAL.html": {
+   "89cd5e2565a9c490": "Par défaut, seule la recherche locale est utilisée.",
    "8f95cd334e09b58d": "Pour passer à un moteur RAG externe, il suffit de modifier la configuration. Le client et le cœur du système restent inchangés. Le client utilise la même interface quel que soit le moteur."
   },
   "SEARCH.html": {
@@ -81,6 +92,7 @@
    "b1cde8c4af5543a4": "Comment le serveur vérifie les droits de la clé API"
   },
   "SOURCES.html": {
+   "06be5402b1209e8d": "{0} — Variables d’environnement",
    "711f5d1e40645815": "{0} — Sans jeton de bot, la source est désactivée. L’en-tête envoyé est {1}. Le bot doit disposer des deux autorisations (View Channel + Read Message History). Le secret reste uniquement en mémoire. Les secrets ne figurent jamais dans les journaux.",
    "8ccac137db3b07c2": "{0}, {1}, {2} — Si une valeur manque, la source est désactivée. Pour SSO ou LDAP, privilégiez un mot de passe d’application avec HTTP Basic. Les secrets ne figurent jamais dans les journaux.",
    "9d59c29959d82a23": "{0}, {1} ({2}), {3} ({4} + {5}), {6} ({7} + {8}), {9} ({10} + {11}, uniquement via HTTPS). Indiquez seulement les noms des variables d’environnement. À la création de la source, l’indexeur lit les valeurs dans son environnement et accepte les secrets Docker via {12}. Les journaux et les erreurs affichent les noms, jamais les valeurs.",
@@ -88,16 +100,23 @@
    "d07a5063bd027866": "{0}, {1}, {2} — Si une valeur manque, la source est désactivée. Inscrivez une application dans Entra ID (Azure AD), accordez-lui l’autorisation d’application {3} ou {4} et obtenez le consentement de l’administrateur. Le secret reste uniquement en mémoire. Les secrets ne figurent jamais dans les journaux."
   },
   "TESTING.html": {
+   "117b1e2e68aad4dc": "Modèles de vectorisation",
    "81c4806b790e2386": "Les deux scripts de mesure pour CI et machines modestes offrent deux modes — {0} (par défaut, vecteurs de hachage déterministes sans paquet externe), {1} (FastEmbed). → {2}",
+   "a009be7aaf7bb0f8": "Chemin du jeu de tests",
    "b3317c2a9c09571c": "Chemin du fichier de résultats lisible par machine",
    "bf3b83e2940a0c43": "Budget de jetons"
   },
   "WEB-PANEL.html": {
    "11788c9a6ed093e3": "{0} — Sélection rapide des modèles ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). Vous pouvez choisir tout modèle FastEmbed.",
+   "ee508e2760f3f536": "Changer le mode de reclassement",
    "fbfa03a146454c3d": "La liste des routes figure dans {0}. Dans la colonne « Rôle », {1} autorise l’accès sans authentification, {2} accepte toute session valide et {3} exige le rôle {4}."
   },
   "adr/0001-per-tenant-index-isolation.html": {
    "8d3059d5a9f7d510": "Chaque locataire dispose de sa propre collection (option 2)."
+  },
+  "eval.html": {
+   "a009be7aaf7bb0f8": "Chemin du jeu de tests",
+   "b5970cb8ca07441e": "Latence /search"
   },
   "examples/agent-lessons.html": {
    "397c8c4978b990cf": "Intégrez ces paramètres dans {0} ou {1}",
@@ -106,6 +125,9 @@
    "63a5b4ec30eb291b": "Utilisez uniquement les outils disponibles et les fonctions prises en charge.",
    "8728f755bc6234f2": "Base de connaissances et dépôt par défaut pour un retour d’expérience",
    "90d8151945dfa140": "Intégrez ces paramètres dans {0}"
+  },
+  "examples/lesson-collector.html": {
+   "c486f960d3c812a1": "La collecte automatique est désactivée par défaut. Pour l’activer, passez {0} au constructeur ou définissez la variable {1}."
   },
   "examples/rest-api.html": {
    "d83d4e7f2f4dc484": "Indexation complète (docker compose)"
