@@ -9305,6 +9305,16 @@
  "eff12b4dc7aa853c": "有選項的外掛註冊示例",
  "eff2be7a8fc1bbbd": "; 各種服務的變數,以",
  "effac0231b029548": "標記",
+ "examples/agent-lessons.html:1d4005cb6880b27e": "不支援掛鉤的 CLI",
+ "examples/agent-lessons.html:7ff0ff7dcefc10aa": "檔案位置與用途",
+ "examples/agent-lessons.html:c0591f92ea99e4f7": "確認草稿",
+ "examples/agent-lessons.html:cf0bf4c3cc1e7751": "相容性",
+ "examples/agent-lessons.html:d02e9d8589312ab9": "運作方式",
+ "examples/agent-lessons.html:fa384526c8ebb777": "設定 CLI",
+ "examples/lesson-collector.html:2de1635ea8ae005c": "先決條件",
+ "examples/lesson-collector.html:6e7f8e0ffbed738e": "事件結構與保障機制",
+ "examples/lesson-collector.html:86453be0ce52f57d": "範例說明",
+ "examples/lesson-collector.html:f7ffa59af6d1208d": "執行範例",
  "f0012086d52ed643": "支援情形",
  "f005b1783d7d21f9": "欄位名稱",
  "f00825efefc6ee05": "行政同意.",
@@ -9914,5 +9924,7 @@
  "fff34b94a2bfb459": "完全不編制索引.",
  "fff3b510c07fe1c4": ", 國家/授權/更新、正文和前20條評論",
  "fff7caa00e21a805": "如果搜尋經過 —",
- "fff8a161eb913c49": "歷史過濾器"
+ "fff8a161eb913c49": "歷史過濾器",
+ "sdk/python.html:aad1d1314580853f": "CLI 代理程式的橋接程式和 MCP 用戶端",
+ "sdk/python.html:d750a54bbe862ce5": "自動收集經驗"
 }

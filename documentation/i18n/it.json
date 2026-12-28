@@ -9305,6 +9305,16 @@
  "eff12b4dc7aa853c": "Esempio di registrazione plugin con opzioni",
  "eff2be7a8fc1bbbd": "; variabili di tutti i servizi, in",
  "effac0231b029548": "marcato",
+ "examples/agent-lessons.html:1d4005cb6880b27e": "CLI senza hook",
+ "examples/agent-lessons.html:7ff0ff7dcefc10aa": "File e percorsi",
+ "examples/agent-lessons.html:c0591f92ea99e4f7": "Confermare una bozza",
+ "examples/agent-lessons.html:cf0bf4c3cc1e7751": "Compatibilità",
+ "examples/agent-lessons.html:d02e9d8589312ab9": "Come funziona",
+ "examples/agent-lessons.html:fa384526c8ebb777": "Configurare la CLI",
+ "examples/lesson-collector.html:2de1635ea8ae005c": "Requisiti",
+ "examples/lesson-collector.html:6e7f8e0ffbed738e": "Schema degli eventi e garanzie",
+ "examples/lesson-collector.html:86453be0ce52f57d": "Cosa mostra l’esempio",
+ "examples/lesson-collector.html:f7ffa59af6d1208d": "Eseguire l’esempio",
  "f0012086d52ed643": "Supporto",
  "f005b1783d7d21f9": "nome del campo",
  "f00825efefc6ee05": "Consenso di amministratore.",
@@ -9914,5 +9924,7 @@
  "fff34b94a2bfb459": "ecc.) non sono indicizzate affatto.",
  "fff3b510c07fe1c4": ", Stato/Autore/Aggiornato, corpo e primi 20 commenti. Pagina per pagina (Paginazione)",
  "fff7caa00e21a805": "Se la ricerca è passata —",
- "fff8a161eb913c49": "Filtri di storia"
+ "fff8a161eb913c49": "Filtri di storia",
+ "sdk/python.html:aad1d1314580853f": "Bridge e client MCP per agenti CLI",
+ "sdk/python.html:d750a54bbe862ce5": "Raccolta automatica delle esperienze"
 }

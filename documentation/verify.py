@@ -98,7 +98,12 @@ def verify(site, docs):
                 if href.startswith(
                     (REPO + "/blob/main/", REPO + "/tree/main/")
                 ) and href in doc.xpath("//article//a/@href"):
-                    assert href.split("/main/", 1)[1].rstrip("/") not in SOURCES, (
+                    repo_path = urlsplit(href).path.split("/main/", 1)[1].rstrip("/")
+                    assert "/docs/" not in repo_path or not repo_path.endswith(".md"), (
+                        path,
+                        href,
+                    )
+                    assert repo_path not in SOURCES, (
                         path,
                         href,
                     )

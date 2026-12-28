@@ -9305,6 +9305,16 @@
  "eff12b4dc7aa853c": "有选项的插件注册示例",
  "eff2be7a8fc1bbbd": "; 各种服务的变量,以",
  "effac0231b029548": "标记",
+ "examples/agent-lessons.html:1d4005cb6880b27e": "不支持钩子的 CLI",
+ "examples/agent-lessons.html:7ff0ff7dcefc10aa": "文件位置与用途",
+ "examples/agent-lessons.html:c0591f92ea99e4f7": "确认草稿",
+ "examples/agent-lessons.html:cf0bf4c3cc1e7751": "兼容性",
+ "examples/agent-lessons.html:d02e9d8589312ab9": "工作原理",
+ "examples/agent-lessons.html:fa384526c8ebb777": "配置 CLI",
+ "examples/lesson-collector.html:2de1635ea8ae005c": "前提条件",
+ "examples/lesson-collector.html:6e7f8e0ffbed738e": "事件结构和保障机制",
+ "examples/lesson-collector.html:86453be0ce52f57d": "示例说明",
+ "examples/lesson-collector.html:f7ffa59af6d1208d": "运行示例",
  "f0012086d52ed643": "支持情况",
  "f005b1783d7d21f9": "字段名称",
  "f00825efefc6ee05": "行政同意.",
@@ -9914,5 +9924,7 @@
  "fff34b94a2bfb459": "完全不编制索引.",
  "fff3b510c07fe1c4": ", 国家/授权/更新、正文和前20条评论",
  "fff7caa00e21a805": "如果搜索经过 —",
- "fff8a161eb913c49": "历史过滤器"
+ "fff8a161eb913c49": "历史过滤器",
+ "sdk/python.html:aad1d1314580853f": "CLI 智能体的桥接程序和 MCP 客户端",
+ "sdk/python.html:d750a54bbe862ce5": "自动收集经验"
 }

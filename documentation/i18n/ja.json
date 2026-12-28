@@ -9305,6 +9305,16 @@
  "eff12b4dc7aa853c": "オプションでプラグイン登録の例",
  "eff2be7a8fc1bbbd": "; すべてのサービスの変数、",
  "effac0231b029548": "マーク",
+ "examples/agent-lessons.html:1d4005cb6880b27e": "フック非対応の CLI",
+ "examples/agent-lessons.html:7ff0ff7dcefc10aa": "ファイルの配置",
+ "examples/agent-lessons.html:c0591f92ea99e4f7": "下書きの承認",
+ "examples/agent-lessons.html:cf0bf4c3cc1e7751": "対応状況",
+ "examples/agent-lessons.html:d02e9d8589312ab9": "仕組み",
+ "examples/agent-lessons.html:fa384526c8ebb777": "CLI の設定",
+ "examples/lesson-collector.html:2de1635ea8ae005c": "前提条件",
+ "examples/lesson-collector.html:6e7f8e0ffbed738e": "イベントスキーマと保証事項",
+ "examples/lesson-collector.html:86453be0ce52f57d": "この例でわかること",
+ "examples/lesson-collector.html:f7ffa59af6d1208d": "実行方法",
  "f0012086d52ed643": "対応状況",
  "f005b1783d7d21f9": "フィールド名",
  "f00825efefc6ee05": "管理者の同意.",
@@ -9914,5 +9924,7 @@
  "fff34b94a2bfb459": "等)は、すべてでインデックス化されません.",
  "fff3b510c07fe1c4": ", 状態/著者/更新, ボディと最初の 20 コメント. ページ別ページ (ページ別ページ)",
  "fff7caa00e21a805": "検索が検索されたら —",
- "fff8a161eb913c49": "履歴フィルタ"
+ "fff8a161eb913c49": "履歴フィルタ",
+ "sdk/python.html:aad1d1314580853f": "CLI エージェント用のブリッジと MCP クライアント",
+ "sdk/python.html:d750a54bbe862ce5": "作業記録の自動収集"
 }

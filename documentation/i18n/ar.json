@@ -9305,6 +9305,16 @@
  "eff12b4dc7aa853c": "مثال على تسجيل البلوغين مع خيارات",
  "eff2be7a8fc1bbbd": "; متغيرات جميع الخدمات، في",
  "effac0231b029548": "علامة",
+ "examples/agent-lessons.html:1d4005cb6880b27e": "واجهات CLI التي لا تدعم الخطافات",
+ "examples/agent-lessons.html:7ff0ff7dcefc10aa": "الملفات ومواقعها",
+ "examples/agent-lessons.html:c0591f92ea99e4f7": "تأكيد المسودة",
+ "examples/agent-lessons.html:cf0bf4c3cc1e7751": "التوافق",
+ "examples/agent-lessons.html:d02e9d8589312ab9": "آلية العمل",
+ "examples/agent-lessons.html:fa384526c8ebb777": "إعداد واجهة CLI",
+ "examples/lesson-collector.html:2de1635ea8ae005c": "المتطلبات",
+ "examples/lesson-collector.html:6e7f8e0ffbed738e": "مخطط الأحداث والضمانات",
+ "examples/lesson-collector.html:86453be0ce52f57d": "ما يوضحه المثال",
+ "examples/lesson-collector.html:f7ffa59af6d1208d": "تشغيل المثال",
  "f0012086d52ed643": "الدعم",
  "f005b1783d7d21f9": "الاسم الميداني",
  "f00825efefc6ee05": "الموافقة.",
@@ -9914,5 +9924,7 @@
  "fff34b94a2bfb459": "غير مفهرسة على الإطلاق.",
  "fff3b510c07fe1c4": ", تعليقات الدولة/الآوت/الموحدة، والجسد، والتعليقات الـ 20 الأولى",
  "fff7caa00e21a805": "إذا كان التفتيش قد تم —",
- "fff8a161eb913c49": "مرشحات التاريخ"
+ "fff8a161eb913c49": "مرشحات التاريخ",
+ "sdk/python.html:aad1d1314580853f": "الجسر وعميل MCP لوكلاء CLI",
+ "sdk/python.html:d750a54bbe862ce5": "جمع الخبرات تلقائيًا"
 }

@@ -9305,6 +9305,16 @@
  "eff12b4dc7aa853c": "Exemplo de registo de plugins com opções",
  "eff2be7a8fc1bbbd": "; variáveis de todos os serviços, em",
  "effac0231b029548": "marcado",
+ "examples/agent-lessons.html:1d4005cb6880b27e": "CLI sem hooks",
+ "examples/agent-lessons.html:7ff0ff7dcefc10aa": "Arquivos e locais",
+ "examples/agent-lessons.html:c0591f92ea99e4f7": "Confirmar um rascunho",
+ "examples/agent-lessons.html:cf0bf4c3cc1e7751": "Compatibilidade",
+ "examples/agent-lessons.html:d02e9d8589312ab9": "Como funciona",
+ "examples/agent-lessons.html:fa384526c8ebb777": "Configurar a CLI",
+ "examples/lesson-collector.html:2de1635ea8ae005c": "Requisitos",
+ "examples/lesson-collector.html:6e7f8e0ffbed738e": "Esquema de eventos e garantias",
+ "examples/lesson-collector.html:86453be0ce52f57d": "O que o exemplo mostra",
+ "examples/lesson-collector.html:f7ffa59af6d1208d": "Executar o exemplo",
  "f0012086d52ed643": "Suporte",
  "f005b1783d7d21f9": "nome do campo",
  "f00825efefc6ee05": "Autorização de administração.",
@@ -9914,5 +9924,7 @@
  "fff34b94a2bfb459": "etc.) não estão indexados em tudo.",
  "fff3b510c07fe1c4": ", Estado/Autor/Atualizado, corpo e primeiros 20 comentários. Página por página (Paginação)",
  "fff7caa00e21a805": "Se a busca passar —",
- "fff8a161eb913c49": "Filtros de histórico"
+ "fff8a161eb913c49": "Filtros de histórico",
+ "sdk/python.html:aad1d1314580853f": "Ponte e cliente MCP para agentes de CLI",
+ "sdk/python.html:d750a54bbe862ce5": "Coleta automática de experiências"
 }
