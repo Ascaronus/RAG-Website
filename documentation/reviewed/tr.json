@@ -1,54 +1,100 @@
 {
  "paragraphs": {
   "AGENTS.html": {
+   "14a4d8ce1fe71eac": "Her kaynağın güncellik durumu (anahtarın bir bölümüyle filtreleme)",
    "2e63f17ec9a0b8aa": "Komut satırı ajanları için ortak köprü ({0}) tüm CLI kancaları ve eklentileri için tek giriş noktasıdır. v1 olaylarını stdin veya seçeneklerle alır ve kalıcı kuyruğa ekler. Taslağı varsayılan olarak MCP aracı {1} ve {2} istemcisiyle ya da REST ile iletir. Köprü her zaman 0 koduyla çıkar ve olay içeriğini yazdırmaz. OpenCode V2 eklentisi, Claude Code, Codex, Gemini CLI ve diğer komut kancaları için dönüştürücü, ayar örnekleri ve uyumluluk tablosu {3} altında bulunur. Taslak otomatik kaydedilir. Ajan {4} aracını ancak sahibinin açık onayıyla çağırır. Kapsam ({5}/{6}) kayıt anında sabitlenir. Başka kapsamda yayımlamak için yeni kayıt gerekir. Ajan oturum içinde OpenCode question, Claude Code {7} veya Gemini CLI {8} aracını kullanır. Kanca aracın adını belirtir. Araç yoksa soru sohbette gösterilir. Sahibi yayımlamayı, geri çekmeyi veya bekletmeyi ve erişim kapsamını ({9}/{10}) seçer. Ajan bu işlemler için MCP araçlarını yalnızca açık onayla çağırır. İşletim sistemine özgü pencere veya bileşen gerekmez. CLI uyumluluğu için {11}, bağlantı örneği için {12} bölümüne bakın.",
+   "364980bafcb8e3e0": "Yedekleme ve geri yükleme (madde 7). {0} kiracı planındaki yoğun vektör koleksiyonlarının anlık görüntülerini alır. Yalıtım kapalıysa tek bir ortak koleksiyonu yedekler. İsteğe bağlı olarak ACL dosyasını, {1} ve {2} dosyalarını SHA256 özetlerini içeren pakete ekler. {3} değişiklik yapmadan önce tüm özetleri doğrular, koleksiyonları Qdrant upload ve recover işlemleriyle geri yükler ve ek dosyaları atomik olarak kopyalar. Seyrek vektör kopyalarını indeksleyici yeniden oluşturur. Bunların görüntüsü alınmaz. Anahtar değerleri hiçbir zaman yazdırılmaz veya bildirime eklenmez. {4} ile karşılaştırma ve ayrıntılar için {5} belgesine bakın.",
+   "39721da8547c6452": "Kiracıların indekslerini birbirinden ayırma",
    "4fc85a048de721a8": "Kasadaki notlar (kind {0})",
+   "56e547b04c02e538": "Depolardaki kod ve birleştirme istekleri (tür {0}, {1})",
+   "601a9f8bda932caa": "Hibrit arama ve yol belirteçleri (5 Aralık tarihli karşılaştırma ölçümü)",
    "748aa79fad5ca071": "Yeniden sıralamalı vektör araması, 3 Aralık",
    "7580413bfcf0b598": "Dosyanın mutlak yolu",
+   "80f108e600b15f28": "Akış öğesinin kimliği, bağlantısı veya SHA1 özeti",
+   "81392e5423fa2b70": "Tasarım gereği uygulanan kısıtlamalar",
    "821e025423bdd8d3": "Erişim kapsamlarını değiştirin. En az bir kapsam kalmalıdır.",
+   "88a940f99d1f481c": "Yapılandırmada tanımlanan örnek kimliği",
    "9f050a1678c3717a": "Devre dışı kaynaklar — {0}",
+   "a00da1b2829b1536": "Confluence sunucusunun adı",
    "b167891486af1565": "Arama sağlayıcıları planı — {0}",
    "b3180c21f37715ce": "Çalışma alanındaki kayıtlar (kind {0})",
+   "b582863129db2857": "Etkinleştirme adımları",
+   "e6e16928902360a9": "İndeksi yeniden oluşturun. SQLite ayrı bir dosya kullandığından Qdrant verileri buraya otomatik aktarılmaz. İndeksleyici belgeleri baştan işler ve bağımsız bir indeks oluşturur.",
+   "f1a26f5df579c487": "S3/MinIO depolama alanlarındaki nesneler (tür {0})",
    "f7788d5b4085928d": "{0} — Özet tabanlı vektörler ek paket gerektirmez. Metni bölmek için tiktoken yüklüyse {1}, değilse standart kitaplık kullanılır. {2} → FastEmbed. Benzetim yalnızca CPU işlemlerini ölçer. Qdrant ağ isteklerini içermez. Özet değerleri metnin anlamını yansıtmadığı için yalnızca yapı sınanabilir. → {3}",
    "fd8ee77d832da837": "Ayna koleksiyonun adı yoğun vektör koleksiyonunun adından türetilir ({0})."
   },
   "API.html": {
    "08b6748e85d76545": "Belge yolu tam olarak eşleşmelidir. Boş dize {0} hatası döndürür.",
+   "0bd935a05b44d778": "Aramanın nasıl çalıştığı için {0}, ortam değişkenleri için {1}, sorun giderme için {2} bölümüne bakın.",
+   "116da00ad7144dd2": "Genişletilmemiş özgün sorgu",
+   "1f01ffb38b0663a3": "Ders deposu bozuk veya erişilemiyor. Hizmet sınırlı işlevlerle çalışıyor.",
+   "235c51ef36ebadb6": "Belirteç bütçesi, indeksleyicinin metin bölücüsüyle aynı tiktoken kodlaması kullanılarak hesaplanır: {0} ({1} değişkeni). Varsayılan değer {2} olarak ayarlanmıştır (bkz. {3}). Kurallar {4} içinde tanımlanmıştır.",
+   "2cdf13d52f73e202": "{0} kaydı isteğe bağlı {1} alanını içerebilir. Bu alan {2}, {3}, {4}, {5} izinlerinden oluşan bir listedir.",
+   "3494e027f93c8d94": "Uç noktalar dizini",
    "5b8685195148e51a": "{0} belirtilirse yalnızca bu depoda arama yapılır. YouTrack ve Kiwi gibi harici kaynaklar hariç tutulur.",
+   "722d1f75c6b7ff42": "Arama sağlayıcıları (harici RAG motorları)",
    "81e6eb704fcbfd8e": "Bağlam olarak döndürülen gerçek token sayısı. {0} sınırını aşmaz.",
+   "84619f4a6cad6b4b": "Yol ön eki ({0} alanında tam metin eşleşmesi)",
    "85068ee45120df0a": "Vektör hesaplanamadı ({0})",
+   "db47d49f91b5dcd8": "{0} — öğrenilen dersi kaydet",
    "e5faa9c415c9644d": "{0} seçildiğinde {1} ayarı geçerlidir (sözcüksel arama varsayılan olarak kapalıdır). {2} sözcüksel aramayı açar.",
    "f27f9e0da9a60196": "Sorgu önbelleği ({0}, varsayılan 0 — kapalı). TTL süresince aynı sorgular için vektörler yeniden hesaplanmaz. Anahtar şu alanları içerir {1}, {2}, {3}, {4}, {5}, erişim yetkileri ({6}) ve kiracı yalıtımı açıksa aranan koleksiyonlar. Yetkiler veya koleksiyonlar farklıysa sonuç yeniden kullanılmaz. Hatalar önbelleğe alınmaz. Her işlemin kendi bellek önbelleği vardır ve yeniden başlatıldığında temizlenir. {7} (varsayılan 128)."
   },
   "ARCHITECTURE.html": {
-   "5f70b66aa903aeea": "Kontrol düzlemi"
+   "5f70b66aa903aeea": "Kontrol düzlemi",
+   "722d1f75c6b7ff42": "Arama sağlayıcıları (harici RAG motorları)",
+   "77b5bd203d687ceb": "Yalnızca CPU kullanılır. FastEmbed ve ONNX ile CPU üzerinde gömme vektörleri oluşturulur ({0}, 384 boyut, ru/en/sr, {1}/{2}). GPU gerekmez."
   },
   "BACKUP-RESTORE.html": {
    "01dd4fb57d7c6011": "Her yedeğe eklenmesi gerekenler",
+   "12c6adff454e5dba": "SQLite arka ucu kullanılıyorsa zorunludur.",
+   "131b481387af5cb1": "Ek dosyalar {0} kuralına göre geçici dosya ve atomik değiştirme yöntemiyle kopyalanır. Ardından SHA256 yeniden doğrulanır. Hedef yolları servislerin de kullandığı ortam ayarları ({1} vb.) belirler.",
+   "1ace3430a077a376": "Arşiv geçici bir dizine açılır ve {0} içeriği yazdırılır.",
+   "5131f5d639ad98ac": "SQLite arka ucunun sınırlamaları (tüm vektörlerle kosinüs karşılaştırması, FTS5, Qdrant anlık görüntülerinin desteklenmemesi) için {0} ve {1} belgelerine bakın.",
    "62c4dc4398630dbd": "{0} betiğinin çalışma şekli",
+   "6703ce2f1d0351e4": "Yedeklemenin önem düzeyi",
    "cdb25102c8b6e1ac": "{0} ve sistem güncellemesi",
+   "fcd62dfe7bfd8891": "Betiğin izlediği adımlar",
    "fce1bd3720ecef60": "{0} betiğinin çalışma şekli"
   },
   "BENCHMARKS.html": {
+   "0e33f727c68370f6": "Beklenen sonuç kalıbına göre 62 yeni örneğin tamamı sınıflandırıldı (Kiwi 17, YouTrack 9, Git 36). Ana kümeyle birleştirilirken aynı kimlikte son sürüme öncelik verildi. 165 tekrar çıkarılıp günlüğe yazıldı. {0} doğrulaması hatasız tamamlandı. Temel değerler aynı sabit veri kümesinde {1} modunda karşılaştırıldı.",
+   "1fd9511149c81887": "Filtreli gruplar anlamlı karşılaştırma için yeterli büyüklüğe ulaştı. YouTrack için 11 örnekte MRR 0.773, Kiwi için 18 örnekte 0.699, Git için 36 örnekte 0.663 ölçüldü. 22 Aralık ölçümündeki 2 YouTrack ve 1 Kiwi örneği sonuç çıkarmaya yetmiyordu.",
    "5e4c62d8f766e530": "60 istek, 0 hata · QPS 1.91 (+25%) · p50 2001 ms · p95 2703 ms · p99 3608 ms",
-   "a166244329c5f5fe": "İlk {0} sonuç arasında ilgili kaydı bulamayan testler"
+   "72db9af75d40784b": "Yeniden sıralama modeli modu",
+   "a166244329c5f5fe": "İlk {0} sonuç arasında ilgili kaydı bulamayan testler",
+   "c170d615d8a1cc5c": "Ölçümler sırasında rag-indexer hizmetini durdurun. Arama kalitesi belge kümesine bağlı olduğundan tüm denemelerde aynı veriler kullanılmalıdır.",
+   "d86029ba67a1b227": "Test ortamında gömme vektörleri yalnızca CPU ile üretildi. Varsayılan model MiniLM ve hibrit arama açıktı. API görüntüsündeki ONNX çapraz kodlayıcısı N=30 ve 3.0 karma ağırlığıyla kullanıldı. Yeniden sıralama modu {0} ile değiştirildi, işlemler denetim kaydına yazıldı ve test sonunda {1} moduna dönüldü. Her çalıştırmada {3} yanıtlarının {2} alanı kontrol edildi. Veri kümesini sabit tutmak için rag-indexer durduruldu ve ölçümden sonra yeniden başlatıldı. 172 örneklik ana küme (MD5 {4}) ve 234 örneklik genişletilmiş küme (MD5 {5}), {6} ve 6000 belirteç sınırı kullanıldı. Gecikme ölçümünde {7} ile 6 gerçek sorgu art arda 3 kez çalıştırıldı, her modda toplam 18 istek gönderildi. rag-api kaynakları 7 Aralık ölçümündeki gibi 0.5 CPU ve 3.5 GiB idi. Küme MD5 değeri, base_url ve parametreler sonuç dosyalarında ve özet tabloların {8} sütunundadır.",
+   "e8c036fd57ce5dbd": "Her çalıştırmada yalnızca bir yapılandırma kullanarak {0} komutunu {1} ile çalıştırın."
   },
   "CONFIGURATION.html": {
    "047dc20ee6148e6d": "Aynı kapsamdaki bir taslak ve onaylanmış kayıt farklı çözümler öneriyorsa ve sorun terimleri için Jaccard benzerliği ≥ eşik değeri ise olası bir çelişki işaretlenir.",
    "069d0a83fd5b4a25": "Örnek değerleri kendi değerlerinizle değiştirin ve dosya izinlerini {0} olarak ayarlayın.",
+   "09afeec29fed8917": "{0} yeniden sıralamayı kapatır. {1} modunda {2} uygulanır. {3} yalnızca çapraz kodlayıcının sırasını kullanır. Referans kümesindeki çevrimdışı denemelerde en iyi karma puanın katkısı ölçüm gürültüsü içinde kalırken her istek 2,2 saniye uzadığı için özellik varsayılan olarak kapalıdır. Modu panelden de değiştirebilirsiniz. Kontrol dosyası {4} ortam ayarından önceliklidir.",
    "10dad1a51f269821": "Kiracı kimliği — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — Herhangi bir değer eksikse kaynak devre dışıdır.",
+   "15570523cce1813a": "Hizmet örneğinin uç noktaları",
    "187cf8cc0f16da48": "Bu örnekte devralınan kimlik doğrulamayı kapatmak için {0} ayarını kullanın.",
    "1fb7cdc0d792c0d8": "Tanıma dilleri — Tesseract (eng, rus)",
+   "23a305a9509bcac3": "blend modundaki ağırlık.",
    "29fd67bf76670871": "Bu değişken ayarlanmazsa FastEmbed modeli {0} dizinine kaydeder ve kapsayıcı her yeniden oluşturulduğunda tekrar indirir. {1} birimi önbelleği kalıcı hale getirir.",
+   "39721da8547c6452": "Kiracıların indekslerini birbirinden ayırma",
    "43e9a742043c5646": "Çözümler için Jaccard benzerliği ≥ eşik değeri ise aynı düzeltmenin farklı biçimleri kabul edilir ve çelişki bağlantısı kurulmaz. Çözümlerden biri boşsa karşılaştırma atlanır.",
    "4ed48d2073057fed": "Bu uç nokta için tarama sınırları",
    "54d719ffd6888154": "Sayı ≥ 0",
    "5864eee777cfd235": "Gizli bot belirteci. Yalnızca {0} da ayarlandığında çalışır.",
    "6f5c04bbbec8922c": "Erişim kapsamları",
+   "707b8d4a81db7cf2": "Döngü aralığını doğrudan belirler. Pozitif bir değer {0} ayarından önceliklidir. Değer boş, sıfır veya geçersizse {1} kullanılır.",
+   "722d1f75c6b7ff42": "Arama sağlayıcıları (harici RAG motorları)",
+   "78729e257be5ad8d": "503 yanıtı vermeden önce boş bir işlem yuvası için beklenecek süre",
    "95d186364b7d06bc": "Gizli OAuth belirteci kullanıcı adı ve parola çiftinden önceliklidir. ({0})",
+   "9fe027a6edd4b2db": "{0} — varsayılan olarak vektör araması kullanılır. Hibrit arama yalnızca istekte {1} varsa çalışır. {2} — varsayılan olarak hibrit arama kullanılır.",
+   "a1c09945446fd3f2": "Gömme işlemi için kullanılacak arka uç ortam değişkeniyle seçilir ve sağlayıcı kayıt defteri ({0}) üzerinden oluşturulur. Ayrıntılar için {1} bölümüne bakın. Ayar yoksa önceki gibi yerel ONNX modeli kullanılır.",
    "b2d4afd5cb3a70ab": "Tam sayı ≥ 1",
+   "b582863129db2857": "Etkinleştirme adımları",
    "b9fec41bcb80eafb": "Gizli API anahtarlarını virgülle ayırın ({0}). MCP istemcinin anahtarını iletir. Ortam değişkenindeki ilk anahtar yalnızca kendi anahtarı olmayan istemciler için kullanılır.",
    "d21a2ccc1347e576": "Kiracı kimliği — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — Herhangi bir değer eksikse kaynak devre dışıdır.",
+   "e0fb4d0ea26cb529": "Her döngüde bir depolama alanı veya ön ek için işlenecek nesne sayısının üst sınırı.",
    "e2bbd9bdb2169478": "Compose, gizli Qdrant anahtarını {0} üzerinden iletir. Qdrant yalnızca Docker iç ağından erişilebilir.",
    "f05f36fcec46aedf": "API uç noktalarının sorgu sınırları",
    "f1648584d1742b41": "Değişkenin değeri {0} başlığında gönderilir.",
@@ -57,8 +103,14 @@
    "fcf94d119f3f64b0": "Virgülle ayrılmış sayısal proje kimlikleri"
   },
   "CONNECTORS.html": {
+   "5d1abd13dc3e88ff": "{0}, {1} için varsayılan değerdir. Her {2} için ayrı bir değer belirlenebilir.",
    "73a40fbf0425fe80": "Parçanın sıra numarası",
+   "780db5bfea2d7aab": "{0} — artımlı indeksleme, metni parçalara ayırma, yinelenen içeriği ayıklama ve zamanlama.",
+   "9e912139a8dcbf97": "Hatanın nerede oluştuğu, hangi işlemlerin etkileneceğini belirler. Tüm durumlar {0} içinde tanımlanmıştır.",
    "b3fb52af0ad1df49": "Kalıcı olarak kaldırılan sayfalara ait noktalar da silinir. HTTP 404 ve 410 yanıtları belge olarak döndürülmez. Temizleme aşamasında bu sayfaların noktaları dizinden kaldırılır.",
+   "b93551de5f8b05bf": "Okunabilir bir kimlik seçin. Bu kimlik sonuçlarda {0} olarak ve {1} içinde görünür.",
+   "c426a61fae04253c": "İkili dosya eklerinden metin çıkarma",
+   "da3158752ea8388e": "Tüm dış istekler {0} üzerinden yapılır. Yalnızca standart kitaplığı kullanan {1} paketi indeksleyici ve diğer servisler arasında paylaşılır. SSRF denetiminde HTTPS varsayılandır, özel ağlara yalnızca açık izinle erişilir ve bulut meta veri adresleri her zaman engellenir. Bağlantı doğrulanan IP’ye kurulur. Host, SNI ve sertifika için sunucu adı kullanılır. Yeniden denemeler sınırlıdır, artan bekleme süresi ve {2} uygulanır. Toplam süre, yanıt boyutu ve istek sıklığı sınırlandırılır. Her yönlendirme yeniden doğrulanır ve kaynak değişirse kimlik bilgileri kaldırılır. Hatalarda bilinen gizli değerler maskelenir. Her bağlantı için {3} ile ilgili örneğin {4} ayarı birleştirilir. İlke anahtarları için {5} bölümüne bakın.",
    "ed813a5874e41a93": "Parçalara ayırmadan ve hassas verileri temizlemeden önce {0} için hesaplanan SHA256 özeti"
   },
   "CONTROL.html": {
@@ -68,25 +120,55 @@
   },
   "DEVELOPMENT.html": {
    "117b1e2e68aad4dc": "Vektörleştirme modelleri",
+   "61c13063db54a198": "Kiracılar arasında yalıtım",
    "bf3b83e2940a0c43": "Token bütçesi"
   },
+  "FAQ.html": {
+   "5c767e7c5a2f51b6": "{0} arama trafiğini, hata oranını, p50/p95 değerlerini, iletilen belirteçleri, önbellek isabetlerini ve indeksleyicinin çalıştığını gösteren sinyali Prometheus biçiminde sunar. {1} içinde hazır bir pano, olay günlüğünü Loki’ye göndermek için Promtail yapılandırması ve bağlantı talimatları bulunur.",
+   "6a3ccdc7d36960b0": "Tüm verileri sıfırdan nasıl yeniden indeksleyebilirim?",
+   "b488cec0442fe45e": "Aracı, MCP sunucusu (8081 numaralı port, Streamable HTTP) üzerinden kod, görev, test senaryosu, belge ve günlüklerde arama yapabilir, kaynakları ve indeks durumunu inceleyebilir. Bellek açıkken ders kaydedip arayabilir. Toplam 19 araç, 2 kaynak ve 2 istem vardır ({0}). Paneldeki {1} üzerinden OpenCode, genel MCP istemcisi ve curl için hazır ayarları kopyalayabilirsiniz. Portu dışarı açmak istemiyorsanız stdio kullanın. İstemci kapsayıcıyı başlatır ve stdin/stdout üzerinden iletişim kurar. Ayrıntılar için {2} belgesine bakın."
+  },
   "INDEXING.html": {
+   "28b0c763443c20a5": "Saklama süresini denetleyen görev, her döngüde geçmiş kayıtlarını sayfa sayfa tarar.",
    "291c5b1ea1cdd5ef": "{0}",
+   "3846991b849a27b1": "{0} — indeksleme hatalarını tanılama",
+   "39721da8547c6452": "Kiracıların indekslerini birbirinden ayırma",
+   "5254affaccafffdc": "Tasarım gereği uygulanan kısıtlamalar",
+   "638a11d4432635d0": "Geçmiş yalnızca Git depoları için tutulur.",
+   "64260fd94f9e14e0": "Eklerde ({0} kaynağı) içerik çıkarma katmanı {1} kullanılır. {2} dosya uzantısına göre uygun çıkarıcıyı seçer.",
+   "97e84f89b3cdccbb": "Dağıtık çalışma modu",
+   "a748b9d3549dac51": "Tek bir isteğin zaman aşımı süresi",
+   "d8bc3969d996436e": "Ortamdan kimlik bilgileri kaldırılan dış kaynaklarda da aynı işlem uygulanır. {0} artık etkin olmayan kayıtlı anahtarları bulup {1} çağrısını yapar.",
+   "e747f1c4fbf2ab32": "SQLite arka ucu ({0}) takma adları desteklemez. Bu mod bir uyarıyla kapatılır ve servis eskisi gibi başlar.",
+   "ed08327b19cc13ee": "Git ve dış kaynaklar aynı metin bölücüyü ({0}) kullanır. Parça boyutu tiktoken ile {1} kodlamasına göre belirteç cinsinden ölçülür. Modelin penceresi 128 belirteçtir. Bu sınırın ötesindeki metin vektöre yansımaz.",
    "fed383a34b84a08c": "{0} — Döngü aralığını saniye olarak belirtir. Pozitif değer önceliklidir."
   },
   "INSTALLATION.html": {
    "06be5402b1209e8d": "{0} — Ortam değişkenleri",
-   "0b0fe4259ae921a9": "Yalnızca iç ağdan erişilebilir (Docker)"
+   "0b0fe4259ae921a9": "Yalnızca iç ağdan erişilebilir (Docker)",
+   "4ae635bd48613a64": "Paketler nasıl oluşturulur? ({0})"
   },
   "MCP.html": {
+   "5d66c1e43f40c52f": "Depo veya kısa ad başına bir satır: {0} (azalan sırada).",
+   "66729b6a97e714b0": "{0} — bağlam için ayrılan belirteç sayısı",
+   "8be4c38e17a885d6": "{0} — tüm servislerin ortam değişkenleri.",
+   "8f2b934fc0ba04d7": "{0} — depo adı",
+   "b6f86769c699091d": "Hazır arama ayarları",
    "c39197795278292c": "8082 bağlantı noktasındaki {0} paneli, {1} üzerinden OpenCode, genel MCP istemcileri ve curl için örnekler sunar. Ayrıntılar için {2} bölümüne bakın. Anahtarları yalnızca {3} yetkisi olanlar tam olarak görebilir. Diğerleri maskelenmiş değerleri ve {4} yer tutucusunu görür."
   },
   "MONITORING.html": {
-   "eae58384a4d5e264": "OCR API anahtarı ve Telegram bot belirteci hiçbir zaman uygulama veya olay günlüklerine yazılmaz. Webhook adresleri kaydedilmeden önce kimlik bilgileri kaldırılır."
+   "06e4c5bee09d7d87": "Çok modlu aramada çağrıdan önce elenenler de dahil olmak üzere her sağlayıcı için bir yönlendirme olayı kaydedilir.",
+   "40d4f8caa188a55b": "{0} — duraklatma ve tetikleyiciler (heartbeat aşamalarını etkiler)",
+   "79b4aa4f86b85a0a": "{0} ve {1} istemcilere gerçekten iletilen bağlam belirteçlerini, {2} arama önbelleğinden dönen sonuçları gösterir.",
+   "ca27c83a03744a07": "İstek başına ortalama bağlam boyutu",
+   "eae58384a4d5e264": "OCR API anahtarı ve Telegram bot belirteci hiçbir zaman uygulama veya olay günlüklerine yazılmaz. Webhook adresleri kaydedilmeden önce kimlik bilgileri kaldırılır.",
+   "fbc97a48f648e5d6": "Döngü, kaynak ve işlem hataları"
   },
   "PLUGIN-SDK.html": {
    "0cecad558867390c": "{0} ekin baytlarını metne dönüştürür.",
-   "622dceb54fbb2cda": "Arayüz sürümlerinin yönetimi"
+   "2d0eff67cf639129": "Eklenti nedir?",
+   "622dceb54fbb2cda": "Arayüz sürümlerinin yönetimi",
+   "ae2964751fde0ea0": "Eklentinin hangi verileri indekslediğini veya işlediğini ve hangi ortam değişkenlerini okuduğunu açıklayan belgeler ve bir lisans bulunmalıdır."
   },
   "PROVIDERS.html": {
    "04d7a8776d202f73": "Üçüncü taraf eklentileri (entry points)",
@@ -96,25 +178,38 @@
    "6df401b279953b4c": "Vektörleri oluşturan model veya sonuçları yeniden sıralayan modül gibi arama bileşenlerini ayrı ayrı değiştirebilirsiniz. Arama motorunu bütünüyle değiştirmek veya aynı anda birden çok motorda arama yapmak için “{0}” bölümüne bakın. {1} modülünün kendi kayıt defterinde her {2} değeri bir bağdaştırıcıyla eşleştirilir.",
    "7cae56a914dd8502": "Vektörleri oluşturan model veya sonuçları yeniden sıralayan modül gibi arama bileşenlerini ayrı ayrı değiştirebilirsiniz. Arama motorunu bütünüyle değiştirmek veya aynı anda birden çok motorda arama yapmak için “{0}” bölümüne bakın. {1} modülünün kendi kayıt defterinde her {2} değeri bir bağdaştırıcıyla eşleştirilir.",
    "7f4b23edcb17145b": "{0} — FastEmbed, ONNX Runtime ve API paketi yalnızca oluşturucu veya fabrika çağrıldığında yüklenir.",
-   "a3a336e0552370d4": "Kayıt sırasına göre adlar ve kategoriler"
+   "a3a336e0552370d4": "Kayıt sırasına göre adlar ve kategoriler",
+   "e2878ce4555f316d": "Belge işleyicileri"
   },
   "QUICKSTART.html": {
+   "308665ff3e1f5769": "Vektör veritabanının gizli anahtarı olarak uzun ve rastgele bir dize kullanın. Bu değer {1} içindeki {0} ile aynı olmalıdır.",
    "69137359deae4bb7": "Yalnızca özel depolar için gereklidir",
+   "6bd23a7539ca1d53": "Yanıtın kısaltılmış örneği aşağıdadır. Alanlar için {0} bölümüne bakın.",
    "75992dd017f2f5f0": "{0}",
    "cd31f983b4363ab6": "Yalnızca iç ağdan erişilebilir"
   },
   "RESOURCES.html": {
+   "1f8128009abafcf5": "Varsayılan kapsayıcı sınırları",
    "5c31e78e9ebe15c3": "Sınır belirlenmedi (Docker → 0)",
    "dbf0e53f377e9525": "İzin verilen aralık",
    "edda19e897d9e62d": "Vektörleştirme modellerinin önbelleği"
   },
   "RETRIEVAL.html": {
+   "0c3b1e69b70429de": "{0} tek bir arama yapar. Hata oluşursa türü {2} alanında belirtilen {1} istisnasını fırlatır.",
+   "771e23b5b534fe67": "Metin parçası olmayan kayıtlar atlanır.",
    "89cd5e2565a9c490": "Varsayılan olarak yalnızca yerel arama kullanılır.",
-   "8f95cd334e09b58d": "Harici bir RAG motoruna geçmek için yapılandırmayı değiştirmeniz yeterlidir. İstemci ve çekirdek kodu değişmez. İstemci her motor için aynı arayüzü kullanır."
+   "8f95cd334e09b58d": "Harici bir RAG motoruna geçmek için yapılandırmayı değiştirmeniz yeterlidir. İstemci ve çekirdek kodu değişmez. İstemci her motor için aynı arayüzü kullanır.",
+   "af9b55d829f38a0a": "Referans dağıtım",
+   "eaf0c986a8c9370a": "{1} içindeki {0} alanı (plandaki adların listesi)",
+   "fd894168275cee79": "Arama uç noktasının yolu"
   },
   "SEARCH.html": {
    "00317b09f4d093de": "Model adı bilinmiyorsa, iki parametre birlikte kullanılırsa veya seçenek kiracı yalıtımıyla ya da OpenAI arka ucunun çoklu plan moduyla birleştirilirse sunucu 400 döndürür. Yanıtta açıklama ve bilinen adların listesi yer alır.",
+   "01ff7de8f76ce156": "{0} — varsayılan olarak vektör araması kullanılır. Hibrit arama yalnızca istekte {1} varsa çalışır. {2} — varsayılan olarak hibrit arama kullanılır.",
+   "0c414d97ed924899": "Yoğun vektörlerle arama",
    "32b5ef67b231f64f": "Commit SHA değeriyle tam eşleşme",
+   "7c19aa5a3e4323a4": "{0} (varsayılan olarak yoğun vektör araması)",
+   "900f3e8ca57aabd1": "Sonuçlara {0} (dal adı, güncel kayıtlarda boş) ve {1} (geçmiş kaydı olup olmadığını gösteren mantıksal değer) eklenir. {2} yanıtındaki {3} bölümünde {4} ile geçmiş indekslemenin açık olup olmadığı ve koleksiyondaki geçmiş kayıt sayısı gösterilir. Geçmiş kayıtlar aynı erişim alanlarını ({5}, {6}, {7}, {8}) taşır ve aynı kapsam kurallarına tabidir. SQLite mantıksal eşleşme ve aralık sorgularını desteklediğinden geçmiş filtreleri orada da çalışır. Aracı filtreleri için {9} belgesine bakın.",
    "9053648758d1c9f0": "Seyrek vektör dizini oluşturulurken {0} ve {1} alanlarındaki kimlik terimlerinin sıklığına eklenen değer. {2} bu özelliği kapatır. Değişiklik dizin yeniden oluşturulduğunda uygulanır. Sistem kayıtlı ayarların değiştiğini saptarsa seyrek dizini yoğun vektörlerden yeniden oluşturur. Yoğun dizinin yeniden oluşturulması gerekmez. Ayarlar değişmeden yeniden başlatmak bu işlemi tetiklemez.",
    "9145e387e0eb12f5": "Sıra, sonucun kendi kanalındaki konumudur ve 0’dan başlar. {0} ağırlığı formülün sözcüksel bileşenine uygulanır. Kullanılan sabitler:",
    "cc41f1816a02f303": "RRF tek başına tam kimlik eşleşmesine öncelik vermez. Yalnızca sözcüksel aramada bulunan tam eşleşmenin ilk sıradaki puanı {0} = 2.0/61 ≈ 0.033 olur. Vektör aramasındaki ilk sonuç zaten {1} = 1/21 ≈ 0.048 puan alır ve küçük bir sözcüksel katkı bile puanı artırır. YouTrack testinde {2} sorgusu aynı epikteki diğer görevleri döndürdü. {3} ve {4}, {5} sınırından kısa olduğu için yol bonusu da uygulanmaz. Bu yüzden RRF ve yol bonusundan sonra tam kimlik eşleşmeleri ayrı bir adımda işlenir ({6}).",
@@ -122,33 +217,59 @@
   },
   "SECURITY.html": {
    "066f7cb458013dfc": "Kiracının yoğun vektör koleksiyonundaki nokta sayısı",
+   "0d49346c26db8aa7": "Dosya izinlerini {0} olarak ayarlayın. Dosyanın sahibi hizmeti çalıştıran kullanıcı olmalıdır.",
    "12f5d39a79e0edc3": "{2} içindeki {0} ve {1} sayaçları yalnızca anahtarın erişim kapsamındaki verileri içerir. Diğer veri kümelerinin yapısı açıklanmaz.",
-   "b1cde8c4af5543a4": "Sunucu API anahtarının yetkilerini nasıl denetler?"
+   "1ad72c597dcc1dc3": "Kiracı yalıtımı ve erişim denetimi",
+   "3ad8d99deff6393e": "Kimlik doğrulaması gerekmez",
+   "3dc7bb851eb288ee": "{0} — tüm servislerin ortam değişkenleri.",
+   "b1cde8c4af5543a4": "Sunucu API anahtarının yetkilerini nasıl denetler?",
+   "b9b06b2fcd55c384": "Seçenek kapalıysa çıktı bayt düzeyinde değişmeden kalır.",
+   "c4e36a9db159e880": "Panel oturum anahtarını ({0}) değiştirirseniz tüm oturumlar kapanır. Değerin ortamda açık metin olarak görünmemesi için {1} kullanın."
   },
   "SOURCES.html": {
+   "030f16eda074cf67": "{0} — kümenin temel adresi (örneğin {1}).",
    "06be5402b1209e8d": "{0} — Ortam değişkenleri",
    "0aac10ad92810659": "{0} başlığının değeri yalnızca kişisel API anahtarıdır. Başına {1} eklemeyin. {2} öneki OAuth belirteçleri içindir. Her kayıt için kimlik, başlık, durum, öncelik, açıklama ve son 20 yorumu içeren bir belge oluşturulur. İmleçle sayfalama yapılır ve en fazla 2000 kayıt alınır. HTTP 200 yanıtının gövdesinde GraphQL hataları bulunabilir. {3} kimlik bilgilerinin geçersiz olduğunu gösterir ve bu döngü atlanır. Diğer hatalar geçici sayılır ve temizliği engeller.",
+   "0b412bf8d8c8c83c": "Bir kaynak devre dışı bırakıldığında verilerine ne olur?",
    "3a1fdbb837ddc23d": "YouTrack ekleri",
+   "5587054dff6131f7": "Nextcloud’un WebDAV PROPFIND protokolüyle her kökten başlayıp dizinleri genişlik öncelikli tarar. Döngü başına {0} veya {1} sınırına ulaşılırsa kayda geçer ve tarama durur. Uzantı kuralları ve içerik çıkarıcılar S3 ve yerel dosyalarla aynıdır. Kullanıcı alanı S3’teki bucket’a karşılık gelir. İndirme sırasında bile 401 veya 403 alınırsa kimlik bilgisi hatası bildirilir ve o döngü atlanır. Dizin için 404 alınırsa dizin günlüğe yazılıp atlanır. Geçici PROPFIND hataları temizliği engeller. Tek bir dosya indirilemezse yalnızca o dosya atlanır.",
    "711f5d1e40645815": "{0} — Bot belirteci yoksa kaynak devre dışıdır. İstek başlığı {1} şeklindedir. Botun iki izne de ihtiyacı vardır (View Channel + Read Message History). Gizli değer yalnızca bellekte tutulur. Gizli değerler hiçbir zaman günlüklere yazılmaz.",
+   "780db5bfea2d7aab": "{0} — artımlı indeksleme, metni parçalara ayırma, yinelenen içeriği ayıklama ve zamanlama.",
    "8ccac137db3b07c2": "{0}, {1}, {2} — Herhangi bir değer eksikse kaynak devre dışıdır. SSO veya LDAP için HTTP Basic ile uygulama parolası kullanılması önerilir. Gizli değerler hiçbir zaman günlüklere yazılmaz.",
    "9d59c29959d82a23": "{0}, {1} ({2}), {3} ({4} + {5}), {6} ({7} + {8}), {9} ({10} + {11}, yalnızca HTTPS). Yalnızca ortam değişkenlerinin adlarını belirtin. Dizinleyici kaynağı oluştururken değerleri kendi ortamından okur ve {12} üzerinden Docker sırlarını destekler. Günlüklerde ve hatalarda değerler değil, yalnızca adlar görünür.",
    "aaa8cb7ff232d959": "{0} / {1} — İki değer de isteğe bağlıdır. Boş bırakılırsa boto3, ortam değişkenleri ve örnek profili dahil olmak üzere varsayılan kimlik bilgisi zincirini kullanır. Gizli değerler hiçbir zaman günlüklere yazılmaz.",
-   "d07a5063bd027866": "{0}, {1}, {2} — Herhangi bir değer eksikse kaynak devre dışıdır. Entra ID (Azure AD) içinde bir uygulama kaydedin, uygulamaya {3} veya {4} izni verin ve yönetici onayı alın. Gizli değer yalnızca bellekte tutulur. Gizli değerler hiçbir zaman günlüklere yazılmaz."
+   "aba9b30189daf721": "{0} — virgülle ayrılmış ekip kimlikleri (GUID). Yinelenenler sıralama korunarak kaldırılır.",
+   "d07a5063bd027866": "{0}, {1}, {2} — Herhangi bir değer eksikse kaynak devre dışıdır. Entra ID (Azure AD) içinde bir uygulama kaydedin, uygulamaya {3} veya {4} izni verin ve yönetici onayı alın. Gizli değer yalnızca bellekte tutulur. Gizli değerler hiçbir zaman günlüklere yazılmaz.",
+   "dd0567d883d646a3": "{0} — virgülle ayrılmış sayısal proje kimlikleri.",
+   "e5704a6c9cd041fd": "Yalnızca veritabanı şeması indekslenir. Her tablo için sütunlar, türler, NULL izni, varsayılan değerler, tablo ve sütun açıklamaları tek bir belgede toplanır. Kullanıcı verisi içeren satırlar dışarıda bırakılır. Şema kararlı olduğu için değişiklikler SHA256 ile izlenebilir."
   },
   "TESTING.html": {
    "117b1e2e68aad4dc": "Vektörleştirme modelleri",
+   "14dcfc73bfa4cf6a": "Veri kaynakları",
+   "47d7974c823ef82c": "{0} — eval ile performansı ölçülen arama süreci",
+   "61c13063db54a198": "Kiracılar arasında yalıtım",
    "81c4806b790e2386": "CI ve düşük güçlü donanımlar için iki ölçüm betiği de iki modu destekler — {0} (varsayılan, harici paket gerektirmeyen deterministik özet vektörleri), {1} (FastEmbed). → {2}",
    "a009be7aaf7bb0f8": "Test veri kümesinin yolu",
    "b11b22611cd4b928": "{0} — hataları incelemek için her testin tüm sonuçlarını yazdır",
    "b3317c2a9c09571c": "Makine tarafından okunabilen sonuç dosyasının yolu",
-   "bf3b83e2940a0c43": "Token bütçesi"
+   "bf3b83e2940a0c43": "Token bütçesi",
+   "fb005cfaed3315cd": "Kök dizin: {0}, {1}, {2}, {3}, {4}, {5}, {6}"
   },
   "TROUBLESHOOTING.html": {
+   "3eda8f807ac43e7e": "{0} boş olmamalı ve {1} biçiminde olmalıdır. Özel depolar için {2} gerekir.",
    "60ee35d74ddbbf70": "{0}, {1} ve {2} istekleri {3} kodunu ve {4} mesajını döndürüyor.",
-   "b4e1ece35961cf6f": "{0} isteği {1} döndürüyor."
+   "86a7a853281b1f7f": "{0} veya {1} içinde sözdizimi hatası varsa {2} bir yapılandırma hatası bildirir.",
+   "97d25b754e982a57": "Kapsayıcıların durumu",
+   "b4e1ece35961cf6f": "{0} isteği {1} döndürüyor.",
+   "b7656458f5ee50ad": "Arayüzün tam tanımı, plan ve yönlendirme kuralları için {0}, harici motor dağıtım örneği için {1} belgesine bakın.",
+   "cb22339eee47c148": "Blue-Green ile {0} veya {1} birlikte etkinleştirilirse indeksleyici başlamaz. SQLite arka ucunda bu seçenek yok sayılır ve günlüğe uyarı yazılır.",
+   "d567f95f3c7d9c53": "Genel tanılama adımları"
   },
   "WEB-PANEL.html": {
    "11788c9a6ed093e3": "{0} — Hızlı model seçimi ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). Herhangi bir FastEmbed modeli belirtilebilir.",
+   "34307399312ef516": "Parola özeti {0} aracıyla oluşturulur.",
+   "b6f2d276f5155ba8": "{0}, {1} — tanılama.",
+   "e2878ce4555f316d": "Belge işleyicileri",
    "ee508e2760f3f536": "Yeniden sıralama modunu değiştir",
    "fbfa03a146454c3d": "Tüm yollar için {0} dosyasına bakın. Rol sütununda {1} kimlik doğrulaması gerekmediğini, {2} herhangi bir geçerli oturumun yeterli olduğunu, {3} ise {4} rolünün gerektiğini belirtir."
   },
@@ -158,17 +279,29 @@
   "adr/0002-no-new-services-for-multi-tenancy.html": {
    "26d912c931e46a3d": "Her ölçütün ayrı ayrı değerlendirilmesi"
   },
+  "adr/0003-universal-retrieval-providers.html": {
+   "05b8a9a259eb7ada": "Birden fazla sağlayıcı kullanıldığında yanıta {0} bölümü, her sonuca da {1}, {2} ve {3} alanları eklenir. Yalnızca yerel sağlayıcı kullanılırsa önceki biçim korunur."
+  },
+  "adr/0004-agent-memory-lessons.html": {
+   "48dc258b3a7071d6": "Bu seçimin gerekçesi",
+   "db47d49f91b5dcd8": "{0} — öğrenilen dersi kaydet"
+  },
   "bench.html": {
+   "1b0e5b52df81309c": "{0} vektörleri FastEmbed ile üretir. {3} ve {4} için {2} içindeki {1}, {6} için {5} model listesi kullanılır. FastEmbed yüklü değilse hata iletisi {7} seçeneğini önerir.",
+   "b643d87311c48c10": "{0} seçenekleri. {1} virgülle ayrılmış model adlarını kabul eder. {5} kataloğundaki {2}, {3}, {4} takma adlarını veya tam FastEmbed model adlarını kullanabilirsiniz. Varsayılan olarak üçü de katalog sırasıyla denenir. {6} yapay dosya sayısını (20), {7} yaklaşık veri boyutunu KB olarak (256), {8} üretim tohumunu (20261210), {9} ölçüm aralığını (1.0) ve {10} kapsamı (auto) ayarlar. Ayrıca {11} ve {12} kullanılabilir. Geçersiz takma ad girilirse bilinen adlar listelenir. Tam model adı olduğu gibi kullanılır ve boyut ilk vektörden ölçülür.",
+   "c2b89044a8e31fcf": "{0} tüm modellerde aynı olan veri kümesi boyutudur. {1} modelin ürettiği vektör sayısıdır. {2} takma adı veya tam adın son bölümünü, {3} tam FastEmbed adını gösterir. Bir aşamada bellek ölçümü alınamazsa (örneğin makinede {8} yoksa) {4}, {5} ve {6} alanları {7} olur ve test devam eder. Çıkış kodu 0 tüm modellerde {9} alanının boş olduğunu, 1 en az bir modelde hata olduğunu, 2 test aracında hata oluştuğunu (geçersiz argüman, veri hazırlama veya parçalama hatası) gösterir.",
    "c756e7bced5148a1": "İstemci çalışan API’ye {0} ve {1} başlığıyla istek gönderir. Biçim {2} ile aynıdır. Paralel yükte ({3}) HTTP gidiş dönüş süresi (min/p50/p95/p99/mean/max, en yakın sıra yöntemi), QPS (istek sayısının sorgu aşamasında geçen gerçek saniyeye bölümü) ve hata oranı ölçülür. HTTP durum kodu ≥ 400 olan yanıtlar, 120 saniyelik zaman aşımı, ağ hataları ve JSON olmayan yanıtlar hata sayılır ve gecikme hesabına katılmaz."
   },
   "eval.html": {
    "7e05f67a1bdb8be8": "{0} sonuç dosyası {1}, {2}, {3}, {4} ve {5} alanlarını içeren bir JSON dosyasıdır. {6} bölümü çalıştırmayı tanımlar. {7} saniye duyarlığında UTC zamanıdır. {8} ve {9} veri kümesini tanımlar. Dosya baytlarının MD5 toplamı {10} başlığındaki kuralla hesaplanır ve eski kopyaları saptamaya yarar. {11} yerel ve harici ölçümleri ayıran API adresidir. {12}, {13}, {14} ve {15} ölçüm ayarlarıdır. API anahtarı {16} içinde saklanmaz ve günlüklere yazılmaz. {17} eklenmeden önceki sonuçları {18} hâlâ okuyabilir. Eksik alanlarda çizgi gösterilir.",
    "a009be7aaf7bb0f8": "Test veri kümesinin yolu",
+   "ab899ec8a8701073": "Araç setindeki yardımcı programlar ({0})",
    "b11b22611cd4b928": "{0} — hataları incelemek için her testin tüm sonuçlarını yazdır",
    "b5970cb8ca07441e": "Gecikme /search",
    "d58bc9c28da0124a": "Ölçüm yapmadan hibrit aramayı ayarlamak zordur. Sözcüksel kanalın ağırlığını ve terim seçimini sınamak için 234 örnekten oluşan kümeyi kullanın. Aynı sorgu ve aynı {0} ile değişiklik öncesi ve sonrası {1} ile {2} değerlerini karşılaştırın."
   },
   "examples/agent-lessons.html": {
+   "116f484920df2174": "Yanıtı mevcut kaynaklarda bulunan soruları kullanıcıya tekrar sormayın.",
    "397c8c4978b990cf": "Ayarları şu dosyaya ekleyin {0} veya {1}",
    "5883b25e9786234a": "Ayarları şu dosyaya ekleyin {0} veya {1}",
    "5df5cd9345461cc9": "Ayarları şu dosyaya ekleyin {0} veya {1}",
@@ -176,25 +309,33 @@
    "6886f62f60f4cddd": "Kapsam ({0}/{1}) kayıt sırasında belirlenir ve sonradan değiştirilemez. {2} yalnızca {3} kabul eder. {4} içinde {5}/{6} alanları yoktur. Sahibi taslağı başka bir kapsamda yayımlarsa aracı, dersi seçilen kapsamda {7} ile yeniden kaydeder ve dönen kaydı onaylar. Önceki taslağı yalnızca farklı bir kayıt oluştuysa geri çeker. Yinelenen kayıt denetimi aynı kimliği döndürürse kaydı onaylamak yeterlidir. OpenCode eklentisinin hatırlatması ve kancanın önerisi bu işlemi açıklar. Eklentinin {8}/{9} seçenekleri veya {10} ve {11} değişkenleriyle taslakların kapsamı önceden belirlenebilir.",
    "8728f755bc6234f2": "Deneyim kaydı için varsayılan bilgi tabanı ve kod deposu",
    "90d8151945dfa140": "Ayarları şu dosyaya ekleyin {0}",
+   "be2e2cac45e7563a": "{0} — toplayıcının elle kullanım örneği",
    "c0591f92ea99e4f7": "Kaydedilen dersin onaylanması",
+   "cc461038129c18de": "Aracı, sahibine oturumun yerleşik soru aracıyla sorar. Yukarıdaki tabloya göre önce yerleşik aracı, ardından MCP Elicitation özelliğini, son olarak da oturum sohbetinde yapılandırılmış bir soruyu kullanır.",
    "e4a15540a97e93fa": "Kancanın stdout çıktısı CLI için JSON biçiminde olmalıdır. CLI diğer çıktıları {0} olarak yorumlar. Böylece sahibi, etkileşimli soru önerisini ({1}) ve seçenekleri görür. Seçenekler yayımlamak, geri çekmek veya olduğu gibi bırakmak ve kapsamı ({2}/{3}) belirlemektir.",
+   "eff12b4dc7aa853c": "Seçeneklerle eklenti kaydı örneği",
    "f0a8fd8338f5ac7c": "{0} içeriğini proje için {1} dosyasıyla veya kullanıcı hesabınız için {2} dosyasıyla birleştirin. Şu noktalara dikkat edin:"
   },
   "examples/lesson-collector.html": {
    "c486f960d3c812a1": "Otomatik toplama varsayılan olarak kapalıdır. Etkinleştirmek için oluşturucuya {0} değerini iletin veya {1} ortam değişkenini ayarlayın."
   },
   "examples/plugins.html": {
-   "9ec800c24561711e": "echo-source veri kaynağı bağlayıcısı"
+   "2d0eff67cf639129": "Eklenti nedir?",
+   "9ec800c24561711e": "echo-source veri kaynağı bağlayıcısı",
+   "df42a2ebe454e809": "{0} içinde genel arayüzü içe aktarın, bileşenleri kaydedin ve {1} işlevine arayüz sürümü dekoratörünü uygulayın."
   },
   "examples/rest-api.html": {
    "2fd3a92ece45f78f": "Test sunucusunu başlatın.",
    "d83d4e7f2f4dc484": "Tam dizinleme (docker compose)"
   },
   "integrations.html": {
+   "2b604e0d7d2ea7c8": "Hizmetin kapsamlı tanılama adımları için {0} bölümüne bakın.",
    "4cbb2726675d034f": "{0} kullanılabilir araçları sınırlıyor veya yanlış aktarım yöntemi seçilmiş",
    "642f41202597ef36": "{0} — CLI ajanları için bağdaştırıcılar (Claude Code, Codex ve Gemini CLI kancaları ile OpenCode eklentisi), ortak köprü ve uyumluluk tablosu.",
    "67423476f046d0b7": "Tokenlar akıl yürütme için harcanıyor.",
+   "6b0a16637dfd14f7": "Tüm süreç uçtan uca doğrulandı.",
    "85e4291f67325df1": "{1} içindeki {0} değeri ortamdan alınır. Anahtarı Git’e kaydedilen dosyada saklamayın.",
+   "8dc8380e7b2687c3": "{0} — yaygın sorunların tanılanması ve çözümü",
    "93b58ab22433656c": "{0} alanı var ancak {1} eksik (Claude Code, Roo Code) veya {2} için büyük ve küçük harfler yanlış (Cline için {3}).",
    "9a020c31d58c7e70": "{0} için Node.js 18 veya üzeri gerekir. Gerekirse anahtarı köprünün ortam değişkenleriyle iletin. Anahtar gönderilmezse hizmetin varsayılan anahtarı kullanılır. Resmî belgeler https://support.claude.com/en/articles/11175166 ve https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers"
   },
@@ -216,6 +357,7 @@
   "0ecc35c820aad550": "Disk:",
   "11bbb8c95b3079d0": "API anahtarları güvenlidir? Onları nasıl geri döndürecek?",
   "120971ecb6dcd4a4": "adaptörü",
+  "133595a7bd06acd0": "Lisans",
   "1453d6364ff898ec": "Do it",
   "15c00065dbe420bc": ", At",
   "165e1d7c50992cc8": "(Ayarlar → Özel bağlantı ekle Claude Anthropic cloud'den bağlantıya bağlanır, bu yüzden sunucu internet üzerinden erişilebilir olmalıdır HTTPS (443). Kapalı bir sunucu için RAG Başarısız.",
@@ -254,6 +396,7 @@
   "3770a9b5bca721d1": ", Sonuç",
   "39b6049071806aeb": "alt",
   "3a01e26d9c716182": ". Açık bir filtre olmadan bir cooped anahtar sadece scope puan alır ( scow'daki zorlanmış maddeler)",
+  "3ba8eaa5d624cefb": "Gizlilik politikası",
   "3c517e840ea63a25": "Eski anahtar rotasyondan ≤ 5 saniye içinde çalışmayı durdurur - yeniden başlatmadan",
   "3c8db959caf577e5": "çağrılarını engellemez. Olaylar kaybolmaz veya çoğaltılmaz. Hiçbir yöntem çağırana istisna iletmez.",
   "3ce48badfe0e6977": ". Denetim kaydında sonuç, not ve ajan adının gizli değerleri maskelenmiş önizlemeleri yer alır. (",
@@ -311,6 +454,7 @@
   "77cdb89b39489441": "Bir kez",
   "77e2a842baa6dce7": ", Daha sonra",
   "786b5864450da827": "Dış OCR",
+  "78c15c419f2dff2a": "Güvenlik politikası",
   "7a4996e0d5a51dcc": "— schema v1, izin verilen alanlar, gizli değerlerin ve e-posta adreslerinin maskelenmesi, sınırlı kalıcı kuyruk, artan bekleme süreleri, deneme sınırı ve yeniden başlatma. Süresi dolan olaylar kuyruk yüklenirken ve her boşaltıldığında silinir. Gönderim kilit dışında yapılır. Kaydetmeden önce kilit altında yeniden kontrol edilir.",
   "7aa3c7e0ea3c76c7": "(1..1000, varsayılan 100),",
   "7b82bc372fc25523": "Doğru sağ",
@@ -346,6 +490,7 @@
   "989aa9438b97941f": ". Gömülülar hesaba katılıyor CPU via through through via via through via FastEmbed (ONNX; model penceresidir 128 Jetonlar, bu yüzden chunks kesilmiştir 96 tiktoken-tokens (aşağıda bakın)",
   "98f50c8e06e2b4b7": "), Tarihin değişimi, zamanları arasında kırılma ≥ 300 saniyeler veya ulaşmak 2000 hatları., Zamanlar olmadan Strings (stack izi) mevcut pencereye eklenmiştir",
   "9b66679f91fdbdbf": "birleşme —",
+  "9c74281e17ad3c57": "Katkıda bulunma",
   "9e3eee5ed216d54c": "(Sadece inşa edilmiş işlem hattı);",
   "9f330236ef932289": "Full sözleşme, sağlayıcı planı, birleşme kuralları, ACL kapısı ve tanıları - in",
   "a00da1b2829b1536": "host ev host Confluence",
@@ -410,11 +555,13 @@
   "db8ff3f0cfe5c135": "Sırlar nasıl ele alınır? Anahtar indekslenebilir?",
   "dbaf2db78096724b": "(Valid syntax and interpolasyon; daha fazla bilgi - in",
   "de09b8d6c1daa7f6": "-scope",
+  "dfa1e9c6d61bce98": "Yol haritası",
   "dfd93b22ca26f0a1": "adaptörü",
   "dfdb85f051b96dae": "(403), scopes",
   "dffcd925df1a5745": "değeri bir bağdaştırıcıyla eşleştirilir.",
   "e274308789f9eaba": "Tek bir scope olmadan anahtar, tam erişim) ve işaretsizdir: başlangıçta oturumda uyarı (kitapta)",
   "e32e9c1a349ecc25": "Anahtar sırrın Rotasyon: isim ve scopes kurtarılır, cevapda bir kez daha yeni sır verilir",
+  "e355898cd76ccdd2": "Sürümler",
   "e3beb753d12a3f90": "Sürücü",
   "e5941bf224cf2a03": "Adım 4. Check API Hazır",
   "e712ba7bcc14ee7a": ", olmadan LLM). Bilinmeyen veya görünmez",

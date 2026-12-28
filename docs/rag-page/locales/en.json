@@ -131,7 +131,7 @@
   "azure2": "13:58 UTC · Gateway timeout reduced from 5 to 2 seconds.",
   "q3": "What should we test for partial refunds?",
   "a3": "Refund €40 out of €100. Test exactly €60 and more than €60. Retry a request and check that no second refund occurs.",
-  "jira3": "Total refunds cannot exceed the order amount.",
+  "jira3": "Allow partial refunds. Total refunds must not exceed the order amount.",
   "confluence3": "After a €40 refund on €100, up to €60 remains.",
   "slack3": "Check that retries never trigger duplicate refunds.",
   "releases": "Releases",
