@@ -227,6 +227,7 @@
   "a11a9c8583e61f15": "(Only if the coefficient ≠ 1.0),",
   "a6ee2ecbc17e08fa": "Separate secret API keys with commas (",
   "ac5cf28b584049d7": "— Optionally: explicit credentials; empty - standard chain boto3 (env/instance profile).",
+  "b05d343a028d7139": "— payload conversion for Claude Code, Codex, Gemini and generic clients. Tests cover event identifiers, Bash error detection, a stable Gemini key for repeated events, preserving the event type suffix for long task identifiers, unchanged and malformed inputs, and the entry point contract. When disabled, it starts nothing. When enabled, it calls the bridge exactly once with the expected arguments and standard input. The final session hook uses (",
   "b1cde8c4af5543a4": "Server-based coercion of scopes",
   "b60ab9b42e521df0": "Po",
   "bcb1487430945ee5": "What sources are supported? Can I add my own?",

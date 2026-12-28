@@ -7,6 +7,7 @@
    "9f050a1678c3717a": "Fontes desativadas — {0}",
    "b167891486af1565": "Plano de provedores de busca — {0}",
    "b3180c21f37715ce": "Tarefas do espaço de trabalho (kind {0})",
+   "dc6383aee21d3843": "Agentes locais podem usar stdio. O cliente executa a mesma imagem como processo local ({0}) e acessa a API pela rede. Nenhuma porta é publicada. A chave permanece no ambiente do processo.",
    "f7788d5b4085928d": "{0} — Os vetores de hash dispensam pacotes externos. A divisão do texto usa {1} quando o tiktoken está instalado e a biblioteca padrão nos demais casos. {2} → FastEmbed. A simulação mede apenas o trabalho da CPU e exclui as chamadas de rede ao Qdrant. Os hashes não representam o significado do texto, portanto só é possível testar a estrutura. → {3}"
   },
   "API.html": {
@@ -67,6 +68,7 @@
    "0b0fe4259ae921a9": "Acesso restrito à rede interna (Docker)"
   },
   "MCP.html": {
+   "8a7ee578499a5baa": "O cliente inicia o processo ({0}) e se comunica por stdin/stdout. Nenhuma porta é exposta. O processo acessa a API pela rede via {1}.",
    "c39197795278292c": "O painel {0} na porta 8082 fornece exemplos para OpenCode, clientes MCP genéricos e curl em {1}. Consulte {2}. Só usuários com a permissão {3} veem as chaves completas. Os demais veem prévias mascaradas e {4}."
   },
   "PLUGIN-SDK.html": {
@@ -97,7 +99,8 @@
    "8f95cd334e09b58d": "Para usar outro mecanismo de RAG, basta ajustar a configuração. O código do cliente e do núcleo permanece igual. O cliente usa a mesma interface para todos os mecanismos."
   },
   "SEARCH.html": {
-   "32b5ef67b231f64f": "Correspondência exata do SHA do commit"
+   "32b5ef67b231f64f": "Correspondência exata do SHA do commit",
+   "cc41f1816a02f303": "O RRF sozinho não prioriza o identificador exato. Quando ele aparece apenas na busca lexical, a primeira posição rende {0} = 2.0/61 ≈ 0.033. O primeiro resultado vetorial já recebe {1} = 1/21 ≈ 0.048 e qualquer contribuição lexical aumenta essa pontuação. No teste com o YouTrack, {2} retornava outras tarefas do mesmo épico. O bônus de caminho não se aplica porque {3} e {4} são menores que {5}. Por isso, há uma etapa específica para identificadores exatos ({6}) após o RRF e o bônus de caminho."
   },
   "SECURITY.html": {
    "066f7cb458013dfc": "Número de pontos na coleção de vetores densos do locatário",
@@ -122,6 +125,7 @@
   "WEB-PANEL.html": {
    "0edfec4997f206bb": "Verificação de atividade do servidor ({0})",
    "11788c9a6ed093e3": "{0} — Seleção rápida de modelos ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). É possível indicar qualquer modelo do FastEmbed.",
+   "4250d7886ec72323": "Em {0}, usuários sem a permissão {2} veem apenas prévias mascaradas e marcadores {1}. O valor de {3} nunca é revelado.",
    "ee508e2760f3f536": "Alterar o modo de reordenação",
    "fbfa03a146454c3d": "Veja todas as rotas em {0}. Na coluna “Função”, {1} permite acesso sem autenticação, {2} aceita qualquer sessão válida e {3} exige a função {4}."
   },
@@ -138,6 +142,7 @@
    "5883b25e9786234a": "Incorpore as configurações em {0} ou {1}",
    "5df5cd9345461cc9": "Incorpore as configurações em {0} ou {1}",
    "63a5b4ec30eb291b": "Use apenas ferramentas disponíveis e funções compatíveis.",
+   "6886f62f60f4cddd": "O escopo ({0}/{1}) não pode ser alterado depois que o registro é salvo. {2} aceita apenas {3} e {4} não tem os campos {5}/{6}. Se o proprietário publicar o rascunho em outro escopo, o agente salva a lição novamente nesse escopo com {7} e confirma o registro retornado. Só revoga o rascunho anterior se um registro diferente tiver sido criado. Se a deduplicação retornar o mesmo ID, basta confirmá-lo. O lembrete do plugin do OpenCode e a sugestão do hook descrevem esse procedimento. As opções {8}/{9} do plugin ou as variáveis {10} e {11} definem o escopo já ao salvar os rascunhos.",
    "8728f755bc6234f2": "Base de conhecimento e repositório padrão de uma lição",
    "90d8151945dfa140": "Incorpore as configurações em {0}"
   },
@@ -197,6 +202,7 @@
   "a11a9c8583e61f15": "(Somente se o coeficiente ≠ 1.0),",
   "a1b7f67f0c1c185f": ": fluxo de processamento incorporado como fornecedor (em processo)",
   "a6ee2ecbc17e08fa": "Separe as chaves secretas da API por vírgulas (",
+  "b05d343a028d7139": "— conversão de eventos (Claude Code, Codex, Gemini, generic), event_id, Bash, Gemini, task_id, main(), argv/stdin. detecção de erros, chaves estáveis, preservação do tipo em identificadores longos, entradas diretas ou inválidas. Quando desativado, nada é iniciado. Quando ativado, há uma única chamada com os argumentos e dados previstos. Última tentativa em SessionEnd (",
   "b1cde8c4af5543a4": "Coerção baseada no servidor de scopes",
   "b60ab9b42e521df0": "Po",
   "bcb1487430945ee5": "Quais fontes são suportadas? Posso adicionar as minhas próprias?",

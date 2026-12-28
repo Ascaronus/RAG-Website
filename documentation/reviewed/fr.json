@@ -80,7 +80,8 @@
    "64903f3304707d97": "FastEmbed (par défaut)",
    "6df401b279953b4c": "Vous pouvez remplacer chaque composant de la recherche séparément, par exemple le modèle qui calcule les vecteurs ou le module qui reclasse les résultats. Pour remplacer le moteur de recherche ou en interroger plusieurs à la fois, consultez la section « {0} ». Le module {1} possède son propre registre qui associe un adaptateur à chaque valeur de {2}.",
    "7cae56a914dd8502": "Vous pouvez remplacer chaque composant de la recherche séparément, par exemple le modèle qui calcule les vecteurs ou le module qui reclasse les résultats. Pour remplacer le moteur de recherche ou en interroger plusieurs à la fois, consultez la section « {0} ». Le module {1} possède son propre registre qui associe un adaptateur à chaque valeur de {2}.",
-   "7f4b23edcb17145b": "{0} — FastEmbed, ONNX Runtime et le paquet API ne sont chargés que lors de l’appel du constructeur ou de la fabrique."
+   "7f4b23edcb17145b": "{0} — FastEmbed, ONNX Runtime et le paquet API ne sont chargés que lors de l’appel du constructeur ou de la fabrique.",
+   "a46aaae8a8a9292e": "La dimension du vecteur est comparée à {0}. Si elle diffère, le système signale « endpoint model and config diverged ». L’indexeur n’écrit aucun vecteur de dimension incorrecte."
   },
   "QUICKSTART.html": {
    "69137359deae4bb7": "Obligatoire uniquement pour les dépôts privés",
@@ -97,7 +98,8 @@
    "8f95cd334e09b58d": "Pour passer à un moteur RAG externe, il suffit de modifier la configuration. Le client et le cœur du système restent inchangés. Le client utilise la même interface quel que soit le moteur."
   },
   "SEARCH.html": {
-   "32b5ef67b231f64f": "Correspondance exacte du SHA du commit"
+   "32b5ef67b231f64f": "Correspondance exacte du SHA du commit",
+   "cc41f1816a02f303": "RRF seul ne favorise pas les identifiants exacts. Le résultat exact, premier en recherche lexicale uniquement, obtient {0} = 2.0/61 ≈ 0.033. Le premier résultat vectoriel obtient déjà {1} = 1/21 ≈ 0.048, et même une faible contribution lexicale augmente ce score. Lors du test sur YouTrack, {2} renvoyait d’autres tickets de la même épopée. Le bonus de chemin ne s’applique pas car {3} et {4} sont plus courts que {5}. Une étape dédiée aux identifiants exacts ({6}) suit donc RRF et le bonus de chemin."
   },
   "SECURITY.html": {
    "066f7cb458013dfc": "Nombre de points dans la collection de vecteurs denses du locataire",
@@ -105,6 +107,7 @@
   },
   "SOURCES.html": {
    "06be5402b1209e8d": "{0} — Variables d’environnement",
+   "0aac10ad92810659": "La clé API personnelle constitue toute la valeur de l’en-tête {0}, sans préfixe {1}. Le préfixe {2} est réservé aux jetons OAuth. Chaque ticket produit un document avec son identifiant, son titre, son état, sa priorité, sa description et les 20 derniers commentaires. La pagination par curseur est limitée à 2000 tickets. Même avec HTTP 200, le corps de la réponse peut contenir des erreurs GraphQL. En cas d’erreur d’authentification ({3}), le cycle est ignoré. Les autres erreurs sont temporaires et bloquent le nettoyage.",
    "711f5d1e40645815": "{0} — Sans jeton de bot, la source est désactivée. L’en-tête envoyé est {1}. Le bot doit disposer des deux autorisations (View Channel + Read Message History). Le secret reste uniquement en mémoire. Les secrets ne figurent jamais dans les journaux.",
    "8ccac137db3b07c2": "{0}, {1}, {2} — Si une valeur manque, la source est désactivée. Pour SSO ou LDAP, privilégiez un mot de passe d’application avec HTTP Basic. Les secrets ne figurent jamais dans les journaux.",
    "9d59c29959d82a23": "{0}, {1} ({2}), {3} ({4} + {5}), {6} ({7} + {8}), {9} ({10} + {11}, uniquement via HTTPS). Indiquez seulement les noms des variables d’environnement. À la création de la source, l’indexeur lit les valeurs dans son environnement et accepte les secrets Docker via {12}. Les journaux et les erreurs affichent les noms, jamais les valeurs.",
@@ -121,6 +124,7 @@
   },
   "WEB-PANEL.html": {
    "11788c9a6ed093e3": "{0} — Sélection rapide des modèles ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). Vous pouvez choisir tout modèle FastEmbed.",
+   "b6ff5cc88eb8bed1": "{0} ({1}) exige le corps {2}, sinon le serveur renvoie {3}. Le nom doit respecter {4}. Une tentative de traversée de répertoires renvoie {5}, un manifeste absent {6} et une erreur Docker {7}.",
    "ee508e2760f3f536": "Changer le mode de reclassement",
    "fbfa03a146454c3d": "La liste des routes figure dans {0}. Dans la colonne « Rôle », {1} autorise l’accès sans authentification, {2} accepte toute session valide et {3} exige le rôle {4}."
   },
@@ -137,6 +141,7 @@
    "5883b25e9786234a": "Intégrez ces paramètres dans {0} ou {1}",
    "5df5cd9345461cc9": "Intégrez ces paramètres dans {0} ou {1}",
    "63a5b4ec30eb291b": "Utilisez uniquement les outils disponibles et les fonctions prises en charge.",
+   "6886f62f60f4cddd": "Le périmètre ({0}/{1}) est fixé à l’enregistrement. {2} accepte uniquement {3} et {4} ne propose pas les champs {5}/{6}. Si le propriétaire publie le brouillon dans un autre périmètre, l’agent y enregistre la leçon avec {7} et confirme la fiche obtenue. Il ne retire le brouillon initial que si une nouvelle fiche a été créée. Si la déduplication renvoie le même identifiant, il suffit de le confirmer. Le rappel du module OpenCode et la suggestion du hook décrivent cette procédure. Les options {8}/{9} du module ou les variables {10} et {11} permettent de définir le périmètre dès la création des brouillons.",
    "8728f755bc6234f2": "Base de connaissances et dépôt par défaut pour un retour d’expérience",
    "90d8151945dfa140": "Intégrez ces paramètres dans {0}"
   },
@@ -207,6 +212,7 @@
   "a11a9c8583e61f15": "(Uniquement si le coefficient ≠ 1.0),",
   "a1d4db125e690a06": "Mémoire manquante: qdrant limite par défaut 2048 Mio; si le conteneur est court, il va redémarrer",
   "a6ee2ecbc17e08fa": "Séparez les clés secrètes de l’API par des virgules (",
+  "b05d343a028d7139": "— conversion des événements (Claude Code, Codex, Gemini, generic), event_id, Bash, Gemini, task_id, main(), argv/stdin. détection des erreurs, clés stables, conservation du type pour les identifiants longs, données inchangées ou invalides. Aucun lancement si désactivé, sinon un seul appel avec les arguments et les entrées prévus. Dernière tentative via SessionEnd (",
   "b1cde8c4af5543a4": "Contraintes des scopes basées sur le serveur",
   "b60ab9b42e521df0": "P. Po",
   "bb0646a2ed5b26d7": "Assemblages – FastEmbed/ONNX sur CPU",

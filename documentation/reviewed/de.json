@@ -8,7 +8,9 @@
    "a7265ff2faac04d4": "Dateipfad im Repository",
    "b167891486af1565": "Plan für Suchanbieter — {0}",
    "b3180c21f37715ce": "Tickets im Arbeitsbereich (kind {0})",
-   "f7788d5b4085928d": "{0} — Hashvektoren benötigen keine externen Pakete. Mit tiktoken übernimmt {1} die Textaufteilung, sonst die Standardbibliothek. {2} → FastEmbed. Die Simulation misst nur die CPU-Zeit ohne Netzwerkzugriffe auf Qdrant. Hashwerte bilden keine Bedeutung ab. Der Test prüft daher nur die Struktur. → {3}"
+   "dc6383aee21d3843": "Lokale Agenten können stdio verwenden. Der Client startet dasselbe Image als lokalen Prozess ({0}) und greift über das Netzwerk auf die API zu. Kein Port wird veröffentlicht. Der Schlüssel bleibt in der Prozessumgebung.",
+   "f7788d5b4085928d": "{0} — Hashvektoren benötigen keine externen Pakete. Mit tiktoken übernimmt {1} die Textaufteilung, sonst die Standardbibliothek. {2} → FastEmbed. Die Simulation misst nur die CPU-Zeit ohne Netzwerkzugriffe auf Qdrant. Hashwerte bilden keine Bedeutung ab. Der Test prüft daher nur die Struktur. → {3}",
+   "ffd220be3d90d1d0": "Leere Einträge, mit {0} beginnende Einträge, Leerzeichen, absolute Pfade, Verweise außerhalb des Repositorys und Verweise auf die Datei selbst werden ausgeschlossen. Ob die Zieldatei existiert, wird nicht geprüft. Ein Verweis auf eine fehlende Datei passt nie zu einem Treffer."
   },
   "API.html": {
    "08b6748e85d76545": "Der Dokumentpfad muss genau übereinstimmen. Eine leere Zeichenfolge führt zu {0}.",
@@ -48,6 +50,7 @@
    "fcf94d119f3f64b0": "Durch Kommas getrennte numerische Projekt-IDs"
   },
   "CONNECTORS.html": {
+   "33666000b4db7e5a": "Begrenzen Sie die Indexierung auf die benötigten Daten. Verwenden Sie URL-Freigabelisten ({0} darf keine anderen Adressen abrufen), JQL-, CQL- oder Projektfilter und Längenlimits für Dokumente. {1} schützt state.json.",
    "73a40fbf0425fe80": "Laufende Nummer des Textabschnitts"
   },
   "CONTROL.html": {
@@ -57,6 +60,7 @@
   },
   "DEVELOPMENT.html": {
    "117b1e2e68aad4dc": "Einbettungsmodelle",
+   "55fd42f52d907757": "Die Standardwerte im Code ({0}, {1}) unterscheiden sich teilweise von den abgestimmten Einstellungen in {2}. Bei {3} steht {4} im Code für Vektorsuche, in {5} aktiviert {6} stets die hybride Suche. Ähnliches gilt für {7}, {8} und {9}. Verwechseln Sie die erprobten Werte in {10} nicht mit den konservativen Ersatzwerten im Code.",
    "bf3b83e2940a0c43": "Token-Budget"
   },
   "INDEXING.html": {
@@ -65,9 +69,11 @@
   },
   "INSTALLATION.html": {
    "06be5402b1209e8d": "{0} — Umgebungsvariablen",
-   "0b0fe4259ae921a9": "Nur im internen Netzwerk verfügbar (Docker)"
+   "0b0fe4259ae921a9": "Nur im internen Netzwerk verfügbar (Docker)",
+   "56d92cb11f882391": "Das Paket installiert die Dateien in {0}. {1} zeigt nur Anweisungen an und startet keine Dienste. Ein langer Build in {2} würde die Paketverwaltung blockieren."
   },
   "MCP.html": {
+   "8a7ee578499a5baa": "Der Client startet den Prozess ({0}) und kommuniziert über stdin/stdout. Es wird kein Port nach außen geöffnet. Der Prozess erreicht die API im Netzwerk über {1}.",
    "c39197795278292c": "Das Dashboard {0} auf Port 8082 bietet unter {1} Beispiele für OpenCode, allgemeine MCP-Clients und curl. Siehe {2}. Nur Nutzer mit dem Recht {3} sehen vollständige Schlüssel. Alle anderen sehen maskierte Werte und {4}."
   },
   "PLUGIN-SDK.html": {
@@ -98,7 +104,8 @@
    "8f95cd334e09b58d": "Für den Wechsel zu einer externen RAG-Engine genügt eine Konfigurationsänderung. Client und Kern bleiben unverändert. Der Client verwendet für alle Engines dieselbe Schnittstelle."
   },
   "SEARCH.html": {
-   "32b5ef67b231f64f": "Exakte Übereinstimmung mit dem Commit-SHA"
+   "32b5ef67b231f64f": "Exakte Übereinstimmung mit dem Commit-SHA",
+   "cc41f1816a02f303": "RRF allein bevorzugt keine exakte ID. Ein exakter Treffer auf Platz 1 der lexikalischen Suche erhält nur {0} = 2.0/61 ≈ 0.033. Platz 1 der Vektorsuche bringt bereits {1} = 1/21 ≈ 0.048, hinzu kommt jeder lexikalische Beitrag. Im YouTrack-Test lieferte {2} andere Tickets desselben Epics. Der Pfadbonus greift nicht, da {3} und {4} kürzer als {5} sind. Darum folgt nach RRF und Pfadbonus ein eigener Schritt für exakte IDs ({6})."
   },
   "SECURITY.html": {
    "066f7cb458013dfc": "Anzahl der Punkte in der Sammlung dichter Vektoren des Mandanten",
@@ -106,6 +113,8 @@
   },
   "SOURCES.html": {
    "06be5402b1209e8d": "{0} — Umgebungsvariablen",
+   "0aac10ad92810659": "Den persönlichen API-Schlüssel ohne Präfix {1} als vollständigen Wert von {0} senden. {2} ist für OAuth-Token vorgesehen. Pro Ticket entsteht ein Dokument mit ID, Titel, Status, Priorität, Beschreibung und den letzten 20 Kommentaren. Die Abfrage nutzt Cursor und ist auf 2000 Tickets begrenzt. GraphQL meldet Fehler auch bei HTTP 200 im Antworttext. Bei {3} sind die Zugangsdaten ungültig und der Durchlauf wird übersprungen. Andere Fehler gelten als vorübergehend und verhindern die Bereinigung.",
+   "3b19419a7c528f87": "{0} enthält eine durch Kommas getrennte Liste der Repositorys im Format {1}. Ist die Liste leer, werden keine Git-Daten indexiert.",
    "711f5d1e40645815": "{0} — Ohne Bot-Token bleibt die Quelle deaktiviert. Der HTTP-Header lautet {1}. Der Bot benötigt beide Berechtigungen (View Channel + Read Message History). Das Geheimnis bleibt nur im Arbeitsspeicher. Geheimnisse werden nie protokolliert.",
    "8ccac137db3b07c2": "{0}, {1}, {2} — Fehlt ein Wert, bleibt die Quelle deaktiviert. Für SSO oder LDAP empfiehlt sich ein App-Passwort mit HTTP Basic. Geheimnisse werden nie protokolliert.",
    "9d59c29959d82a23": "{0}, {1} ({2}), {3} ({4} + {5}), {6} ({7} + {8}), {9} ({10} + {11}, nur über HTTPS). Geben Sie nur Namen von Umgebungsvariablen an. Beim Anlegen der Quelle liest der Indexer die Werte aus seiner Umgebung und unterstützt Docker Secrets über {12}. Protokolle und Fehlermeldungen enthalten nur Variablennamen, nie die Werte.",
@@ -122,6 +131,8 @@
   },
   "WEB-PANEL.html": {
    "11788c9a6ed093e3": "{0} — Schnellauswahl für Modelle ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). Jedes FastEmbed-Modell kann angegeben werden.",
+   "4250d7886ec72323": "Unter {0} sehen Nutzer ohne die Berechtigung {2} nur maskierte Schlüssel und Platzhalter wie {1}. Der Wert von {3} wird nie offengelegt.",
+   "8b150659a883c5ad": "Über die Umgebung angelegte Konten können im Dashboard nicht geändert oder gelöscht werden ({0}). Die Kontodaten stehen in {1}. Bearbeiten Sie {2} und starten Sie das Dashboard neu.",
    "ee508e2760f3f536": "Modus für die Neusortierung wechseln",
    "fbfa03a146454c3d": "Alle Routen stehen in {0}. In der Spalte „Rolle“ bedeutet {1} Zugriff ohne Anmeldung, {2} eine beliebige gültige Sitzung und {3} die erforderliche Rolle {4}."
   },
@@ -138,6 +149,7 @@
    "5883b25e9786234a": "Ergänzen Sie die Einstellungen in {0} oder {1}",
    "5df5cd9345461cc9": "Ergänzen Sie die Einstellungen in {0} oder {1}",
    "63a5b4ec30eb291b": "Verwenden Sie nur verfügbare Werkzeuge und unterstützte Funktionen.",
+   "6886f62f60f4cddd": "Der Geltungsbereich ({0}/{1}) steht nach dem Speichern fest. {2} akzeptiert nur {3}, und {4} kennt die Felder {5}/{6} nicht. Wählt der Eigentümer beim Veröffentlichen einen anderen Bereich, speichert der Agent die Lektion mit {7} dort erneut und bestätigt den Eintrag. Den alten Entwurf zieht er nur zurück, wenn ein neuer Eintrag entstand. Liefert die Duplikatprüfung dieselbe ID, genügt die Bestätigung. Das OpenCode-Plugin und der Hook weisen auf dieses Vorgehen hin. Die Plugin-Optionen {8}/{9} oder die Variablen {10} und {11} legen den Bereich schon für neue Entwürfe fest.",
    "8728f755bc6234f2": "Standardwerte für Wissensbasis und Repository eines Erfahrungsberichts",
    "90d8151945dfa140": "Ergänzen Sie die Einstellungen in {0}"
   },
@@ -190,6 +202,7 @@
   "96dc90aae2ddf544": "Was macht er?",
   "a11a9c8583e61f15": "(Nur bei einem Faktor ≠ 1.0),",
   "a6ee2ecbc17e08fa": "Geheime API-Schlüssel durch Kommas trennen (",
+  "b05d343a028d7139": "— Ereigniszuordnung (Claude Code, Codex, Gemini, generic), event_id, Bash, Gemini, task_id, main(), argv/stdin. Fehlererkennung, stabile Schlüssel, Erhalt des Ereignistyps bei langen Kennungen, unveränderte und ungültige Eingaben. Deaktiviert startet nichts, aktiviert erfolgt genau ein Aufruf mit den erwarteten Argumenten und Eingaben. Absicherung über SessionEnd (",
   "b1cde8c4af5543a4": "Serverbasierter Zwang zu scopes",
   "b60ab9b42e521df0": "Po",
   "bcb1487430945ee5": "Welche Quellen werden unterstützt? Kann ich meine eigenen hinzufügen?",
