@@ -9305,6 +9305,16 @@
  "eff12b4dc7aa853c": "Beispiel für die Plugin-Registrierung mit Optionen",
  "eff2be7a8fc1bbbd": "; Variablen aller Dienste, in",
  "effac0231b029548": "Zeichen",
+ "examples/agent-lessons.html:1d4005cb6880b27e": "CLIs ohne Hooks",
+ "examples/agent-lessons.html:7ff0ff7dcefc10aa": "Dateien und Speicherorte",
+ "examples/agent-lessons.html:c0591f92ea99e4f7": "Entwurf bestätigen",
+ "examples/agent-lessons.html:cf0bf4c3cc1e7751": "Kompatibilität",
+ "examples/agent-lessons.html:d02e9d8589312ab9": "Funktionsweise",
+ "examples/agent-lessons.html:fa384526c8ebb777": "CLI einrichten",
+ "examples/lesson-collector.html:2de1635ea8ae005c": "Voraussetzungen",
+ "examples/lesson-collector.html:6e7f8e0ffbed738e": "Ereignisschema und Garantien",
+ "examples/lesson-collector.html:86453be0ce52f57d": "Was zeigt das Beispiel?",
+ "examples/lesson-collector.html:f7ffa59af6d1208d": "Beispiel ausführen",
  "f0012086d52ed643": "Unterstützung",
  "f005b1783d7d21f9": "Feldname",
  "f00825efefc6ee05": "Zustimmung des Administrators.",
@@ -9914,5 +9924,7 @@
  "fff34b94a2bfb459": "usw. werden überhaupt nicht indexiert.",
  "fff3b510c07fe1c4": ", Staat/Autor/Aktualisiert, Körper und erste 20 Kommentare Seite für Seite (Pagination)",
  "fff7caa00e21a805": "Wenn die Suche vorbei ging —",
- "fff8a161eb913c49": "Filter für die Historie"
+ "fff8a161eb913c49": "Filter für die Historie",
+ "sdk/python.html:aad1d1314580853f": "Bridge und MCP-Client für CLI-Agenten",
+ "sdk/python.html:d750a54bbe862ce5": "Erfahrungen automatisch erfassen"
 }

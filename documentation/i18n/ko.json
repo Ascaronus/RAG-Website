@@ -9305,6 +9305,16 @@
  "eff12b4dc7aa853c": "플러그인 등록의 예 옵션",
  "eff2be7a8fc1bbbd": "; 모든 서비스의 변수, in",
  "effac0231b029548": "의 의 은",
+ "examples/agent-lessons.html:1d4005cb6880b27e": "후크를 지원하지 않는 CLI",
+ "examples/agent-lessons.html:7ff0ff7dcefc10aa": "파일 위치와 용도",
+ "examples/agent-lessons.html:c0591f92ea99e4f7": "초안 승인",
+ "examples/agent-lessons.html:cf0bf4c3cc1e7751": "호환성",
+ "examples/agent-lessons.html:d02e9d8589312ab9": "작동 방식",
+ "examples/agent-lessons.html:fa384526c8ebb777": "CLI 설정",
+ "examples/lesson-collector.html:2de1635ea8ae005c": "요구 사항",
+ "examples/lesson-collector.html:6e7f8e0ffbed738e": "이벤트 스키마와 보장 사항",
+ "examples/lesson-collector.html:86453be0ce52f57d": "예제에서 다루는 내용",
+ "examples/lesson-collector.html:f7ffa59af6d1208d": "예제 실행",
  "f0012086d52ed643": "지원 여부",
  "f005b1783d7d21f9": "이름 *",
  "f00825efefc6ee05": "관련 기사.",
@@ -9914,5 +9924,7 @@
  "fff34b94a2bfb459": "etc.)는 전혀 색인되지 않습니다.",
  "fff3b510c07fe1c4": ", 국가/Author/업데이트, 몸과 첫 20개의 댓글. 페이지에 의하여 페이지 (Pagination)",
  "fff7caa00e21a805": "검색이 갔다면 —",
- "fff8a161eb913c49": "연혁 필터"
+ "fff8a161eb913c49": "연혁 필터",
+ "sdk/python.html:aad1d1314580853f": "CLI 에이전트용 브리지와 MCP 클라이언트",
+ "sdk/python.html:d750a54bbe862ce5": "작업 경험 자동 수집"
 }
