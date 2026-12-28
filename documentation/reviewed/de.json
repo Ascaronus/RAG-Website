@@ -11,29 +11,39 @@
    "f7788d5b4085928d": "{0} — Hashvektoren benötigen keine externen Pakete. Mit tiktoken übernimmt {1} die Textaufteilung, sonst die Standardbibliothek. {2} → FastEmbed. Die Simulation misst nur die CPU-Zeit ohne Netzwerkzugriffe auf Qdrant. Hashwerte bilden keine Bedeutung ab. Der Test prüft daher nur die Struktur. → {3}"
   },
   "API.html": {
+   "08b6748e85d76545": "Der Dokumentpfad muss genau übereinstimmen. Eine leere Zeichenfolge führt zu {0}.",
    "5b8685195148e51a": "Mit {0} wird nur dieses Repository durchsucht. Externe Quellen wie YouTrack und Kiwi sind ausgeschlossen.",
    "85068ee45120df0a": "Fehler bei der Vektorberechnung ({0})",
    "e5faa9c415c9644d": "Bei {0} gilt {1} (lexikalische Suche standardmäßig aus). {2} aktiviert die lexikalische Suche.",
    "f27f9e0da9a60196": "Abfragecache ({0}, Standard 0 — aus). Während der TTL erfordern identische Anfragen keine erneute Vektorberechnung. Der Schlüssel umfasst {1}, {2}, {3}, {4}, {5}, die Zugriffsrechte ({6}) und bei Mandantentrennung die abgefragten Sammlungen. Bei abweichenden Rechten oder Sammlungen wird das Ergebnis nicht wiederverwendet. Fehler werden nicht gespeichert. Jeder Prozess hat einen eigenen Cache im Arbeitsspeicher, der beim Neustart geleert wird. {7} (Standard 128)."
   },
   "BACKUP-RESTORE.html": {
-   "01dd4fb57d7c6011": "Was jede Sicherung enthalten muss"
+   "01dd4fb57d7c6011": "Was jede Sicherung enthalten muss",
+   "62c4dc4398630dbd": "Funktionsweise des Skripts {0}",
+   "cdb25102c8b6e1ac": "{0} und Systemaktualisierung",
+   "fce1bd3720ecef60": "Funktionsweise des Skripts {0}"
   },
   "BENCHMARKS.html": {
-   "5e4c62d8f766e530": "60 Anfragen, 0 Fehler · QPS 1.91 (+25%) · p50 2001 ms · p95 2703 ms · p99 3608 ms"
+   "5e4c62d8f766e530": "60 Anfragen, 0 Fehler · QPS 1.91 (+25%) · p50 2001 ms · p95 2703 ms · p99 3608 ms",
+   "a166244329c5f5fe": "Testfälle ohne relevanten Treffer unter den ersten {0} Ergebnissen"
   },
   "CONFIGURATION.html": {
    "047dc20ee6148e6d": "Ein möglicher Widerspruch liegt vor, wenn ein Entwurf und ein bestätigter Eintrag im selben Bereich unterschiedliche Lösungen haben und die Jaccard-Ähnlichkeit der Problembegriffe ≥ Schwellenwert ist.",
+   "069d0a83fd5b4a25": "Ersetzen Sie alle Beispielwerte und setzen Sie die Dateiberechtigungen auf {0}.",
    "10dad1a51f269821": "Mandanten-ID — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — Fehlt ein Wert, bleibt die Quelle deaktiviert.",
+   "187cf8cc0f16da48": "Mit {0} deaktivieren Sie die geerbte Authentifizierung für diese Instanz.",
    "1fb7cdc0d792c0d8": "Erkennungssprachen — Tesseract (eng, rus)",
    "43e9a742043c5646": "Bei einer Jaccard-Ähnlichkeit der Lösungen ≥ Schwellenwert gelten beide als Varianten derselben Lösung. Es entsteht keine Konfliktverknüpfung. Fehlt eine Lösung, entfällt der Vergleich.",
    "54d719ffd6888154": "Zahl ≥ 0",
+   "5864eee777cfd235": "Geheimes Bot-Token. Es funktioniert nur, wenn auch {0} gesetzt ist.",
    "6f5c04bbbec8922c": "Zugriffsbereiche",
    "95d186364b7d06bc": "Das geheime OAuth-Token hat Vorrang vor Benutzername und Passwort. ({0})",
    "b2d4afd5cb3a70ab": "Ganzzahl ≥ 1",
+   "b9fec41bcb80eafb": "Geheime API-Schlüssel durch Kommas trennen ({0}). MCP reicht den Schlüssel des Clients weiter. Nur wenn er fehlt, wird der erste Schlüssel aus der Umgebungsvariablen verwendet.",
    "d21a2ccc1347e576": "Mandanten-ID — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — Fehlt ein Wert, bleibt die Quelle deaktiviert.",
    "e2bbd9bdb2169478": "Compose übergibt den geheimen Qdrant-Schlüssel über {0}. Qdrant ist nur im internen Docker-Netz erreichbar.",
    "f05f36fcec46aedf": "Abfragelimits für API-Endpunkte",
+   "f1648584d1742b41": "Der Variablenwert wird im Header {0} gesendet.",
    "f55516861781180e": "Geheime API-Schlüssel durch Kommas trennen ({0}). MCP reicht den Schlüssel des Clients weiter. Nur wenn er fehlt, wird der erste Schlüssel aus der Umgebungsvariablen verwendet.",
    "fcf94d119f3f64b0": "Durch Kommas getrennte numerische Projekt-IDs"
   },
@@ -50,6 +60,7 @@
    "bf3b83e2940a0c43": "Token-Budget"
   },
   "INDEXING.html": {
+   "291c5b1ea1cdd5ef": "{0}",
    "fed383a34b84a08c": "{0} — Intervall in Sekunden. Ein positiver Wert hat Vorrang."
   },
   "INSTALLATION.html": {
@@ -74,6 +85,7 @@
   },
   "QUICKSTART.html": {
    "69137359deae4bb7": "Nur für private Repositorys erforderlich",
+   "75992dd017f2f5f0": "{0}",
    "cd31f983b4363ab6": "Nur im internen Netzwerk verfügbar"
   },
   "RESOURCES.html": {
@@ -104,6 +116,7 @@
    "117b1e2e68aad4dc": "Einbettungsmodelle",
    "81c4806b790e2386": "Beide Testskripte für CI und schwächere Rechner unterstützen zwei Modi — {0} (Standard, deterministische Hashvektoren ohne externe Pakete), {1} (FastEmbed). → {2}",
    "a009be7aaf7bb0f8": "Pfad zum Testdatensatz",
+   "b11b22611cd4b928": "{0} — zur Fehleranalyse alle Ergebnisse jedes Testfalls ausgeben",
    "b3317c2a9c09571c": "Pfad zur maschinenlesbaren Ergebnisdatei",
    "bf3b83e2940a0c43": "Token-Budget"
   },
@@ -117,6 +130,7 @@
   },
   "eval.html": {
    "a009be7aaf7bb0f8": "Pfad zum Testdatensatz",
+   "b11b22611cd4b928": "{0} — zur Fehleranalyse alle Ergebnisse jedes Testfalls ausgeben",
    "b5970cb8ca07441e": "Latenz /search"
   },
   "examples/agent-lessons.html": {
@@ -135,6 +149,9 @@
   },
   "integrations.html": {
    "4cbb2726675d034f": "{0} schränkt die Werkzeuge ein oder das falsche Transportverfahren ist ausgewählt"
+  },
+  "sdk/python.html": {
+   "de9037a79df24e58": "Filter nach dem Beispiel in {0}"
   }
  },
  "units": {
@@ -149,6 +166,7 @@
   "29fe8624fea49693": "Hier geht es um die Anbieter von KOMPONENTEN innerhalb der Suchpipeline (als Einbettungen, wer umsortiert werden soll), die gesamte Suche backend – eingebaute Pipeline oder externe RAG-Engine unter einem Vertrag – zu ersetzen, ist eine andere Ebene: die universelle Schnittstelle der Suchanbieter,",
   "2b6ae77d35a122a1": "Sie können einzelne Suchkomponenten austauschen, etwa das Modell zur Berechnung der Embeddings oder das Modul, das die Treffer neu sortiert. Wie Sie die gesamte Suchmaschine ersetzen oder mehrere Suchmaschinen gleichzeitig abfragen, erfahren Sie unter „",
   "2f4810de6fbc0931": "-scope und Speicherschlüssel.",
+  "32f33d12c6425e54": "). MCP reicht den Schlüssel des Clients weiter. Nur wenn er fehlt, wird der erste Schlüssel aus der Umgebungsvariablen verwendet.",
   "34b1b9f502b7c9f3": "(report maskiert Notiz und Agentennamen vor dem Versand), Anfrageinhalt",
   "3a01e26d9c716182": ". Ein gekopter Schlüssel ohne expliziten Filter erhält nur Punkte seines scope (erzwungene Klauseln im scow)",
   "3c8db959caf577e5": "anderer Threads. Ereignisse gehen nicht verloren und werden nicht dupliziert. Keine Methode gibt Ausnahmen weiter.",
@@ -171,6 +189,7 @@
   "9046f4f76a407c73": "(Kennung, Ergebnis, Agentenname und Notizauszug werden vor der Protokollierung maskiert. Bei einem Fehlschlag) (",
   "96dc90aae2ddf544": "Was macht er?",
   "a11a9c8583e61f15": "(Nur bei einem Faktor ≠ 1.0),",
+  "a6ee2ecbc17e08fa": "Geheime API-Schlüssel durch Kommas trennen (",
   "b1cde8c4af5543a4": "Serverbasierter Zwang zu scopes",
   "b60ab9b42e521df0": "Po",
   "bcb1487430945ee5": "Welche Quellen werden unterstützt? Kann ich meine eigenen hinzufügen?",

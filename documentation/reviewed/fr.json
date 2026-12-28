@@ -10,29 +10,39 @@
    "f7788d5b4085928d": "{0} — Les vecteurs de hachage ne nécessitent aucun paquet externe. Le découpage utilise {1} si tiktoken est installé, sinon la bibliothèque standard. {2} → FastEmbed. La simulation mesure uniquement le travail du processeur, sans les échanges réseau avec Qdrant. Les empreintes ne représentent pas le sens du texte. Le test vérifie uniquement la structure. → {3}"
   },
   "API.html": {
+   "08b6748e85d76545": "Le chemin du document doit correspondre exactement. Une chaîne vide renvoie {0}.",
    "5b8685195148e51a": "Si vous indiquez {0}, seul ce dépôt est interrogé. Les sources externes comme YouTrack et Kiwi sont exclues.",
    "85068ee45120df0a": "Échec du calcul du vecteur ({0})",
    "e5faa9c415c9644d": "Avec {0}, le réglage {1} s’applique (recherche lexicale désactivée par défaut). {2} active la recherche lexicale.",
    "f27f9e0da9a60196": "Cache des requêtes ({0}, par défaut 0 — désactivé). Pendant la durée de validité (TTL), les requêtes identiques réutilisent les résultats sans recalcul des vecteurs. La clé comprend {1}, {2}, {3}, {4}, {5}, les droits d’accès ({6}) et, si les locataires sont isolés, les collections interrogées. Aucun résultat n’est réutilisé si les droits ou les collections diffèrent. Les erreurs ne sont pas mises en cache. Chaque processus possède son propre cache en mémoire, vidé au redémarrage. {7} (par défaut 128)."
   },
   "BACKUP-RESTORE.html": {
-   "01dd4fb57d7c6011": "Éléments indispensables à la sauvegarde"
+   "01dd4fb57d7c6011": "Éléments indispensables à la sauvegarde",
+   "62c4dc4398630dbd": "Fonctionnement du script {0}",
+   "cdb25102c8b6e1ac": "{0} et mise à jour du système",
+   "fce1bd3720ecef60": "Fonctionnement du script {0}"
   },
   "BENCHMARKS.html": {
-   "5e4c62d8f766e530": "60 requêtes, 0 erreur · QPS 1.91 (+25%) · p50 2001 ms · p95 2703 ms · p99 3608 ms"
+   "5e4c62d8f766e530": "60 requêtes, 0 erreur · QPS 1.91 (+25%) · p50 2001 ms · p95 2703 ms · p99 3608 ms",
+   "a166244329c5f5fe": "Tests sans résultat pertinent parmi les {0} premiers"
   },
   "CONFIGURATION.html": {
    "047dc20ee6148e6d": "Un brouillon et une fiche confirmée du même périmètre peuvent se contredire si la similarité de Jaccard des termes du problème est ≥ au seuil et que les solutions diffèrent.",
+   "069d0a83fd5b4a25": "Remplacez les valeurs d’exemple et attribuez au fichier les permissions {0}.",
    "10dad1a51f269821": "Identifiant du locataire — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — Si une valeur manque, la source est désactivée.",
+   "187cf8cc0f16da48": "Définissez {0} pour désactiver l’authentification héritée pour cette instance.",
    "1fb7cdc0d792c0d8": "Langues de reconnaissance — Tesseract (eng, rus)",
    "43e9a742043c5646": "Si la similarité de Jaccard des solutions est ≥ au seuil, elles sont considérées comme des variantes du même correctif. Aucun conflit n’est signalé. Si une solution est vide, la comparaison est ignorée.",
    "54d719ffd6888154": "Nombre ≥ 0",
+   "5864eee777cfd235": "Jeton secret du bot. Il ne fonctionne que si {0} est également défini.",
    "6f5c04bbbec8922c": "Périmètres d’accès",
    "95d186364b7d06bc": "Le jeton secret OAuth est prioritaire sur le nom d’utilisateur et le mot de passe. ({0})",
    "b2d4afd5cb3a70ab": "Entier ≥ 1",
+   "b9fec41bcb80eafb": "Séparez les clés secrètes de l’API par des virgules ({0}). MCP transmet la clé du client. La première clé de la variable d’environnement ne sert qu’aux clients sans clé.",
    "d21a2ccc1347e576": "Identifiant du locataire — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — Si une valeur manque, la source est désactivée.",
    "e2bbd9bdb2169478": "Compose transmet la clé secrète Qdrant via {0}. Qdrant est accessible uniquement sur le réseau interne Docker.",
    "f05f36fcec46aedf": "Limites d’interrogation des points de terminaison de l’API",
+   "f1648584d1742b41": "La valeur de la variable est envoyée dans l’en-tête {0}.",
    "f55516861781180e": "Séparez les clés secrètes de l’API par des virgules ({0}). MCP transmet la clé du client. La première clé de la variable d’environnement ne sert qu’aux clients sans clé.",
    "fcf94d119f3f64b0": "Identifiants numériques des projets séparés par des virgules"
   },
@@ -49,6 +59,7 @@
    "bf3b83e2940a0c43": "Budget de jetons"
   },
   "INDEXING.html": {
+   "291c5b1ea1cdd5ef": "{0}",
    "fed383a34b84a08c": "{0} — Intervalle entre les cycles en secondes. Une valeur positive est prioritaire."
   },
   "INSTALLATION.html": {
@@ -73,6 +84,7 @@
   },
   "QUICKSTART.html": {
    "69137359deae4bb7": "Obligatoire uniquement pour les dépôts privés",
+   "75992dd017f2f5f0": "{0}",
    "cd31f983b4363ab6": "Accès limité au réseau interne"
   },
   "RESOURCES.html": {
@@ -103,6 +115,7 @@
    "117b1e2e68aad4dc": "Modèles de vectorisation",
    "81c4806b790e2386": "Les deux scripts de mesure pour CI et machines modestes offrent deux modes — {0} (par défaut, vecteurs de hachage déterministes sans paquet externe), {1} (FastEmbed). → {2}",
    "a009be7aaf7bb0f8": "Chemin du jeu de tests",
+   "b11b22611cd4b928": "{0} — afficher tous les résultats de chaque test pour analyser les échecs",
    "b3317c2a9c09571c": "Chemin du fichier de résultats lisible par machine",
    "bf3b83e2940a0c43": "Budget de jetons"
   },
@@ -116,6 +129,7 @@
   },
   "eval.html": {
    "a009be7aaf7bb0f8": "Chemin du jeu de tests",
+   "b11b22611cd4b928": "{0} — afficher tous les résultats de chaque test pour analyser les échecs",
    "b5970cb8ca07441e": "Latence /search"
   },
   "examples/agent-lessons.html": {
@@ -134,6 +148,9 @@
   },
   "integrations.html": {
    "4cbb2726675d034f": "{0} limite les outils disponibles ou le transport sélectionné est incorrect"
+  },
+  "sdk/python.html": {
+   "de9037a79df24e58": "Filtres inspirés de l’exemple de {0}"
   }
  },
  "units": {
@@ -150,6 +167,7 @@
   "2705b6aa9ea1c939": "(premier résultat pertinent au rang ≤ k),",
   "29fe8624fea49693": "Il s'agit des fournisseurs de COMPONENTS à l'intérieur du pipeline de recherche (que les embarquations, qui réarranger), remplacer la recherche entière backend — pipeline intégré ou moteur RAG externe dans un contrat — est un autre niveau: l'interface universelle des fournisseurs de recherche,",
   "2b6ae77d35a122a1": "Vous pouvez remplacer chaque composant de la recherche séparément, par exemple le modèle qui calcule les vecteurs ou le module qui reclasse les résultats. Pour remplacer le moteur de recherche ou en interroger plusieurs à la fois, consultez la section «",
+  "32f33d12c6425e54": "). MCP transmet la clé du client. La première clé de la variable d’environnement ne sert qu’aux clients sans clé.",
   "34b1b9f502b7c9f3": "(report masque la note et le nom de l’agent avant l’envoi), corps de la requête",
   "3c8db959caf577e5": "dans les autres threads. Aucun événement n’est perdu ou dupliqué. Aucune méthode ne propage d’exception.",
   "3ce48badfe0e6977": ". Le journal d’audit contient le résultat ainsi que des extraits masqués de la note et du nom de l’agent. (",
@@ -188,6 +206,7 @@
   "96dc90aae2ddf544": "Qu'est-ce qu'il fait?",
   "a11a9c8583e61f15": "(Uniquement si le coefficient ≠ 1.0),",
   "a1d4db125e690a06": "Mémoire manquante: qdrant limite par défaut 2048 Mio; si le conteneur est court, il va redémarrer",
+  "a6ee2ecbc17e08fa": "Séparez les clés secrètes de l’API par des virgules (",
   "b1cde8c4af5543a4": "Contraintes des scopes basées sur le serveur",
   "b60ab9b42e521df0": "P. Po",
   "bb0646a2ed5b26d7": "Assemblages – FastEmbed/ONNX sur CPU",
