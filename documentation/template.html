@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+{{robots}}<link rel="canonical" href="{{canonical}}">
+{{alternates}}
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="https://ragengine.dev/rag-page/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{title}}">
+<meta name="twitter:description" content="{{desc}}">
+<script type="application/ld+json">{{schema}}</script>
+<link rel="icon" href="/rag-page/favicon.svg">
+<link rel="stylesheet" href="/doc-assets/layout.css">
+<script>try{if(localStorage.getItem('rag-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+<script id="ui" type="application/json">{{js}}</script>
+{{diagram}}
+<script defer src="/doc-assets/actions.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#reading">{{docs}}</a>
+<header>{{brand}}{{nav}}<div class="tools">{{social}}
+<button id="msearch" aria-label="{{find}}">{{ic_search}}</button>
+<button id="lang" aria-label="{{language}}" aria-haspopup="dialog">{{lang}}{{ic_down}}</button>
+<button id="theme" title="{{theme}}" aria-label="{{theme}}">{{ic_sun}}{{ic_moon}}</button>
+<button id="menu" aria-label="{{menu}}">{{ic_menu}}</button></div>
+<div class="backing">{{backing}}</div></header>
+<div class="mobilebar"><button id="browse">{{ic_book}}{{docs}}{{ic_down}}</button><button id="contents">{{ic_list}}{{contents}}</button></div>
+<main>
+<aside id="sidebar"><button id="finder" title="{{find}}">{{ic_search}}<span>{{find}}</span><kbd>Ctrl K</kbd></button><div class="groups" id="groups">{{sidebar}}</div></aside>
+<article id="reading">
+<div class="crumb">{{ic_book}}<a href="{{overview}}">{{docs}}</a>{{ic_right}}<span>{{group}}</span></div>
+<div class="hero"><div><h1>{{name}}</h1><p>{{desc}}</p>{{notice}}</div>{{art}}</div>
+{{article}}
+<div class="after">{{pager}}</div>
+<footer><span>RAG Engine</span><a href="#top">{{up}} {{ic_up}}</a></footer>
+</article>
+<aside id="onpage"><h3>{{ic_list}}{{contents}}</h3><div class="anchors" id="anchors">{{toc}}</div>
+<div class="resources"><a href="{{github}}">{{ic_code}}{{file}} {{ic_external}}</a><a href="{{repo}}/issues/new">{{ic_edit}}{{report}} {{ic_external}}</a></div></aside>
+</main>
+<div hidden><div id="options">{{languages}}</div></div>
+<dialog id="drawer" aria-label="{{menu}}"><div class="dhead"><b></b><button class="close" aria-label="{{close}}">{{ic_close}}</button></div><div class="inner"></div></dialog>
+<dialog id="lookup" aria-label="{{find}}"><div class="searchbox">{{ic_search}}<input aria-label="{{find}}" placeholder="{{find}}" autocomplete="off"><button class="close" aria-label="{{close}}">{{ic_close}}</button></div><div id="results"></div><div class="hint">↑ ↓ &nbsp; {{select}} &nbsp; · &nbsp; Enter &nbsp; {{open}} &nbsp; · &nbsp; Esc &nbsp; {{close}}</div></dialog>
+<div role="status" id="toast"></div>
+</body></html>

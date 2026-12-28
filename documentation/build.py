@@ -1,0 +1,486 @@
+"""Generate localized static documentation beside the rendered landing pages."""
+
+import argparse
+import html as ht
+import json
+import posixpath
+import re
+import shutil
+import sys
+from copy import deepcopy
+from functools import lru_cache
+from pathlib import Path
+from urllib.parse import urlsplit
+from xml.etree import ElementTree as ET
+
+from lxml import html
+from pygments import highlight
+from pygments.formatters import HtmlFormatter
+from pygments.lexers import get_lexer_by_name
+from pygments.util import ClassNotFound
+from source import key, read_article, units
+
+HERE = Path(__file__).resolve().parent
+ROOT = "https://ragengine.dev/"
+REPO = "https://github.com/Ascaronus/RAG"
+NAV = json.loads((HERE / "navigation.json").read_text())
+ICONS = json.loads((HERE / "icons.json").read_text())
+UI = json.loads((HERE / "ui.json").read_text())
+LANGS = list(UI)
+PAGES = {route: (n, icon) for n, (_, rows) in enumerate(NAV) for route, icon, _ in rows}
+ART = (HERE / "art.svg").read_text()
+TEMPLATE = (HERE / "template.html").read_text()
+esc = ht.escape
+NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
+X = "http://www.w3.org/1999/xhtml"
+ET.register_namespace("", NS)
+ET.register_namespace("xhtml", X)
+
+
+def route_for(lang, route):
+    return route if lang == "ru" else lang + "/" + route
+
+
+def landing(lang):
+    return "/" if lang == "en" else "/" + lang + "/"
+
+
+def icon(name):
+    return f'<svg class="ic {name}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{ICONS[name]}"/></svg>'
+
+
+def markup(el):
+    return html.tostring(el, encoding="unicode", with_tail=False)
+
+
+def anchor_ids(tree):
+    used = set()
+    for h in tree.xpath(".//h2|.//h3|.//h4|.//h5|.//h6"):
+        title = h.text_content().strip().lower()
+        name = re.sub(r"[^\w\s-]", "", title).replace(" ", "-") or "section"
+        name = re.sub("-+", "-", name)
+        ident = name
+        n = 0
+        while ident in used:
+            n += 1
+            ident = f"{name}-{n}"
+        used.add(ident)
+        h.set("id", ident)
+
+
+def translate(tree, words):
+    missing = set()
+    for el, attr, text in units(tree):
+        new = words.get(key(text))
+        if not new:
+            missing.add(text)
+            continue
+        src = getattr(el, attr)
+        # Punctuation next to inline code often falls outside the translation unit.
+        if text.endswith("(") and not new.endswith(("(", "（")):
+            new = new.rstrip() + " ("
+        if text.startswith(")") and not new.startswith((")", "）")):
+            new = ") " + new.lstrip()
+        if text.endswith(")") and new.endswith("))") and not text.endswith("))"):
+            new = new[:-1]
+        setattr(
+            el,
+            attr,
+            (" " if src[0].isspace() else "")
+            + new
+            + (" " if src[-1].isspace() else ""),
+        )
+    return missing
+
+
+def rewrite_links(tree, lang, route, titles):
+    for a in tree.xpath(".//a[@href]"):
+        link = a.get("href")
+        if link.startswith(ROOT) and link[len(ROOT) :].split("#")[0] in PAGES:
+            a.set("href", "/" + route_for(lang, link[len(ROOT) :]))
+            continue
+        if link.startswith(ROOT + "ru/"):
+            a.set("href", landing(lang) + link[len(ROOT + "ru/") :])
+            continue
+        if link.startswith(("#", "/")) or urlsplit(link).scheme:
+            continue
+        file, _, frag = link.partition("#")
+        target = posixpath.normpath(
+            posixpath.join("docs", posixpath.dirname(route), file)
+        )
+        page = target.removeprefix("docs/").removesuffix(".md") + ".html"
+        if target.startswith("docs/") and page in PAGES:
+            a.set("href", "/" + route_for(lang, page) + ("#" + frag if frag else ""))
+            if a.text_content().endswith(".md") or route == "README.html":
+                for child in list(a):
+                    a.remove(child)
+                a.text = titles[page]
+        else:
+            kind = "tree" if file.endswith("/") else "blob"
+            a.set("href", f"{REPO}/{kind}/main/{target}" + ("#" + frag if frag else ""))
+    for img in tree.xpath(".//img[@src]"):
+        path = img.get("src")
+        if path.startswith("../assets/brand/"):
+            img.set("src", "/doc-assets/" + posixpath.basename(path))
+            img.set("loading", "lazy")
+
+
+@lru_cache(maxsize=512)
+def syntax(name, source):
+    try:
+        return highlight(
+            source,
+            get_lexer_by_name(name, stripnl=False, ensurenl=False),
+            HtmlFormatter(nowrap=True),
+        ).removesuffix("\n")
+    except ClassNotFound:
+        return esc(source)
+
+
+def content(tree, ui, quick):
+    for tab in tree.xpath(".//table"):
+        frame = html.Element("div", {"class": "table", "tabindex": "0"})
+        tab.getparent().replace(tab, frame)
+        frame.append(tab)
+    diagrams = False
+    for code in tree.xpath(".//pre/code"):
+        name = code.get("class", "language-text").removeprefix("language-")
+        source = code.text_content().removesuffix("\n")
+        safe = esc(name)
+        pre = code.getparent()
+        fragment = f'<section class="codebox" dir="ltr"><div>{icon("term")}<b>{safe}</b><button class="copy" aria-label="{esc(ui["copy"])}">{icon("copy")}{icon("check")}<span>{esc(ui["copy"])}</span></button></div><pre tabindex="0"><code>{syntax(name, source)}</code></pre></section>'
+        if name == "mermaid":
+            diagrams = True
+            fragment = f'<div class="diagram"><div class="drawing" dir="ltr"></div><details open><summary>Mermaid</summary>{fragment}</details></div>'
+        pre.getparent().replace(pre, html.fragment_fromstring(fragment))
+    if quick:
+        first = tree.find("h2")
+        if first is not None:
+            first.text = ui["requirements"]
+            ul = first.getnext()
+            if ul is not None and ul.tag == "ul" and len(ul) == 5:
+                ul.set("class", "checklist")
+                limits = html.fragment_fromstring(
+                    f'<details class="limits"><summary>{icon("cpu")}{esc(ui["resources"])}{icon("down")}</summary></details>'
+                )
+                for li in list(ul)[3:]:
+                    li.tag = "p"
+                    limits.append(li)
+                for li in ul:
+                    span = html.Element("span")
+                    span.text, li.text = li.text, None
+                    span.extend(list(li))
+                    li.extend([html.fragment_fromstring(icon("circle")), span])
+                ul.addnext(limits)
+    if quick and tree.find("h2") is not None:
+        # Keep all source paragraphs accessible without duplicating the lead.
+        intro = html.fragment_fromstring(
+            f'<details class="limits about"><summary>{icon("book")}RAG Engine · {esc(ui["pages"]["README.html"])}{icon("down")}</summary></details>'
+        )
+        for el in list(tree):
+            if el.tag == "h2":
+                break
+            if el.tag != "h1":
+                intro.append(el)
+        if len(intro) > 1:
+            tree.insert(1, intro)
+    parts = []
+    toc = []
+    block = None
+    steps = 0
+    for el in list(tree):
+        if el.tag == "h1":
+            continue
+        if el.tag == "h2":
+            ident = el.attrib.pop("id")
+            title = el.text_content().strip()
+            if quick and 1 <= len(toc) <= 6:
+                steps += 1
+                match = re.match(r"^[^0-9]{0,15}[1-6]\s*[.:、。)]?\s*(.+)$", title)
+                if match:
+                    title = match[1]
+                title = title or el.text_content().strip()
+                el.clear()
+                badge = html.Element("span", {"class": "num"})
+                badge.text = str(steps)
+                el.append(badge)
+                a = html.Element("a", href="#" + ident)
+                a.text = title
+                el.append(a)
+                title = str(steps) + ". " + title
+            else:
+                a = html.Element("a", href="#" + ident)
+                a.text, el.text = el.text, None
+                a.extend(list(el))
+                el.append(a)
+            toc.append(f'<a href="#{esc(ident)}">{esc(title)}</a>')
+            block = html.Element("section", {"class": "chapter", "id": ident})
+            parts.append(block)
+        if block is None:
+            block = html.Element("section", {"class": "intro"})
+            parts.append(block)
+        block.append(el)
+    if quick and len(parts) > 1 and parts[0].find("details") is not None:
+        parts[1].append(parts[0].find("details"))
+        parts.pop(0)
+    return "".join(map(markup, parts)), "".join(toc), diagrams
+
+
+def localized_ui(lang):
+    labels = json.loads(
+        (HERE.parent / "docs/rag-page/locales" / f"{lang}.json").read_text()
+    )
+    return {**labels, **UI[lang]}
+
+
+def header(site, lang, ui):
+    tree = html.fromstring(
+        (site / landing(lang).lstrip("/") / "index.html").read_text()
+    )
+    get = lambda selector: markup(tree.xpath(selector)[0])
+    brand = get('//header/a[@class="brand"]').replace("#main", landing(lang))
+    social = get('//header//div[@class="social"]')
+    star = get('//header//a[@id="star"]')
+    fund = re.sub(
+        r"<button[^>]*>",
+        f'<a href="{landing(lang)}#support-title">',
+        get('//header//button[@id="fund"]'),
+    ).replace("</button>", "</a>")
+    nav = '<nav id="navigation">'
+    for label, dest in [
+        ("features", "#features"),
+        ("examplesNav", "#uses"),
+        ("integrations", "#integrations"),
+        ("docs", "README.html"),
+        ("quick", "QUICKSTART.html"),
+    ]:
+        url = (
+            landing(lang) + dest
+            if dest.startswith("#")
+            else "/" + route_for(lang, dest)
+        )
+        attr = ' class="current"' if label == "docs" else ""
+        nav += f'<a href="{url}"{attr}>{esc(ui[label])}</a>'
+    return {
+        "brand": brand,
+        "nav": nav + "</nav>",
+        "social": social,
+        "backing": star + fund,
+    }
+
+
+def sidebar(lang, ui, current):
+    links = ""
+    for n, (_, group) in enumerate(NAV):
+        links += (
+            f"<details open><summary>{esc(ui['groups'][n])}{icon('down')}</summary>"
+        )
+        for page, symbol, _ in group:
+            attr = ' aria-current="page"' if page == current else ""
+            links += f'<a href="/{route_for(lang, page)}"{attr}>{icon(symbol)}{esc(ui["pages"][page])}</a>'
+        links += "</details>"
+    return links
+
+
+def variants(route):
+    return [(lang, ROOT + route_for(lang, route)) for lang in LANGS] + [
+        ("x-default", ROOT + route_for("en", route))
+    ]
+
+
+def render(lang, route, tree, words, meta, ui, shared, missing):
+    title, desc = meta[route]
+    label = ui["pages"][route]
+    quick = route == "QUICKSTART.html"
+    if lang != "ru":
+        title = label + " · " + ui["docs"] + " | RAG Engine"
+        desc = words.get(key(desc), title)
+    if quick:
+        desc = ui["lead"]
+    name = esc(label)
+    if route == "README.html":
+        name = esc(ui["docs"]) + " <em>RAG</em>"
+    elif " " in name and len(name) < 36:
+        a, b = name.rsplit(" ", 1)
+        name = a + " <em>" + b + "</em>"
+    rewrite_links(tree, lang, route, ui["pages"])
+    search = " ".join(tree.text_content().split())
+    article, toc, diagram = content(tree, ui, quick)
+    path = route_for(lang, route)
+    other = "".join(
+        f'<link rel="alternate" href="{url}" hreflang="{code}">'
+        for code, url in variants(route)
+    )
+    languages = "".join(
+        f'<a lang="{code}" dir="auto" href="/{route_for(code, route)}"'
+        + (' aria-current="page"' if code == lang else "")
+        + ">"
+        + esc(NAMES[code])
+        + "</a>"
+        for code in LANGS
+    )
+    notice = (
+        ""
+        if lang == "ru"
+        else f'<div class="notice">{esc(ui["machine"])} · <a href="/{route}" lang="ru">{esc(ui["source"])} (RU)</a></div>'
+    )
+    page_list = list(PAGES)
+    k = page_list.index(route)
+    pager = ""
+    for j, side in [(k - 1, "prev"), (k + 1, "next")]:
+        if 0 <= j < len(page_list):
+            page = page_list[j]
+            pager += f'<a rel="{side}" href="/{route_for(lang, page)}">{esc(ui["pages"][page])}</a>'
+    group = ui["groups"][PAGES[route][0]]
+    js = {
+        k: ui[k]
+        for k in [
+            "manual",
+            "copy",
+            "copied",
+            "docs",
+            "contents",
+            "empty",
+            "find",
+            "language",
+        ]
+    }
+    js.update(index="/doc-assets/" + lang + ".js", url="/" + path)
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": title,
+        "description": desc,
+        "inLanguage": lang,
+        "url": ROOT + path,
+    }
+    params = {**shared, **{k: esc(v) for k, v in ui.items() if isinstance(v, str)}}
+    params.update({"ic_" + k: icon(k) for k in ICONS})
+    params.update(
+        lang=lang,
+        dir="rtl" if lang == "ar" else "ltr",
+        canonical=ROOT + path,
+        title=esc(title),
+        desc=esc(desc),
+        name=name,
+        article=article,
+        toc=toc,
+        art=ART,
+        notice=notice,
+        alternates=other,
+        languages=languages,
+        group=esc(group),
+        pager=pager,
+        sidebar=sidebar(lang, ui, route),
+        overview="/" + route_for(lang, "README.html"),
+        github=REPO + "/blob/main/docs/" + route.replace(".html", ".md"),
+        repo=REPO,
+        js=json.dumps(js, ensure_ascii=False).replace("<", r"\u003c"),
+        schema=json.dumps(schema, ensure_ascii=False).replace("<", r"\u003c"),
+        diagram='<script defer src="/doc-assets/mermaid.min.js"></script>'
+        if diagram
+        else "",
+        robots='<meta name="robots" content="noindex">' if missing else "",
+    )
+    result = re.sub(r"\{\{(\w+)\}\}", lambda m: params[m[1]], TEMPLATE)
+    return result, [label, "/" + path, group, desc, search]
+
+
+def build(args):
+    docs, site = args.docs, args.site
+    meta = json.loads(args.metadata.read_text())
+    assert set(PAGES) == set(meta), "Sync navigation.json and docs-seo.json"
+    assert {
+        str(p.relative_to(docs).with_suffix(".html")) for p in docs.rglob("*.md")
+    } == set(PAGES), "Unlisted documents"
+    assets = site / "doc-assets"
+    assets.mkdir(exist_ok=True)
+    for name in ["actions.js", "layout.css"]:
+        shutil.copyfile(HERE / name, assets / name)
+    shutil.copyfile(args.mermaid, assets / "mermaid.min.js")
+    for name in ("rag-architecture.png", "rag-search-pipeline.png"):
+        if (docs.parent / "assets/brand" / name).is_file():
+            shutil.copyfile(docs.parent / "assets/brand" / name, assets / name)
+    trees = {}
+    for route in PAGES:
+        tree = read_article(docs / route.replace(".html", ".md"))
+        anchor_ids(tree)
+        trees[route] = tree
+    sitemap = ET.parse(site / "sitemap.xml")
+    generated = {route_for(lang, route) for route in PAGES for lang in args.languages}
+    for node in list(sitemap.getroot()):
+        if node.findtext(f"{{{NS}}}loc").removeprefix(ROOT) in generated:
+            sitemap.getroot().remove(node)
+    missing_pages = set()
+    for lang in args.languages:
+        ui = localized_ui(lang)
+        assert set(ui["pages"]) == set(PAGES)
+        words = (
+            {}
+            if lang == "ru"
+            else json.loads((HERE / "i18n" / f"{lang}.json").read_text())
+        )
+        shared = header(site, lang, ui)
+        index = []
+        for route in PAGES:
+            tree = deepcopy(trees[route])
+            missing = translate(tree, words) if lang != "ru" else set()
+            if (
+                lang != "ru"
+                and route != "QUICKSTART.html"
+                and key(meta[route][1]) not in words
+            ):
+                missing.add(meta[route][1])
+            if missing:
+                missing_pages.add((lang, route))
+                print(
+                    f"{lang}/{route}: {len(missing)} new translation units",
+                    file=sys.stderr,
+                )
+                if args.strict:
+                    raise ValueError(f"Missing translation in {lang}/{route}")
+            result, item = render(lang, route, tree, words, meta, ui, shared, missing)
+            dest = site / route_for(lang, route)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(result, encoding="utf8")
+            index.append(item)
+        (assets / (lang + ".js")).write_text(
+            "window.ragDocIndex="
+            + json.dumps(index, ensure_ascii=False).replace("<", r"\u003c")
+            + ";\n"
+        )
+        home = site / landing(lang).lstrip("/") / "index.html"
+        text = home.read_text()
+        for route in PAGES:
+            text = text.replace(
+                'href="' + ROOT + route + '"',
+                'href="' + ROOT + route_for(lang, route) + '"',
+            )
+        home.write_text(text)
+        print(f"{lang}: {len(index)} guides", flush=True)
+    for route in PAGES:
+        for lang in args.languages:
+            if (lang, route) in missing_pages:
+                continue
+            url = ET.SubElement(sitemap.getroot(), f"{{{NS}}}url")
+            ET.SubElement(url, f"{{{NS}}}loc").text = ROOT + route_for(lang, route)
+            for code, href in variants(route):
+                if (code, route) not in missing_pages:
+                    ET.SubElement(
+                        url, f"{{{X}}}link", rel="alternate", hreflang=code, href=href
+                    )
+    ET.indent(sitemap)
+    sitemap.write(site / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+
+
+NAMES = {lang: localized_ui(lang)["name"] for lang in LANGS}
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--docs", type=Path, default=Path("docs"))
+    parser.add_argument("--site", type=Path, default=Path("_site"))
+    parser.add_argument("--metadata", type=Path, default=Path("scripts/docs-seo.json"))
+    parser.add_argument("--mermaid", type=Path, required=True)
+    parser.add_argument("--languages", nargs="+", choices=LANGS, default=LANGS)
+    parser.add_argument("--strict", action="store_true")
+    build(parser.parse_args())
