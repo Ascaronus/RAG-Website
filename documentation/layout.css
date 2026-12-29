@@ -25,6 +25,9 @@ nav a{position:relative}nav .current{color:var(--accent)}nav .current:after{posi
 .backing a{font-size:12px;color:var(--text);line-height:1;border:1px solid var(--line);border-radius:99px;gap:7px;padding:8px 14px;background:var(--bar);box-shadow:0 4px 14px var(--shadow)}
 .backing a:hover,#finder:hover{border-color:var(--ring);color:var(--accent)}
 .backing svg{width:16px;height:16px;color:var(--note)}
+.backing a[href$="#donate"]{background:var(--accent);color:var(--bg);font-weight:700}
+.backing a[href$="#donate"]:hover{background:var(--fg)}
+.backing a[href$="#donate"] svg{color:inherit}
 #menu,#msearch,.mobilebar,.moon,[data-theme=light] .sun{display:none}
 [data-theme=light] .moon{display:block}
 main{margin:73px auto 0;display:grid;grid-template-columns:clamp(235px,18.7vw,290px) minmax(0,1fr) clamp(206px,16.7vw,255px);gap:clamp(32px,3.55vw,64px);align-items:start;padding-inline:8px}
