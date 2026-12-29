@@ -2,6 +2,7 @@
 # Keep the Pages archive free of hidden files except the public disclosure policy.
 set -euo pipefail
 site=$1
+python3 "$(dirname "$0")/apply-csp.py" "$site"
 archive="${RUNNER_TEMP:?}/artifact.tar"
 source_file="$(dirname "$0")/../docs/public/.well-known/security.txt"
 entry=./.well-known/security.txt
