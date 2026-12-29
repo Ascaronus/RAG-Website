@@ -8,5 +8,5 @@ entry=./.well-known/security.txt
 test -s "$source_file"
 cmp "$source_file" "$site/$entry"
 tar --hard-dereference --exclude='.[^/]*' -C "$site" -cf "$archive" .
-tar -C "$site" -rf "$archive" "$entry"
+tar -C "$site" --no-recursion -rf "$archive" ./.well-known "$entry"
 tar -xOf "$archive" "$entry" | cmp "$source_file" -
