@@ -214,7 +214,7 @@ const model=$('#model'), scene=$('.scene'), sky=$('#sky'), ctx=sky.getContext('2
 const names=all('.orb-tag').map(el=>el.dataset.source);
 const tags=all('.orb-tag');
 const tau=2*Math.PI, sin=Math.sin, cos=Math.cos, clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
-let elapsed=0,last=0,frame=0,visible=true,active=-1,drag=null,yaw=0,pitch=0,speed=0,afterDrag=0;
+let elapsed=0,last=0,frame=0,visible=!("IntersectionObserver" in window),active=-1,drag=null,yaw=0,pitch=0,speed=0,afterDrag=0;
 let width=0,pixel=0,dim=[],light=false,ink='',gold='',painted=false;
 let selectedSet=new Set(), focusTag=-1;
 const stageBox=$('#orbit');
@@ -327,6 +327,7 @@ function arrange(points){
  selectedSet=next;painted=true;
 }
 function paint(){
+ if(!visible)return;
  if(!width)resizeScene();
  light=root.dataset.theme==='light';ink=light?'#845e2d':'#ecd4ae';gold=light?'#8c5c20':'#ffdda4';
  background();
@@ -338,7 +339,7 @@ function paint(){
  const scale=.555;
  model.innerHTML='<g transform="translate(320 300) scale('+scale+') translate(-320 -300)">'+sculpture(angle,tilt,.22+.18*sin(elapsed*.8)+(active>=0?.2:0),elapsed,light)+'</g>';
 }
-const frameInterval=1000/(navigator.hardwareConcurrency<=4||navigator.connection?.saveData?15:27);
+const frameInterval=1000/(matchMedia("(max-width: 760px)").matches||navigator.hardwareConcurrency<=4||navigator.connection?.saveData?15:27);
 function tick(now){
  if(now-last>=frameInterval){
   const dt=Math.min(.075,(now-last)/1000);last=now;elapsed+=dt;
@@ -369,6 +370,7 @@ reduced.addEventListener('change',e => {paused = e.matches; updateMotion(); sche
 document.addEventListener('visibilitychange',schedule);
 if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
+  if(visible){resizeScene();paint();last=performance.now()}
   schedule();
 }).observe(scene);
 stageBox.addEventListener('pointerdown',e=>{
@@ -420,8 +422,8 @@ tags.forEach((a,i)=>{
   target.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'});
  };
 });
-new ResizeObserver(()=>{resizeScene();paint()}).observe(stageBox);
-document.fonts.ready.then(()=>{resizeScene();paint()});
+new ResizeObserver(()=>{if(visible&&width!==stageBox.clientWidth){resizeScene();paint()}}).observe(stageBox);
+document.fonts.ready.then(()=>{if(visible){resizeScene();paint()}});
 function startPage() {
   restorePosition();
   updateMotion();

@@ -51,7 +51,8 @@ function metadata(code,words,tag) {
       {'@type':'SoftwareSourceCode','@id':origin+'#source',name:'Ascaronus RAG',
         codeRepository:repo,programmingLanguage:'Python',targetProduct:software,
         license:'https://www.apache.org/licenses/LICENSE-2.0'},
-      {'@type':'WebPage','@id':url(code)+'#page',name:words.seo,url:url(code),
+      {'@type':'WebSite','@id':origin+'#website',name:'RAG Engine',url:origin,inLanguage:codes,publisher},
+      {'@type':'WebPage','@id':url(code)+'#page',name:words.seo,url:url(code),isPartOf:{'@id':origin+'#website'},
         inLanguage:code,description:words.description,mainEntity:software,publisher}
     ]
   };
