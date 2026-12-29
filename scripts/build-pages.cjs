@@ -82,6 +82,28 @@ function metadata(code,words,tag) {
     '<!-- /SEO -->'
   ].join('\n');
 }
+const tiers = [
+  ['Supporter', 3], ['Builder', 5], ['Researcher', 10],
+  ['Optimizer', 25], ['Innovator', 50], ['Architect', 100],
+  ['Accelerator', 250], ['Core Sponsor', 500], ['Strategic Partner', 1000]
+];
+const formatUSD = amount => '$' + amount.toLocaleString('en-US');
+function renderTiers(words) {
+  return tiers.map(([name,amount],i) => {
+    const level = i + 1;
+    const text = words['tier'+level];
+    assert.ok(text, 'Missing description for '+name);
+    return `<li>
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="13" fill="none" stroke="var(--border)" stroke-width="2"/>
+        <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" pathLength="${tiers.length}" stroke-dasharray="${level} ${tiers.length}" transform="rotate(-90 16 16)"/>
+        <text x="16" y="20" text-anchor="middle" fill="currentColor" font-size="11">${level}</text>
+      </svg>
+      <bdi lang="en">${name}</bdi><strong dir="ltr">${formatUSD(amount)}</strong>
+      <span>${esc(text)}</span>
+    </li>`;
+  }).join('\n');
+}
 function render(code, tag) {
   const words = languages[code];
   const prefix = code === 'en' ? './' : '../';
@@ -89,11 +111,13 @@ function render(code, tag) {
     (key === code?' aria-current="page"':'')+'>'+esc(languages[key].name)+'</a>');
   const strings = JSON.stringify(Object.fromEntries(ui.map(key=>[key,words[key]]))).replaceAll('<','\\u003c');
   const markup = template
+    .replace('<!-- support tiers -->', () => renderTiers(words))
     .replace('id="ui-strings"></script>',()=> 'id="ui-strings">'+strings+'</script>')
     .replace(/<html [^>]+>/,'<html lang="'+code+'" data-theme="dark" dir="'+(code==='ar'?'rtl':'ltr')+'">')
     .replace(/<!-- SEO -->[\s\S]*?<!-- \/SEO -->/,()=>metadata(code,words,tag))
     .replace(/<!-- locales -->[\s\S]*?<!-- \/locales -->/,()=>['<!-- locales -->',...entries,'<!-- /locales -->'].join('\n'))
     .replace(/\{\{(\w+)\}\}/g, (_,key) => {
+      if (key === 'tierRange') return formatUSD(tiers[0][1]) + ' – ' + formatUSD(tiers[tiers.length - 1][1]);
       if (key === 'releaseLabel') return esc(tag ? words.releases+' '+tag : words.releases);
       if (key === 'releaseTag') return esc(tag || words.releases);
       if (key === 'releaseUrl') return repo + (tag ? '/releases/tag/'+tag : '/releases');
@@ -119,6 +143,7 @@ function render(code, tag) {
   for (const [lang,href] of alt)
     assert.ok(markup.includes('<link rel="alternate" hreflang="'+lang+'" href="'+href+'">'));
   assert.ok(!markup.includes('noindex') && !markup.includes('{{'));
+  assert.equal((markup.match(/<bdi lang="en">/g)||[]).length, tiers.length);
   assert.ok(!markup.includes('id="motion"'));
   for (const key of ['star','support','q0','a0','memory','memoryBenefit','collector','verified','cliSetup']) assert.ok(markup.includes(esc(words[key])));
   assert.equal((markup.match(/class="orb-tag"/g)||[]).length,36);

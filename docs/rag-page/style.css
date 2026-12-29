@@ -285,16 +285,16 @@ h2 em{font:italic 1em/1.1 Lora,Georgia,serif;color:var(--accent)}
 .lines a span{font-size:21px}
 
 html:has(#donation[open]){overflow:hidden}
-#donation{width:min(94vw,428px);max-width:96vw;max-height:96dvh;background:radial-gradient(ellipse at 50% 0,var(--glow),transparent 50%),var(--bg);border-radius:26px;padding:26px 28px 22px;text-align:center;box-shadow:0 20px 100px #0006;overscroll-behavior:contain}
+#donation{width:min(94vw,930px);max-width:96vw;max-height:96dvh;background:radial-gradient(ellipse at 50% 0,var(--glow),transparent 50%),var(--bg);border-radius:26px;padding:26px 28px 22px;text-align:center;box-shadow:0 20px 100px #0006;overscroll-behavior:contain}
 #donation .x{position:absolute;right:8px;top:8px;display:grid;place-items:center;width:38px;height:38px;color:var(--soft);border-radius:50%}
 #donation .x:hover{background:var(--tint)}
 #donation h2{font-size:clamp(24px,6vw,32px);letter-spacing:-.05em;margin:3px auto 8px;line-height:1.2}
 #donation p{font-size:14px;line-height:1.45;color:var(--soft);margin:0}
-#donation .nets{display:grid;grid-template-columns:1fr 1fr;padding:4px;gap:5px;background:var(--tint);border:1px solid var(--border);border-radius:16px;margin:16px 0 19px}
+#donation .nets{display:grid;grid-template-columns:1fr 1fr;padding:4px;gap:5px;background:var(--tint);border:1px solid var(--border);border-radius:16px;margin:12px 0 16px}
 #donation .nets button{display:flex;align-items:center;gap:9px;height:44px;border-radius:12px;justify-content:center;font-weight:700;font-size:15px;color:var(--soft)}
 #donation .nets [aria-pressed=true]{background:var(--accent);color:var(--inv);box-shadow:var(--shadow)}
 #donation figure{margin:0;padding:0}
-#donation .payqr{display:block;width:min(225px,68vw,35dvh);height:auto;border-radius:15px;margin:0 auto;box-shadow:0 0 0 1px var(--border)}
+#donation .payqr{display:block;width:min(210px,68vw,30dvh);height:auto;border-radius:15px;margin:0 auto;box-shadow:0 0 0 1px var(--border)}
 #donation figcaption{font-size:13px;color:var(--soft);margin:15px auto 5px}
 #donation code{font:15px/1.43 ui-monospace,Consolas,monospace;white-space:normal;word-break:break-all;user-select:all;display:block;max-width:25ch;margin:auto;background:none;padding:0;color:var(--fg)}
 #pay-TRON code{max-width:18ch}
@@ -569,3 +569,42 @@ h1{text-wrap:balance}
  .hero .eyebrow{font-size:12px;gap:9px}
  .release{font-size:12px}
 }
+
+/* Suggested support levels and independent, one-time wallet transfers. */
+#donation .fund-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start;gap:26px;margin-top:20px}
+.evolution{text-align:start;min-width:0}
+.evolution summary{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.025em;list-style:none;cursor:pointer;overflow-wrap:anywhere}
+.evolution summary::-webkit-details-marker{display:none}
+.evolution summary span{width:9px;height:9px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-inline-end:5px}
+.evolution[open] summary span{transform:rotate(225deg)}
+#donation .evolution p{margin:6px 0 12px;line-height:1.4;font-size:13px}
+.evolution ol{margin:0;padding:0;list-style:none}
+.evolution li{display:grid;grid-template-columns:32px 1fr auto;gap:2px 12px;align-items:center;padding-block:8px;border-top:1px solid var(--border);font-size:15px;line-height:1.3}
+.evolution li svg{grid-row:span 2;color:var(--note);direction:ltr}
+.evolution li bdi{font-weight:700}
+.evolution li strong{color:var(--note);font-variant-numeric:tabular-nums}
+.evolution li span{grid-column:2/-1;font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+#donation .transfer{background:var(--tint);border:1px solid var(--border);border-radius:20px;padding:20px;min-width:0;position:sticky;top:0}
+#donation .nets button{flex-direction:column;gap:3px;height:auto;min-height:48px;padding:6px}
+#donation .nets small{display:block;font-size:12px;font-weight:400;line-height:1.3}
+#donation .nets svg{flex-shrink:0}
+#donation .nets button span{line-height:1.3}
+@media(max-width:760px){
+ #donation{width:min(95vw,460px);padding:18px 14px 14px}
+ #donation .fund-layout{grid-template-columns:100%;gap:12px;margin-top:14px}
+ #donation .transfer{padding:14px;position:static}
+ .evolution{border:1px solid var(--border);border-radius:16px;padding-inline:12px}
+ .evolution summary{min-height:46px;font-size:16px}
+ .evolution li{column-gap:8px}
+ #donation .payqr{width:min(205px,57vw,29dvh)}
+ #donation .nets button{font-size:14px}
+ #donation .nets svg{width:20px;height:20px}
+}
+@media(max-height:680px){#donation .transfer{position:static}}
+
+#donation .asset{display:block;font-size:15px;font-weight:700;margin:-5px auto 12px}
+#donation .warn+.warn{margin-top:6px}
+.evolution summary span{flex-shrink:0}
+.evolution summary small{margin-inline-start:auto;font-size:13px;color:var(--note);white-space:nowrap}
+.evolution[open] summary small{display:none}
+@media(max-width:360px){.evolution summary small{font-size:11px}}
