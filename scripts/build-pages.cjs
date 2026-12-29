@@ -157,7 +157,11 @@ function render(code, tag) {
   for (const key of ['star','support','q0','a0','memory','memoryBenefit','collector','verified','cliSetup']) assert.ok(markup.includes(esc(words[key])));
   assert.equal((markup.match(/class="orb-tag"/g)||[]).length,36);
   assert.equal((markup.match(/DeepSeek Harness/g)||[]).length,2);
-  assert.ok(markup.includes('id="foot-fund"') && markup.includes('id="fund"'));
+  assert.ok(sponsor[0].includes(esc(words.frequency)));
+  for (const id of ['fund', 'foot-fund']) {
+    const button = markup.split('<button id="'+id+'"')[1]?.split('</button>')[0];
+    assert.ok(button?.includes('<span>'+esc(words.donate)+'</span>'), code+' missing donation label on '+id);
+  }
   const graph = JSON.parse(markup.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
   for (const type of ['SoftwareApplication','Organization','WebPage'])
     assert.ok(graph.some(node => node['@type'] === type));
