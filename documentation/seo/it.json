@@ -1,0 +1,173 @@
+{
+  "related": "Guide correlate",
+  "pages": {
+    "README.html": {
+      "title": "Documentazione · Panoramica",
+      "description": "Installa RAG Engine e configura ricerca e memoria condivisa per gli agenti IA."
+    },
+    "QUICKSTART.html": {
+      "title": "Avvio rapido · Docker Compose",
+      "description": "Avvia RAG Engine con Docker Compose ed esegui la prima ricerca in un repository."
+    },
+    "INSTALLATION.html": {
+      "title": "Installazione · Linux, Windows, Kubernetes",
+      "description": "Installa il servizio su Linux o Windows con Docker Compose o Kubernetes."
+    },
+    "CONFIGURATION.html": {
+      "title": "Configurazione · .env",
+      "description": "Configura API, indicizzatore, modelli e fonti tramite variabili d’ambiente."
+    },
+    "RESOURCES.html": {
+      "title": "Risorse · CPU, RAM",
+      "description": "Stima il consumo di CPU, memoria e disco per indicizzare e cercare senza GPU."
+    },
+    "SOURCES.html": {
+      "title": "Fonti di dati · GitLab, Jira, Slack",
+      "description": "Scegli quali repository, ticket, file e pagine web indicizzare."
+    },
+    "CONNECTORS.html": {
+      "title": "Connettori · Python",
+      "description": "Crea un connettore che converte i record in documenti e li invia all’indicizzatore."
+    },
+    "INDEXING.html": {
+      "title": "Indicizzazione · Qdrant",
+      "description": "Scopri come RAG Engine estrae il testo, lo divide in passaggi e aggiorna l’indice."
+    },
+    "SEARCH.html": {
+      "title": "Ricerca ibrida con BM25 e vettori",
+      "description": "Scopri come RRF combina i risultati di BM25 e della ricerca vettoriale e come risalire alle fonti."
+    },
+    "PROVIDERS.html": {
+      "title": "Modelli vettoriali e riordinamento",
+      "description": "Sostituisci il modello vettoriale, il modulo di riordinamento o il processore di documenti."
+    },
+    "RETRIEVAL.html": {
+      "title": "Ricerca esterna · RAG",
+      "description": "Interroga il motore integrato e i servizi RAG esterni tramite un’interfaccia comune."
+    },
+    "API.html": {
+      "title": "API REST · HTTP, JSON",
+      "description": "Consulta parametri e risposte dell’API REST per ricerca, indice e memoria degli agenti."
+    },
+    "MCP.html": {
+      "title": "Server MCP per ricerca e memoria",
+      "description": "Collega un client MCP per cercare nel codice e nei documenti e confermare soluzioni."
+    },
+    "AGENTS.html": {
+      "title": "Agenti IA · MCP, REST API",
+      "description": "Consenti agli agenti IA di cercare nei documenti e salvare soluzioni per altre sessioni."
+    },
+    "integrations.html": {
+      "title": "Tutte le integrazioni · MCP, REST API, SDK",
+      "description": "Scegli tra MCP, API REST e SDK per collegare assistenti IA e strumenti di sviluppo."
+    },
+    "WEB-PANEL.html": {
+      "title": "Pannello web · API",
+      "description": "Esamina l’API della console web, l’accesso e i permessi per gestire i servizi."
+    },
+    "MONITORING.html": {
+      "title": "Monitoraggio · Prometheus, Grafana",
+      "description": "Monitora i servizi e le metriche di ricerca con Prometheus e Grafana."
+    },
+    "CONTROL.html": {
+      "title": "Gestione servizi · Control Plane",
+      "description": "Sospendi l’indicizzazione, ricrea l’indice o attiva il riordinamento dalla console."
+    },
+    "BACKUP-RESTORE.html": {
+      "title": "Backup · Documentazione",
+      "description": "Salva dati e impostazioni, ripristina il servizio e verifica la ricerca."
+    },
+    "SECURITY.html": {
+      "title": "Sicurezza · API, ACL",
+      "description": "Limita l’accesso all’API e ai documenti e proteggi le chiavi sul server."
+    },
+    "TROUBLESHOOTING.html": {
+      "title": "Risoluzione dei problemi · Documentazione",
+      "description": "Individua gli errori di avvio, indicizzazione e ricerca nei log dei servizi."
+    },
+    "FAQ.html": {
+      "title": "FAQ · Documentazione",
+      "description": "Risposte su installazione, hardware, fonti dati e ricerca con agenti IA."
+    },
+    "ARCHITECTURE.html": {
+      "title": "Architettura · FastEmbed, Qdrant",
+      "description": "Scopri come API, indicizzatore, FastEmbed e Qdrant restituiscono passaggi e fonti senza un modello generativo."
+    },
+    "DEVELOPMENT.html": {
+      "title": "Sviluppo · Documentazione",
+      "description": "Prepara l’ambiente locale e verifica le modifiche prima di inviarle."
+    },
+    "PLUGIN-SDK.html": {
+      "title": "SDK per plugin · Python",
+      "description": "Crea un pacchetto Python, registra un punto di ingresso e verifica il caricamento del plugin."
+    },
+    "TESTING.html": {
+      "title": "Test · pytest",
+      "description": "Esegui pytest e verifica l’impatto su prestazioni e qualità della ricerca."
+    },
+    "BENCHMARKS.html": {
+      "title": "Benchmark · Recall@k, MRR",
+      "description": "Confronta velocità e qualità della ricerca con le stesse query di riferimento."
+    },
+    "adr/0001-per-tenant-index-isolation.html": {
+      "title": "Isolamento indici · Qdrant",
+      "description": "Perché ogni tenant ha una raccolta Qdrant separata e come si limita l’accesso."
+    },
+    "adr/0002-no-new-services-for-multi-tenancy.html": {
+      "title": "Multitenancy · ADR-0002",
+      "description": "Perché RAG Engine gestisce più tenant nei servizi esistenti e quali criteri hanno guidato la scelta."
+    },
+    "adr/0003-universal-retrieval-providers.html": {
+      "title": "Provider di ricerca · ADR-0003",
+      "description": "Scopri come un’interfaccia comune semplifica il passaggio dal motore integrato a un servizio esterno."
+    },
+    "adr/0004-agent-memory-lessons.html": {
+      "title": "Memoria condivisa degli agenti IA",
+      "description": "Segui una soluzione dalla bozza alla conferma e scopri come vengono segnalate le contraddizioni."
+    },
+    "examples/lesson-collector.html": {
+      "title": "Esempio di memoria degli agenti · Lessons API",
+      "description": "Prova in locale o tramite API a creare una bozza e recuperare la soluzione salvata."
+    },
+    "examples/agent-lessons.html": {
+      "title": "Adattatori CLI · Claude Code, Codex, Gemini CLI",
+      "description": "Configura la memoria condivisa per Claude Code, Codex, OpenCode, Gemini CLI e DeepSeek Harness."
+    },
+    "sdk/python.html": {
+      "title": "Python SDK · RAG API",
+      "description": "Installa il client Python per cercare documenti e usare la memoria degli agenti."
+    },
+    "sdk/typescript.html": {
+      "title": "TypeScript SDK · Deno, Bun, Node.js",
+      "description": "Esegui il client TypeScript con Deno o Bun oppure compilalo per Node.js e i browser."
+    },
+    "examples/rest-api.html": {
+      "title": "REST API · JSON",
+      "description": "Importa record JSON da un’API REST e indicizzali senza scrivere codice Python."
+    },
+    "examples/plugins.html": {
+      "title": "Plugin · Python SDK",
+      "description": "Usa gli esempi Python per registrare fonti e componenti di ricerca tramite SDK."
+    },
+    "examples/retrieval-providers/txtai.html": {
+      "title": "Ricerca con txtai · Documentazione",
+      "description": "Collega txtai come servizio esterno e interroga l’indice da RAG Engine."
+    },
+    "deploy/k8s.html": {
+      "title": "Kubernetes · Helm",
+      "description": "Distribuisci RAG Engine su Kubernetes con Helm e configura i Secret e lo spazio di archiviazione."
+    },
+    "deploy/grafana.html": {
+      "title": "Grafana e Loki · Prometheus",
+      "description": "Importa la dashboard Grafana e consulta latenza e stato dell’indicizzatore insieme ai log di Loki."
+    },
+    "bench.html": {
+      "title": "Misurare indicizzazione e latenza di ricerca",
+      "description": "Misura la velocità di indicizzazione, le richieste al secondo e la latenza di ricerca ai percentili p50 e p95."
+    },
+    "eval.html": {
+      "title": "Qualità della ricerca · Recall@k, MRR",
+      "description": "Calcola Recall@k e MRR con query di riferimento e documenti attesi per confrontare la qualità della ricerca."
+    }
+  }
+}

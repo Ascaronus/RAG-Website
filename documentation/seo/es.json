@@ -1,0 +1,173 @@
+{
+  "related": "Guías relacionadas",
+  "pages": {
+    "README.html": {
+      "title": "Documentación · Resumen",
+      "description": "Instala RAG Engine y configura la búsqueda y la memoria compartida de tus agentes de IA."
+    },
+    "QUICKSTART.html": {
+      "title": "Inicio rápido · Docker Compose",
+      "description": "Inicia RAG Engine con Docker Compose y busca en tu primer repositorio."
+    },
+    "INSTALLATION.html": {
+      "title": "Instalación · Linux, Windows, Kubernetes",
+      "description": "Instala el servicio en Linux o Windows con Docker Compose o Kubernetes."
+    },
+    "CONFIGURATION.html": {
+      "title": "Configuración · .env",
+      "description": "Configura la API, el indexador, los modelos y las fuentes con variables de entorno."
+    },
+    "RESOURCES.html": {
+      "title": "Recursos · CPU, RAM",
+      "description": "Calcula los recursos de CPU, memoria y disco para indexar y buscar sin GPU."
+    },
+    "SOURCES.html": {
+      "title": "Fuentes de datos · GitLab, Jira, Slack",
+      "description": "Elige qué repositorios, incidencias, archivos y páginas web indexar."
+    },
+    "CONNECTORS.html": {
+      "title": "Conectores · Python",
+      "description": "Crea un conector que convierta registros en documentos y los envíe al indexador."
+    },
+    "INDEXING.html": {
+      "title": "Indexación · Qdrant",
+      "description": "Descubre cómo se extrae el texto, se divide en fragmentos y se actualiza el índice."
+    },
+    "SEARCH.html": {
+      "title": "Búsqueda híbrida con BM25 y vectores",
+      "description": "Descubre cómo RRF combina BM25 y la búsqueda vectorial y cómo consultar las fuentes."
+    },
+    "PROVIDERS.html": {
+      "title": "Modelos vectoriales y reordenación",
+      "description": "Cambia el modelo vectorial, el módulo de reordenación o el procesador de documentos."
+    },
+    "RETRIEVAL.html": {
+      "title": "Búsqueda externa · RAG",
+      "description": "Consulta el motor integrado y los servicios RAG externos mediante una interfaz común."
+    },
+    "API.html": {
+      "title": "API REST · HTTP, JSON",
+      "description": "Consulta los parámetros y respuestas de la API REST para búsqueda, índice y memoria."
+    },
+    "MCP.html": {
+      "title": "Servidor MCP para búsqueda y memoria",
+      "description": "Conecta un cliente MCP para buscar en código y documentos y confirmar soluciones."
+    },
+    "AGENTS.html": {
+      "title": "Agentes de IA · MCP, REST API",
+      "description": "Da acceso a los documentos a tus agentes de IA y guarda soluciones para otras sesiones."
+    },
+    "integrations.html": {
+      "title": "Todas las integraciones · MCP, REST API, SDK",
+      "description": "Elige entre MCP, API REST y SDK para conectar asistentes de IA y herramientas de desarrollo."
+    },
+    "WEB-PANEL.html": {
+      "title": "Panel web · API",
+      "description": "Consulta la API de la consola web, el inicio de sesión y los permisos de administración."
+    },
+    "MONITORING.html": {
+      "title": "Monitorización · Prometheus, Grafana",
+      "description": "Supervisa los servicios y las métricas de búsqueda con Prometheus y Grafana."
+    },
+    "CONTROL.html": {
+      "title": "Control de servicios · Control Plane",
+      "description": "Pausa la indexación, crea de nuevo el índice o activa la reordenación desde el panel."
+    },
+    "BACKUP-RESTORE.html": {
+      "title": "Copias de seguridad · Documentación",
+      "description": "Guarda los datos y la configuración, restaura el servicio y prueba la búsqueda."
+    },
+    "SECURITY.html": {
+      "title": "Seguridad · API, ACL",
+      "description": "Limita el acceso a la API y los documentos y protege las claves de tu servidor."
+    },
+    "TROUBLESHOOTING.html": {
+      "title": "Solución de problemas · Documentación",
+      "description": "Diagnostica errores de inicio, indexación y búsqueda con los registros del servicio."
+    },
+    "FAQ.html": {
+      "title": "Preguntas frecuentes · Documentación",
+      "description": "Respuestas sobre instalación, hardware, fuentes de datos y búsqueda con agentes de IA."
+    },
+    "ARCHITECTURE.html": {
+      "title": "Arquitectura · FastEmbed, Qdrant",
+      "description": "Descubre cómo la API, el indexador, FastEmbed y Qdrant devuelven fragmentos con sus fuentes sin un modelo generativo."
+    },
+    "DEVELOPMENT.html": {
+      "title": "Desarrollo · Documentación",
+      "description": "Prepara el entorno de desarrollo local y prueba los cambios antes de enviarlos."
+    },
+    "PLUGIN-SDK.html": {
+      "title": "SDK de plugins · Python",
+      "description": "Crea un paquete Python, registra un punto de entrada y verifica que se carga el complemento."
+    },
+    "TESTING.html": {
+      "title": "Pruebas · pytest",
+      "description": "Ejecuta pytest y comprueba los efectos en el rendimiento y la calidad de búsqueda."
+    },
+    "BENCHMARKS.html": {
+      "title": "Rendimiento · Recall@k, MRR",
+      "description": "Compara la velocidad y calidad de búsqueda con las mismas consultas de referencia."
+    },
+    "adr/0001-per-tenant-index-isolation.html": {
+      "title": "Aislamiento de índices · Qdrant",
+      "description": "Por qué cada inquilino tiene su propia colección de Qdrant y cómo se limita el acceso."
+    },
+    "adr/0002-no-new-services-for-multi-tenancy.html": {
+      "title": "Multitenencia · ADR-0002",
+      "description": "Por qué RAG Engine admite varios inquilinos sin servicios adicionales y qué criterios guiaron esta decisión."
+    },
+    "adr/0003-universal-retrieval-providers.html": {
+      "title": "Proveedores de búsqueda · ADR-0003",
+      "description": "Descubre cómo una interfaz común facilita el cambio entre el motor integrado y un servicio externo."
+    },
+    "adr/0004-agent-memory-lessons.html": {
+      "title": "Memoria compartida de agentes de IA",
+      "description": "Sigue una solución del borrador a la aprobación y descubre cómo se detectan contradicciones."
+    },
+    "examples/lesson-collector.html": {
+      "title": "Ejemplo de memoria de agentes · Lessons API",
+      "description": "Prueba en local o por API cómo crear un borrador y recuperar la solución guardada."
+    },
+    "examples/agent-lessons.html": {
+      "title": "Adaptadores de CLI · Claude Code, Codex, Gemini CLI",
+      "description": "Configura la memoria compartida para Claude Code, Codex, OpenCode, Gemini CLI y DeepSeek Harness."
+    },
+    "sdk/python.html": {
+      "title": "Python SDK · RAG API",
+      "description": "Instala el cliente de Python para buscar documentos y usar la memoria de agentes."
+    },
+    "sdk/typescript.html": {
+      "title": "TypeScript SDK · Deno, Bun, Node.js",
+      "description": "Ejecuta el cliente TypeScript en Deno o Bun o compílalo para Node.js y navegadores."
+    },
+    "examples/rest-api.html": {
+      "title": "REST API · JSON",
+      "description": "Importa registros JSON desde una API REST e indéxalos sin escribir código Python."
+    },
+    "examples/plugins.html": {
+      "title": "Complementos · Python SDK",
+      "description": "Usa los ejemplos de Python para registrar fuentes y componentes de búsqueda con el SDK."
+    },
+    "examples/retrieval-providers/txtai.html": {
+      "title": "Búsqueda con txtai · Documentación",
+      "description": "Conecta txtai como servicio externo y consulta su índice desde RAG Engine."
+    },
+    "deploy/k8s.html": {
+      "title": "Kubernetes · Helm",
+      "description": "Despliega RAG Engine en Kubernetes con Helm y configura los secretos y el almacenamiento."
+    },
+    "deploy/grafana.html": {
+      "title": "Grafana y Loki · Prometheus",
+      "description": "Importa el panel de Grafana para ver la latencia y el estado del indexador junto a los registros de Loki."
+    },
+    "bench.html": {
+      "title": "Medir la indexación y la latencia de búsqueda",
+      "description": "Mide la velocidad de indexación, el rendimiento de la API y los percentiles p50 y p95 de latencia."
+    },
+    "eval.html": {
+      "title": "Calidad de búsqueda · Recall@k, MRR",
+      "description": "Calcula Recall@k y MRR con consultas de referencia y documentos esperados para comparar la calidad de búsqueda."
+    }
+  }
+}

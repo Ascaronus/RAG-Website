@@ -1,0 +1,173 @@
+{
+  "related": "Related guides",
+  "pages": {
+    "README.html": {
+      "title": "Documentation · Overview",
+      "description": "Install RAG Engine, connect data sources and give AI agents access to hybrid search and shared memory through MCP or the REST API."
+    },
+    "QUICKSTART.html": {
+      "title": "Quick start · Docker Compose",
+      "description": "Start RAG Engine with Docker Compose, connect a repository, check the index and run your first search."
+    },
+    "INSTALLATION.html": {
+      "title": "Installation · Linux, Windows, Kubernetes",
+      "description": "Install RAG Engine on Linux or Windows and choose between Docker Compose and Kubernetes."
+    },
+    "CONFIGURATION.html": {
+      "title": "Configuration · .env",
+      "description": "Configure the API, indexer, models and source connections with environment variables."
+    },
+    "RESOURCES.html": {
+      "title": "Resources · CPU, RAM",
+      "description": "Estimate the CPU, memory and disk space needed to index and search documents without a GPU."
+    },
+    "SOURCES.html": {
+      "title": "Data sources · GitLab, Jira, Slack",
+      "description": "Choose the repositories, issues, files and web pages to index and disable individual sources as needed."
+    },
+    "CONNECTORS.html": {
+      "title": "Connectors · Python",
+      "description": "Build a connector that converts records into documents and passes them to the indexer."
+    },
+    "INDEXING.html": {
+      "title": "Indexing · Qdrant",
+      "description": "See how RAG Engine detects changes, extracts text, splits documents into passages and updates the index."
+    },
+    "SEARCH.html": {
+      "title": "Hybrid search with BM25 and vectors",
+      "description": "Learn how BM25 and vector search find relevant passages, how RRF merges rankings and how to trace results to the source."
+    },
+    "PROVIDERS.html": {
+      "title": "Embedding models and rerankers",
+      "description": "Switch embedding models, rerankers and document processors without modifying the search engine."
+    },
+    "RETRIEVAL.html": {
+      "title": "External search · RAG",
+      "description": "Query the built-in search engine or an external RAG service through a common interface."
+    },
+    "API.html": {
+      "title": "REST API · HTTP, JSON",
+      "description": "Explore REST API authentication, request parameters and response examples for search, index management and agent memory."
+    },
+    "MCP.html": {
+      "title": "MCP server for search and agent memory",
+      "description": "Connect an MCP client to search code and documents, save lessons, confirm solutions and send feedback."
+    },
+    "AGENTS.html": {
+      "title": "AI agents · MCP, REST API",
+      "description": "Give AI agents access to indexed documents and store verified solutions for use in future sessions."
+    },
+    "integrations.html": {
+      "title": "All integrations · MCP, REST API, SDK",
+      "description": "Choose MCP, the REST API or an SDK to connect AI assistants, development tools and frameworks."
+    },
+    "WEB-PANEL.html": {
+      "title": "Web console · API",
+      "description": "Explore the web console API, sign-in flow and permissions needed to manage services."
+    },
+    "MONITORING.html": {
+      "title": "Monitoring · Prometheus, Grafana",
+      "description": "Check service health, inspect event logs and monitor search metrics with Prometheus and Grafana."
+    },
+    "CONTROL.html": {
+      "title": "Service control · Control Plane",
+      "description": "Use the control plane to pause indexing, rebuild the index, toggle reranking and limit resource usage."
+    },
+    "BACKUP-RESTORE.html": {
+      "title": "Backups · Documentation",
+      "description": "Back up data and settings, restore RAG Engine and check that search works again."
+    },
+    "SECURITY.html": {
+      "title": "Security · API, ACL",
+      "description": "Protect API keys, restrict access to documents and understand trust boundaries on your server."
+    },
+    "TROUBLESHOOTING.html": {
+      "title": "Troubleshooting · Documentation",
+      "description": "Diagnose startup failures, missing documents and unexpected search results using service status and logs."
+    },
+    "FAQ.html": {
+      "title": "FAQ · Documentation",
+      "description": "Find answers about hardware, installation, data sources and connecting AI agents to search."
+    },
+    "ARCHITECTURE.html": {
+      "title": "Architecture · FastEmbed, Qdrant",
+      "description": "Follow data through the API, indexer, FastEmbed and Qdrant to see how search works without a generative model."
+    },
+    "DEVELOPMENT.html": {
+      "title": "Development · Documentation",
+      "description": "Explore the repository, set up a local development environment and test changes before submitting them."
+    },
+    "PLUGIN-SDK.html": {
+      "title": "Plugin SDK · Python",
+      "description": "Package a Python extension, register its entry point and verify that RAG Engine discovers the plugin."
+    },
+    "TESTING.html": {
+      "title": "Testing · pytest",
+      "description": "Run pytest and check how changes affect service performance and retrieval quality."
+    },
+    "BENCHMARKS.html": {
+      "title": "Benchmarks · Recall@k, MRR",
+      "description": "Compare speed and accuracy across search configurations using the same reference queries."
+    },
+    "adr/0001-per-tenant-index-isolation.html": {
+      "title": "Index isolation · Qdrant",
+      "description": "Learn why each tenant has a separate Qdrant collection and how this limits access to documents."
+    },
+    "adr/0002-no-new-services-for-multi-tenancy.html": {
+      "title": "Multi-tenancy · ADR-0002",
+      "description": "See why RAG Engine supports multiple tenants in its existing services and what informed the design."
+    },
+    "adr/0003-universal-retrieval-providers.html": {
+      "title": "Search providers · ADR-0003",
+      "description": "Learn why a shared retrieval interface makes switching between built-in and external search engines easier."
+    },
+    "adr/0004-agent-memory-lessons.html": {
+      "title": "Shared memory for AI agents",
+      "description": "Trace a lesson from draft to approval and see how agents retrieve solutions, retain versions and flag conflicts."
+    },
+    "examples/lesson-collector.html": {
+      "title": "Agent memory example · Lessons API",
+      "description": "Run the example locally or via the API to create a draft from task events and retrieve a saved solution."
+    },
+    "examples/agent-lessons.html": {
+      "title": "CLI adapters · Claude Code, Codex, Gemini CLI",
+      "description": "Set up shared memory for Claude Code, Codex, OpenCode, Gemini CLI and DeepSeek Harness."
+    },
+    "sdk/python.html": {
+      "title": "Python SDK · RAG API",
+      "description": "Install the Python client, authenticate requests, search documents and work with agent memory."
+    },
+    "sdk/typescript.html": {
+      "title": "TypeScript SDK · Deno, Bun, Node.js",
+      "description": "Run the dependency-free TypeScript client in Deno or Bun, or build it for Node.js and browsers."
+    },
+    "examples/rest-api.html": {
+      "title": "REST API · JSON",
+      "description": "Configure a connector to import JSON from a REST API and index records without writing Python code."
+    },
+    "examples/plugins.html": {
+      "title": "Plugins · Python SDK",
+      "description": "Use the sample Python packages to register custom data sources and search components with the SDK."
+    },
+    "examples/retrieval-providers/txtai.html": {
+      "title": "Search with txtai · Documentation",
+      "description": "Connect txtai as an external provider to query an existing index through RAG Engine."
+    },
+    "deploy/k8s.html": {
+      "title": "Kubernetes · Helm",
+      "description": "Deploy RAG Engine on Kubernetes with Helm and configure secrets and storage for single-node or multi-node clusters."
+    },
+    "deploy/grafana.html": {
+      "title": "Grafana and Loki · Prometheus",
+      "description": "Import a Grafana dashboard, connect Loki and monitor search latency, cache hits and indexer health alongside service logs."
+    },
+    "bench.html": {
+      "title": "Benchmark indexing speed and search latency",
+      "description": "Run the benchmark scripts to measure indexing speed, API throughput and p50 and p95 search latency."
+    },
+    "eval.html": {
+      "title": "Search quality · Recall@k, MRR",
+      "description": "Measure Recall@k and MRR with reference queries and expected documents. Compare retrieval quality before and after a change."
+    }
+  }
+}

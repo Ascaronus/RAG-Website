@@ -1,0 +1,173 @@
+{
+  "related": "İlgili kılavuzlar",
+  "pages": {
+    "README.html": {
+      "title": "Belgeler · Genel bakış",
+      "description": "RAG Engine'i kurun ve ajanlar için arama ile ortak belleği yapılandırın."
+    },
+    "QUICKSTART.html": {
+      "title": "Hızlı başlangıç · Docker Compose",
+      "description": "RAG Engine'i Docker Compose ile başlatın ve ilk deponuzda arama yapın."
+    },
+    "INSTALLATION.html": {
+      "title": "Kurulum · Linux, Windows, Kubernetes",
+      "description": "Linux veya Windows üzerinde Docker Compose ya da Kubernetes ile kurulum yapın."
+    },
+    "CONFIGURATION.html": {
+      "title": "Yapılandırma · .env",
+      "description": "API, dizinleyici, modeller ve kaynaklar için ortam değişkenlerini ayarlayın."
+    },
+    "RESOURCES.html": {
+      "title": "Kaynaklar · CPU, RAM",
+      "description": "GPU olmadan dizinleme ve arama için gereken işlemci gücünü, belleği ve disk alanını hesaplayın."
+    },
+    "SOURCES.html": {
+      "title": "Veri kaynakları · GitLab, Jira, Slack",
+      "description": "Dizinlenecek depoları, görevleri, dosyaları ve web sayfalarını seçin."
+    },
+    "CONNECTORS.html": {
+      "title": "Bağlayıcılar · Python",
+      "description": "Kayıtları belgelere dönüştürüp dizinleyiciye aktaran bir bağlayıcı oluşturun."
+    },
+    "INDEXING.html": {
+      "title": "Dizinleme · Qdrant",
+      "description": "Metnin nasıl çıkarıldığını, bölündüğünü ve arama dizininin nasıl güncellendiğini öğrenin."
+    },
+    "SEARCH.html": {
+      "title": "BM25 ve vektörlerle hibrit arama",
+      "description": "BM25 ve vektör araması sonuçlarının RRF ile nasıl birleştirildiğini ve kaynaklara nasıl ulaşacağınızı öğrenin."
+    },
+    "PROVIDERS.html": {
+      "title": "Vektör modelleri ve yeniden sıralama",
+      "description": "Vektör modelini, yeniden sıralama modülünü veya belge işlemcisini değiştirin."
+    },
+    "RETRIEVAL.html": {
+      "title": "Harici arama · RAG",
+      "description": "Yerleşik motoru ve harici RAG hizmetlerini ortak bir arayüzle sorgulayın."
+    },
+    "API.html": {
+      "title": "REST API · HTTP, JSON",
+      "description": "Arama, dizin yönetimi ve ajan belleği için REST API istek ve yanıt örneklerini inceleyin."
+    },
+    "MCP.html": {
+      "title": "Arama ve ajan belleği için MCP sunucusu",
+      "description": "MCP istemcisini bağlayarak kod ve belgelerde arama yapın ve çözümleri onaylayın."
+    },
+    "AGENTS.html": {
+      "title": "Yapay zekâ ajanları · MCP, REST API",
+      "description": "Ajanlara belge erişimi verin ve çözümleri sonraki oturumlar için kaydedin."
+    },
+    "integrations.html": {
+      "title": "Tüm entegrasyonlar · MCP, REST API, SDK",
+      "description": "Yapay zekâ asistanlarını ve geliştirme araçlarını bağlamak için MCP, REST API veya SDK'yı seçin."
+    },
+    "WEB-PANEL.html": {
+      "title": "Web paneli · API",
+      "description": "Web paneli API'sini, oturum açma adımlarını ve yönetim izinlerini inceleyin."
+    },
+    "MONITORING.html": {
+      "title": "İzleme · Prometheus, Grafana",
+      "description": "Hizmet durumunu ve arama ölçümlerini Prometheus ve Grafana ile izleyin."
+    },
+    "CONTROL.html": {
+      "title": "Hizmet yönetimi · Control Plane",
+      "description": "Web panelinden dizinlemeyi duraklatın veya dizini yeniden oluşturun."
+    },
+    "BACKUP-RESTORE.html": {
+      "title": "Yedekleme · Belgeler",
+      "description": "Verileri ve ayarları yedekleyin, hizmeti geri yükleyin ve aramayı test edin."
+    },
+    "SECURITY.html": {
+      "title": "Güvenlik · API, ACL",
+      "description": "API ve belge erişimini sınırlayın ve anahtarları sunucunuzda güvenle saklayın."
+    },
+    "TROUBLESHOOTING.html": {
+      "title": "Sorun giderme · Belgeler",
+      "description": "Başlatma, dizinleme ve arama hatalarının nedenini günlükler yardımıyla bulun."
+    },
+    "FAQ.html": {
+      "title": "Sık sorulan sorular · Belgeler",
+      "description": "Kurulum, donanım, veri kaynakları ve ajanlarla arama hakkında sık sorulan soruların yanıtları."
+    },
+    "ARCHITECTURE.html": {
+      "title": "Mimari · FastEmbed, Qdrant",
+      "description": "API, dizinleyici, FastEmbed ve Qdrant'ın üretken model kullanmadan kaynak bağlantılı metinleri nasıl döndürdüğünü öğrenin."
+    },
+    "DEVELOPMENT.html": {
+      "title": "Geliştirme · Belgeler",
+      "description": "Yerel geliştirme ortamını kurun ve değişiklikleri göndermeden önce test edin."
+    },
+    "PLUGIN-SDK.html": {
+      "title": "Eklenti SDK’sı · Python",
+      "description": "Python paketini oluşturun, giriş noktasını kaydedin ve eklentinin yüklendiğini doğrulayın."
+    },
+    "TESTING.html": {
+      "title": "Testler · pytest",
+      "description": "Testleri pytest ile çalıştırın ve performans ile arama kalitesini kontrol edin."
+    },
+    "BENCHMARKS.html": {
+      "title": "Performans · Recall@k, MRR",
+      "description": "Aynı referans sorgularıyla arama hızını ve sonuç kalitesini karşılaştırın."
+    },
+    "adr/0001-per-tenant-index-isolation.html": {
+      "title": "Dizin yalıtımı · Qdrant",
+      "description": "Her kiracı için neden ayrı bir Qdrant koleksiyonu kullanıldığını ve erişimin nasıl sınırlandığını öğrenin."
+    },
+    "adr/0002-no-new-services-for-multi-tenancy.html": {
+      "title": "Çok kiracılı yapı · ADR-0002",
+      "description": "Yeni hizmet eklemeden birden fazla kiracıyı destekleme kararının gerekçelerini inceleyin."
+    },
+    "adr/0003-universal-retrieval-providers.html": {
+      "title": "Arama sağlayıcıları · ADR-0003",
+      "description": "Ortak arayüzün yerleşik ve harici arama hizmetleri arasında geçişi nasıl kolaylaştırdığını öğrenin."
+    },
+    "adr/0004-agent-memory-lessons.html": {
+      "title": "Yapay zekâ ajanları için ortak bellek",
+      "description": "Taslakların nasıl onaylandığını, sürümlerin nasıl saklandığını ve çelişkilerin nasıl işaretlendiğini inceleyin."
+    },
+    "examples/lesson-collector.html": {
+      "title": "Ajan belleği örneği · Lessons API",
+      "description": "Yerel örnekle veya API üzerinden taslak oluşturun ve kaydedilen çözümü bulun."
+    },
+    "examples/agent-lessons.html": {
+      "title": "CLI bağdaştırıcıları · Claude Code, Codex, Gemini CLI",
+      "description": "Claude Code, Codex, OpenCode, Gemini CLI ve DeepSeek Harness için ortak belleği yapılandırın."
+    },
+    "sdk/python.html": {
+      "title": "Python SDK · RAG API",
+      "description": "Belgelerde arama yapmak ve ajan belleğini kullanmak için Python istemcisini kurun."
+    },
+    "sdk/typescript.html": {
+      "title": "TypeScript SDK · Deno, Bun, Node.js",
+      "description": "TypeScript istemcisini Deno veya Bun ile çalıştırın ya da Node.js ve tarayıcılar için derleyin."
+    },
+    "examples/rest-api.html": {
+      "title": "REST API · JSON",
+      "description": "Python kodu yazmadan REST API üzerinden JSON kayıtlarını içe aktarın ve dizine ekleyin."
+    },
+    "examples/plugins.html": {
+      "title": "Eklentiler · Python SDK",
+      "description": "Python örneklerini izleyerek SDK ile veri kaynakları ve arama bileşenleri kaydedin."
+    },
+    "examples/retrieval-providers/txtai.html": {
+      "title": "txtai ile arama · Belgeler",
+      "description": "Harici arama hizmeti olarak txtai'ı bağlayın ve dizini RAG Engine üzerinden sorgulayın."
+    },
+    "deploy/k8s.html": {
+      "title": "Kubernetes · Helm",
+      "description": "RAG Engine'i Helm ile Kubernetes'e dağıtın ve depolama ile gizli bilgileri yapılandırın."
+    },
+    "deploy/grafana.html": {
+      "title": "Grafana ve Loki · Prometheus",
+      "description": "Grafana panosunu içe aktarın ve Loki günlükleriyle birlikte gecikmeyi ve dizinleyici durumunu izleyin."
+    },
+    "bench.html": {
+      "title": "Dizinleme hızını ve arama gecikmesini ölçme",
+      "description": "Dizinleme hızını, saniyedeki API istek sayısını ve arama gecikmesinin p50 ve p95 değerlerini ölçün."
+    },
+    "eval.html": {
+      "title": "Arama kalitesi · Recall@k, MRR",
+      "description": "Referans sorguları ve beklenen belgelerle Recall@k ve MRR hesaplayıp arama kalitesini karşılaştırın."
+    }
+  }
+}

@@ -124,9 +124,9 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:720px){pre{white-space:pre-wrap;overflow-wrap:anywhere}pre code{font-size:12.5px}pre{padding:14px 12px}}
 @media(max-width:980px){html{--scroll:174px}.chapter{scroll-margin-top:4px}}
 @media(min-width:380px) and (max-width:409px){#clone pre{padding-inline:9px}#clone pre code{font-size:12px}}
-@font-face{font-family:Inter;src:url(/rag-page/Inter_400Regular.woff);font-display:swap}
-@font-face{font-family:Inter;src:url(/rag-page/Inter_700Bold.woff);font-weight:700;font-display:swap}
-@font-face{font-family:Lora;src:url(/rag-page/Lora_400Regular_Italic.ttf);font-style:italic;font-display:swap}
+@font-face{font-family:Inter;src:url(/rag-page/Inter_400Regular.woff2);font-display:swap}
+@font-face{font-family:Inter;src:url(/rag-page/Inter_700Bold.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Lora;src:url(/rag-page/Lora_400Regular_Italic.woff2);font-style:italic;font-display:swap}
 h1{white-space:normal;text-wrap:balance}
 .hero>div{width:66%}
 .intro{margin-top:21px}
@@ -190,3 +190,8 @@ nav a{text-align:center;max-width:165px}
 .chapter h2{min-width:0}.chapter h2 a{overflow-wrap:anywhere}
 #onpage .anchors a{max-width:100%}
 @media(min-width:1191px){#finder{font-size:13px}}
+
+.related{margin-top:32px;padding:22px 0 0;border-top:1px solid var(--line);color:var(--fg)}
+.related ul{display:grid;gap:9px;margin:14px 0 0;padding:0;list-style:none}
+.related a{color:var(--note);line-height:1.5;overflow-wrap:anywhere;text-underline-offset:4px}
+.related a:is(:hover,:focus-visible){text-decoration:underline}

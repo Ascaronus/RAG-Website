@@ -1,0 +1,173 @@
+{
+  "related": "相关指南",
+  "pages": {
+    "README.html": {
+      "title": "文档 · 概述",
+      "description": "在自己的服务器上部署 RAG Engine，接入数据源，通过 MCP 或 REST API 为智能体提供混合搜索和共享记忆。"
+    },
+    "QUICKSTART.html": {
+      "title": "快速入门 · Docker Compose",
+      "description": "用 Docker Compose 启动服务，接入代码仓库，检查索引状态并执行首次搜索。"
+    },
+    "INSTALLATION.html": {
+      "title": "安装 · Linux, Windows, Kubernetes",
+      "description": "在 Linux 或 Windows 上安装 RAG Engine，了解 Docker Compose 和 Kubernetes 两种部署方式。"
+    },
+    "CONFIGURATION.html": {
+      "title": "配置 · .env",
+      "description": "通过环境变量配置 API、索引器、模型和数据源连接，了解各项设置的作用。"
+    },
+    "RESOURCES.html": {
+      "title": "资源 · CPU, RAM",
+      "description": "估算在没有 GPU 的服务器上建立索引和搜索文档所需的 CPU、内存及磁盘空间。"
+    },
+    "SOURCES.html": {
+      "title": "数据源 · GitLab, Jira, Slack",
+      "description": "选择要索引的代码仓库、工单、文件和网页，配置访问权限或停用单个数据源。"
+    },
+    "CONNECTORS.html": {
+      "title": "连接器 · Python",
+      "description": "编写自定义连接器，将数据转换为文档并交给 RAG Engine 索引器处理。"
+    },
+    "INDEXING.html": {
+      "title": "索引 · Qdrant",
+      "description": "了解索引器如何检查数据源变更、提取文本、切分文档并更新搜索索引。"
+    },
+    "SEARCH.html": {
+      "title": "结合 BM25 与向量的混合搜索",
+      "description": "了解 BM25 和向量搜索如何查找相关片段，RRF 如何合并排名，以及如何根据结果追溯原文。"
+    },
+    "PROVIDERS.html": {
+      "title": "嵌入模型与搜索结果重排",
+      "description": "选择嵌入模型、更换重排器或添加文档处理器，无需修改搜索引擎的核心代码。"
+    },
+    "RETRIEVAL.html": {
+      "title": "外部搜索 · RAG",
+      "description": "通过统一接口查询内置搜索引擎或外部 RAG 服务，并以相同格式获取检索结果。"
+    },
+    "API.html": {
+      "title": "REST API · HTTP, JSON",
+      "description": "查看 REST API 身份验证方式、请求参数和响应示例，学习搜索文档、管理索引和使用智能体记忆。"
+    },
+    "MCP.html": {
+      "title": "用于搜索与智能体记忆的 MCP 服务器",
+      "description": "将 MCP 客户端连接到 RAG Engine，搜索代码和文档，保存和确认解决方案并提交反馈。"
+    },
+    "AGENTS.html": {
+      "title": "AI 智能体 · MCP, REST API",
+      "description": "让 AI 智能体访问已索引的文档，将验证过的解决方案存入共享记忆，供后续会话检索。"
+    },
+    "integrations.html": {
+      "title": "全部集成 · MCP, REST API, SDK",
+      "description": "为 AI 助手、开发工具和框架选择合适的接入方式，比较 MCP、REST API 与 SDK 的用法。"
+    },
+    "WEB-PANEL.html": {
+      "title": "管理面板 · API",
+      "description": "查看管理面板的 API，了解登录流程、服务维护操作及所需的访问权限。"
+    },
+    "MONITORING.html": {
+      "title": "监控 · Prometheus, Grafana",
+      "description": "检查各组件的运行状态，查看事件日志，并使用 Prometheus 和 Grafana 监控搜索指标。"
+    },
+    "CONTROL.html": {
+      "title": "服务管理 · Control Plane",
+      "description": "了解控制平面如何与各个服务通信，以及可以执行哪些维护操作。"
+    },
+    "BACKUP-RESTORE.html": {
+      "title": "备份 · 文档",
+      "description": "选择要备份的数据和配置，从备份恢复服务，并验证搜索功能是否正常。"
+    },
+    "SECURITY.html": {
+      "title": "安全 · API, ACL",
+      "description": "了解系统的信任边界、API 和文档访问权限，以及如何在自托管环境中安全地保存密钥。"
+    },
+    "TROUBLESHOOTING.html": {
+      "title": "故障排查 · 文档",
+      "description": "根据组件状态和日志排查启动失败、文档未被索引及搜索结果异常等问题。"
+    },
+    "FAQ.html": {
+      "title": "常见问题 · 文档",
+      "description": "查看有关安装、硬件要求、数据源配置和智能体接入的常见问题及解答。"
+    },
+    "ARCHITECTURE.html": {
+      "title": "架构 · FastEmbed, Qdrant",
+      "description": "了解 API、索引器、FastEmbed 和 Qdrant 如何协作，无需生成式模型即可返回带来源的文档片段。"
+    },
+    "DEVELOPMENT.html": {
+      "title": "开发 · 文档",
+      "description": "熟悉代码仓库结构，配置本地开发环境，启动组件并在提交更改前执行检查。"
+    },
+    "PLUGIN-SDK.html": {
+      "title": "插件 SDK · Python",
+      "description": "打包 Python 扩展，通过入口点注册插件并确认 RAG Engine 能够加载它。"
+    },
+    "TESTING.html": {
+      "title": "测试 · pytest",
+      "description": "运行自动化测试，检查代码变更对服务性能和检索质量的影响。"
+    },
+    "BENCHMARKS.html": {
+      "title": "基准测试 · Recall@k, MRR",
+      "description": "准备基准查询，测量检索速度和准确性，在相同条件下比较不同的搜索配置。"
+    },
+    "adr/0001-per-tenant-index-isolation.html": {
+      "title": "索引隔离 · Qdrant",
+      "description": "了解为何要为每个租户分配独立的 Qdrant 集合，以及这种设计如何限制文档访问范围。"
+    },
+    "adr/0002-no-new-services-for-multi-tenancy.html": {
+      "title": "多租户 · ADR-0002",
+      "description": "了解 RAG Engine 为何在现有服务中支持多租户，以及选择该方案时考虑的因素。"
+    },
+    "adr/0003-universal-retrieval-providers.html": {
+      "title": "检索提供程序 · ADR-0003",
+      "description": "了解内置搜索与外部检索服务为何共用一个接口，以及该设计如何简化引擎切换。"
+    },
+    "adr/0004-agent-memory-lessons.html": {
+      "title": "AI 智能体共享记忆",
+      "description": "了解解决方案从草稿到确认的流程，以及智能体如何检索已验证的记录、保留版本并标记冲突。"
+    },
+    "examples/lesson-collector.html": {
+      "title": "智能体记忆示例 · Lessons API",
+      "description": "在本地或通过 API 执行示例，将任务事件整理成草稿，并在之后的会话中检索已保存的解决方案。"
+    },
+    "examples/agent-lessons.html": {
+      "title": "CLI 适配器 · Claude Code, Codex, Gemini CLI",
+      "description": "为 Claude Code、Codex、OpenCode、Gemini CLI 和 DeepSeek Harness 配置共享记忆，了解各适配器如何记录任务经验。"
+    },
+    "sdk/python.html": {
+      "title": "Python SDK · RAG API",
+      "description": "安装 Python 客户端，设置 API 身份验证，搜索文档并读写智能体记忆。"
+    },
+    "sdk/typescript.html": {
+      "title": "TypeScript SDK · Deno, Bun, Node.js",
+      "description": "使用无外部依赖的 TypeScript 客户端发送查询，在 Deno 或 Bun 中直接运行，或构建适用于 Node.js 和浏览器的版本。"
+    },
+    "examples/rest-api.html": {
+      "title": "REST API · JSON",
+      "description": "配置 REST API 连接器，导入 JSON 记录并将其转换为可搜索的文档。"
+    },
+    "examples/plugins.html": {
+      "title": "插件 · Python SDK",
+      "description": "参考 Python 插件示例，通过 SDK 注册自定义数据源和搜索组件。"
+    },
+    "examples/retrieval-providers/txtai.html": {
+      "title": "使用 txtai 搜索 · 文档",
+      "description": "将 txtai 配置为外部检索服务，通过 RAG Engine 查询已有的 txtai 索引。"
+    },
+    "deploy/k8s.html": {
+      "title": "Kubernetes · Helm",
+      "description": "使用 Helm 在 Kubernetes 上部署 RAG Engine，配置密钥以及单节点和多节点集群所需的存储。"
+    },
+    "deploy/grafana.html": {
+      "title": "Grafana 和 Loki · Prometheus",
+      "description": "导入 Grafana 仪表板，连接 Loki 日志，查看搜索延迟、缓存命中情况和索引器状态。"
+    },
+    "bench.html": {
+      "title": "测量索引构建速度与搜索延迟",
+      "description": "运行基准测试脚本，测量索引构建速度、API 吞吐量及搜索延迟的 p50 和 p95。"
+    },
+    "eval.html": {
+      "title": "搜索质量 · Recall@k, MRR",
+      "description": "使用基准查询和预期文档计算 Recall@k 和 MRR，比较配置变更前后的检索质量。"
+    }
+  }
+}

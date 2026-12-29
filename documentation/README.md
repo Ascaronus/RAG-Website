@@ -36,7 +36,7 @@ When adding a new guide, add its route to the RAG metadata (or `guides.json` for
 ## Editing complete sentences
 
 The generator reads `reviewed/<language>.json` alongside the original catalog. The
-`units` map overrides individual source fragments, including metadata. The
+`units` map overrides individual source fragments, including original metadata. The
 `paragraphs` map takes precedence for whole blocks. Entries are scoped by page
 and by a fingerprint of the original prose, inline content and link destinations.
 A changed source block no longer matches an old override.
@@ -47,3 +47,12 @@ must use each once. They represent original DOM nodes such as inline code and
 links. Translations are inserted as text. Use fragment edits to preserve inline
 emphasis, as complete paragraph replacements flatten formatting around slots.
 Run `python -m unittest discover -s documentation` before building the site.
+
+## Search previews and related guides
+
+Edit `seo/<language>.json` when changing a guide. The localized title and summary
+drive the browser title, visible introduction, social cards, search index and
+article metadata. The original metadata is still checked for translation coverage
+and serves as a fallback in the legacy renderer. Keep the short sidebar labels
+in `ui.json`. Map each route to three relevant guides in `related.json`.
+The verifier compares HTML, structured data and the sitemap across locales.

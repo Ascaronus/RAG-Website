@@ -1,0 +1,173 @@
+{
+  "related": "관련 가이드",
+  "pages": {
+    "README.html": {
+      "title": "문서 · 개요",
+      "description": "RAG Engine을 설치하고 MCP 또는 REST API로 검색과 공유 메모리를 연결하세요."
+    },
+    "QUICKSTART.html": {
+      "title": "빠른 시작 · Docker Compose",
+      "description": "Docker Compose로 서비스를 시작하고 저장소를 연결한 뒤 첫 검색을 실행하세요."
+    },
+    "INSTALLATION.html": {
+      "title": "설치 · Linux, Windows, Kubernetes",
+      "description": "Linux와 Windows에 설치하고 Docker Compose 또는 Kubernetes로 배포하는 방법을 설명합니다."
+    },
+    "CONFIGURATION.html": {
+      "title": "구성 · .env",
+      "description": "환경 변수로 API, 인덱서, 모델과 데이터 소스 연결을 구성하세요."
+    },
+    "RESOURCES.html": {
+      "title": "리소스 · CPU, RAM",
+      "description": "GPU 없이 색인하고 검색하는 데 필요한 CPU 성능, 메모리와 디스크 공간을 추정합니다."
+    },
+    "SOURCES.html": {
+      "title": "데이터 소스 · GitLab, Jira, Slack",
+      "description": "검색할 저장소, 이슈, 파일과 웹 페이지를 선택하고 개별 소스의 사용 여부를 설정하세요."
+    },
+    "CONNECTORS.html": {
+      "title": "커넥터 · Python",
+      "description": "레코드를 문서로 변환해 인덱서로 전달하는 사용자 정의 커넥터를 만드세요."
+    },
+    "INDEXING.html": {
+      "title": "인덱싱 · Qdrant",
+      "description": "변경 사항 감지, 텍스트 추출, 문서 분할과 검색 인덱스 갱신 과정을 살펴보세요."
+    },
+    "SEARCH.html": {
+      "title": "BM25와 벡터를 결합한 하이브리드 검색",
+      "description": "BM25와 벡터 검색 결과를 RRF로 통합하고 각 문서 조각의 출처를 확인하는 방법을 설명합니다."
+    },
+    "PROVIDERS.html": {
+      "title": "임베딩 모델과 검색 결과 재정렬",
+      "description": "검색 엔진의 코드를 바꾸지 않고 임베딩 모델, 재정렬 모듈과 문서 처리기를 교체하세요."
+    },
+    "RETRIEVAL.html": {
+      "title": "외부 검색 · RAG",
+      "description": "공통 인터페이스로 내장 검색 엔진이나 외부 RAG 서비스를 조회하고 같은 형식으로 결과를 받으세요."
+    },
+    "API.html": {
+      "title": "REST API · HTTP, JSON",
+      "description": "문서 검색, 인덱스 관리와 에이전트 메모리를 위한 REST API 인증 방법과 응답 예제를 확인하세요."
+    },
+    "MCP.html": {
+      "title": "검색 및 메모리용 MCP 서버",
+      "description": "MCP 클라이언트로 코드와 문서를 검색하고 해결책을 저장하거나 승인한 뒤 피드백을 보내세요."
+    },
+    "AGENTS.html": {
+      "title": "AI 에이전트 · MCP, REST API",
+      "description": "AI 에이전트로 문서를 검색하고 검증된 해결책을 공유 메모리에 저장해 새 대화에서 활용하세요."
+    },
+    "integrations.html": {
+      "title": "모든 통합 · MCP, REST API, SDK",
+      "description": "AI 도우미, 개발 도구와 프레임워크에 맞게 MCP, REST API 또는 SDK를 선택하세요."
+    },
+    "WEB-PANEL.html": {
+      "title": "웹 콘솔 · API",
+      "description": "웹 콘솔 API의 로그인 절차와 서비스 관리에 필요한 역할별 권한을 확인하세요."
+    },
+    "MONITORING.html": {
+      "title": "모니터링 · Prometheus, Grafana",
+      "description": "서비스 상태와 이벤트 로그를 확인하고 Prometheus와 Grafana로 검색 지표를 모니터링하세요."
+    },
+    "CONTROL.html": {
+      "title": "서비스 관리 · Control Plane",
+      "description": "웹 패널에서 색인 작업을 일시 정지하고 인덱스를 재구축하거나 재정렬 기능을 켜세요."
+    },
+    "BACKUP-RESTORE.html": {
+      "title": "백업 · 문서",
+      "description": "백업할 데이터와 설정을 선택하고 서비스를 복원한 후 검색이 정상 작동하는지 확인하세요."
+    },
+    "SECURITY.html": {
+      "title": "보안 · API, ACL",
+      "description": "자체 서버에서 API와 문서에 대한 접근을 제한하고 인증 키를 안전하게 관리하세요."
+    },
+    "TROUBLESHOOTING.html": {
+      "title": "문제 해결 · 문서",
+      "description": "서비스 상태와 로그로 시작 실패, 문서 누락과 검색 오류의 원인을 찾으세요."
+    },
+    "FAQ.html": {
+      "title": "자주 묻는 질문 · 문서",
+      "description": "설치, 서버 사양, 데이터 소스 연결과 AI 에이전트 검색에 관한 자주 묻는 질문에 답합니다."
+    },
+    "ARCHITECTURE.html": {
+      "title": "아키텍처 · FastEmbed, Qdrant",
+      "description": "API, 인덱서, FastEmbed와 Qdrant가 생성형 모델 없이 출처가 있는 문서 조각을 반환하는 과정을 설명합니다."
+    },
+    "DEVELOPMENT.html": {
+      "title": "개발 · 문서",
+      "description": "저장소 구조를 살펴보고 로컬 개발 환경을 설정한 뒤 서비스를 실행하고 변경 사항을 테스트하세요."
+    },
+    "PLUGIN-SDK.html": {
+      "title": "플러그인 SDK · Python",
+      "description": "Python 확장 패키지의 진입점을 등록하고 RAG Engine이 플러그인을 인식하는지 확인하세요."
+    },
+    "TESTING.html": {
+      "title": "테스트 · pytest",
+      "description": "pytest로 자동 테스트를 실행하고 변경 사항이 성능과 검색 품질에 미치는 영향을 확인하세요."
+    },
+    "BENCHMARKS.html": {
+      "title": "벤치마크 · Recall@k, MRR",
+      "description": "동일한 기준 쿼리로 검색 설정에 따른 속도와 정확도 차이를 비교하세요."
+    },
+    "adr/0001-per-tenant-index-isolation.html": {
+      "title": "인덱스 격리 · Qdrant",
+      "description": "테넌트마다 Qdrant 컬렉션을 분리하는 이유와 문서 접근 범위에 미치는 영향을 설명합니다."
+    },
+    "adr/0002-no-new-services-for-multi-tenancy.html": {
+      "title": "멀티테넌시 · ADR-0002",
+      "description": "새 서비스를 추가하지 않고 기존 서비스에서 여러 테넌트를 지원하기로 한 배경과 판단 기준을 설명합니다."
+    },
+    "adr/0003-universal-retrieval-providers.html": {
+      "title": "검색 공급자 · ADR-0003",
+      "description": "내장 검색과 외부 검색에 공통 인터페이스를 사용해 엔진 교체를 간소화한 설계를 설명합니다."
+    },
+    "adr/0004-agent-memory-lessons.html": {
+      "title": "AI 에이전트 공유 메모리",
+      "description": "해결책 초안의 승인 과정과 버전 관리, 기록 간 충돌 감지 및 검증된 해결책 검색 방식을 설명합니다."
+    },
+    "examples/lesson-collector.html": {
+      "title": "에이전트 메모리 예제 · Lessons API",
+      "description": "로컬 또는 API로 예제를 실행해 작업 이벤트로 초안을 만들고 나중에 저장된 해결책을 검색하세요."
+    },
+    "examples/agent-lessons.html": {
+      "title": "CLI 어댑터 · Claude Code, Codex, Gemini CLI",
+      "description": "Claude Code, Codex, OpenCode, Gemini CLI와 DeepSeek Harness에 공유 메모리를 연결하세요."
+    },
+    "sdk/python.html": {
+      "title": "Python SDK · RAG API",
+      "description": "Python 클라이언트를 설치하고 API 인증을 설정한 뒤 문서를 검색하고 에이전트 메모리를 사용하세요."
+    },
+    "sdk/typescript.html": {
+      "title": "TypeScript SDK · Deno, Bun, Node.js",
+      "description": "TypeScript 클라이언트를 Deno나 Bun에서 실행하거나 Node.js 및 브라우저용으로 빌드하세요."
+    },
+    "examples/rest-api.html": {
+      "title": "REST API · JSON",
+      "description": "REST API에서 JSON 레코드를 가져와 검색 가능한 문서로 변환하도록 커넥터를 설정하세요."
+    },
+    "examples/plugins.html": {
+      "title": "플러그인 · Python SDK",
+      "description": "Python 예제를 통해 SDK로 새 데이터 소스와 검색 모듈을 등록하는 방법을 알아보세요."
+    },
+    "examples/retrieval-providers/txtai.html": {
+      "title": "txtai 검색 · 문서",
+      "description": "txtai를 외부 검색 서비스로 연결하고 RAG Engine을 통해 기존 인덱스를 조회하세요."
+    },
+    "deploy/k8s.html": {
+      "title": "Kubernetes · Helm",
+      "description": "Helm으로 RAG Engine을 Kubernetes에 배포하고 시크릿과 노드 수에 맞는 스토리지를 설정하세요."
+    },
+    "deploy/grafana.html": {
+      "title": "Grafana 및 Loki · Prometheus",
+      "description": "Grafana 대시보드를 가져오고 Loki 로그를 연결해 검색 지연 시간과 캐시 적중률을 확인하세요."
+    },
+    "bench.html": {
+      "title": "색인 속도와 검색 지연 시간 측정",
+      "description": "벤치마크 스크립트로 색인 속도, API 처리량과 검색 지연 시간의 p50 및 p95를 측정하세요."
+    },
+    "eval.html": {
+      "title": "검색 품질 · Recall@k, MRR",
+      "description": "기준 쿼리와 기대 문서로 Recall@k와 MRR을 계산해 설정 변경 전후의 검색 품질을 비교하세요."
+    }
+  }
+}

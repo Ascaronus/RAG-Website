@@ -27,6 +27,7 @@ ROOT = "https://ragengine.dev/"
 REPO = "https://github.com/Ascaronus/RAG"
 NAV = json.loads((HERE / "navigation.json").read_text())
 ICONS = json.loads((HERE / "icons.json").read_text())
+RELATED = json.loads((HERE / "related.json").read_text())
 UI = json.loads((HERE / "ui.json").read_text())
 LANGS = list(UI)
 PAGES = {route: (n, icon) for n, (_, rows) in enumerate(NAV) for route, icon, _ in rows}
@@ -315,16 +316,17 @@ def variants(route, available):
     ]
 
 
-def render(lang, route, tree, words, meta, ui, shared, available):
+def render(lang, route, tree, seo, ui, shared, available):
     missing = lang not in available
-    title, desc = meta[route]
+    entry = seo["pages"][route]
+    title = entry["title"] + " | RAG Engine"
+    desc = entry["description"]
     label = ui["pages"][route]
     quick = route == "QUICKSTART.html"
-    if lang != "ru":
-        title = label + " · " + ui["docs"] + " | RAG Engine"
-        desc = words.get(key(desc), title)
-    if quick:
-        desc = ui["lead"]
+    related = "".join(
+        f'<li><a href="/{route_for(lang, page)}">{esc(seo["pages"][page]["title"])}</a></li>'
+        for page in RELATED[route]
+    )
     name = esc(label)
     if route == "README.html":
         name = esc(ui["docs"]) + " <em>RAG</em>"
@@ -374,10 +376,30 @@ def render(lang, route, tree, words, meta, ui, shared, available):
         ]
     }
     js.update(index="/doc-assets/" + lang + ".js", url="/" + path)
+    home = ROOT.rstrip("/") + landing(lang)
+    overview = ROOT + route_for(lang, "README.html")
+    trail = [("RAG Engine", home)]
+    if route != "README.html":
+        trail.append((ui["docs"], overview))
+    trail.append((entry["title"], ROOT + path))
+    breadcrumbs = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": name, "item": href}
+            for i, (name, href) in enumerate(trail, 1)
+        ],
+    }
     schema = {
         "@context": "https://schema.org",
         "@type": "TechArticle",
-        "headline": title,
+        "headline": entry["title"],
+        "@id": ROOT + path + "#article",
+        "mainEntityOfPage": ROOT + path,
+        "articleSection": group,
+        "about": {"@type": "SoftwareApplication", "@id": ROOT + "#software", "name": "RAG Engine"},
+        "publisher": {"@type": "Organization", "@id": ROOT + "#organization", "name": "Ascaronus RAG", "url": ROOT},
+        "image": ROOT + "rag-page/social.png",
         "description": desc,
         "inLanguage": lang,
         "url": ROOT + path,
@@ -399,6 +421,9 @@ def render(lang, route, tree, words, meta, ui, shared, available):
         languages=languages,
         group=esc(group),
         pager=pager,
+        related=related,
+        related_title=esc(seo["related"]),
+        breadcrumbs=json.dumps(breadcrumbs, ensure_ascii=False).replace("<", r"\u003c"),
         sidebar=sidebar(lang, ui, route),
         overview="/" + route_for(lang, "README.html"),
         github=REPO + "/blob/main/" + source_for(route),
@@ -408,7 +433,7 @@ def render(lang, route, tree, words, meta, ui, shared, available):
         diagram='<script defer src="/doc-assets/mermaid.min.js"></script>'
         if diagram
         else "",
-        robots='<meta name="robots" content="noindex">' if missing else "",
+        robots='<meta name="robots" content="noindex">' if missing else '<meta name="robots" content="max-image-preview:large">',
     )
     result = re.sub(r"\{\{(\w+)\}\}", lambda m: params[m[1]], TEMPLATE)
     return result, [label, "/" + path, group, desc, search]
@@ -475,6 +500,8 @@ def build(args):
         reviewed = reviews[lang]["paragraphs"]
         ui = localized_ui(lang)
         assert set(ui["pages"]) == set(PAGES)
+        seo = json.loads((HERE / "seo" / f"{lang}.json").read_text())
+        assert set(seo["pages"]) == set(RELATED) == set(PAGES)
         shared = header(site, lang, ui)
         index = []
         for route in PAGES:
@@ -484,7 +511,7 @@ def build(args):
             for node, value in edits:
                 replace_paragraph(node, value)
             result, item = render(
-                lang, route, tree, words, meta, ui, shared, available[route]
+                lang, route, tree, seo, ui, shared, available[route]
             )
             dest = site / route_for(lang, route)
             dest.parent.mkdir(parents=True, exist_ok=True)

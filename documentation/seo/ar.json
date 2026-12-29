@@ -1,0 +1,173 @@
+{
+  "related": "أدلة ذات صلة",
+  "pages": {
+    "README.html": {
+      "title": "التوثيق · نظرة عامة",
+      "description": "ثبّت RAG Engine واربط المصادر لاستخدام البحث والذاكرة المشتركة عبر MCP أو REST API."
+    },
+    "QUICKSTART.html": {
+      "title": "البدء السريع · Docker Compose",
+      "description": "شغّل الخدمة باستخدام Docker Compose واربط مستودعًا ونفّذ أول عملية بحث."
+    },
+    "INSTALLATION.html": {
+      "title": "التثبيت · Linux, Windows, Kubernetes",
+      "description": "ثبّت الخدمة على Linux أو Windows واختر النشر عبر Docker Compose أو Kubernetes."
+    },
+    "CONFIGURATION.html": {
+      "title": "الإعدادات · .env",
+      "description": "اضبط إعدادات API والمفهرس والنماذج ومصادر البيانات باستخدام متغيرات البيئة."
+    },
+    "RESOURCES.html": {
+      "title": "الموارد · CPU, RAM",
+      "description": "قدّر احتياجات المعالج والذاكرة والقرص للفهرسة والبحث من دون بطاقة رسومات."
+    },
+    "SOURCES.html": {
+      "title": "مصادر البيانات · GitLab, Jira, Slack",
+      "description": "حدّد المستودعات والمهام والملفات وصفحات الويب المراد فهرستها وعطّل المصادر غير المطلوبة."
+    },
+    "CONNECTORS.html": {
+      "title": "الموصلات · Python",
+      "description": "أنشئ موصّلًا يحوّل سجلات المصدر إلى مستندات ويمررها إلى المفهرس."
+    },
+    "INDEXING.html": {
+      "title": "الفهرسة · Qdrant",
+      "description": "تتبّع تغييرات المصدر واستخراج النص وتقسيمه إلى مقاطع وتحديث فهرس البحث."
+    },
+    "SEARCH.html": {
+      "title": "البحث الهجين باستخدام BM25 والمتجهات",
+      "description": "تعرّف على دمج نتائج BM25 والبحث بالمتجهات باستخدام RRF والوصول إلى مصدر كل مقطع."
+    },
+    "PROVIDERS.html": {
+      "title": "نماذج التضمين وإعادة ترتيب النتائج",
+      "description": "بدّل نموذج التضمين أو وحدة إعادة الترتيب أو معالج المستندات دون تعديل شيفرة المحرك."
+    },
+    "RETRIEVAL.html": {
+      "title": "البحث الخارجي · RAG",
+      "description": "استخدم واجهة موحدة للبحث في المحرك المدمج أو خدمات RAG خارجية."
+    },
+    "API.html": {
+      "title": "REST API · HTTP, JSON",
+      "description": "راجع المصادقة وأمثلة طلبات REST API للبحث وإدارة الفهرس وذاكرة الوكلاء."
+    },
+    "MCP.html": {
+      "title": "خادم MCP للبحث وذاكرة الوكلاء",
+      "description": "اربط عميل MCP للبحث في الشيفرة والمستندات وحفظ الحلول واعتمادها وإرسال الملاحظات."
+    },
+    "AGENTS.html": {
+      "title": "وكلاء الذكاء الاصطناعي · MCP, REST API",
+      "description": "امنح الوكيل حق البحث في المستندات وحفظ الحلول المعتمدة لاستخدامها في جلسات لاحقة."
+    },
+    "integrations.html": {
+      "title": "كل عمليات التكامل · MCP, REST API, SDK",
+      "description": "اختر بين MCP وREST API وحزم SDK لربط المساعدات الذكية وبيئات التطوير."
+    },
+    "WEB-PANEL.html": {
+      "title": "لوحة الويب · API",
+      "description": "راجع واجهة لوحة التحكم وإجراءات تسجيل الدخول وصلاحيات إدارة الخدمات."
+    },
+    "MONITORING.html": {
+      "title": "المراقبة · Prometheus, Grafana",
+      "description": "تحقق من حالة الخدمات وسجلات الأحداث وراقب المؤشرات باستخدام Prometheus وGrafana."
+    },
+    "CONTROL.html": {
+      "title": "إدارة الخدمات · Control Plane",
+      "description": "أوقف الفهرسة مؤقتًا أو أعد بناء الفهرس وفعّل إعادة ترتيب النتائج من لوحة التحكم."
+    },
+    "BACKUP-RESTORE.html": {
+      "title": "النسخ الاحتياطي · التوثيق",
+      "description": "حدّد البيانات والإعدادات المطلوب حفظها ثم استعد الخدمة واختبر البحث."
+    },
+    "SECURITY.html": {
+      "title": "الأمان · API, ACL",
+      "description": "اضبط الوصول إلى الواجهات والمستندات واحفظ المفاتيح بأمان على خادمك."
+    },
+    "TROUBLESHOOTING.html": {
+      "title": "استكشاف الأخطاء · التوثيق",
+      "description": "استعن بحالة الخدمات وسجلاتها لتحديد أسباب أخطاء التشغيل والفهرسة والبحث."
+    },
+    "FAQ.html": {
+      "title": "الأسئلة الشائعة · التوثيق",
+      "description": "إجابات عن أسئلة التثبيت ومتطلبات الخادم وربط المصادر ووكلاء الذكاء الاصطناعي."
+    },
+    "ARCHITECTURE.html": {
+      "title": "البنية · FastEmbed, Qdrant",
+      "description": "كيف تتعاون API والمفهرس وFastEmbed وQdrant لإرجاع مقاطع مع مصادرها دون نموذج توليدي."
+    },
+    "DEVELOPMENT.html": {
+      "title": "التطوير · التوثيق",
+      "description": "استكشف بنية المستودع وجهّز بيئة التطوير المحلية واختبر التغييرات قبل إرسالها."
+    },
+    "PLUGIN-SDK.html": {
+      "title": "حزمة تطوير الإضافات · Python",
+      "description": "سجّل نقطة دخول حزمة Python وتأكد من أن RAG Engine يتعرف على الإضافة."
+    },
+    "TESTING.html": {
+      "title": "الاختبارات · pytest",
+      "description": "شغّل اختبارات pytest وقِس أثر التغييرات على الأداء وجودة البحث."
+    },
+    "BENCHMARKS.html": {
+      "title": "قياس الأداء · Recall@k, MRR",
+      "description": "قارن سرعة البحث ودقته بين إعدادات مختلفة باستخدام الاستعلامات المرجعية نفسها."
+    },
+    "adr/0001-per-tenant-index-isolation.html": {
+      "title": "عزل الفهارس · Qdrant",
+      "description": "لماذا تُخصّص مجموعة Qdrant لكل مستأجر وكيف يحد ذلك من الوصول إلى المستندات."
+    },
+    "adr/0002-no-new-services-for-multi-tenancy.html": {
+      "title": "تعدد المستأجرين · ADR-0002",
+      "description": "تعرّف على أسباب دعم عدة مستأجرين ضمن الخدمات الحالية ومعايير اختيار هذا التصميم."
+    },
+    "adr/0003-universal-retrieval-providers.html": {
+      "title": "موفّرو البحث · ADR-0003",
+      "description": "كيف تسهّل الواجهة المشتركة التبديل بين البحث المدمج وخدمات البحث الخارجية."
+    },
+    "adr/0004-agent-memory-lessons.html": {
+      "title": "الذاكرة المشتركة لوكلاء الذكاء الاصطناعي",
+      "description": "تتبّع الحل من المسودة إلى الاعتماد وتعرّف على حفظ الإصدارات ورصد التعارضات واسترجاع الحلول."
+    },
+    "examples/lesson-collector.html": {
+      "title": "مثال على ذاكرة الوكلاء · Lessons API",
+      "description": "شغّل المثال محليًا أو عبر API لإنشاء مسودة من أحداث المهمة واسترجاع الحل المحفوظ."
+    },
+    "examples/agent-lessons.html": {
+      "title": "محوّلات CLI · Claude Code, Codex, Gemini CLI",
+      "description": "اربط الذاكرة المشتركة بكل من Claude Code وCodex وOpenCode وGemini CLI وDeepSeek Harness."
+    },
+    "sdk/python.html": {
+      "title": "Python SDK · RAG API",
+      "description": "ثبّت عميل Python واضبط المصادقة للبحث في المستندات واستخدام ذاكرة الوكلاء."
+    },
+    "sdk/typescript.html": {
+      "title": "TypeScript SDK · Deno, Bun, Node.js",
+      "description": "شغّل عميل TypeScript في Deno أو Bun أو جهّزه للعمل مع Node.js والمتصفحات."
+    },
+    "examples/rest-api.html": {
+      "title": "REST API · JSON",
+      "description": "اضبط موصّلًا لاستيراد سجلات JSON من REST API وتحويلها إلى مستندات قابلة للبحث."
+    },
+    "examples/plugins.html": {
+      "title": "الإضافات · Python SDK",
+      "description": "تعرّف من أمثلة Python على تسجيل مصادر بيانات ومكونات بحث مخصصة عبر SDK."
+    },
+    "examples/retrieval-providers/txtai.html": {
+      "title": "البحث باستخدام txtai · التوثيق",
+      "description": "اربط txtai كمحرك بحث خارجي واستعلم عن فهرسه الحالي من خلال RAG Engine."
+    },
+    "deploy/k8s.html": {
+      "title": "Kubernetes · Helm",
+      "description": "انشر RAG Engine على Kubernetes باستخدام Helm واضبط الأسرار والتخزين بحسب عدد العقد."
+    },
+    "deploy/grafana.html": {
+      "title": "Grafana وLoki · Prometheus",
+      "description": "استورد لوحة Grafana واربط سجلات Loki لمتابعة زمن البحث وحالة المفهرس."
+    },
+    "bench.html": {
+      "title": "قياس سرعة الفهرسة وزمن البحث",
+      "description": "قِس سرعة الفهرسة ومعدل معالجة الطلبات وزمن البحث عند المئينين 50 و95."
+    },
+    "eval.html": {
+      "title": "جودة البحث · Recall@k, MRR",
+      "description": "احسب Recall@k وMRR باستخدام استعلامات مرجعية ومستندات متوقعة وقارن جودة البحث."
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "related": "Powiązane poradniki",
+  "pages": {
+    "README.html": {
+      "title": "Dokumentacja · Przegląd",
+      "description": "Zainstaluj RAG Engine i skonfiguruj wyszukiwanie oraz wspólną pamięć agentów AI."
+    },
+    "QUICKSTART.html": {
+      "title": "Szybki start · Docker Compose",
+      "description": "Uruchom RAG Engine w Docker Compose i przeszukaj pierwsze repozytorium."
+    },
+    "INSTALLATION.html": {
+      "title": "Instalacja · Linux, Windows, Kubernetes",
+      "description": "Zainstaluj usługę w systemie Linux lub Windows za pomocą Docker Compose lub Kubernetes."
+    },
+    "CONFIGURATION.html": {
+      "title": "Konfiguracja · .env",
+      "description": "Ustaw zmienne środowiskowe dla API, indeksatora, modeli i źródeł danych."
+    },
+    "RESOURCES.html": {
+      "title": "Zasoby · CPU, RAM",
+      "description": "Oszacuj zużycie procesora, pamięci i dysku przy indeksowaniu i wyszukiwaniu bez GPU."
+    },
+    "SOURCES.html": {
+      "title": "Źródła danych · GitLab, Jira, Slack",
+      "description": "Wybierz repozytoria, zgłoszenia, pliki i strony do indeksowania."
+    },
+    "CONNECTORS.html": {
+      "title": "Konektory · Python",
+      "description": "Utwórz konektor, który przekształca rekordy w dokumenty i przekazuje je do indeksatora."
+    },
+    "INDEXING.html": {
+      "title": "Indeksowanie · Qdrant",
+      "description": "Zobacz, jak RAG Engine wyodrębnia tekst, dzieli go na fragmenty i aktualizuje indeks."
+    },
+    "SEARCH.html": {
+      "title": "Wyszukiwanie hybrydowe z BM25 i wektorami",
+      "description": "Zobacz, jak RRF łączy wyniki BM25 i wyszukiwania wektorowego oraz jak dotrzeć do źródeł."
+    },
+    "PROVIDERS.html": {
+      "title": "Modele wektorowe i ranking wyników",
+      "description": "Zmień model wektorowy, moduł sortowania wyników lub przetwarzania dokumentów."
+    },
+    "RETRIEVAL.html": {
+      "title": "Wyszukiwanie zewnętrzne · RAG",
+      "description": "Korzystaj z wbudowanego silnika i zewnętrznych usług RAG przez wspólny interfejs."
+    },
+    "API.html": {
+      "title": "REST API · HTTP, JSON",
+      "description": "Poznaj parametry i odpowiedzi REST API do wyszukiwania i zarządzania pamięcią agentów."
+    },
+    "MCP.html": {
+      "title": "Serwer MCP do wyszukiwania i obsługi pamięci",
+      "description": "Podłącz klienta MCP, wyszukuj kod i dokumenty oraz zatwierdzaj rozwiązania."
+    },
+    "AGENTS.html": {
+      "title": "Agenci AI · MCP, REST API",
+      "description": "Udostępnij agentom AI dokumenty i zapisz rozwiązania na potrzeby kolejnych sesji."
+    },
+    "integrations.html": {
+      "title": "Wszystkie integracje · MCP, REST API, SDK",
+      "description": "Wybierz MCP, REST API lub SDK, aby podłączyć asystentów AI i narzędzia programistyczne."
+    },
+    "WEB-PANEL.html": {
+      "title": "Panel WWW · API",
+      "description": "Sprawdź zasady logowania do panelu, jego API i uprawnienia do zarządzania usługami."
+    },
+    "MONITORING.html": {
+      "title": "Monitorowanie · Prometheus, Grafana",
+      "description": "Monitoruj usługi i wskaźniki wyszukiwania w Prometheus i Grafanie."
+    },
+    "CONTROL.html": {
+      "title": "Zarządzanie usługami · Control Plane",
+      "description": "Wstrzymaj indeksowanie lub przebuduj indeks w panelu administracyjnym."
+    },
+    "BACKUP-RESTORE.html": {
+      "title": "Kopie zapasowe · Dokumentacja",
+      "description": "Utwórz kopię danych i ustawień, przywróć usługę i sprawdź wyszukiwanie."
+    },
+    "SECURITY.html": {
+      "title": "Bezpieczeństwo · API, ACL",
+      "description": "Ogranicz dostęp do API i dokumentów oraz zabezpiecz klucze na serwerze."
+    },
+    "TROUBLESHOOTING.html": {
+      "title": "Diagnostyka · Dokumentacja",
+      "description": "Ustal przyczynę błędów uruchamiania, indeksowania i wyszukiwania na podstawie logów."
+    },
+    "FAQ.html": {
+      "title": "Częste pytania · Dokumentacja",
+      "description": "Odpowiedzi na pytania o instalację, sprzęt, źródła danych i agentów AI."
+    },
+    "ARCHITECTURE.html": {
+      "title": "Architektura · FastEmbed, Qdrant",
+      "description": "Zobacz, jak API, indeksator, FastEmbed i Qdrant zwracają fragmenty ze źródłami bez modelu generatywnego."
+    },
+    "DEVELOPMENT.html": {
+      "title": "Rozwój · Dokumentacja",
+      "description": "Przygotuj lokalne środowisko programistyczne i przetestuj zmiany przed wysłaniem."
+    },
+    "PLUGIN-SDK.html": {
+      "title": "SDK wtyczek · Python",
+      "description": "Utwórz pakiet Pythona, zarejestruj punkt wejścia i sprawdź ładowanie wtyczki."
+    },
+    "TESTING.html": {
+      "title": "Testowanie · pytest",
+      "description": "Uruchom pytest i sprawdź wpływ zmian na wydajność i jakość wyszukiwania."
+    },
+    "BENCHMARKS.html": {
+      "title": "Testy wydajności · Recall@k, MRR",
+      "description": "Porównaj szybkość i jakość wyszukiwania dla tych samych zapytań wzorcowych."
+    },
+    "adr/0001-per-tenant-index-isolation.html": {
+      "title": "Izolacja indeksów · Qdrant",
+      "description": "Dlaczego każdy dzierżawca ma własną kolekcję w Qdrant i jak to ogranicza dostęp do danych."
+    },
+    "adr/0002-no-new-services-for-multi-tenancy.html": {
+      "title": "Wielodostępność · ADR-0002",
+      "description": "Dlaczego obsługę wielu dzierżawców dodano do istniejących usług i jakie kryteria wpłynęły na decyzję."
+    },
+    "adr/0003-universal-retrieval-providers.html": {
+      "title": "Dostawcy wyszukiwania · ADR-0003",
+      "description": "Zobacz, jak wspólny interfejs ułatwia przełączanie między wbudowaną a zewnętrzną wyszukiwarką."
+    },
+    "adr/0004-agent-memory-lessons.html": {
+      "title": "Wspólna pamięć agentów AI",
+      "description": "Prześledź drogę od szkicu do zatwierdzonego rozwiązania i zobacz, jak system wykrywa sprzeczności."
+    },
+    "examples/lesson-collector.html": {
+      "title": "Przykład pamięci agentów · Lessons API",
+      "description": "Utwórz szkic i odszukaj zapisane rozwiązanie w przykładzie lokalnym lub przez API."
+    },
+    "examples/agent-lessons.html": {
+      "title": "Adaptery CLI · Claude Code, Codex, Gemini CLI",
+      "description": "Skonfiguruj wspólną pamięć dla Claude Code, Codex, OpenCode, Gemini CLI i DeepSeek Harness."
+    },
+    "sdk/python.html": {
+      "title": "Python SDK · RAG API",
+      "description": "Zainstaluj klienta w Pythonie do wyszukiwania dokumentów i obsługi pamięci agentów."
+    },
+    "sdk/typescript.html": {
+      "title": "TypeScript SDK · Deno, Bun, Node.js",
+      "description": "Uruchom klienta TypeScript w Deno lub Bun albo skompiluj go dla Node.js i przeglądarek."
+    },
+    "examples/rest-api.html": {
+      "title": "REST API · JSON",
+      "description": "Zaimportuj rekordy JSON z REST API i dodaj je do indeksu bez pisania kodu w Pythonie."
+    },
+    "examples/plugins.html": {
+      "title": "Wtyczki · Python SDK",
+      "description": "Skorzystaj z przykładów w Pythonie, aby rejestrować źródła i moduły wyszukiwania przez SDK."
+    },
+    "examples/retrieval-providers/txtai.html": {
+      "title": "Wyszukiwanie z txtai · Dokumentacja",
+      "description": "Podłącz txtai jako zewnętrzną usługę i przeszukuj jej indeks za pomocą RAG Engine."
+    },
+    "deploy/k8s.html": {
+      "title": "Kubernetes · Helm",
+      "description": "Wdróż RAG Engine w Kubernetes za pomocą Helm i skonfiguruj sekrety oraz pamięć masową."
+    },
+    "deploy/grafana.html": {
+      "title": "Grafana i Loki · Prometheus",
+      "description": "Zaimportuj pulpit Grafany, podłącz logi Loki i monitoruj czas odpowiedzi i stan indeksatora."
+    },
+    "bench.html": {
+      "title": "Pomiar indeksowania i czasu odpowiedzi",
+      "description": "Zmierz szybkość indeksowania, przepustowość API i czas odpowiedzi w percentylach p50 i p95."
+    },
+    "eval.html": {
+      "title": "Jakość wyszukiwania · Recall@k, MRR",
+      "description": "Oblicz Recall@k i MRR dla zapytań wzorcowych i oczekiwanych dokumentów, aby porównać jakość wyników."
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "related": "関連ガイド",
+  "pages": {
+    "README.html": {
+      "title": "ドキュメント · 概要",
+      "description": "サーバーに RAG Engine を導入し、MCP や REST API 経由で検索と共有メモリを利用する手順です。"
+    },
+    "QUICKSTART.html": {
+      "title": "クイックスタート · Docker Compose",
+      "description": "Docker Compose で起動し、リポジトリを接続して最初の検索を実行します。"
+    },
+    "INSTALLATION.html": {
+      "title": "インストール · Linux, Windows, Kubernetes",
+      "description": "Linux と Windows へのインストールと Docker Compose や Kubernetes を使う方法を紹介します。"
+    },
+    "CONFIGURATION.html": {
+      "title": "設定 · .env",
+      "description": "環境変数で API、インデクサー、モデル、データソースへの接続を設定します。"
+    },
+    "RESOURCES.html": {
+      "title": "リソース · CPU, RAM",
+      "description": "GPU なしで文書の索引作成と検索を行う際に必要な CPU、メモリ、ディスク容量を見積もります。"
+    },
+    "SOURCES.html": {
+      "title": "データソース · GitLab, Jira, Slack",
+      "description": "検索対象のリポジトリ、課題、ファイル、Web ページを選び、ソースごとの有効・無効を設定します。"
+    },
+    "CONNECTORS.html": {
+      "title": "コネクタ · Python",
+      "description": "独自のコネクタでデータを文書に変換し、インデクサーに渡す方法を説明します。"
+    },
+    "INDEXING.html": {
+      "title": "インデックス作成 · Qdrant",
+      "description": "変更の検出、テキストの抽出と分割、検索インデックスの更新までの流れを確認します。"
+    },
+    "SEARCH.html": {
+      "title": "BM25 とベクトルによるハイブリッド検索",
+      "description": "BM25 とベクトル検索の結果を RRF で統合し、各断片の出典を確認する方法を説明します。"
+    },
+    "PROVIDERS.html": {
+      "title": "埋め込みモデルと再ランキング",
+      "description": "検索エンジン本体を変更せずに埋め込みモデルや再ランキング処理を切り替えます。"
+    },
+    "RETRIEVAL.html": {
+      "title": "外部検索 · RAG",
+      "description": "内蔵検索と外部 RAG サービスを共通のインターフェースから利用します。"
+    },
+    "API.html": {
+      "title": "REST API · HTTP, JSON",
+      "description": "文書検索、インデックス管理、エージェントメモリに使う REST API の認証方法と応答例です。"
+    },
+    "MCP.html": {
+      "title": "検索とメモリ用の MCP サーバー",
+      "description": "MCP クライアントでコードや文書を検索し、解決策を保存、承認してフィードバックを送ります。"
+    },
+    "AGENTS.html": {
+      "title": "AI エージェント · MCP, REST API",
+      "description": "AI エージェントに文書を検索させ、確認済みの解決策を保存して次のセッションで再利用します。"
+    },
+    "integrations.html": {
+      "title": "すべての連携 · MCP, REST API, SDK",
+      "description": "AI アシスタントや開発環境に合わせて MCP、REST API、SDK から接続方法を選びます。"
+    },
+    "WEB-PANEL.html": {
+      "title": "管理画面 · API",
+      "description": "管理画面の API、ログイン手順、サービスの保守に必要な権限を確認します。"
+    },
+    "MONITORING.html": {
+      "title": "監視 · Prometheus, Grafana",
+      "description": "サービスの状態とログを確認し、Prometheus と Grafana で検索指標を監視します。"
+    },
+    "CONTROL.html": {
+      "title": "サービス管理 · Control Plane",
+      "description": "管理画面から索引作成を一時停止し、インデックスを再構築する手順を解説します。"
+    },
+    "BACKUP-RESTORE.html": {
+      "title": "バックアップ · ドキュメント",
+      "description": "バックアップ対象を選び、サービスを復元して検索が正常に動くか確認します。"
+    },
+    "SECURITY.html": {
+      "title": "セキュリティ · API, ACL",
+      "description": "API と文書へのアクセスを制限し、認証キーを自社サーバーで安全に管理します。"
+    },
+    "TROUBLESHOOTING.html": {
+      "title": "トラブル対処 · ドキュメント",
+      "description": "サービスの状態とログから起動、索引作成、検索の問題を切り分けます。"
+    },
+    "FAQ.html": {
+      "title": "よくある質問 · ドキュメント",
+      "description": "導入方法、サーバー要件、データソース、AI エージェント連携に関するよくある質問に答えます。"
+    },
+    "ARCHITECTURE.html": {
+      "title": "アーキテクチャ · FastEmbed, Qdrant",
+      "description": "API、インデクサー、FastEmbed、Qdrant が生成モデルなしで出典付きの断片を返す仕組みです。"
+    },
+    "DEVELOPMENT.html": {
+      "title": "開発 · ドキュメント",
+      "description": "リポジトリの構成を確認し、ローカル環境でサービスを起動して変更内容をテストします。"
+    },
+    "PLUGIN-SDK.html": {
+      "title": "プラグイン SDK · Python",
+      "description": "Python 拡張機能のエントリーポイントを登録し、プラグインの読み込みを確認します。"
+    },
+    "TESTING.html": {
+      "title": "テスト · pytest",
+      "description": "pytest を実行し、変更がサービスの性能と検索精度に与える影響を確認します。"
+    },
+    "BENCHMARKS.html": {
+      "title": "ベンチマーク · Recall@k, MRR",
+      "description": "同じ評価用クエリで検索速度と精度を測り、設定ごとの結果を比較します。"
+    },
+    "adr/0001-per-tenant-index-isolation.html": {
+      "title": "インデックス分離 · Qdrant",
+      "description": "テナントごとに Qdrant コレクションを分ける理由と文書へのアクセス範囲を説明します。"
+    },
+    "adr/0002-no-new-services-for-multi-tenancy.html": {
+      "title": "マルチテナント · ADR-0002",
+      "description": "既存サービスで複数のテナントをサポートする設計を選んだ理由を解説します。"
+    },
+    "adr/0003-universal-retrieval-providers.html": {
+      "title": "検索プロバイダー · ADR-0003",
+      "description": "共通のインターフェースで内蔵検索と外部検索を切り替えられる設計を説明します。"
+    },
+    "adr/0004-agent-memory-lessons.html": {
+      "title": "AI エージェントの共有メモリ",
+      "description": "解決策の下書きと承認、バージョン管理、矛盾の検出と確認済みの記録の検索を説明します。"
+    },
+    "examples/lesson-collector.html": {
+      "title": "エージェントの記憶の使用例 · Lessons API",
+      "description": "ローカルまたは API 経由で例を実行し、作業記録から解決策の下書きを作成して保存後に検索します。"
+    },
+    "examples/agent-lessons.html": {
+      "title": "CLI アダプター · Claude Code, Codex, Gemini CLI",
+      "description": "Claude Code、Codex、OpenCode、Gemini CLI、DeepSeek Harness で共有メモリを設定します。"
+    },
+    "sdk/python.html": {
+      "title": "Python SDK · RAG API",
+      "description": "Python クライアントを導入し、API 認証を設定して文書検索とエージェントメモリを利用します。"
+    },
+    "sdk/typescript.html": {
+      "title": "TypeScript SDK · Deno, Bun, Node.js",
+      "description": "TypeScript クライアントを Deno や Bun で実行し、Node.js やブラウザー向けにビルドします。"
+    },
+    "examples/rest-api.html": {
+      "title": "REST API · JSON",
+      "description": "REST API から JSON データを取り込み、検索可能な文書に変換するコネクタの設定例です。"
+    },
+    "examples/plugins.html": {
+      "title": "プラグイン · Python SDK",
+      "description": "Python のサンプルを使い、SDK で独自のデータソースや検索処理を登録します。"
+    },
+    "examples/retrieval-providers/txtai.html": {
+      "title": "txtai による検索 · ドキュメント",
+      "description": "外部検索サービスとして txtai を接続し、既存のインデックスを RAG Engine から検索します。"
+    },
+    "deploy/k8s.html": {
+      "title": "Kubernetes · Helm",
+      "description": "Helm で Kubernetes にデプロイし、シークレットとノード構成に応じたストレージを設定します。"
+    },
+    "deploy/grafana.html": {
+      "title": "Grafana と Loki · Prometheus",
+      "description": "Grafana にダッシュボードを読み込み、Loki のログ、応答時間、キャッシュのヒット率を確認します。"
+    },
+    "bench.html": {
+      "title": "インデックス作成速度と検索時間の測定",
+      "description": "スクリプトで索引作成速度、API のスループット、検索の応答時間の p50 と p95 を測定します。"
+    },
+    "eval.html": {
+      "title": "検索品質 · Recall@k, MRR",
+      "description": "評価用クエリと期待する文書を使って Recall@k と MRR を算出し、設定変更前後の検索精度を比較します。"
+    }
+  }
+}
