@@ -22,11 +22,15 @@ jobs:
           package-manager-cache: false
       - name: Verify translations and render website
         run: node scripts/build-pages.cjs
-      - name: Upload Pages artifact
+      - name: Package Pages and verify archived security.txt
+        run: bash scripts/package-pages.sh build/pages
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v4
         with:
-          path: build/pages
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

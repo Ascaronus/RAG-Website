@@ -130,6 +130,32 @@ function render(code, tag) {
   fs.mkdirSync(file(folder(code)),{recursive:true});
   fs.writeFileSync(file(folder(code)+'index.html'),markup);
 }
+
+// Publish only this file from docs/public. Keep a single source for both Pages builds.
+const securityPath = '.well-known/security.txt';
+const security = read('public/' + securityPath);
+const fieldsFor = name => security.split(/\r?\n/)
+  .filter(line => line.toLowerCase().startsWith(name + ':'))
+  .map(line => line.slice(name.length + 1).trim());
+const contacts = fieldsFor('contact');
+assert.ok(contacts.length, 'security.txt needs a Contact');
+for (const contact of contacts) {
+  assert.ok(!/\s/.test(contact) && /^(https:\/\/|mailto:|tel:).+/i.test(contact)
+    && URL.canParse(contact), 'Invalid security.txt Contact');
+}
+assert.ok(fieldsFor('canonical').includes(origin + securityPath), 'Wrong security.txt Canonical');
+const expires = fieldsFor('expires');
+assert.equal(expires.length, 1, 'security.txt needs exactly one Expires');
+assert.match(expires[0], /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/, 'Use UTC for security.txt Expires');
+const expiry = Date.parse(expires[0]);
+assert.ok(Number.isFinite(expiry) && new Date(expiry).toISOString() === expires[0].replace('Z', '.000Z'),
+  'Invalid security.txt Expires date');
+const remaining = expiry - Date.now();
+assert.ok(remaining > 0, 'security.txt expired on ' + expires[0]);
+if (remaining <= 30 * 86400000) console.warn('::warning::Renew security.txt before ' + expires[0]);
+fs.mkdirSync(file('.well-known'), {recursive:true});
+fs.copyFileSync(path.join(dir, 'public', securityPath), file(securityPath));
+
 fs.writeFileSync(file('robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+origin+'sitemap.xml\n');
 // Use exactly the same set of language variants in the HTML and XML.
 const variants = alt.map(([lang,href]) =>
