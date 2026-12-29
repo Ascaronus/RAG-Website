@@ -285,32 +285,6 @@ h2 em{font:italic 1em/1.1 Lora,Georgia,serif;color:var(--accent)}
 .lines a span{font-size:21px}
 
 html:has(#donation[open]){overflow:hidden}
-#donation{width:min(94vw,930px);max-width:96vw;max-height:96dvh;background:radial-gradient(ellipse at 50% 0,var(--glow),transparent 50%),var(--bg);border-radius:26px;padding:26px 28px 22px;text-align:center;box-shadow:0 20px 100px #0006;overscroll-behavior:contain}
-#donation .x{position:absolute;right:8px;top:8px;display:grid;place-items:center;width:38px;height:38px;color:var(--soft);border-radius:50%}
-#donation .x:hover{background:var(--tint)}
-#donation h2{font-size:clamp(24px,6vw,32px);letter-spacing:-.05em;margin:3px auto 8px;line-height:1.2}
-#donation p{font-size:14px;line-height:1.45;color:var(--soft);margin:0}
-#donation .nets{display:grid;grid-template-columns:1fr 1fr;padding:4px;gap:5px;background:var(--tint);border:1px solid var(--border);border-radius:16px;margin:12px 0 16px}
-#donation .nets button{display:flex;align-items:center;gap:9px;height:44px;border-radius:12px;justify-content:center;font-weight:700;font-size:15px;color:var(--soft)}
-#donation .nets [aria-pressed=true]{background:var(--accent);color:var(--inv);box-shadow:var(--shadow)}
-#donation figure{margin:0;padding:0}
-#donation .payqr{display:block;width:min(210px,68vw,30dvh);height:auto;border-radius:15px;margin:0 auto;box-shadow:0 0 0 1px var(--border)}
-#donation figcaption{font-size:13px;color:var(--soft);margin:15px auto 5px}
-#donation code{font:15px/1.43 ui-monospace,Consolas,monospace;white-space:normal;word-break:break-all;user-select:all;display:block;max-width:25ch;margin:auto;background:none;padding:0;color:var(--fg)}
-#pay-TRON code{max-width:18ch}
-#donation #wallet-copy{width:100%;display:flex;align-items:center;justify-content:center;margin:17px 0 12px;min-height:48px;gap:10px;font-size:15px}
-#donation .warn{font-size:13px;max-width:44ch;margin:auto}
-#donation .warn b{color:var(--note)}
-@media(max-height:690px),(max-width:355px){
-#donation{padding:17px 16px 14px}
-#donation h2{font-size:24px;margin-bottom:4px}
-#donation .nets{margin:10px 0 12px}
-#donation .nets button{height:38px}
-#donation .payqr{width:min(185px,32dvh)}
-#donation figcaption{margin:9px 0 3px}
-#donation code{font-size:14px}
-#donation #wallet-copy{margin:10px auto 9px;min-height:44px}
-#donation .warn{font-size:12px}}
 @media(max-width:1000px){.split,#contact{grid-template-columns:1fr;gap:28px}.split p{max-width:70ch}.split .guide{margin-bottom:0}}
 @media(max-width:780px){.results{padding:22px}.lines>*{grid-template-columns:1fr auto}.lines small{grid-column:1/-1}.lines span{font-size:13px}.switcher button{padding:9px 13px}#sources>div{display:block}#sources p{margin-top:5px}.split h2{font-size:33px}#contact{gap:12px;padding-block:37px}}
 
@@ -515,18 +489,15 @@ footer .foot-support{padding:12px 22px 12px 14px;overflow:hidden;background:radi
 @media(max-width:410px){.support-intro{gap:7px}.gold-star{width:62px}.gold-star img{width:77px}footer .foot-support h2{font-size:19px}}
 
 html[dir=rtl] .lines>*{text-align:start}
-html[dir=rtl] .lines,html[dir=rtl] .nets,#pay-info,.bar+#snippet{direction:ltr}
+html[dir=rtl] .lines,html[dir=rtl] .nets,.bar+#snippet{direction:ltr}
 html[dir=rtl] .scene{direction:ltr}
 html[dir=rtl] .orb-tag{unicode-bidi:plaintext}
 html[dir=rtl] :is(h1,h2,h1 em,h2 em){letter-spacing:normal;line-height:1.34}
 html[dir=rtl] #policy article{direction:ltr}
-html[dir=rtl] #donation .x{left:8px;right:auto}
 #query,#hits,.folds,.split>div,.results,.foot-support,.support-intro{min-width:0;overflow-wrap:anywhere}
 #orbit-hint{max-width:100%;white-space:normal;text-align:center}
 #orbit-hint svg{flex:none}
 .orb-tag{max-width:46%;overflow:hidden;text-overflow:ellipsis}
-#donation h2{padding-inline:16px}
-#donation .warn{overflow-wrap:anywhere}
 #sources>div{grid-template-columns:minmax(0,27%) minmax(0,1fr)}
 #sources bdi{overflow-wrap:anywhere}
 #navigation>a{white-space:nowrap}
@@ -570,41 +541,92 @@ h1{text-wrap:balance}
  .release{font-size:12px}
 }
 
-/* Suggested support levels and independent, one-time wallet transfers. */
-#donation .fund-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start;gap:26px;margin-top:20px}
-.evolution{text-align:start;min-width:0}
-.evolution summary{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.025em;list-style:none;cursor:pointer;overflow-wrap:anywhere}
+/* Support dialog */
+#donation{--pad:28px;--qr:166px;--space:22px;--surface:#141413;--tile:#1e1e1c;width:min(94vw,610px);max-width:96vw;max-height:92dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--surface);border-radius:26px;box-shadow:0 24px 100px #0007;text-align:start}
+html[data-theme=light] #donation{--surface:#fffefa;--tile:#f6f4ef}
+#donation .fund-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:22px var(--pad) 18px;background:var(--surface)}
+#donation h2{margin:0;font-weight:650;font-size:26px;letter-spacing:-.045em;line-height:1.18;text-wrap:balance}
+#fund-title:focus{outline:none}
+#donation .x{flex-shrink:0;display:grid;place-items:center;width:34px;height:34px;background:var(--tile);border-radius:50%;color:var(--soft)}
+#donation .x:hover{color:var(--fg);background:var(--border)}
+#donation .fund-body{padding:0 var(--pad) 22px}
+#donation p{font-size:13px;line-height:1.45;color:var(--soft);margin:0}
+.evolution summary{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;letter-spacing:-.015em;line-height:1.35;list-style:none;min-height:56px;padding:12px 15px;border-radius:15px;background:linear-gradient(108deg,var(--glow),transparent),var(--tile);border:1px solid var(--border)}
 .evolution summary::-webkit-details-marker{display:none}
-.evolution summary span{width:9px;height:9px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-inline-end:5px}
-.evolution[open] summary span{transform:rotate(225deg)}
-#donation .evolution p{margin:6px 0 12px;line-height:1.4;font-size:13px}
-.evolution ol{margin:0;padding:0;list-style:none}
-.evolution li{display:grid;grid-template-columns:32px 1fr auto;gap:2px 12px;align-items:center;padding-block:8px;border-top:1px solid var(--border);font-size:15px;line-height:1.3}
-.evolution li svg{grid-row:span 2;color:var(--note);direction:ltr}
-.evolution li bdi{font-weight:700}
-.evolution li strong{color:var(--note);font-variant-numeric:tabular-nums}
-.evolution li span{grid-column:2/-1;font-size:13px;color:var(--soft);overflow-wrap:anywhere}
-#donation .transfer{background:var(--tint);border:1px solid var(--border);border-radius:20px;padding:20px;min-width:0;position:sticky;top:0}
-#donation .nets button{flex-direction:column;gap:3px;height:auto;min-height:48px;padding:6px}
-#donation .nets small{display:block;font-size:12px;font-weight:400;line-height:1.3}
-#donation .nets svg{flex-shrink:0}
-#donation .nets button span{line-height:1.3}
-@media(max-width:760px){
- #donation{width:min(95vw,460px);padding:18px 14px 14px}
- #donation .fund-layout{grid-template-columns:100%;gap:12px;margin-top:14px}
- #donation .transfer{padding:14px;position:static}
- .evolution{border:1px solid var(--border);border-radius:16px;padding-inline:12px}
- .evolution summary{min-height:46px;font-size:16px}
- .evolution li{column-gap:8px}
- #donation .payqr{width:min(205px,57vw,29dvh)}
- #donation .nets button{font-size:14px}
- #donation .nets svg{width:20px;height:20px}
+.evolution summary svg{color:var(--note);flex-shrink:0}
+.evolution summary small{font-weight:600;margin-inline-start:auto;color:var(--note);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}
+.evolution summary:hover{border-color:var(--note)}
+.evolution[open] .fold-arrow{transform:rotate(180deg)}
+#donation .evolution p{margin:14px 2px}
+.evolution ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.evolution li{border:1px solid var(--border);border-radius:15px;padding:13px;background:linear-gradient(to top,var(--tint),transparent);overflow-wrap:anywhere}
+.stage-price{display:flex;justify-content:space-between;align-items:center;gap:4px;direction:ltr;color:var(--note)}
+.stage-price strong{font-size:17px;font-weight:650;letter-spacing:-.025em}
+.stage-name{display:block;color:var(--fg);margin:13px 0 4px;line-height:1.25;font-size:15px}
+.evolution li span{display:block;font-size:12px;color:var(--soft);line-height:1.45}
+#donation #network-label{margin:22px 0 11px;font-size:16px;letter-spacing:-.02em;line-height:1.3;font-weight:600}
+#donation .nets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#donation .nets button{min-height:56px;gap:10px;padding:11px 14px;border:1px solid var(--border);border-radius:14px;color:var(--fg);font-size:15px;line-height:1.3;font-weight:650;text-align:start}
+#donation .nets button:hover{background:var(--tile)}
+#donation .nets button[aria-pressed=true]{border-color:var(--note);background:var(--glow);box-shadow:inset 0 0 0 .5px var(--note)}
+#donation .nets button:after{content:"";flex-shrink:0;width:12px;height:12px;border-radius:50%;border:1px solid var(--border);margin-inline-start:auto}
+#donation .nets button[aria-pressed=true]:after{background:var(--note);box-shadow:inset 0 0 0 3px var(--surface);border-color:var(--note)}
+#donation .nets svg,.warn svg,.sponsors svg{flex-shrink:0}
+#donation .nets small{color:var(--soft);font-weight:400;font-size:12px;line-height:1.3}
+#donation .wallet{position:relative;margin:20px 0 15px}
+#donation figure{margin:0;display:grid;grid-template-columns:var(--qr) minmax(0,1fr);gap:var(--space);align-items:start}
+#donation .payqr{display:block;width:100%;height:auto;border-radius:15px;box-shadow:0 0 0 1px var(--border)}
+#donation figcaption{padding:2px 0 56px}
+#donation .asset{display:block;font-size:17px;font-weight:650;letter-spacing:-.02em}
+#donation figcaption span{display:block;font-size:12px;margin:10px 0 3px;color:var(--soft)}
+#donation code{font:14px/1.45 ui-monospace,Consolas,monospace;white-space:normal;word-break:break-all;user-select:all;max-width:25ch;display:block;background:none;padding:0;color:var(--fg)}
+#donation #pay-TRON code{max-width:18ch}
+#donation #wallet-copy{position:absolute;inset-inline:calc(var(--qr) + var(--space)) 0;bottom:0;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;gap:9px;font-weight:600;font-size:14px;background:var(--accent);color:var(--inv);padding:6px 10px}
+#donation #wallet-copy:hover{filter:brightness(1.08)}
+#donation .warn{margin-top:7px;display:flex;align-items:center;gap:6px;color:var(--note)}
+#donation .sponsors{display:flex;align-items:center;gap:10px;border-top:1px solid var(--border);padding-top:18px;margin-top:20px;font-size:15px;font-weight:600;line-height:1.4}
+.sponsors svg{color:#df6496}
+.sponsors span{margin-inline-start:auto;text-align:end;font-size:12px;font-weight:500;color:var(--soft);background:var(--tile);border-radius:16px;padding:5px 10px}
+@media(max-width:625px){
+ #donation{--pad:18px;--space:14px;--qr:140px;border-radius:21px;max-height:95dvh}
+ #donation .fund-head{padding-block:17px 14px}
+ #donation h2{font-size:22px}
+ #donation .fund-body{padding-bottom:16px}
+ #donation .nets button{padding:9px 11px;gap:7px}
+ #donation .nets small{display:block}
+ #donation .nets button:after{display:none}
+ .evolution summary{gap:8px;font-size:14px;padding:10px;min-height:48px}
+ .evolution summary small{font-size:12px}
+ .evolution ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .evolution li:last-child{grid-column:1/-1}
+ #donation .sponsors{font-size:14px;gap:7px}
+ #donation .sponsors span{padding:4px 7px}
 }
-@media(max-height:680px){#donation .transfer{position:static}}
-
-#donation .asset{display:block;font-size:15px;font-weight:700;margin:-5px auto 12px}
-#donation .warn+.warn{margin-top:6px}
-.evolution summary span{flex-shrink:0}
-.evolution summary small{margin-inline-start:auto;font-size:13px;color:var(--note);white-space:nowrap}
-.evolution[open] summary small{display:none}
-@media(max-width:360px){.evolution summary small{font-size:11px}}
+@media(max-width:480px){
+ #donation #network-label{margin:17px 0 9px;font-size:15px}
+ #donation .nets{gap:7px}
+ #donation .nets button{align-items:center;justify-content:center;padding:8px 4px;min-height:54px;font-size:14px}
+ #donation .nets small{font-size:11px}
+ #donation .nets svg{width:20px;height:20px}
+ #donation .wallet{margin:15px 0 12px}
+ #donation figure{grid-template-columns:100%;gap:11px;text-align:center}
+ #donation .payqr{width:min(174px,24dvh);min-width:140px;justify-self:center}
+ #donation figcaption{padding:0}
+ #donation .asset{font-size:15px}
+ #donation figcaption span{margin:4px 0 2px}
+ #donation code{font-size:13px;margin:auto}
+ #donation #wallet-copy{margin-top:12px;position:static;width:100%}
+ #donation p{font-size:12px}
+ #donation .sponsors{margin-top:14px;padding-top:13px}
+ #donation .sponsors bdi{flex-shrink:0}
+ .evolution .stage-price strong{font-size:15px}
+ .evolution li{padding:10px}
+}
+@media(max-width:365px){
+ #donation{--pad:13px}
+ #donation h2{font-size:20px}
+ .evolution summary>svg:first-child,.evolution .stage-price svg{display:none}
+ #donation .sponsors{flex-wrap:wrap}
+ #donation .sponsors span{margin-inline-start:0}
+ #donation .nets button{flex-direction:column;gap:4px;text-align:center}
+}

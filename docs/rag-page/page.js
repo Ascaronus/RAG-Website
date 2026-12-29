@@ -467,7 +467,6 @@ function selectNetwork(btn){
     item.setAttribute('aria-pressed',String(item===btn));
     pay.querySelector('#pay-'+item.dataset.net).hidden=item!==btn;
   }
-  pay.querySelector('#warn-net').textContent=btn.dataset.labelNet;
 }
 choices.forEach(btn=>btn.onclick=()=>selectNetwork(btn));
 copyWallet.onclick=async()=>{
@@ -488,7 +487,7 @@ copyWallet.onclick=async()=>{
   feedback=setTimeout(resetCopy,2200);
 };
 function openDonation(){
-  pay.querySelector('.evolution').open=!matchMedia('(max-width: 760px)').matches;
+  pay.querySelector('.evolution').open=false;
   resetCopy();
   pay.showModal();schedule();
   pay.scrollTop=0;
