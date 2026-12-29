@@ -144,7 +144,10 @@ function render(code, tag) {
   assert.ok(!markup.includes('noindex') && !markup.includes('{{'));
   assert.equal((markup.match(/class="stage-name"/g)||[]).length, tiers.length);
   assert.ok(markup.includes('<details class="evolution">'), 'Support levels should start collapsed');
-  assert.ok(markup.includes(esc(words.sponsorStatus)));
+  const sponsor = markup.match(/<a class="sponsors"[^>]*>[\s\S]*?<\/a>/g) || [];
+  assert.equal(sponsor.length, 1, code+' missing or duplicate Sponsors link');
+  assert.ok(sponsor[0].includes('href="https://github.com/sponsors/Ascaronus"'));
+  assert.ok(sponsor[0].includes(esc(words.sponsorAction)));
   const range = markup.match(/<details class="evolution">[\s\S]*?<small dir="ltr">([^<]+)<\/small>/)[1];
   assert.equal(range.replace(/\D/g,''), String(tiers[0])+tiers.at(-1), code+' invalid tier range');
   assert.ok(!markup.includes('id="motion"'));
