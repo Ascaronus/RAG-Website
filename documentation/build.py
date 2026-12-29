@@ -268,7 +268,7 @@ def header(site, lang, ui):
     star = get('//header//a[@id="star"]')
     fund = re.sub(
         r"<button[^>]*>",
-        f'<a href="{landing(lang)}#support-title">',
+        f'<a href="{landing(lang)}#donate">',
         get('//header//button[@id="fund"]'),
     ).replace("</button>", "</a>")
     nav = '<nav id="navigation">'
