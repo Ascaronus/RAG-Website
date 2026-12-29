@@ -1,0 +1,173 @@
+{
+  "related": "Passende Anleitungen",
+  "pages": {
+    "README.html": {
+      "title": "Dokumentation · Überblick",
+      "description": "Richten Sie Suche und gemeinsamen Speicher für KI-Agenten auf Ihrem Server ein."
+    },
+    "QUICKSTART.html": {
+      "title": "Schnellstart · Docker Compose",
+      "description": "Starten Sie RAG Engine mit Docker Compose und durchsuchen Sie Ihr erstes Repository."
+    },
+    "INSTALLATION.html": {
+      "title": "Installation · Linux, Windows, Kubernetes",
+      "description": "Installieren Sie den Suchdienst unter Linux oder Windows mit Docker Compose oder Kubernetes."
+    },
+    "CONFIGURATION.html": {
+      "title": "Konfiguration · .env",
+      "description": "Konfigurieren Sie API, Indexer, Modelle und Datenquellen über Umgebungsvariablen."
+    },
+    "RESOURCES.html": {
+      "title": "Ressourcen · CPU, RAM",
+      "description": "Schätzen Sie den Bedarf an CPU, RAM und Speicherplatz für Indexierung und Suche ohne GPU ab."
+    },
+    "SOURCES.html": {
+      "title": "Datenquellen · GitLab, Jira, Slack",
+      "description": "Wählen Sie Repositories, Tickets, Dateien und Webseiten für den Index aus."
+    },
+    "CONNECTORS.html": {
+      "title": "Konnektoren · Python",
+      "description": "Entwickeln Sie einen Konnektor, der Quelldaten in Dokumente für den Indexer umwandelt."
+    },
+    "INDEXING.html": {
+      "title": "Indexierung · Qdrant",
+      "description": "So erkennt RAG Engine Änderungen, extrahiert Text, teilt Dokumente auf und aktualisiert den Index."
+    },
+    "SEARCH.html": {
+      "title": "Hybride Suche mit BM25 und Vektoren",
+      "description": "So kombiniert RRF die Treffer aus BM25 und Vektorsuche zu einer Rangliste mit Quellen."
+    },
+    "PROVIDERS.html": {
+      "title": "Embedding-Modelle und Reranking",
+      "description": "Tauschen Sie das Embedding-Modell, den Reranker oder die Dokumentverarbeitung aus."
+    },
+    "RETRIEVAL.html": {
+      "title": "Externe Suche · RAG",
+      "description": "Nutzen Sie die integrierte Suche und externe RAG-Dienste über dieselbe Schnittstelle."
+    },
+    "API.html": {
+      "title": "REST API · HTTP, JSON",
+      "description": "Authentifizieren Sie REST-Anfragen für Suche, Indexverwaltung und Agentenspeicher."
+    },
+    "MCP.html": {
+      "title": "MCP-Server für Suche und Agentenspeicher",
+      "description": "Verbinden Sie einen MCP-Client, durchsuchen Sie Code und Dokumente und bestätigen Sie Lösungen."
+    },
+    "AGENTS.html": {
+      "title": "KI-Agenten · MCP, REST API",
+      "description": "Geben Sie KI-Agenten Zugriff auf Dokumente und speichern Sie Lösungen für spätere Sitzungen."
+    },
+    "integrations.html": {
+      "title": "Alle Integrationen · MCP, REST API, SDK",
+      "description": "Wählen Sie MCP, REST API oder SDK für die Anbindung von KI-Assistenten und Entwicklungsumgebungen."
+    },
+    "WEB-PANEL.html": {
+      "title": "Webkonsole · API",
+      "description": "Prüfen Sie Anmeldung, Rollen und Berechtigungen für die API der Webkonsole."
+    },
+    "MONITORING.html": {
+      "title": "Überwachung · Prometheus, Grafana",
+      "description": "Überwachen Sie Dienste, Ereignisse und Suchmetriken mit Prometheus und Grafana."
+    },
+    "CONTROL.html": {
+      "title": "Dienste verwalten · Control Plane",
+      "description": "Pausieren Sie die Indexierung oder starten Sie einen neuen Durchlauf über die Webkonsole."
+    },
+    "BACKUP-RESTORE.html": {
+      "title": "Sicherungen · Dokumentation",
+      "description": "Sichern Sie Daten und Einstellungen, stellen Sie den Dienst wieder her und testen Sie die Suche."
+    },
+    "SECURITY.html": {
+      "title": "Sicherheit · API, ACL",
+      "description": "Begrenzen Sie den Zugriff auf API und Dokumente und schützen Sie Ihre Schlüssel."
+    },
+    "TROUBLESHOOTING.html": {
+      "title": "Fehlerbehebung · Dokumentation",
+      "description": "Grenzen Sie Start-, Indexierungs- und Suchfehler anhand der Protokolle ein."
+    },
+    "FAQ.html": {
+      "title": "Häufige Fragen · Dokumentation",
+      "description": "Antworten zu Installation, Hardware, Datenquellen und der Suche mit KI-Agenten."
+    },
+    "ARCHITECTURE.html": {
+      "title": "Architektur · FastEmbed, Qdrant",
+      "description": "So liefern API, Indexer, FastEmbed und Qdrant Textstellen mit Quellenangaben ohne generatives Modell."
+    },
+    "DEVELOPMENT.html": {
+      "title": "Entwicklung · Dokumentation",
+      "description": "Richten Sie die lokale Entwicklungsumgebung ein und testen Sie Ihre Änderungen."
+    },
+    "PLUGIN-SDK.html": {
+      "title": "Plugin-SDK · Python",
+      "description": "Erstellen Sie ein Python-Paket, registrieren Sie den Einstiegspunkt und testen Sie das Plug-in."
+    },
+    "TESTING.html": {
+      "title": "Tests · pytest",
+      "description": "Führen Sie pytest aus und prüfen Sie die Auswirkungen auf Leistung und Suchqualität."
+    },
+    "BENCHMARKS.html": {
+      "title": "Benchmarks · Recall@k, MRR",
+      "description": "Vergleichen Sie Tempo und Qualität verschiedener Suchkonfigurationen mit denselben Abfragen."
+    },
+    "adr/0001-per-tenant-index-isolation.html": {
+      "title": "Indexisolierung · Qdrant",
+      "description": "Warum jeder Mandant eine eigene Qdrant-Collection erhält und wie das den Zugriff begrenzt."
+    },
+    "adr/0002-no-new-services-for-multi-tenancy.html": {
+      "title": "Mandantenfähigkeit · ADR-0002",
+      "description": "Warum mehrere Mandanten in den bestehenden Diensten unterstützt werden und welche Alternativen es gab."
+    },
+    "adr/0003-universal-retrieval-providers.html": {
+      "title": "Suchanbieter · ADR-0003",
+      "description": "So vereinfacht eine gemeinsame Schnittstelle den Wechsel zwischen integrierter und externer Suche."
+    },
+    "adr/0004-agent-memory-lessons.html": {
+      "title": "Gemeinsamer Speicher für KI-Agenten",
+      "description": "Vom Entwurf zur bestätigten Lösung. So werden Versionen gespeichert und Widersprüche erkannt."
+    },
+    "examples/lesson-collector.html": {
+      "title": "Beispiel für Agentenspeicher · Lessons API",
+      "description": "Erstellen Sie lokal oder per API aus Aufgabenereignissen einen Entwurf und rufen Sie die Lösung ab."
+    },
+    "examples/agent-lessons.html": {
+      "title": "CLI-Adapter · Claude Code, Codex, Gemini CLI",
+      "description": "Richten Sie den gemeinsamen Speicher für Claude Code, Codex, OpenCode, Gemini CLI und DeepSeek Harness ein."
+    },
+    "sdk/python.html": {
+      "title": "Python SDK · RAG API",
+      "description": "Installieren Sie den Python-Client für Dokumentensuche und Agentenspeicher und richten Sie den API-Zugang ein."
+    },
+    "sdk/typescript.html": {
+      "title": "TypeScript SDK · Deno, Bun, Node.js",
+      "description": "Nutzen Sie den TypeScript-Client mit Deno oder Bun oder erstellen Sie eine Version für Node.js und Browser."
+    },
+    "examples/rest-api.html": {
+      "title": "REST API · JSON",
+      "description": "Importieren und indexieren Sie JSON-Daten aus einer REST-API ohne eigenen Python-Code."
+    },
+    "examples/plugins.html": {
+      "title": "Plug-ins · Python SDK",
+      "description": "Registrieren Sie eigene Datenquellen und Suchkomponenten mit dem Python-SDK."
+    },
+    "examples/retrieval-providers/txtai.html": {
+      "title": "Suche mit txtai · Dokumentation",
+      "description": "Binden Sie txtai als externen Suchdienst ein und durchsuchen Sie einen vorhandenen Index."
+    },
+    "deploy/k8s.html": {
+      "title": "Kubernetes · Helm",
+      "description": "Stellen Sie RAG Engine mit Helm auf Kubernetes bereit und konfigurieren Sie Secrets und Speicher."
+    },
+    "deploy/grafana.html": {
+      "title": "Grafana und Loki · Prometheus",
+      "description": "Importieren Sie das Grafana-Dashboard und prüfen Sie Suchlatenz und Indexerstatus mit den Logs aus Loki."
+    },
+    "bench.html": {
+      "title": "Indexierung und Suchlatenz messen",
+      "description": "Messen Sie Indexierungsgeschwindigkeit, API-Durchsatz und die Suchlatenz bei p50 und p95."
+    },
+    "eval.html": {
+      "title": "Suchqualität · Recall@k, MRR",
+      "description": "Berechnen Sie Recall@k und MRR anhand von Referenzabfragen und erwarteten Dokumenten."
+    }
+  }
+}

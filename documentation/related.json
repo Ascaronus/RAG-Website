@@ -1,0 +1,212 @@
+{
+  "README.html": [
+    "SEARCH.html",
+    "MCP.html",
+    "adr/0004-agent-memory-lessons.html"
+  ],
+  "QUICKSTART.html": [
+    "SOURCES.html",
+    "MCP.html",
+    "TROUBLESHOOTING.html"
+  ],
+  "INSTALLATION.html": [
+    "RESOURCES.html",
+    "deploy/k8s.html",
+    "SECURITY.html"
+  ],
+  "CONFIGURATION.html": [
+    "SOURCES.html",
+    "PROVIDERS.html",
+    "SECURITY.html"
+  ],
+  "RESOURCES.html": [
+    "INDEXING.html",
+    "bench.html",
+    "deploy/k8s.html"
+  ],
+  "SOURCES.html": [
+    "CONNECTORS.html",
+    "examples/rest-api.html",
+    "SECURITY.html"
+  ],
+  "CONNECTORS.html": [
+    "SOURCES.html",
+    "PLUGIN-SDK.html",
+    "examples/plugins.html"
+  ],
+  "INDEXING.html": [
+    "SOURCES.html",
+    "SEARCH.html",
+    "CONTROL.html"
+  ],
+  "SEARCH.html": [
+    "PROVIDERS.html",
+    "BENCHMARKS.html",
+    "eval.html"
+  ],
+  "PROVIDERS.html": [
+    "SEARCH.html",
+    "RETRIEVAL.html",
+    "PLUGIN-SDK.html"
+  ],
+  "RETRIEVAL.html": [
+    "adr/0003-universal-retrieval-providers.html",
+    "examples/retrieval-providers/txtai.html",
+    "SEARCH.html"
+  ],
+  "API.html": [
+    "MCP.html",
+    "sdk/python.html",
+    "sdk/typescript.html"
+  ],
+  "MCP.html": [
+    "AGENTS.html",
+    "examples/agent-lessons.html",
+    "adr/0004-agent-memory-lessons.html"
+  ],
+  "AGENTS.html": [
+    "MCP.html",
+    "integrations.html",
+    "examples/lesson-collector.html"
+  ],
+  "integrations.html": [
+    "examples/agent-lessons.html",
+    "sdk/python.html",
+    "sdk/typescript.html"
+  ],
+  "WEB-PANEL.html": [
+    "CONTROL.html",
+    "SECURITY.html",
+    "MONITORING.html"
+  ],
+  "MONITORING.html": [
+    "deploy/grafana.html",
+    "bench.html",
+    "TROUBLESHOOTING.html"
+  ],
+  "CONTROL.html": [
+    "WEB-PANEL.html",
+    "BACKUP-RESTORE.html",
+    "INDEXING.html"
+  ],
+  "BACKUP-RESTORE.html": [
+    "SECURITY.html",
+    "deploy/k8s.html",
+    "TROUBLESHOOTING.html"
+  ],
+  "SECURITY.html": [
+    "adr/0001-per-tenant-index-isolation.html",
+    "WEB-PANEL.html",
+    "BACKUP-RESTORE.html"
+  ],
+  "TROUBLESHOOTING.html": [
+    "MONITORING.html",
+    "CONFIGURATION.html",
+    "INDEXING.html"
+  ],
+  "FAQ.html": [
+    "QUICKSTART.html",
+    "RESOURCES.html",
+    "AGENTS.html"
+  ],
+  "ARCHITECTURE.html": [
+    "INDEXING.html",
+    "SEARCH.html",
+    "CONTROL.html"
+  ],
+  "DEVELOPMENT.html": [
+    "PLUGIN-SDK.html",
+    "TESTING.html",
+    "examples/plugins.html"
+  ],
+  "PLUGIN-SDK.html": [
+    "CONNECTORS.html",
+    "examples/plugins.html",
+    "PROVIDERS.html"
+  ],
+  "TESTING.html": [
+    "DEVELOPMENT.html",
+    "bench.html",
+    "eval.html"
+  ],
+  "BENCHMARKS.html": [
+    "bench.html",
+    "eval.html",
+    "SEARCH.html"
+  ],
+  "adr/0001-per-tenant-index-isolation.html": [
+    "adr/0002-no-new-services-for-multi-tenancy.html",
+    "SECURITY.html",
+    "ARCHITECTURE.html"
+  ],
+  "adr/0002-no-new-services-for-multi-tenancy.html": [
+    "adr/0001-per-tenant-index-isolation.html",
+    "ARCHITECTURE.html",
+    "RESOURCES.html"
+  ],
+  "adr/0003-universal-retrieval-providers.html": [
+    "RETRIEVAL.html",
+    "examples/retrieval-providers/txtai.html",
+    "PROVIDERS.html"
+  ],
+  "adr/0004-agent-memory-lessons.html": [
+    "examples/lesson-collector.html",
+    "examples/agent-lessons.html",
+    "AGENTS.html"
+  ],
+  "examples/lesson-collector.html": [
+    "adr/0004-agent-memory-lessons.html",
+    "examples/agent-lessons.html",
+    "API.html"
+  ],
+  "examples/agent-lessons.html": [
+    "MCP.html",
+    "adr/0004-agent-memory-lessons.html",
+    "examples/lesson-collector.html"
+  ],
+  "sdk/python.html": [
+    "API.html",
+    "examples/lesson-collector.html",
+    "sdk/typescript.html"
+  ],
+  "sdk/typescript.html": [
+    "API.html",
+    "sdk/python.html",
+    "AGENTS.html"
+  ],
+  "examples/rest-api.html": [
+    "SOURCES.html",
+    "CONNECTORS.html",
+    "INDEXING.html"
+  ],
+  "examples/plugins.html": [
+    "PLUGIN-SDK.html",
+    "CONNECTORS.html",
+    "DEVELOPMENT.html"
+  ],
+  "examples/retrieval-providers/txtai.html": [
+    "RETRIEVAL.html",
+    "adr/0003-universal-retrieval-providers.html",
+    "SEARCH.html"
+  ],
+  "deploy/k8s.html": [
+    "INSTALLATION.html",
+    "BACKUP-RESTORE.html",
+    "deploy/grafana.html"
+  ],
+  "deploy/grafana.html": [
+    "MONITORING.html",
+    "deploy/k8s.html",
+    "TROUBLESHOOTING.html"
+  ],
+  "bench.html": [
+    "BENCHMARKS.html",
+    "MONITORING.html",
+    "RESOURCES.html"
+  ],
+  "eval.html": [
+    "BENCHMARKS.html",
+    "SEARCH.html",
+    "bench.html"
+  ]
+}
