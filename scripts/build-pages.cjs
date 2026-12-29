@@ -26,6 +26,7 @@ const ui = ["a0", "a1", "a2", "a3", "ask", "azure2", "confluence1", "confluence3
 const esc = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const alt = [...codes.map(code=>[code,url(code)]),['x-default',origin]];
 const template = read('index.html');
+const styleVersion = createHash('sha256').update(read('rag-page/style.css')).digest('hex').slice(0,12);
 const scriptVersion = createHash('sha256').update(read('rag-page/scene.js')).update(read('rag-page/page.js')).digest('hex').slice(0,12);
 assert.match(template, /<script type="application\/json" id="ui-strings"><\/script>/);
 fs.mkdirSync(output,{recursive:true});
@@ -116,6 +117,7 @@ function render(code, tag) {
     .replace(/<!-- SEO -->[\s\S]*?<!-- \/SEO -->/,()=>metadata(code,words,tag))
     .replace(/<!-- locales -->[\s\S]*?<!-- \/locales -->/,()=>['<!-- locales -->',...entries,'<!-- /locales -->'].join('\n'))
     .replace(/\{\{(\w+)\}\}/g, (_,key) => {
+      if (key === 'styleVersion') return styleVersion;
       if (key === 'tierRange') return formatUSD(tiers[0]) + ' – ' + formatUSD(tiers.at(-1));
       if (key === 'releaseLabel') return esc(tag ? words.releases+' '+tag : words.releases);
       if (key === 'releaseTag') return esc(tag || words.releases);
@@ -131,6 +133,7 @@ function render(code, tag) {
     .replace(/src="(\.\/rag-page\/(?:scene|page)\.js)"/g, (_,src)=> 'src="'+src+'?v='+scriptVersion+'"')
     .replaceAll('"./rag-page/', '"'+prefix+'rag-page/');
   assert.equal((markup.match(/aria-current="page"/g)||[]).length,1);
+  assert.ok(markup.includes('href="'+prefix+'rag-page/style.css?v='+styleVersion+'"'), code+' stale stylesheet');
   assert.ok(!markup.includes('undefined'));
   assert.ok(markup.includes('<link rel="canonical" href="'+url(code)+'">'));
   assert.ok(markup.includes('<title>'+esc(words.seo)+'</title>'));

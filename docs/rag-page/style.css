@@ -551,10 +551,13 @@ html[data-theme=light] #donation{--surface:#fffefa;--tile:#f6f4ef}
 #donation .x:hover{color:var(--fg);background:var(--border)}
 #donation .fund-body{padding:0 var(--pad) 22px}
 #donation p{font-size:13px;line-height:1.45;color:var(--soft);margin:0}
-.evolution summary{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;letter-spacing:-.015em;line-height:1.35;list-style:none;min-height:56px;padding:12px 15px;border-radius:15px;background:linear-gradient(108deg,var(--glow),transparent),var(--tile);border:1px solid var(--border)}
+.evolution summary{display:grid;grid-template-columns:24px minmax(0,1fr) max-content 30px;align-items:center;gap:12px;font-weight:600;font-size:15px;letter-spacing:-.015em;line-height:1.35;list-style:none;min-height:56px;padding:12px 15px;padding-inline-end:10px;border-radius:15px;background:linear-gradient(108deg,var(--glow),transparent),var(--tile);border:1px solid var(--border)}
+.evolution summary::marker{content:""}
+.evolution summary>span{min-width:0;overflow-wrap:anywhere}
 .evolution summary::-webkit-details-marker{display:none}
-.evolution summary svg{color:var(--note);flex-shrink:0}
-.evolution summary small{font-weight:600;margin-inline-start:auto;color:var(--note);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}
+.evolution summary svg{display:block;color:var(--note);place-self:center}
+.evolution .fold-arrow{transform-origin:center;transform-box:view-box}
+.evolution summary small{unicode-bidi:isolate;font-weight:600;color:var(--note);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}
 .evolution summary:hover{border-color:var(--note)}
 .evolution[open] .fold-arrow{transform:rotate(180deg)}
 #donation .evolution p{margin:14px 2px}
@@ -588,7 +591,7 @@ html[data-theme=light] #donation{--surface:#fffefa;--tile:#f6f4ef}
 .sponsors>svg{color:#df6496}
 #donation .sponsors:hover{border-color:#df6496;background:#df64960c;color:var(--fg)}
 
-.sponsors span{display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto;font-size:13px;font-weight:600;color:var(--inv);background:var(--accent);border-radius:10px;padding:7px 13px}
+.sponsors span{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-inline-start:auto;font-size:13px;font-weight:600;color:var(--inv);background:var(--accent);border-radius:10px;padding:7px 10px}
 @media(max-width:625px){
  #donation{--pad:18px;--space:14px;--qr:140px;border-radius:21px;max-height:95dvh}
  #donation .fund-head{padding-block:17px 14px}
@@ -601,8 +604,8 @@ html[data-theme=light] #donation{--surface:#fffefa;--tile:#f6f4ef}
  .evolution summary small{font-size:12px}
  .evolution ol{grid-template-columns:repeat(2,minmax(0,1fr))}
  .evolution li:last-child{grid-column:1/-1}
- #donation .sponsors{font-size:14px;gap:7px}
- #donation .sponsors span{padding:4px 7px}
+ #donation .sponsors{font-size:14px;gap:7px;padding-inline:10px}
+ #donation .sponsors span{padding:5px 8px}
 }
 @media(max-width:480px){
  #donation #network-label{margin:17px 0 9px;font-size:15px}
@@ -620,15 +623,27 @@ html[data-theme=light] #donation{--surface:#fffefa;--tile:#f6f4ef}
  #donation #wallet-copy{margin-top:12px;position:static;width:100%}
  #donation p{font-size:12px}
  #donation .sponsors{margin-top:9px;padding:10px}
- #donation .sponsors bdi{flex-shrink:0}
+ .evolution summary{grid-template-columns:24px minmax(0,1fr) 30px;column-gap:11px;row-gap:3px}
+ .evolution summary>svg:first-child{grid-row:1/3;grid-column:1}
+ .evolution summary>span{grid-column:2;grid-row:1}
+ .evolution summary small{grid-column:2;grid-row:2;justify-self:start}
+ .evolution summary .fold-arrow{grid-column:3;grid-row:1/3}
+ #donation .sponsors{display:grid;grid-template-columns:24px minmax(0,1fr) auto;column-gap:10px}
+ #donation .sponsors>svg{justify-self:center}
+ #donation .sponsors bdi{line-height:1.25}
+ #donation .sponsors span{font-size:12px;white-space:nowrap}
  .evolution .stage-price strong{font-size:15px}
  .evolution li{padding:10px}
 }
 @media(max-width:365px){
  #donation{--pad:13px}
  #donation h2{font-size:20px}
- .evolution summary>svg:first-child,.evolution .stage-price svg{display:none}
- #donation .sponsors{flex-wrap:wrap}
- #donation .sponsors span{margin-inline-start:auto}
+ .evolution .stage-price svg{display:none}
+ #donation .sponsors{column-gap:7px}
+
  #donation .nets button{flex-direction:column;gap:4px;text-align:center}
+}
+
+@media(max-width:379px){
+ #donation .sponsors span{font-size:0;gap:0;width:30px;height:30px;padding:0}
 }
