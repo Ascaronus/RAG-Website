@@ -101,6 +101,15 @@ function renderTiers(words, formatUSD) {
     </li>`;
   }).join('\n');
 }
+// Both repositories ship the same license. Keep the original English wording.
+const licenseText = fs.readFileSync(path.resolve(dir,'../LICENSE'),'utf8').trim();
+assert.match(licenseText, /^Apache License\s+Version 2\.0,/);
+const licenseHtml = licenseText.split(/\r?\n\s*\r?\n/).map(block => {
+  const paragraph = block.trim().replace(/\s+/g,' ');
+  const attr = /^\([a-d]\)/.test(paragraph) ? ' class="subclause"' : '';
+  const text = esc(paragraph).replace(/^(\d+\. [^.]+\.|(?:APPENDIX:|TERMS AND CONDITIONS|END OF TERMS).*)/, '<strong>$1</strong>');
+  return '<p'+attr+'>'+text+'</p>';
+}).join('\n');
 function render(code, tag) {
   const words = languages[code];
   const formatUSD = new Intl.NumberFormat(code, {
@@ -111,12 +120,19 @@ function render(code, tag) {
     (key === code?' aria-current="page"':'')+'>'+esc(languages[key].name)+'</a>');
   const strings = JSON.stringify(Object.fromEntries(ui.map(key=>[key,words[key]]))).replaceAll('<','\\u003c');
   const markup = template
+    .replace('<!-- license text -->', () => licenseHtml)
     .replace('<!-- support tiers -->', () => renderTiers(words, formatUSD))
     .replace('id="ui-strings"></script>',()=> 'id="ui-strings">'+strings+'</script>')
     .replace(/<html [^>]+>/,'<html lang="'+code+'" data-theme="dark" dir="'+(code==='ar'?'rtl':'ltr')+'">')
     .replace(/<!-- SEO -->[\s\S]*?<!-- \/SEO -->/,()=>metadata(code,words,tag))
     .replace(/<!-- locales -->[\s\S]*?<!-- \/locales -->/,()=>['<!-- locales -->',...entries,'<!-- /locales -->'].join('\n'))
     .replace(/\{\{(\w+)\}\}/g, (_,key) => {
+      if (key === 'contribPlan' || key === 'bugCheck') {
+        // Leave the link in its natural position in each language.
+        assert.ok(words[key].includes('GitHub Issues'), code+' missing issue tracker in '+key);
+        return esc(words[key]).replace('GitHub Issues',
+          '<a href="'+repo+'/issues" target="_blank" rel="noopener noreferrer"><bdi>GitHub Issues</bdi> <span aria-hidden="true">↗</span></a>');
+      }
       if (key === 'styleVersion') return styleVersion;
       if (key === 'tierRange') return formatUSD(tiers[0]) + ' – ' + formatUSD(tiers.at(-1));
       if (key === 'releaseLabel') return esc(tag ? words.releases+' '+tag : words.releases);
@@ -162,6 +178,11 @@ function render(code, tag) {
     const button = markup.split('<button id="'+id+'"')[1]?.split('</button>')[0];
     assert.ok(button?.includes('<span>'+esc(words.donate)+'</span>'), code+' missing donation label on '+id);
   }
+  for (const name of ['report','contribute','license']) {
+    assert.ok(markup.includes('href="#'+name+'" aria-haspopup="dialog"'), code+' missing footer link '+name);
+    assert.ok(markup.includes('<dialog class="resource" id="'+name+'"'), code+' missing dialog '+name);
+  }
+  assert.ok(markup.includes(licenseHtml) && markup.includes(repo+'/issues/new?template=bug_report.yml'));
   const graph = JSON.parse(markup.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
   for (const type of ['SoftwareApplication','Organization','WebPage'])
     assert.ok(graph.some(node => node['@type'] === type));

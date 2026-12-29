@@ -148,6 +148,7 @@ function bindCopy(button,code) {
 }
 bindCopy($('#copy'),$('#start-code'));
 bindCopy($('#sample-copy'),$('#sample'));
+bindCopy($('#dev-copy'),$('#dev-code'));
 const dialog = $('#walkthrough');
 const policy = $('#policy');
 const article = $('#policy article');
@@ -352,7 +353,7 @@ function tick(now){
 }
 function schedule(){
  cancelAnimationFrame(frame);
- if(!paused&&visible&&!document.hidden&&!dialog.open&&!policy.open&&!$('#donation').open)frame=requestAnimationFrame(tick);
+ if(!paused&&visible&&!document.hidden&&!$('dialog[open]'))frame=requestAnimationFrame(tick);
 }
 const themeIcon = $('#theme').innerHTML;
 function updateIcon() {
@@ -432,6 +433,46 @@ function startPage() {
   schedule();
 }
 startPage();
+
+// Footer resources stay on the current language page, including direct links.
+const resources = all('dialog.resource');
+function syncResource() {
+  for (const panel of resources) {
+    if (location.hash !== '#'+panel.id) {
+      if (panel.open) panel.close();
+    } else if (!panel.open) {
+      panel.showModal();
+      panel.scrollTop = 0;
+      schedule();
+    }
+  }
+}
+for (const panel of resources) {
+  panel.querySelector('.x').onclick = () => panel.close();
+  panel.addEventListener('click', event => {
+    if (event.target !== panel) return;
+    const box = panel.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) panel.close();
+  });
+  panel.addEventListener('close', () => {
+    if (location.hash === '#'+panel.id) {
+      if (history.state?.resource === panel.id) history.back();
+      else history.replaceState(history.state, '', location.pathname+location.search);
+    }
+    schedule();
+  });
+  const link = $('.foot a[href="#'+panel.id+'"]');
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.pushState({resource:panel.id}, '', link.hash);
+    syncResource();
+  });
+}
+window.addEventListener('hashchange', syncResource);
+syncResource();
+
 (()=>{
 const examples=[
   [words.q0, ['Slack · #launch',words.slack0], ['Discord · #early-access',words.discord0], ['Notion · Launch',words.notion0]],
