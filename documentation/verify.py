@@ -2,13 +2,45 @@
 
 import argparse
 import json
+from collections import defaultdict
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree as ET
 
-from build import LANGS, PAGES, REPO, ROOT, SOURCES, landing, route_for
+from build import LANGS, PAGES, RELATED, REPO, ROOT, SOURCES, landing, route_for
 from lxml import html
 from source import article_path, read_article
+
+
+def verify_preview(doc, url, lang, seen, sitemap, article=False):
+    title, = doc.xpath("//head/title/text()")
+    desc, = doc.xpath('//head/meta[@name="description"]/@content')
+    assert title.strip() and desc.strip() and title != desc, url
+    for kind, value in (("title", title), ("description", desc)):
+        assert value not in seen[kind], (url, kind, value)
+        seen[kind].add(value)
+        assert doc.xpath(f'//meta[@property="og:{kind}"]/@content') == [value], url
+        assert doc.xpath(f'//meta[@name="twitter:{kind}"]/@content') == [value], url
+    assert doc.xpath('//link[@rel="canonical"]/@href') == [url]
+    assert doc.xpath('//meta[@property="og:url"]/@content') == [url]
+    if url in sitemap:
+        links = doc.xpath('//link[@rel="alternate"]')
+        variants = {node.get("hreflang"): node.get("href") for node in links}
+        assert len(links) == len(variants) and variants == sitemap[url], url
+        assert variants[lang] == url
+    data = [json.loads(raw) for raw in doc.xpath('//script[@type="application/ld+json"]/text()')]
+    by_type = {node["@type"]: node for block in data for node in block.get("@graph", [block])}
+    if article:
+        obj = by_type["TechArticle"]
+        assert obj["description"] == desc and obj["inLanguage"] == lang
+        assert obj["mainEntityOfPage"] == obj["url"] == url
+        crumbs = by_type["BreadcrumbList"]["itemListElement"]
+        assert crumbs[-1]["item"] == url
+        assert [item["position"] for item in crumbs] == list(range(1, len(crumbs) + 1))
+        assert doc.xpath('//article/div[@class="hero"]/div/p/text()') == [desc]
+    else:
+        assert {"WebSite", "WebPage", "Organization", "SoftwareApplication"} <= set(by_type)
+        assert by_type["WebPage"]["url"] == url and by_type["WebPage"]["description"] == desc
 
 
 def verify(site, docs):
@@ -17,6 +49,13 @@ def verify(site, docs):
     assert len(urls) == len(set(urls))
     for link in records.findall("{*}url/{*}link"):
         assert link.get("href") in urls, link.get("href")
+    sitemap = {
+        row.findtext("{*}loc"): {link.get("hreflang"): link.get("href") for link in row.findall("{*}link")}
+        for row in records.findall("{*}url")
+    }
+    for url, variants in sitemap.items():
+        assert "x-default" in variants
+        assert all(sitemap[other] == variants for other in variants.values()), url
     targets = {}
     pending = set()
     samples = 0
@@ -29,6 +68,8 @@ def verify(site, docs):
     for lang in LANGS:
         home = site / landing(lang).lstrip("/") / "index.html"
         homepage = html.fromstring(home.read_text())
+        seen = defaultdict(set)
+        verify_preview(homepage, ROOT.rstrip("/") + landing(lang), lang, seen, sitemap)
         assert ROOT + route_for(lang, "README.html") in homepage.xpath("//a/@href")
         assert homepage.xpath('//*[@id="memory"]//a/@href') == [
             ROOT + route_for(lang, "examples/lesson-collector.html"),
@@ -53,6 +94,12 @@ def verify(site, docs):
             path = route_for(lang, page)
             doc = html.fromstring((site / path).read_text())
             assert doc.get("lang") == lang
+            verify_preview(doc, ROOT + path, lang, seen, sitemap, article=True)
+            related = RELATED[page]
+            assert page not in related and len(set(related)) == len(related) == 3
+            assert doc.xpath('//div[@class="related"]//a/@href') == [
+                "/" + route_for(lang, other) for other in related
+            ]
             article = doc.xpath("//article")[0]
             text = article.text_content()
             if lang == "uk":
@@ -70,7 +117,7 @@ def verify(site, docs):
                 == 1
             )
             assert doc.xpath('//link[@rel="canonical"]/@href') == [ROOT + path]
-            if not doc.xpath('//meta[@name="robots"]'):
+            if not doc.xpath('//meta[@name="robots" and contains(@content,"noindex")]'):
                 assert ROOT + path in urls
             else:
                 assert ROOT + path not in urls
