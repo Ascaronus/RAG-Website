@@ -471,6 +471,7 @@ footer{padding-top:22px}
 #fund,#foot-fund{background:var(--accent);color:var(--inv);font-weight:700}
 #fund svg,#foot-fund svg{color:inherit}
 #fund:hover,#foot-fund:hover{background:var(--fg);color:var(--inv);border-color:var(--note)}
+html[data-theme=light] #fund{border-color:transparent;box-shadow:0 4px 12px #0001}
 footer .foot-support h2{margin:0 0 5px}
 footer .foot-support p{margin:0}
 footer .foot-support{margin:0 0 5px;padding-block:15px}
