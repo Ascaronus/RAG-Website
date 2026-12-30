@@ -121,6 +121,10 @@ function render(code, tag) {
     (key === code?' aria-current="page"':'')+'>'+esc(languages[key].name)+'</a>');
   const strings = JSON.stringify(Object.fromEntries(ui.map(key=>[key,words[key]]))).replaceAll('<','\\u003c');
   const markup = template
+    // A soft break does not add characters to the address copied via textContent.
+    .replace(/(<figcaption>[^\n]*?<code dir="ltr">)([A-Za-z0-9_-]+)(<\/code>)/g,
+      (_, start, address, end) => start + address.slice(0, address.length / 2) +
+        '<wbr>' + address.slice(address.length / 2) + end)
     .replace('<!-- license text -->', () => licenseHtml)
     .replace('<!-- support tiers -->', () => renderTiers(words, formatUSD))
     .replace('id="ui-strings"></script>',()=> 'id="ui-strings">'+strings+'</script>')
