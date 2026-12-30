@@ -542,7 +542,7 @@ h1{text-wrap:balance}
 }
 
 /* Support dialog */
-#donation{--pad:28px;--qr:166px;--space:22px;--surface:#141413;--tile:#1e1e1c;width:min(94vw,610px);max-width:96vw;max-height:92dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--surface);border-radius:26px;box-shadow:0 24px 100px #0007;text-align:start}
+#donation{--pad:28px;--qr:166px;--space:22px;--surface:#141413;--tile:#1e1e1c;width:min(94vw,664px);max-width:96vw;max-height:92dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--surface);border-radius:26px;box-shadow:0 24px 100px #0007;text-align:start}
 html[data-theme=light] #donation{--surface:#fffefa;--tile:#f6f4ef}
 #donation .fund-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:22px var(--pad) 18px;background:var(--surface)}
 #donation h2{margin:0;font-weight:650;font-size:26px;letter-spacing:-.045em;line-height:1.18;text-wrap:balance}
@@ -579,11 +579,13 @@ html[data-theme=light] #donation{--surface:#fffefa;--tile:#f6f4ef}
 #donation .wallet{position:relative;margin:20px 0 15px}
 #donation figure{margin:0;display:grid;grid-template-columns:var(--qr) minmax(0,1fr);gap:var(--space);align-items:start}
 #donation .payqr{display:block;width:100%;height:auto;border-radius:15px;box-shadow:0 0 0 1px var(--border)}
-#donation figcaption{padding:2px 0 56px}
+#donation figcaption{padding:2px 0 56px;min-width:0;container-type:inline-size}
 #donation .asset{display:block;font-size:17px;font-weight:650;letter-spacing:-.02em}
 #donation figcaption span{display:block;font-size:12px;margin:10px 0 3px;color:var(--soft)}
-#donation code{font:14px/1.45 ui-monospace,Consolas,monospace;white-space:normal;word-break:break-all;user-select:all;max-width:25ch;display:block;background:none;padding:0;color:var(--fg)}
-#donation #pay-TRON code{max-width:18ch}
+#donation code{font:14px/1.45 ui-monospace,Consolas,monospace;white-space:normal;overflow-wrap:anywhere;user-select:all;display:block;background:none;padding:0;color:var(--fg)}
+/* Keep the complete address on one line when it fits. On small screens the only soft break is at the midpoint. */
+#donation #pay-TON code{font-size:clamp(13px,3.4cqi,14px)}
+#donation #pay-TRON code{font-size:clamp(12px,4.8cqi,14px)}
 #donation #wallet-copy{position:absolute;inset-inline:calc(var(--qr) + var(--space)) 0;bottom:0;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;gap:9px;font-weight:600;font-size:14px;background:var(--accent);color:var(--inv);padding:6px 10px}
 #donation #wallet-copy:hover{filter:brightness(1.08)}
 #donation .warn{margin-top:7px;display:flex;align-items:center;gap:6px;color:var(--note)}
