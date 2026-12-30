@@ -15,11 +15,14 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: 24
           package-manager-cache: false
+      - name: Check sitemap date isolation
+        run: python3 -m unittest discover -s documentation -p test_lastmod.py
       - name: Verify translations and render website
         run: node scripts/build-pages.cjs
       - name: Package Pages and verify archived security.txt

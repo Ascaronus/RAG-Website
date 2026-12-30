@@ -3,6 +3,7 @@
 import argparse
 import json
 from collections import defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree as ET
@@ -47,6 +48,13 @@ def verify(site, docs):
     records = ET.parse(site / "sitemap.xml").getroot()
     urls = [n.text for n in records.findall("{*}url/{*}loc")]
     assert len(urls) == len(set(urls))
+    now = datetime.now(timezone.utc)
+    for row in records.findall("{*}url"):
+        dates = row.findall("{*}lastmod")
+        assert len(dates) == 1, row.findtext("{*}loc")
+        value = dates[0].text
+        stamp = datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        assert stamp <= now and stamp.strftime("%Y-%m-%dT%H:%M:%SZ") == value, value
     for link in records.findall("{*}url/{*}link"):
         assert link.get("href") in urls, link.get("href")
     sitemap = {
