@@ -8,7 +8,7 @@ The retrieval engine, API, MCP server and technical documentation remain in the 
 
 ## Development
 
-Requires Node.js 24. No npm dependencies are required.
+Requires Node.js 24 and a full Git checkout. No npm dependencies are required.
 
 ```sh
 node scripts/build-pages.cjs
@@ -25,3 +25,18 @@ See [the RAG project](https://github.com/Ascaronus/RAG) for installation, docume
 ## Release badge
 
 Pages builds fetch the latest published RAG release from GitHub once and render [release.svg](https://ragengine.dev/release.svg) for compatibility. Both project READMEs use the Shields.io GitHub release badge directly, so they can refresh independently of Pages. The production build refreshes it daily or on a manual Pages run. Offline builds and failed lookups use a generic GitHub releases badge. Visitors never need to call the GitHub API.
+
+## Sitemap dates
+
+Keep one UTC `lastmod` on each published URL. Both Pages checkouts need
+`fetch-depth: 0`. The landing build reads the latest first-parent commit
+for the shared HTML, embedded license and the current language file.
+A changed template can affect every language. Stylesheets, build scripts,
+release badges and deployment times do not advance the dates.
+
+The documentation build combines each source Markdown file's Git history
+in RAG with the relevant translations, reviewed paragraphs, page titles,
+descriptions, navigation labels and related links in this repository.
+Keep the date inputs in sync when adding new content sources. Commit
+content changes before checking their timestamps locally. The production
+verifier rejects missing, duplicate, malformed and future dates.

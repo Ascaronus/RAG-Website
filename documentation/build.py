@@ -14,7 +14,8 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
 from lxml import html
-from paragraphs import boundaries, overrides
+from lastmod import guide_dates, source_dates
+from paragraphs import BLOCKS, boundaries, identify, overrides
 from paragraphs import replace as replace_paragraph
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
@@ -469,6 +470,12 @@ def build(args):
         route: {key(text) for _, _, text in units(tree)}
         for route, tree in trees.items()
     }
+    sources = source_dates(docs.resolve().parent, {route: source_for(route) for route in PAGES})
+    paragraphs = {
+        route: {identify(block) for block in tree.xpath(BLOCKS)}
+        for route, tree in trees.items()
+    }
+    dates = {lang: guide_dates(lang, sources, required, paragraphs) for lang in args.languages}
     for route in PAGES:
         if route != "QUICKSTART.html":
             required[route].add(key(meta[route][1]))
@@ -535,6 +542,7 @@ def build(args):
         for lang in available[route]:
             url = ET.SubElement(sitemap.getroot(), f"{{{NS}}}url")
             ET.SubElement(url, f"{{{NS}}}loc").text = ROOT + route_for(lang, route)
+            ET.SubElement(url, f"{{{NS}}}lastmod").text = dates[lang][route]
             for code, href in variants(route, available[route]):
                 ET.SubElement(
                     url, f"{{{X}}}link", rel="alternate", hreflang=code, href=href

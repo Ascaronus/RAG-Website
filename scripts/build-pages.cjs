@@ -1,5 +1,6 @@
 // Run node scripts/build-pages.cjs. All output stays outside docs/.
 const fs = require('node:fs');
+const {execFileSync} = require('node:child_process');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const {createHash} = require('node:crypto');
@@ -216,11 +217,20 @@ fs.mkdirSync(file('.well-known'), {recursive:true});
 fs.copyFileSync(path.join(dir, 'public', securityPath), file(securityPath));
 
 fs.writeFileSync(file('robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+origin+'sitemap.xml\n');
+// Date the template and each translation independently of build time and asset hashes.
+const git = (...args) => execFileSync('git', args, {cwd:path.dirname(dir), encoding:'utf8'}).trim();
+assert.equal(git('rev-parse','--is-shallow-repository'), 'false', 'Sitemap dates require full website history (fetch-depth: 0)');
+function lastmod(code) {
+  const seconds = git('log','--first-parent','-1','--format=%ct','--',
+    'docs/index.html', 'LICENSE', 'docs/rag-page/locales/'+code+'.json');
+  assert.ok(/^\d+$/.test(seconds) && Number(seconds)*1000 <= Date.now(), code+' invalid content timestamp');
+  return new Date(Number(seconds)*1000).toISOString().replace('.000Z','Z');
+}
 // Use exactly the same set of language variants in the HTML and XML.
 const variants = alt.map(([lang,href]) =>
   '    <xhtml:link rel="alternate" hreflang="'+lang+'" href="'+href+'"/>');
 const rows = codes.map(code => [
-  '  <url>', '    <loc>'+url(code)+'</loc>', ...variants, '  </url>'
+  '  <url>', '    <loc>'+url(code)+'</loc>', '    <lastmod>'+lastmod(code)+'</lastmod>', ...variants, '  </url>'
 ].join('\n'));
 fs.writeFileSync(file('sitemap.xml'),['<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',...rows,'</urlset>',''].join('\n'));
