@@ -5,10 +5,12 @@
    "289303e688c723f6": "Utilisateurs du tableau de bord : {0}",
    "379fa2a04c64a80a": "Erreurs possibles : {0} si aucun périmètre n’est défini ou si tous ont été retirés, {1} si la clé est introuvable, {2} si {3} existe déjà et {4} si {5} est vide.",
    "4fc85a048de721a8": "Notes du coffre (type {0})",
+   "6002f31d631a08e3": "Recherche dans l’index. La valeur de {0} est limitée à la plage de 1 à 20.",
    "748aa79fad5ca071": "Recherche vectorielle avec reclassement du 3 décembre",
    "7580413bfcf0b598": "Chemin absolu du fichier",
    "7fa79204d8208f7a": "Les options sont vides par défaut pour préserver la compatibilité avec les versions antérieures.",
    "821e025423bdd8d3": "Modifier les périmètres d’accès en conservant au moins un périmètre.",
+   "89ecc78f48b6abd9": "L’API HTTP à l’adresse {0} exige l’en-tête {1}. Utilisez POST pour {2}, {3}, {4}, {5}, {6} et, si la mémoire des agents est activée, pour {7}. {8} ne nécessite aucune clé. {9} exige une clé et renvoie les métriques des requêtes et l’état de l’indexeur.",
    "943e3edeec36aec0": "Toutes les options sont facultatives et leurs valeurs par défaut sont sûres.",
    "9f050a1678c3717a": "Sources désactivées — {0}",
    "ad814520f10b6b70": "Clés nommées avec périmètres d’accès",
@@ -21,6 +23,8 @@
   },
   "API.html": {
    "08b6748e85d76545": "Le chemin du document doit correspondre exactement. Une chaîne vide renvoie {0}.",
+   "4ded5f9e37571fe7": "Le nombre de résultats est limité à la plage de 1 à 20.",
+   "4f83a25b1846c5cb": "Envoyez la clé dans l’en-tête {0}. Séparez les clés de {1} par des virgules ou indiquez une seule clé dans {2}. MCP transmet la clé du client. Si elle manque, il peut utiliser la clé de service lorsque la configuration le permet. La console ajoute sa clé uniquement côté serveur (voir {3}).",
    "5b8685195148e51a": "Si vous indiquez {0}, seul ce dépôt est interrogé. Les sources externes comme YouTrack et Kiwi sont exclues.",
    "85068ee45120df0a": "Échec du calcul du vecteur ({0})",
    "a48c44ee07c993aa": "Aucun autre routeur ne figure dans {0}. Le fichier {1} enregistre {2}, {3}, {4}, {5}, {6} et {7}. Il ajoute {8} uniquement si {9} est activé. Sinon, les routes {10} restent absentes et renvoient {11}, exactement comme auparavant.",
@@ -49,6 +53,7 @@
   "CONFIGURATION.html": {
    "047dc20ee6148e6d": "Un brouillon et une fiche confirmée du même périmètre peuvent se contredire si la similarité de Jaccard des termes du problème est ≥ au seuil et que les solutions diffèrent.",
    "069d0a83fd5b4a25": "Remplacez les valeurs d’exemple et attribuez au fichier les permissions {0}.",
+   "08b27fc6e889fa41": "Copiez {1} dans {0} et adaptez la copie. Gardez ce fichier hors de Git, attribuez-lui les permissions {2} et désignez le compte de service comme propriétaire.",
    "0d44fa3aa96c2829": "Modèle de plongement vectoriel et découpage du texte",
    "0e7326eb221dcae6": "Délai maximal indiqué par {0}",
    "10dad1a51f269821": "Identifiant du locataire — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — Si une valeur manque, la source est désactivée.",
@@ -56,6 +61,7 @@
    "187cf8cc0f16da48": "Définissez {0} pour désactiver l’authentification héritée pour cette instance.",
    "1fb7cdc0d792c0d8": "Langues de reconnaissance — Tesseract (eng, rus)",
    "2e43dfa582166f8d": "Vide (l’exemple ci-dessus utilise une valeur fictive).",
+   "3cc643dbe37be622": "La valeur de {0} dans {1} ({2}) est un exemple. Les clés contenant {3} ou {4} sont rejetées. Sans clé valide ni paramètre {5}, le module {6} signale l’erreur {7}. L’API et la console ne démarrent pas. Un fichier {8} configuré peut aussi fournir les clés. La console exige également {9}.",
    "43c370b55c13de70": "Si le champ est vide, la valeur par défaut du code est {0}.",
    "43e9a742043c5646": "Si la similarité de Jaccard des solutions est ≥ au seuil, elles sont considérées comme des variantes du même correctif. Aucun conflit n’est signalé. Si une solution est vide, la comparaison est ignorée.",
    "54d719ffd6888154": "Nombre ≥ 0",
@@ -64,6 +70,7 @@
    "6f5c04bbbec8922c": "Périmètres d’accès",
    "938c054fbbdac05a": "Référence HttpPolicy (clés {0})",
    "95d186364b7d06bc": "Le jeton secret OAuth est prioritaire sur le nom d’utilisateur et le mot de passe. ({0})",
+   "acca423508b6fb96": "Le script {0} crée {1} à partir de {2}, génère les secrets ({3}, {4}, {5}) et applique les permissions {6}. Il ne remplace jamais un fichier {7} existant.",
    "b1a0b1180bc73df3": "Fichiers journaux locaux",
    "b2d4afd5cb3a70ab": "Entier ≥ 1",
    "b582863129db2857": "Étapes d’activation",
@@ -93,7 +100,8 @@
    "bf3b83e2940a0c43": "Budget de jetons"
   },
   "FAQ.html": {
-   "b488cec0442fe45e": "Le serveur MCP (port 8081, Streamable HTTP) permet à l’agent de consulter le code, les tickets, les cas de test, les documents, les journaux, les sources et l’état de l’index. Si la mémoire est activée, il peut aussi enregistrer et retrouver des leçons. Au total, 19 outils, 2 ressources et 2 modèles de requête sont disponibles ({0}). Dans le tableau de bord, {1} fournit des configurations à copier pour OpenCode, un client MCP générique et curl. Pour éviter d’exposer le port, utilisez stdio. Le client démarre alors le conteneur et communique par stdin/stdout. Voir {2}."
+   "b488cec0442fe45e": "Le serveur MCP (port 8081, Streamable HTTP) permet à l’agent de consulter le code, les tickets, les cas de test, les documents, les journaux, les sources et l’état de l’index. Si la mémoire est activée, il peut aussi enregistrer et retrouver des leçons. Au total, 19 outils, 2 ressources et 2 modèles de requête sont disponibles ({0}). Dans le tableau de bord, {1} fournit des configurations à copier pour OpenCode, un client MCP générique et curl. Pour éviter d’exposer le port, utilisez stdio. Le client démarre alors le conteneur et communique par stdin/stdout. Voir {2}.",
+   "c51379d9a499b8da": "L’accès à l’API REST passe par l’en-tête {0}. Il existe deux types de clés."
   },
   "INDEXING.html": {
    "291c5b1ea1cdd5ef": "{0}",
@@ -127,8 +135,11 @@
    "a46aaae8a8a9292e": "La dimension du vecteur est comparée à {0}. Si elle diffère, le système signale « endpoint model and config diverged ». L’indexeur n’écrit aucun vecteur de dimension incorrecte."
   },
   "QUICKSTART.html": {
+   "12c7086fd294dc5d": "Pour {0}, envoyez dans l’en-tête {1} une clé de la liste {2} du fichier {3}.",
+   "5c8985dea9b35923": "Générez une autre clé longue et aléatoire pour {0}, {1} et {2}. Envoyez-la dans l’en-tête {3}. Séparez les clés par des virgules.",
    "69137359deae4bb7": "Obligatoire uniquement pour les dépôts privés",
    "75992dd017f2f5f0": "{0}",
+   "7f257c46ef67d52e": "La requête {0} exige aussi l’en-tête {1}. Le schéma figure dans {2}. Champ obligatoire — {3}. Valeurs par défaut — {4} = 3 (1–20), {5} = {6} (2048), {26} = {27}. Filtres imbriqués ({7}) — {8}, {9}, {10}, {11}, {12}, {13}, {14}, {15}, {16}. Historique des versions — {17}, {18}, {19}, {20}, {21}. Période de mise à jour des sources externes — {22}, {23}. Voir aussi — {24}, {25}.",
    "cd31f983b4363ab6": "Accès limité au réseau interne"
   },
   "RESOURCES.html": {
@@ -177,7 +188,9 @@
    "bf3b83e2940a0c43": "Budget de jetons"
   },
   "TROUBLESHOOTING.html": {
-   "316091ab0089c414": "{0} renvoie {1} avec un message concernant Qdrant. {2} renvoie {3}. Les journaux de {4} et {5} signalent des erreurs de connexion ou d’authentification."
+   "316091ab0089c414": "{0} renvoie {1} avec un message concernant Qdrant. {2} renvoie {3}. Les journaux de {4} et {5} signalent des erreurs de connexion ou d’authentification.",
+   "9b4878da9459ff11": "Vérifiez l’en-tête avec {0}. La casse du nom est sans importance. La clé doit correspondre exactement, sans espaces supplémentaires.",
+   "9bd3a04e105e69dd": "L’en-tête {0} manque ou sa valeur ne correspond à aucune clé de {1} dans le fichier {2}."
   },
   "WEB-PANEL.html": {
    "0edfec4997f206bb": "Vérification de l’activité du serveur : {0}",
@@ -210,6 +223,7 @@
    "5df5cd9345461cc9": "Intégrez ces paramètres dans {0} ou {1}",
    "63a5b4ec30eb291b": "Utilisez uniquement les outils disponibles et les fonctions prises en charge.",
    "6886f62f60f4cddd": "Le périmètre ({0}/{1}) est fixé à l’enregistrement. {2} accepte uniquement {3} et {4} ne propose pas les champs {5}/{6}. Si le propriétaire publie le brouillon dans un autre périmètre, l’agent y enregistre la leçon avec {7} et confirme la fiche obtenue. Il ne retire le brouillon initial que si une nouvelle fiche a été créée. Si la déduplication renvoie le même identifiant, il suffit de le confirmer. Le rappel du module OpenCode et la suggestion du hook décrivent cette procédure. Les options {8}/{9} du module ou les variables {10} et {11} permettent de définir le périmètre dès la création des brouillons.",
+   "777fe0ecd3130f3e": "Comme dans {0}, ✅ indique un test du client avec un serveur actif. 🟡 indique une configuration issue de la documentation qui reste à tester localement.",
    "8728f755bc6234f2": "Base de connaissances et dépôt par défaut pour un retour d’expérience",
    "8a49708774ef22a2": "L’agent demande dans la session ce qu’il faut faire du brouillon, sans ouvrir de fenêtre système. Il utilise l’outil interactif de son CLI (OpenCode — {0}, Claude Code — {1}, Codex — {2}, Gemini CLI — {3}) ou, à défaut, pose une question structurée dans la conversation. Les hooks et la passerelle ne lancent aucun processus supplémentaire et ne nécessitent pas de session graphique.",
    "90d8151945dfa140": "Intégrez ces paramètres dans {0}",
@@ -223,15 +237,23 @@
    "d83d4e7f2f4dc484": "Indexation complète (docker compose)"
   },
   "integrations.html": {
+   "246ad6b7a7691f3b": "Dans l’en-tête {0}, envoyez une des clés de {1}. Le serveur vérifie la clé dans la liste séparée par des virgules du fichier {2} (voir {3}). Conservez les clés uniquement dans le fichier {4} du serveur et dans les variables d’environnement du client. Ne les placez jamais dans une URL, le dépôt ou le navigateur.",
    "2a2a0b4d1e0bb4f5": "{0} doit renvoyer un tableau non vide ({1}, {2}).",
+   "3ae70b5e4085e82c": "{0} accepte {1}, {2} (nombre de résultats de 1 à 20, 3 par défaut), {3}, {4} et {5}. L’API REST ignore sans avertissement les champs inconnus, dont {6}. Les outils MCP utilisent {7} pour le nombre de résultats.",
    "4cbb2726675d034f": "{0} limite les outils disponibles ou le transport sélectionné est incorrect",
    "51bc9fcbfcc30e65": "L’ancien format {0} est obsolète.",
+   "67ac8328be321bab": "Pour REST, utilisez {0} (1–20). Seuls les outils MCP utilisent {1}.",
    "70cae647150cd463": "Tableau vide → WARN",
+   "8c48ad7b3cbd64e2": "Pour les requêtes REST authentifiées, ajoutez l’en-tête {0} côté serveur. Ne transmettez jamais la clé au navigateur. Chaque élément du tableau {1} contient les champs {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}, {10}, {11}.",
    "924cff05d6adb16f": "(2) Pour gérer la connexion manuellement, utilisez {0} du paquet {1} (installation : {2}).",
    "a830b6c7324bf79b": "Chaque élément de {0} contient trois champs de premier niveau : {1}, {2} et {3}.",
    "ab9f2060327745b1": "Liste des outils obtenue via {0} et appel vérifié.",
+   "c3f3929abe62e090": "Niveaux de vérification",
    "c75946a05a538de2": "{0} doit renvoyer un tableau non vide ({1}, {2}).",
-   "c97196dc69f98c40": "{0} → contenu renvoyé sans erreur"
+   "c97196dc69f98c40": "{0} → contenu renvoyé sans erreur",
+   "d9f2503499947145": "✅ Le client a reçu des données réelles d’un serveur RAG en fonctionnement lors du test.",
+   "e1820f13793573d4": "Pour REST, envoyez dans l’en-tête {0} une clé de la liste {1} du serveur.",
+   "f3acaa6a49048b1a": "🟡 La configuration suit la documentation officielle. Le protocole MCP ou REST a été vérifié côté serveur. Testez le client sur votre machine."
   },
   "sdk/python.html": {
    "de9037a79df24e58": "Filtres inspirés de l’exemple de {0}",

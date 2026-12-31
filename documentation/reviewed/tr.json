@@ -7,6 +7,7 @@
    "39721da8547c6452": "Kiracıların indekslerini birbirinden ayırma",
    "4fc85a048de721a8": "Kasadaki notlar (kind {0})",
    "56e547b04c02e538": "Depolardaki kod ve birleştirme istekleri (tür {0}, {1})",
+   "6002f31d631a08e3": "Dizinde arama yapar. {0} değeri 1–20 aralığıyla sınırlıdır.",
    "601a9f8bda932caa": "Hibrit arama ve yol belirteçleri (5 Aralık tarihli karşılaştırma ölçümü)",
    "748aa79fad5ca071": "Yeniden sıralamalı vektör araması, 3 Aralık",
    "7580413bfcf0b598": "Dosyanın mutlak yolu",
@@ -14,6 +15,7 @@
    "81392e5423fa2b70": "Tasarım gereği uygulanan kısıtlamalar",
    "821e025423bdd8d3": "Erişim kapsamlarını değiştirin. En az bir kapsam kalmalıdır.",
    "88a940f99d1f481c": "Yapılandırmada tanımlanan örnek kimliği",
+   "89ecc78f48b6abd9": "{0} adresindeki HTTP API için {1} başlığı gerekir. {2}, {3}, {4}, {5}, {6} ve aracı belleği açıksa {7} için POST kullanın. {8} anahtar gerektirmez. {9} anahtar gerektirir ve istek metrikleriyle dizin oluşturucunun durumunu döndürür.",
    "9f050a1678c3717a": "Devre dışı kaynaklar — {0}",
    "a00da1b2829b1536": "Confluence sunucusunun adı",
    "b167891486af1565": "Arama sağlayıcıları planı — {0}",
@@ -32,6 +34,8 @@
    "235c51ef36ebadb6": "Belirteç bütçesi, indeksleyicinin metin bölücüsüyle aynı tiktoken kodlaması kullanılarak hesaplanır: {0} ({1} değişkeni). Varsayılan değer {2} olarak ayarlanmıştır (bkz. {3}). Kurallar {4} içinde tanımlanmıştır.",
    "2cdf13d52f73e202": "{0} kaydı isteğe bağlı {1} alanını içerebilir. Bu alan {2}, {3}, {4}, {5} izinlerinden oluşan bir listedir.",
    "3494e027f93c8d94": "Uç noktalar dizini",
+   "4ded5f9e37571fe7": "Sonuç sayısı 1–20 aralığıyla sınırlıdır.",
+   "4f83a25b1846c5cb": "Anahtarı {0} başlığında gönderin. Birden fazla anahtarı {1} içinde virgülle ayırın veya tek anahtar için {2} kullanın. MCP istemcinin anahtarını iletir. Anahtar yoksa ve ayarlar izin veriyorsa hizmet anahtarını kullanır. Panel anahtarı yalnızca sunucu tarafında ekler (bkz. {3}).",
    "5b8685195148e51a": "{0} belirtilirse yalnızca bu depoda arama yapılır. YouTrack ve Kiwi gibi harici kaynaklar hariç tutulur.",
    "722d1f75c6b7ff42": "Arama sağlayıcıları (harici RAG motorları)",
    "81e6eb704fcbfd8e": "Bağlam olarak döndürülen gerçek token sayısı. {0} sınırını aşmaz.",
@@ -71,6 +75,7 @@
   "CONFIGURATION.html": {
    "047dc20ee6148e6d": "Aynı kapsamdaki bir taslak ve onaylanmış kayıt farklı çözümler öneriyorsa ve sorun terimleri için Jaccard benzerliği ≥ eşik değeri ise olası bir çelişki işaretlenir.",
    "069d0a83fd5b4a25": "Örnek değerleri kendi değerlerinizle değiştirin ve dosya izinlerini {0} olarak ayarlayın.",
+   "08b27fc6e889fa41": "{1} dosyasını {0} adıyla kopyalayın ve kopyayı düzenleyin. Dosyayı Git’e eklemeyin. İzinleri {2} olarak ayarlayın ve dosyanın sahipliğini hizmet hesabına verin.",
    "09afeec29fed8917": "{0} yeniden sıralamayı kapatır. {1} modunda {2} uygulanır. {3} yalnızca çapraz kodlayıcının sırasını kullanır. Referans kümesindeki çevrimdışı denemelerde en iyi karma puanın katkısı ölçüm gürültüsü içinde kalırken her istek 2,2 saniye uzadığı için özellik varsayılan olarak kapalıdır. Modu panelden de değiştirebilirsiniz. Kontrol dosyası {4} ortam ayarından önceliklidir.",
    "10dad1a51f269821": "Kiracı kimliği — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — Herhangi bir değer eksikse kaynak devre dışıdır.",
    "15570523cce1813a": "Hizmet örneğinin uç noktaları",
@@ -79,6 +84,7 @@
    "23a305a9509bcac3": "blend modundaki ağırlık.",
    "29fd67bf76670871": "Bu değişken ayarlanmazsa FastEmbed modeli {0} dizinine kaydeder ve kapsayıcı her yeniden oluşturulduğunda tekrar indirir. {1} birimi önbelleği kalıcı hale getirir.",
    "39721da8547c6452": "Kiracıların indekslerini birbirinden ayırma",
+   "3cc643dbe37be622": "{1} içindeki {0} değeri ({2}) bir yer tutucudur. {3} veya {4} içeren anahtarlar geçersizdir. Geçerli anahtar yoksa ve {5} ayarlanmamışsa {6} modülü {7} hatasını verir. API ve panel başlamaz. Yapılandırılmış bir {8} dosyası da anahtar sağlayabilir. Panel ayrıca {9} gerektirir.",
    "43e9a742043c5646": "Çözümler için Jaccard benzerliği ≥ eşik değeri ise aynı düzeltmenin farklı biçimleri kabul edilir ve çelişki bağlantısı kurulmaz. Çözümlerden biri boşsa karşılaştırma atlanır.",
    "4ed48d2073057fed": "Bu uç nokta için tarama sınırları",
    "54d719ffd6888154": "Sayı ≥ 0",
@@ -90,6 +96,7 @@
    "95d186364b7d06bc": "Gizli OAuth belirteci kullanıcı adı ve parola çiftinden önceliklidir. ({0})",
    "9fe027a6edd4b2db": "{0} — varsayılan olarak vektör araması kullanılır. Hibrit arama yalnızca istekte {1} varsa çalışır. {2} — varsayılan olarak hibrit arama kullanılır.",
    "a1c09945446fd3f2": "Gömme işlemi için kullanılacak arka uç ortam değişkeniyle seçilir ve sağlayıcı kayıt defteri ({0}) üzerinden oluşturulur. Ayrıntılar için {1} bölümüne bakın. Ayar yoksa önceki gibi yerel ONNX modeli kullanılır.",
+   "acca423508b6fb96": "{0} betiği {2} dosyasından {1} dosyasını oluşturur, gizli değerleri ({3}, {4}, {5}) üretir ve izinleri {6} olarak ayarlar. Mevcut {7} dosyasının üzerine yazmaz.",
    "b2d4afd5cb3a70ab": "Tam sayı ≥ 1",
    "b582863129db2857": "Etkinleştirme adımları",
    "b9fec41bcb80eafb": "Gizli API anahtarlarını virgülle ayırın ({0}). MCP istemcinin anahtarını iletir. Ortam değişkenindeki ilk anahtar yalnızca kendi anahtarı olmayan istemciler için kullanılır.",
@@ -126,7 +133,8 @@
   "FAQ.html": {
    "5c767e7c5a2f51b6": "{0} arama trafiğini, hata oranını, p50/p95 değerlerini, iletilen belirteçleri, önbellek isabetlerini ve indeksleyicinin çalıştığını gösteren sinyali Prometheus biçiminde sunar. {1} içinde hazır bir pano, olay günlüğünü Loki’ye göndermek için Promtail yapılandırması ve bağlantı talimatları bulunur.",
    "6a3ccdc7d36960b0": "Tüm verileri sıfırdan nasıl yeniden indeksleyebilirim?",
-   "b488cec0442fe45e": "Aracı, MCP sunucusu (8081 numaralı port, Streamable HTTP) üzerinden kod, görev, test senaryosu, belge ve günlüklerde arama yapabilir, kaynakları ve indeks durumunu inceleyebilir. Bellek açıkken ders kaydedip arayabilir. Toplam 19 araç, 2 kaynak ve 2 istem vardır ({0}). Paneldeki {1} üzerinden OpenCode, genel MCP istemcisi ve curl için hazır ayarları kopyalayabilirsiniz. Portu dışarı açmak istemiyorsanız stdio kullanın. İstemci kapsayıcıyı başlatır ve stdin/stdout üzerinden iletişim kurar. Ayrıntılar için {2} belgesine bakın."
+   "b488cec0442fe45e": "Aracı, MCP sunucusu (8081 numaralı port, Streamable HTTP) üzerinden kod, görev, test senaryosu, belge ve günlüklerde arama yapabilir, kaynakları ve indeks durumunu inceleyebilir. Bellek açıkken ders kaydedip arayabilir. Toplam 19 araç, 2 kaynak ve 2 istem vardır ({0}). Paneldeki {1} üzerinden OpenCode, genel MCP istemcisi ve curl için hazır ayarları kopyalayabilirsiniz. Portu dışarı açmak istemiyorsanız stdio kullanın. İstemci kapsayıcıyı başlatır ve stdin/stdout üzerinden iletişim kurar. Ayrıntılar için {2} belgesine bakın.",
+   "c51379d9a499b8da": "REST API için anahtarı {0} başlığında gönderin. İki anahtar türü vardır."
   },
   "INDEXING.html": {
    "28b0c763443c20a5": "Saklama süresini denetleyen görev, her döngüde geçmiş kayıtlarını sayfa sayfa tarar.",
@@ -182,11 +190,15 @@
    "e2878ce4555f316d": "Belge işleyicileri"
   },
   "QUICKSTART.html": {
+   "12c7086fd294dc5d": "{0} için {3} dosyasındaki {2} listesinden bir anahtarı {1} başlığında gönderin.",
    "308665ff3e1f5769": "Vektör veritabanının gizli anahtarı olarak uzun ve rastgele bir dize kullanın. Bu değer {1} içindeki {0} ile aynı olmalıdır.",
+   "5c8985dea9b35923": "{0}, {1} ve {2} için uzun, rastgele bir anahtar daha üretin. Anahtarı {3} başlığında gönderin. Birden fazla anahtarı virgülle ayırın.",
    "69137359deae4bb7": "Yalnızca özel depolar için gereklidir",
    "6bd23a7539ca1d53": "Yanıtın kısaltılmış örneği aşağıdadır. Alanlar için {0} bölümüne bakın.",
    "75992dd017f2f5f0": "{0}",
-   "cd31f983b4363ab6": "Yalnızca iç ağdan erişilebilir"
+   "7f257c46ef67d52e": "{0} isteği de {1} başlığını gerektirir. İstek şeması {2} dosyasındadır. Zorunlu alan — {3}. Varsayılan değerler — {4} = 3 (1–20), {5} = {6} (2048), {26} = {27}. İç içe filtreler ({7}) — {8}, {9}, {10}, {11}, {12}, {13}, {14}, {15}, {16}. Değişiklik geçmişi — {17}, {18}, {19}, {20}, {21}. Harici kaynaklar için güncelleme tarih aralığı — {22}, {23}. Ayrıntılar — {24}, {25}.",
+   "cd31f983b4363ab6": "Yalnızca iç ağdan erişilebilir",
+   "ec5535479a2e6a65": "GPU gerekmez. FastEmbed ve ONNX Runtime vektörleri CPU üzerinde hesaplar."
   },
   "RESOURCES.html": {
    "1f8128009abafcf5": "Varsayılan kapsayıcı sınırları",
@@ -260,6 +272,8 @@
    "60ee35d74ddbbf70": "{0}, {1} ve {2} istekleri {3} kodunu ve {4} mesajını döndürüyor.",
    "86a7a853281b1f7f": "{0} veya {1} içinde sözdizimi hatası varsa {2} bir yapılandırma hatası bildirir.",
    "97d25b754e982a57": "Kapsayıcıların durumu",
+   "9b4878da9459ff11": "Başlığı {0} örneğine göre kontrol edin. Başlık adında büyük ve küçük harf ayrımı yoktur. Anahtar tam olarak eşleşmeli ve fazladan boşluk içermemelidir.",
+   "9bd3a04e105e69dd": "{0} başlığı eksik veya değeri {2} dosyasındaki {1} listesinde yer alan hiçbir anahtarla eşleşmiyor.",
    "b4e1ece35961cf6f": "{0} isteği {1} döndürüyor.",
    "b7656458f5ee50ad": "Arayüzün tam tanımı, plan ve yönlendirme kuralları için {0}, harici motor dağıtım örneği için {1} belgesine bakın.",
    "cb22339eee47c148": "Blue-Green ile {0} veya {1} birlikte etkinleştirilirse indeksleyici başlamaz. SQLite arka ucunda bu seçenek yok sayılır ve günlüğe uyarı yazılır.",
@@ -307,6 +321,7 @@
    "5df5cd9345461cc9": "Ayarları şu dosyaya ekleyin {0} veya {1}",
    "63a5b4ec30eb291b": "Yalnızca mevcut araçları ve desteklenen işlevleri kullanın.",
    "6886f62f60f4cddd": "Kapsam ({0}/{1}) kayıt sırasında belirlenir ve sonradan değiştirilemez. {2} yalnızca {3} kabul eder. {4} içinde {5}/{6} alanları yoktur. Sahibi taslağı başka bir kapsamda yayımlarsa aracı, dersi seçilen kapsamda {7} ile yeniden kaydeder ve dönen kaydı onaylar. Önceki taslağı yalnızca farklı bir kayıt oluştuysa geri çeker. Yinelenen kayıt denetimi aynı kimliği döndürürse kaydı onaylamak yeterlidir. OpenCode eklentisinin hatırlatması ve kancanın önerisi bu işlemi açıklar. Eklentinin {8}/{9} seçenekleri veya {10} ve {11} değişkenleriyle taslakların kapsamı önceden belirlenebilir.",
+   "777fe0ecd3130f3e": "{0} belgesinde olduğu gibi ✅ istemcinin çalışan bir sunucuyla test edildiğini, 🟡 ise belgelere dayalı yapılandırmanın hâlâ yerel istemci testi gerektirdiğini gösterir.",
    "8728f755bc6234f2": "Deneyim kaydı için varsayılan bilgi tabanı ve kod deposu",
    "90d8151945dfa140": "Ayarları şu dosyaya ekleyin {0}",
    "be2e2cac45e7563a": "{0} — toplayıcının elle kullanım örneği",
@@ -329,15 +344,23 @@
    "d83d4e7f2f4dc484": "Tam dizinleme (docker compose)"
   },
   "integrations.html": {
+   "246ad6b7a7691f3b": "{0} başlığında {1} listesindeki anahtarlardan birini gönderin. Sunucu, anahtarı {2} dosyasındaki virgülle ayrılmış listeye göre doğrular (bkz. {3}). Anahtarları yalnızca sunucudaki {4} dosyasında ve istemcinin ortam değişkenlerinde saklayın. URL’lere, kod deposuna veya tarayıcıya eklemeyin.",
    "2b604e0d7d2ea7c8": "Hizmetin kapsamlı tanılama adımları için {0} bölümüne bakın.",
+   "3ae70b5e4085e82c": "{0} için parametreler {1}, {2} (sonuç sayısı 1–20, varsayılan 3), {3}, {4} ve {5} şeklindedir. REST API, {6} dahil tanımadığı alanları uyarı vermeden yok sayar. MCP araçlarında sonuç sayısını {7} belirler.",
    "4cbb2726675d034f": "{0} kullanılabilir araçları sınırlıyor veya yanlış aktarım yöntemi seçilmiş",
    "642f41202597ef36": "{0} — CLI ajanları için bağdaştırıcılar (Claude Code, Codex ve Gemini CLI kancaları ile OpenCode eklentisi), ortak köprü ve uyumluluk tablosu.",
    "67423476f046d0b7": "Tokenlar akıl yürütme için harcanıyor.",
+   "67ac8328be321bab": "REST için {0} (1–20) kullanın. {1} yalnızca MCP araçlarında kullanılır.",
    "6b0a16637dfd14f7": "Tüm süreç uçtan uca doğrulandı.",
    "85e4291f67325df1": "{1} içindeki {0} değeri ortamdan alınır. Anahtarı Git’e kaydedilen dosyada saklamayın.",
+   "8c48ad7b3cbd64e2": "Kimlik doğrulaması gerektiren REST isteklerinde {0} başlığını sunucu tarafında ekleyin. Anahtarı tarayıcıya göndermeyin. {1} dizisindeki her öğe şu alanları içerir — {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}, {10}, {11}.",
    "8dc8380e7b2687c3": "{0} — yaygın sorunların tanılanması ve çözümü",
    "93b58ab22433656c": "{0} alanı var ancak {1} eksik (Claude Code, Roo Code) veya {2} için büyük ve küçük harfler yanlış (Cline için {3}).",
-   "9a020c31d58c7e70": "{0} için Node.js 18 veya üzeri gerekir. Gerekirse anahtarı köprünün ortam değişkenleriyle iletin. Anahtar gönderilmezse hizmetin varsayılan anahtarı kullanılır. Resmî belgeler https://support.claude.com/en/articles/11175166 ve https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers"
+   "9a020c31d58c7e70": "{0} için Node.js 18 veya üzeri gerekir. Gerekirse anahtarı köprünün ortam değişkenleriyle iletin. Anahtar gönderilmezse hizmetin varsayılan anahtarı kullanılır. Resmî belgeler https://support.claude.com/en/articles/11175166 ve https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers",
+   "c3f3929abe62e090": "Doğrulama düzeyleri",
+   "d9f2503499947145": "✅ Test sırasında istemci çalışan bir RAG sunucusundan gerçek veri aldı.",
+   "e1820f13793573d4": "REST için sunucunun {1} listesindeki bir anahtarı {0} başlığında gönderin.",
+   "f3acaa6a49048b1a": "🟡 Yapılandırma resmî belgelere dayanır. MCP veya REST protokolü sunucu tarafında doğrulandı. İstemciyi kendi makinenizde test edin."
   },
   "sdk/python.html": {
    "de9037a79df24e58": "{0} örneğine dayalı filtreler"

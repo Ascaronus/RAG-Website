@@ -3,6 +3,7 @@
 import argparse
 import ast
 import json
+import re
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -11,6 +12,7 @@ from xml.etree import ElementTree as ET
 
 from build import LANGS, PAGES, RELATED, REPO, ROOT, SOURCES, landing, route_for
 from lxml import html
+from paragraphs import BLOCKS, flatten, identify
 from source import article_path, read_article
 
 
@@ -88,12 +90,20 @@ def verify(site, docs):
     pending = set()
     samples = 0
     codes = {}
+    result_ranges = {}
     for page in PAGES:
         tree = read_article(article_path(docs, page))
+        result_ranges[page] = {
+            identify(block) for block in tree.xpath(BLOCKS)
+            if "1..20" in flatten(block)[0]
+        }
         codes[page] = [
             c.text_content().removesuffix("\n") for c in tree.xpath(".//pre/code")
         ]
     for lang in LANGS:
+        reviewed = json.loads(
+            (Path(__file__).parent / "reviewed" / f"{lang}.json").read_text()
+        )["paragraphs"]
         home = site / landing(lang).lstrip("/") / "index.html"
         homepage = html.fromstring(home.read_text())
         seen = defaultdict(set)
@@ -133,6 +143,15 @@ def verify(site, docs):
         headings = set()
         controls = "//header//*[@id]/@id"
         for page in PAGES:
+            # A translated result limit must not turn a range into a decimal.
+            if lang != "ru":
+                for block_id in result_ranges[page]:
+                    value = reviewed.get(page, {}).get(block_id, "")
+                    plain = re.sub(r"\{\d+\}", "", value)
+                    assert re.search(r"(?<!\d)1(?!\d).*?(?<!\d)20(?!\d)", plain), (
+                        lang, page, block_id, "Review the 1..20 result limit"
+                    )
+                    assert not re.search(r"(?<!\d)1[.,]20(?!\d)", plain), (lang, page, block_id)
             path = route_for(lang, page)
             doc = html.fromstring((site / path).read_text())
             assert doc.get("lang") == lang
@@ -166,6 +185,9 @@ def verify(site, docs):
             ]
             article = doc.xpath("//article")[0]
             text = article.text_content()
+            if lang == "en" and page == "integrations.html":
+                assert "x-api-key meaningless" not in text.lower(), path
+                assert "never leaves the browser" not in text.lower(), path
             if lang == "uk":
                 for typo in ("шкіпець", "хіппет", "меасураці", "генативн", "повередення"):
                     assert typo not in text.lower(), (path, typo)
