@@ -1,17 +1,20 @@
 'use strict';
-(() => {
+// Let the static artwork and typography paint before adding canvas effects.
+function animatePrism() {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const hero=$('.optic'), beam=$('.beam'), glass=$('.memoryArt');
+const hero=$('.optic'), beam=$('.beam');
 const channels=$$('.source');
 // Light travels in image coordinates. The artwork itself stays fixed.
 function surface(canvas,draw){
  const c=canvas.getContext('2d');
  if(!c)return;
- let width=0,height=0,active=false,id,time=0,last=0;
+ let width=0,height=0,active=false,id,time=0,last=0,ratio=0;
  function resize(){
-  width=canvas.clientWidth;height=canvas.clientHeight;
-  const ratio=Math.min(1.6,devicePixelRatio||1);
+  if(!active)return;
+  const scale=Math.min(innerWidth<700?1.15:1.6,devicePixelRatio||1);
+  if(width===canvas.clientWidth&&height===canvas.clientHeight&&ratio===scale)return;
+  width=canvas.clientWidth;height=canvas.clientHeight;ratio=scale;
   canvas.width=width*ratio;canvas.height=height*ratio;
   c.setTransform(ratio,0,0,ratio,0,0);
   if(width)draw(c,width,height,time);
@@ -25,7 +28,8 @@ function surface(canvas,draw){
  };
  function update(){
   cancelAnimationFrame(id);
-  if(motion.matches){resize();return}
+  resize();
+  if(motion.matches)return;
   if(active&&!document.hidden&&!$('dialog[open]')){last=performance.now();id=requestAnimationFrame(tick)}
  }
  new ResizeObserver(resize).observe(canvas);
@@ -33,7 +37,6 @@ function surface(canvas,draw){
  document.addEventListener('visibilitychange',update);
  motion.addEventListener('change',update);
  $$('dialog').forEach(d=>new MutationObserver(update).observe(d,{attributes:true,attributeFilter:['open']}));
- resize();
 }
 const glow=document.createElement('canvas');glow.width=glow.height=128;
 const gc=glow.getContext('2d'),shine=gc.createRadialGradient(64,64,0,64,64,64);
@@ -67,13 +70,13 @@ surface($('#photons'),(c,w,h,time)=>{
  const energy=1+charge*.75;charge*=.954;
  const shift=angleY*h*.12;
  const curve=(offset,u,j)=>cy+offset*(1-u)**1.55+Math.sin(Math.PI*u)*(shift+Math.sin(time*1.25+j)*h*.025);
- for(let j=0;j<26;j++){
+ for(let j=0;j<(small?14:26);j++){
   const offset=h*.47*Math.sin(4.13*j+.33);
   c.beginPath();c.moveTo(0,cy+offset);
   c.bezierCurveTo(cx*.35,cy+.56*offset+shift,cx*.64,cy+Math.sin(time+j)*h*.025+shift,cx,cy);
   c.strokeStyle=j%3?'#557dff':'#a97aff';c.globalAlpha=.065+.065*(1+Math.sin(time*1.8+j*2));c.lineWidth=.55+(j%3)*.19;c.stroke();
  }
- for(let j=0;j<(small?78:pool.length);j++){
+ for(let j=0;j<(small?54:pool.length);j++){
   const [s,k,vel,r,d]=pool[j],u=(s+time*vel)%1,v=Math.max(0,u-.014*r);
   const x=cx*u,y=curve(k*h,u,d);
   c.lineWidth=r*.96;c.strokeStyle=j%3?'#bbd6ff':'#f4ddff';c.globalAlpha=.7*(1-u*.44);
@@ -132,4 +135,13 @@ surface($('#bits'),(c,w,h,time)=>{
  c.globalAlpha=1;
 });
 
-})();
+}
+
+function startEffects(){
+ requestAnimationFrame(()=>{
+  if(window.requestIdleCallback)window.requestIdleCallback(animatePrism,{timeout:500});
+  else requestAnimationFrame(animatePrism);
+ });
+}
+if(document.readyState==='complete')startEffects();
+else window.addEventListener('load',startEffects,{once:true});
