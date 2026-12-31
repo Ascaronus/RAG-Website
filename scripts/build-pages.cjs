@@ -28,10 +28,11 @@ const alt = [...codes.map(code=>[code,url(code)]),['x-default',origin]];
 const template = read('index.html');
 const {renderDirectory, count, featured} = require('./source-directory.cjs');
 // Parse the scripts we ship, without executing any DOM code in Node.
-for (const asset of ['scene.js','page.js','directory.js']) {
+for (const asset of ['scene.js','page.js','directory.js','header.js']) {
   new (require('node:vm').Script)(read('rag-page/'+asset), {filename:asset});
 }
 const labels = require('../documentation/ui.json');
+const headerHash = ext => createHash('sha256').update(read('rag-page/header.'+ext)).digest('hex').slice(0,12);
 const directoryVersion = createHash('sha256').update(read('rag-page/directory.css')).update(read('rag-page/directory.js')).digest('hex').slice(0,12);
 const styleVersion = createHash('sha256').update(read('rag-page/style.css')).digest('hex').slice(0,12);
 const scriptVersion = createHash('sha256').update(read('rag-page/scene.js')).update(read('rag-page/page.js')).digest('hex').slice(0,12);
@@ -168,6 +169,8 @@ function render(code, tag) {
         return esc(words[key]).replace('GitHub Issues',
           '<a href="'+repo+'/issues" target="_blank" rel="noopener noreferrer"><bdi>GitHub Issues</bdi> <span aria-hidden="true">↗</span></a>');
       }
+      if (key === 'headerStyle') return headerHash('css');
+      if (key === 'headerScript') return headerHash('js');
       if (key === 'directoryVersion') return directoryVersion;
       if (key === 'sourceCount') return String(count);
       if (key === 'styleVersion') return styleVersion;

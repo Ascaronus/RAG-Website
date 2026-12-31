@@ -2,10 +2,15 @@
 const one=(s,r=document)=>r.querySelector(s),many=(s,r=document)=>[...r.querySelectorAll(s)];
 const root=document.documentElement, drawer=one('#drawer'),lookup=one('#lookup'),inner=one('.inner'),results=one('#results'),input=one('#lookup input');
 const ui=JSON.parse(one('#ui').textContent);
-one('#theme').onclick=()=>{
-  root.dataset.theme=root.dataset.theme==='light'?'dark':'light';
-  try{localStorage.setItem('rag-theme',root.dataset.theme)}catch{}
-};
+const bar = one('header'), mobilebar = one('.mobilebar');
+function offsets(){
+ root.style.setProperty('--top',bar.offsetHeight+'px');
+ root.style.setProperty('--scroll',(bar.offsetHeight+mobilebar.offsetHeight+22)+'px');
+}
+const barObserver = new ResizeObserver(offsets);
+barObserver.observe(bar);
+barObserver.observe(mobilebar);
+offsets();
 const shortKey=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K';
 one('#finder kbd').textContent=shortKey;
 const chapters=many('.chapter');
@@ -32,22 +37,19 @@ function showMenu(title,selectors){
   clone.removeAttribute('id');
   if(sel==='#groups')clone.className='groups';
   if(sel==='#anchors')clone.className='anchors';
-  if(sel==='#options'){
-    clone.className='options';
-    const current=one('#anchors .active');
-    for(const a of many('a',clone)){
-      if(location.hash || (scrollY>200 && current))a.hash=scrollY>100 && current ? current.hash : location.hash;
-    }
-  }
-  if(sel==='#navigation')inner.append(...Array.from(clone.children));
-  else inner.append(clone);
+  inner.append(clone);
  }
  drawer.showModal();inner.scrollTop=0;
 }
-one('#lang').onclick=()=>showMenu(ui.language,['#options']);
+one('#lang').addEventListener('click',()=>{
+ const current=one('#anchors .active');
+ const section=one('article :target');
+ const anchor=section?.id && Math.abs(section.getBoundingClientRect().top-parseFloat(root.style.getPropertyValue('--scroll')))<40
+    ? section.id : scrollY>200 && current ? current.hash : location.hash;
+ for(const a of many('#languages a'))a.hash=anchor;
+});
 one('#browse').onclick=()=>showMenu(ui.docs,['#groups']);
 one('#contents').onclick=()=>showMenu(ui.contents,['#anchors']);
-one('#menu').onclick=()=>showMenu('RAG Engine',['#navigation','.social']);
 for(const d of [drawer,lookup]){
  one('.close',d).onclick=()=>d.close();
  d.addEventListener('click',e=>{
