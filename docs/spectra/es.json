@@ -1,0 +1,218 @@
+{
+  "page": {
+    "how": "Cómo funciona",
+    "memory": "Memoria",
+    "integrations": "Integraciones",
+    "docs": "Documentación",
+    "headline": "Tu proyecto en contexto",
+    "summary": "Los agentes de IA buscan en el código, los tickets y los chats.",
+    "benefit": "Recuerdan las soluciones del equipo y consumen menos tokens.",
+    "host": "En tu servidor",
+    "demo": "Ver demo",
+    "tokens": "tokens de entrada",
+    "example": "Ejemplo de cálculo",
+    "demoTitle": "Ejemplos",
+    "demoHeading": "Una pregunta para todas tus fuentes",
+    "demoIntro": "RAG recupera fragmentos de varias fuentes. Tu asistente de IA los usa para responder. Elige un ejemplo para ver ambos pasos.",
+    "releaseTab": "Desarrollo",
+    "communityTab": "Para todos",
+    "sampleData": "Ejemplo ficticio",
+    "response": "Ejemplo de respuesta",
+    "save": "Guardar solución",
+    "shared": "Memoria compartida",
+    "memoryTitle": "Nuevo chat. Mismo proyecto.",
+    "memoryText": "¿Las pruebas vuelven a fallar solo en CI? La última vez bastó con actualizar Node.js. El agente puede recuperar esa nota y sugerir que revises la versión.",
+    "memoryNote": "Si activas la recopilación, el agente prepara un borrador y te pregunta en la misma sesión si quieres publicarlo, retirarlo o guardarlo para más tarde. Tú decides quién puede verlo. Solo las notas confirmadas aparecen en las búsquedas.",
+    "recall": "Ejemplos",
+    "tokenUsage": "Consumo de tokens",
+    "tokensTitle": "Solo las líneas necesarias",
+    "tokensText": "De los 60 000 tokens de código y documentación, los fragmentos elegidos suman 6000. En ambos casos, la pregunta y las instrucciones añaden otros 5000.",
+    "tryNumbers": "Prueba con tus datos",
+    "tokenLabel": "Tokens de entrada en este ejemplo",
+    "fullFiles": "Sin RAG",
+    "withEngine": "Con RAG",
+    "savingsNote": "El ahorro depende de los resultados y del agente. Si vuelve a leer archivos completos, el ahorro puede desaparecer.",
+    "connections": "Integraciones",
+    "servicesHeading": "Las herramientas de tu equipo",
+    "servicesBody": "Elige canales, proyectos y documentos. Empieza con una fuente y añade más cuando lo necesites.",
+    "allSources": "Todas las fuentes",
+    "agentSetup": "Agentes de IA y SDK",
+    "run": "Ejecuta RAG en tu servidor",
+    "install": "La búsqueda usa la CPU, sin GPU ni modelo de lenguaje. Conecta tu asistente mediante MCP o usa la API REST. Guarda vectores en Qdrant o SQLite.",
+    "setupGuide": "Inicio rápido",
+    "security": "Seguridad",
+    "calcExample": "Ejemplo de cálculo",
+    "calcTitle": "Tokens de entrada",
+    "entire": "Documentos completos",
+    "excerpts": "Fragmentos elegidos",
+    "fixed": "Instrucciones y pregunta",
+    "calcNote": "El ahorro depende de los resultados y del agente. Si vuelve a leer archivos completos, el ahorro puede desaparecer.",
+    "reset": "Reiniciar",
+    "lessonDemo": "Memoria compartida"
+  },
+  "support": {
+    "give": "Donar",
+    "starInfo": "Abre RAG Engine en GitHub y pulsa Star.",
+    "fundInfo": "GitHub Sponsors · TON · TRON",
+    "network": "Red de envío",
+    "note": "Elige el importe en tu cartera. Usa solo la red {net}.",
+    "title": "Donar a RAG Engine",
+    "contacts": "Contacto",
+    "star": "Estrella en GitHub",
+    "close": "Cerrar",
+    "address": "Dirección de la cartera",
+    "manual": "Copia la dirección seleccionada",
+    "copyAddress": "Copiar dirección",
+    "copied": "Copiado",
+    "payment": "Donación única en criptomonedas",
+    "warning": "Verifica la red y la dirección antes de enviar.",
+    "evolution": "Evolución del proyecto",
+    "frequency": "Una vez o cada mes",
+    "sponsorAction": "Apoyar",
+    "tierNote": "Importes mensuales sugeridos en dólares estadounidenses. Cada aportación apoya al proyecto en su conjunto.",
+    "stages": [
+      [
+        "Mantenimiento",
+        "Mantener RAG Engine en funcionamiento"
+      ],
+      [
+        "Estabilidad",
+        "Corregir errores y mejorar las guías"
+      ],
+      [
+        "Investigación",
+        "Comparar métodos de búsqueda con consultas reales"
+      ],
+      [
+        "Velocidad",
+        "Reducir la latencia y el consumo de memoria"
+      ],
+      [
+        "Experimentos",
+        "Probar nuevas formas de ordenar resultados"
+      ],
+      [
+        "Escalabilidad",
+        "Indexar colecciones más grandes"
+      ],
+      [
+        "Pruebas",
+        "Probar versiones en distintos equipos"
+      ],
+      [
+        "Núcleo",
+        "Mejorar el núcleo del motor de forma continua"
+      ],
+      [
+        "Ecosistema",
+        "Impulsar el ecosistema a largo plazo"
+      ]
+    ]
+  },
+  "demo": {
+    "scenarios": [
+      {
+        "q": "¿Por qué se detiene la importación en 10 000 filas?",
+        "hits": [
+          [
+            "jira",
+            "Jira",
+            "IMP-248",
+            "El informe solo muestra 10 000 de 12 000 filas."
+          ],
+          [
+            "confluence",
+            "Confluence",
+            "Import",
+            "Divide los archivos en lotes de 10 000 filas."
+          ],
+          [
+            "slack",
+            "Slack",
+            "#dev",
+            "El segundo lote no arranca. Revisemos la cola de tareas."
+          ]
+        ],
+        "answers": [
+          "El límite de import/limits.py se aplica por lote. Revisa la cola de las 2000 filas restantes.",
+          "",
+          ""
+        ],
+        "lesson": "El límite de import/limits.py se aplica por lote. Revisa la cola de las 2000 filas restantes.",
+        "next": "¿Por qué se detiene la importación en 10 000 filas?"
+      },
+      {
+        "q": "¿Cuándo empezaron los fallos de pago?",
+        "hits": [
+          [
+            "sentry",
+            "Sentry",
+            "ReadTimeout",
+            "Primer ReadTimeout a las 14:06 UTC."
+          ],
+          [
+            "elastic",
+            "Elasticsearch",
+            "api.production",
+            "14:06:12 UTC · La pasarela no respondió en 2 segundos."
+          ],
+          [
+            "azure",
+            "Azure DevOps",
+            "PR #384",
+            "13:58 UTC · Tiempo de espera reducido de 5 a 2 segundos."
+          ]
+        ],
+        "answers": [
+          "A las 14:06 UTC, ocho minutos después de la PR #384. Revisa el límite de dos segundos. La causa sigue sin confirmarse.",
+          "",
+          ""
+        ],
+        "lesson": "A las 14:06 UTC, ocho minutos después de la PR #384. Revisa el límite de dos segundos. La causa sigue sin confirmarse.",
+        "next": "¿Cuándo empezaron los fallos de pago?"
+      },
+      {
+        "q": "¿Cómo consigo acceso anticipado?",
+        "hits": [
+          [
+            "discord",
+            "Discord",
+            "#beta",
+            "Formulario fijado. Enviamos invitaciones por correo los viernes."
+          ],
+          [
+            "notion",
+            "Notion",
+            "Beta",
+            "Solicitudes hasta el 12 de junio. Registro abierto el 18."
+          ],
+          [
+            "slack",
+            "Slack",
+            "#community",
+            "Antes del lanzamiento solo entran los solicitantes."
+          ]
+        ],
+        "answers": [
+          "Rellena el formulario fijado en Discord antes del 12 de junio. Revisa tu correo el viernes. El registro se abre el 18 de junio.",
+          "",
+          ""
+        ],
+        "lesson": "Rellena el formulario fijado en Discord antes del 12 de junio. Revisa tu correo el viernes. El registro se abre el 18 de junio.",
+        "next": "¿Cómo consigo acceso anticipado?"
+      }
+    ],
+    "steps": [
+      "Borrador",
+      "Solución guardada",
+      "Nuevo chat en Codex",
+      "Confirmar",
+      "Preguntar a Codex",
+      "Terminar la demo",
+      "La demo funciona en tu navegador. Solo las notas confirmadas aparecen en la búsqueda.",
+      "Fuentes"
+    ],
+    "memoryBenefit": "Los agentes encuentran soluciones guardadas en chats nuevos.",
+    "setup": "Configurar"
+  }
+}

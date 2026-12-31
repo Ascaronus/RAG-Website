@@ -1,0 +1,218 @@
+{
+  "page": {
+    "how": "Nasıl çalışır?",
+    "memory": "Bellek",
+    "integrations": "Entegrasyonlar",
+    "docs": "Belgeler",
+    "headline": "Tüm proje tek bağlamda",
+    "summary": "Yapay zekâ ajanları kodda, görevlerde ve sohbetlerde arama yapar.",
+    "benefit": "Ekibin çözümlerini hatırlar ve daha az token kullanır.",
+    "host": "Kendin barındır",
+    "demo": "Demoyu izle",
+    "tokens": "girdi tokenı",
+    "example": "Örnek hesaplama",
+    "demoTitle": "Örnekler",
+    "demoHeading": "Tüm kaynaklara tek soru",
+    "demoIntro": "RAG farklı kaynaklardan ilgili bölümleri bulur. Asistanınız bunları kullanarak yanıt verir. İki adımı görmek için örnek seçin.",
+    "releaseTab": "Geliştirme",
+    "communityTab": "Herkes",
+    "sampleData": "Kurgusal örnek",
+    "response": "Örnek yanıt",
+    "save": "Çözümü kaydet",
+    "shared": "Ortak ajan belleği",
+    "memoryTitle": "Yeni sohbet. Aynı proje.",
+    "memoryText": "Testler yine yalnızca CI ortamında mı başarısız oluyor? Geçen sefer Node.js güncellemesi işe yaramıştı. Ajan bu kaydı bulup önce sürümü kontrol etmenizi önerebilir.",
+    "memoryNote": "Kayıt etkinse aracı bir taslak hazırlar ve aynı oturumda taslağı yayımlamak, geri çekmek veya saklamak isteyip istemediğinizi sorar. Kimlerin erişebileceğini siz seçersiniz. Aramada yalnızca onayladığınız notlar görünür.",
+    "recall": "Örnekler",
+    "tokenUsage": "Token kullanımı",
+    "tokensTitle": "Yalnızca gereken satırlar",
+    "tokensText": "60.000 tokenlık kod ve belgelerden 6.000 tokenlık bölüm seçilir. Soru ve talimatlar her iki durumda da 5.000 token daha ekler.",
+    "tryNumbers": "Kendin hesapla",
+    "tokenLabel": "Örnekteki girdi tokenları",
+    "fullFiles": "RAG olmadan",
+    "withEngine": "RAG ile",
+    "savingsNote": "Tasarruf arama sonuçlarına ve ajana bağlıdır. Dosyaları tekrar baştan sona okumak tasarrufu ortadan kaldırabilir.",
+    "connections": "Entegrasyonlar",
+    "servicesHeading": "Ekibinin kullandığı araçlar",
+    "servicesBody": "Kanalları, projeleri ve belgeleri seçin. Tek bir kaynakla başlayıp ihtiyaca göre yenilerini ekleyin.",
+    "allSources": "Tüm kaynaklar",
+    "agentSetup": "Yapay zekâ ajanları ve SDK’lar",
+    "run": "Kendi sunucunda çalıştır",
+    "install": "Arama CPU üzerinde çalışır. GPU veya dil modeli gerekmez. Asistanınızı MCP ile bağlayın ya da REST API kullanın. Vektörleri Qdrant veya SQLite içinde saklayın.",
+    "setupGuide": "Hızlı başlangıç",
+    "security": "Güvenlik",
+    "calcExample": "Örnek hesaplama",
+    "calcTitle": "Girdi tokenı",
+    "entire": "Belgelerin tamamı",
+    "excerpts": "Seçilen bölümler",
+    "fixed": "Talimatlar ve soru",
+    "calcNote": "Tasarruf arama sonuçlarına ve ajana bağlıdır. Dosyaları tekrar baştan sona okumak tasarrufu ortadan kaldırabilir.",
+    "reset": "Baştan başla",
+    "lessonDemo": "Ortak ajan belleği"
+  },
+  "support": {
+    "give": "Bağış yap",
+    "starInfo": "GitHub’da RAG Engine sayfasını açıp Star’a tıklayın.",
+    "fundInfo": "GitHub Sponsors · TON · TRON",
+    "network": "Transfer ağı",
+    "note": "Tutarı cüzdanınızda seçin. Yalnızca {net} ağını kullanın.",
+    "title": "RAG Engine’e bağış yap",
+    "contacts": "İletişim",
+    "star": "GitHub’da yıldız ver",
+    "close": "Kapat",
+    "address": "Cüzdan adresi",
+    "manual": "Seçili adresi kopyalayın",
+    "copyAddress": "Adresi kopyala",
+    "copied": "Kopyalandı",
+    "payment": "Tek seferlik kripto para bağışı",
+    "warning": "Göndermeden önce ağı ve adresi kontrol edin.",
+    "evolution": "Projenin gelişimi",
+    "frequency": "Tek seferlik veya aylık",
+    "sponsorAction": "Destekle",
+    "tierNote": "Önerilen aylık tutarlar ABD doları cinsindendir. Her katkı projenin tamamını destekler.",
+    "stages": [
+      [
+        "Bakım",
+        "RAG Engine’in bakımını sürdürmek"
+      ],
+      [
+        "Kararlılık",
+        "Hataları düzeltmek ve kılavuzları geliştirmek"
+      ],
+      [
+        "Araştırma",
+        "Arama yöntemlerini gerçek sorgularla karşılaştırmak"
+      ],
+      [
+        "Hız",
+        "Gecikmeyi ve bellek kullanımını azaltmak"
+      ],
+      [
+        "Deneyler",
+        "Yeni sıralama yöntemlerini denemek"
+      ],
+      [
+        "Ölçeklendirme",
+        "Daha büyük koleksiyonları dizine eklemek"
+      ],
+      [
+        "Testler",
+        "Sürümleri farklı donanımlarda test etmek"
+      ],
+      [
+        "Çekirdek",
+        "Arama motorunun çekirdeğini sürekli geliştirmek"
+      ],
+      [
+        "Ekosistem",
+        "Ekosistemin uzun vadeli gelişimini desteklemek"
+      ]
+    ]
+  },
+  "demo": {
+    "scenarios": [
+      {
+        "q": "Aktarım neden 10.000 satırda duruyor?",
+        "hits": [
+          [
+            "jira",
+            "Jira",
+            "IMP-248",
+            "Raporda 12.000 satırdan 10.000’i var."
+          ],
+          [
+            "confluence",
+            "Confluence",
+            "Import",
+            "Dosyaları 10.000 satırlık gruplara bölün."
+          ],
+          [
+            "slack",
+            "Slack",
+            "#dev",
+            "İkinci grup başlamıyor. İş kuyruğunu kontrol edelim."
+          ]
+        ],
+        "answers": [
+          "import/limits.py sınırı her grup içindir. Kalan 2.000 satırın kuyruğunu kontrol edin.",
+          "",
+          ""
+        ],
+        "lesson": "import/limits.py sınırı her grup içindir. Kalan 2.000 satırın kuyruğunu kontrol edin.",
+        "next": "Aktarım neden 10.000 satırda duruyor?"
+      },
+      {
+        "q": "Ödeme hataları ne zaman başladı?",
+        "hits": [
+          [
+            "sentry",
+            "Sentry",
+            "ReadTimeout",
+            "Ödeme işleyicisindeki ilk ReadTimeout hatası 14:06 UTC’de oluştu."
+          ],
+          [
+            "elastic",
+            "Elasticsearch",
+            "api.production",
+            "14:06:12 UTC · Ağ geçidi 2 saniye içinde yanıt vermedi."
+          ],
+          [
+            "azure",
+            "Azure DevOps",
+            "PR #384",
+            "13:58 UTC · Süre sınırı 5 saniyeden 2’ye indirildi."
+          ]
+        ],
+        "answers": [
+          "PR #384’ten sekiz dakika sonra, 14:06 UTC’de. İki saniyelik sınırı kontrol edin. Nedeni kesinleşmedi.",
+          "",
+          ""
+        ],
+        "lesson": "PR #384’ten sekiz dakika sonra, 14:06 UTC’de. İki saniyelik sınırı kontrol edin. Nedeni kesinleşmedi.",
+        "next": "Ödeme hataları ne zaman başladı?"
+      },
+      {
+        "q": "Erken erişimi nasıl alabilirim?",
+        "hits": [
+          [
+            "discord",
+            "Discord",
+            "#beta",
+            "Form sabitlendi. Davetler cuma günleri e-postayla gönderiliyor."
+          ],
+          [
+            "notion",
+            "Notion",
+            "Beta",
+            "Son başvuru 12 Haziran. Genel kayıt 18 Haziran."
+          ],
+          [
+            "slack",
+            "Slack",
+            "#community",
+            "Çıkıştan önce başvuru gerekiyor."
+          ]
+        ],
+        "answers": [
+          "12 Haziran’a kadar Discord’daki sabit formu doldurun. Cuma günü e-postanızı kontrol edin. Kayıt 18 Haziran’da açılıyor.",
+          "",
+          ""
+        ],
+        "lesson": "12 Haziran’a kadar Discord’daki sabit formu doldurun. Cuma günü e-postanızı kontrol edin. Kayıt 18 Haziran’da açılıyor.",
+        "next": "Erken erişimi nasıl alabilirim?"
+      }
+    ],
+    "steps": [
+      "Taslak",
+      "Çözüm kaydedildi",
+      "Codex ile yeni sohbet",
+      "Onayla",
+      "Codex’e sor",
+      "Demoyu bitir",
+      "Demo tarayıcıda çalışır. Aramada yalnızca onaylanmış notlar görünür.",
+      "Kaynaklar"
+    ],
+    "memoryBenefit": "Ajanlar kayıtlı çözümleri yeni bir sohbette de bulabilir.",
+    "setup": "Kurulum"
+  }
+}

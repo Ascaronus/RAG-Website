@@ -83,11 +83,18 @@ def verify(site, docs):
             ROOT + route_for(lang, "examples/lesson-collector.html"),
             ROOT + route_for(lang, "examples/agent-lessons.html"),
         ]
+        home_ids = homepage.xpath("//@id")
+        assert len(home_ids) == len(set(home_ids)), (lang, "duplicate homepage ID")
+        assert len(homepage.xpath('//*[@id="languages"]/a')) == len(LANGS)
+        assert len(homepage.xpath('//*[@id="tier-list"]/li')) == 9
         for href in homepage.xpath("//a/@href"):
             if href.startswith(ROOT) and urlsplit(href).path.endswith(".html"):
                 assert href.split("#")[0] in {
                     ROOT + route_for(lang, p) for p in PAGES
                 }, (lang, href)
+                link = urlsplit(href)
+                if link.fragment:
+                    pending.add((link.path.lstrip("/"), unquote(link.fragment)))
             if href.startswith("#") and href != "#":
                 assert homepage.xpath("//*[@id=$id]", id=href[1:]), (lang, href)
         index = json.loads(
@@ -102,6 +109,12 @@ def verify(site, docs):
             path = route_for(lang, page)
             doc = html.fromstring((site / path).read_text())
             assert doc.get("lang") == lang
+            assert doc.xpath('//header//a[@class="brand"]/@href') == [landing(lang)]
+            assert len(doc.xpath('//header//div[@class="social"]/a')) == 3
+            for href in doc.xpath('//header//a/@href'):
+                if href.startswith(landing(lang) + "#"):
+                    assert href.split("#")[1] in home_ids or href == landing(lang) + "#donate", href
+            assert landing(lang) + "#donate" in doc.xpath('//header//a/@href')
             verify_preview(doc, ROOT + path, lang, seen, sitemap, article=True)
             related = RELATED[page]
             assert page not in related and len(set(related)) == len(related) == 3

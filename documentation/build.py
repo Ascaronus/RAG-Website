@@ -263,35 +263,54 @@ def header(site, lang, ui):
     tree = html.fromstring(
         (site / landing(lang).lstrip("/") / "index.html").read_text()
     )
-    get = lambda selector: markup(tree.xpath(selector)[0])
-    brand = get('//header/a[@class="brand"]').replace("#main", landing(lang))
-    social = get('//header//div[@class="social"]')
-    star = get('//header//a[@id="star"]')
-    fund = re.sub(
-        r"<button[^>]*>",
-        f'<a href="{landing(lang)}#donate">',
-        get('//header//button[@id="fund"]'),
-    ).replace("</button>", "</a>")
-    nav = '<nav id="navigation">'
-    for label, dest in [
-        ("features", "#features"),
-        ("examplesNav", "#uses"),
-        ("integrations", "#integrations"),
-        ("docs", "README.html"),
-        ("quick", "QUICKSTART.html"),
-    ]:
-        url = (
-            landing(lang) + dest
-            if dest.startswith("#")
-            else "/" + route_for(lang, dest)
-        )
-        attr = ' class="current"' if label == "docs" else ""
-        nav += f'<a href="{url}"{attr}>{esc(ui[label])}</a>'
+    # Reuse the site's translated labels and external destinations. Only copy
+    # the display elements, never homepage-only menu state or interactive IDs.
+    def fragment(selector):
+        element = deepcopy(tree.xpath("//header//" + selector)[0])
+        for image in element.xpath(".//img"):
+            image.set("src", "/" + image.get("src").lstrip("./"))
+        return element
+
+    brand = fragment('a[@class="brand"]')
+    brand.set("href", landing(lang))
+    brand.set("dir", "ltr")
+    contacts = fragment('div[@id="contact-list"]')
+    social = html.Element("div", {"class": "social", "role": "group",
+                                   "aria-label": contacts.get("aria-label")})
+    for link in contacts.xpath("./a"):
+        for label in link.xpath('./span|./svg[@class="launch"]'):
+            link.remove(label)
+        social.append(link)
+    star = fragment('a[@id="star"]')
+    fund = fragment('button[@id="fund"]')
+    fund.tag = "a"
+    fund.attrib.clear()
+    fund.set("href", landing(lang) + "#donate")
+    nav = fragment('nav[@id="nav"]')
+    nav.set("id", "navigation")
+    for link in nav.xpath("./a"):
+        href = link.get("href")
+        if href.startswith("#"):
+            link.set("href", landing(lang) + href)
+        else:
+            link.set("class", "current")
+            link.set("href", "/" + route_for(lang, "README.html"))
+    start = html.Element("a", href="/" + route_for(lang, "QUICKSTART.html"))
+    start.text = ui["quick"]
+    nav.append(start)
+    symbols = html.Element("svg", width="0", height="0")
+    symbols.set("aria-hidden", "true")
+    symbols.set("class", "symbols")
+    for name in ("gold", "five", "wallet", "mail", "linkedin"):
+        node = deepcopy(tree.xpath("//defs/*[@id=$name]", name=name)[0])
+        if name == "gold":
+            node.tag = "linearGradient"
+        symbols.append(node)
     return {
-        "brand": brand,
-        "nav": nav + "</nav>",
-        "social": social,
-        "backing": star + fund,
+        "brand": markup(symbols) + markup(brand),
+        "nav": markup(nav),
+        "social": markup(social),
+        "backing": markup(star) + markup(fund),
     }
 
 

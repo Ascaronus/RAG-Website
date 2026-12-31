@@ -1,0 +1,218 @@
+{
+  "page": {
+    "how": "Funktionsweise",
+    "memory": "Gedächtnis",
+    "integrations": "Integrationen",
+    "docs": "Doku",
+    "headline": "Ihr Projekt im Kontext",
+    "summary": "KI-Agenten durchsuchen Code, Tickets und Chats.",
+    "benefit": "Sie nutzen das Wissen Ihres Teams und brauchen weniger Tokens.",
+    "host": "Selbst hosten",
+    "demo": "Demo ansehen",
+    "tokens": "Eingabetokens",
+    "example": "Rechenbeispiel",
+    "demoTitle": "Suchbeispiele",
+    "demoHeading": "Eine Frage an alle Quellen",
+    "demoIntro": "RAG findet Textstellen in verschiedenen Quellen. Ihr KI-Assistent formuliert daraus eine Antwort. Wählen Sie ein Beispiel.",
+    "releaseTab": "Entwicklung",
+    "communityTab": "Für alle",
+    "sampleData": "Fiktives Beispiel",
+    "response": "Beispielantwort",
+    "save": "Lösung speichern",
+    "shared": "Gemeinsamer Speicher",
+    "memoryTitle": "Neuer Chat. Vertrautes Projekt.",
+    "memoryText": "Die Tests schlagen wieder nur in der CI fehl? Letztes Mal half ein Node.js-Update. Der Agent kann den Eintrag finden und vorschlagen, zuerst die Version zu prüfen.",
+    "memoryNote": "Bei aktivierter Erfassung erstellt der Agent einen Entwurf. Noch in derselben Sitzung entscheiden Sie, ob Sie ihn veröffentlichen, zurückziehen oder behalten und wer ihn sehen darf. Erst nach Ihrer Bestätigung erscheint er in der Suche.",
+    "recall": "Beispiele",
+    "tokenUsage": "Tokenverbrauch",
+    "tokensTitle": "Nur die relevanten Zeilen",
+    "tokensText": "Von 60.000 Tokens aus Code und Dokumentation bleiben 6.000 in den Auszügen. Frage und Anweisungen brauchen in beiden Fällen weitere 5.000 Tokens.",
+    "tryNumbers": "Selbst berechnen",
+    "tokenLabel": "Eingabetoken im Beispiel",
+    "fullFiles": "Ohne RAG",
+    "withEngine": "Mit RAG",
+    "savingsNote": "Die Ersparnis hängt von den Treffern und dem Agenten ab. Liest er ganze Dateien erneut, kann sie entfallen.",
+    "connections": "Integrationen",
+    "servicesHeading": "Die Werkzeuge Ihres Teams",
+    "servicesBody": "Wählen Sie Kanäle, Projekte und Dokumente aus. Sie können weitere Quellen jederzeit hinzufügen.",
+    "allSources": "Alle Quellen",
+    "agentSetup": "KI-Agenten und SDKs",
+    "run": "Auf dem eigenen Server starten",
+    "install": "Die Suche läuft auf der CPU ohne GPU und Sprachmodell. Binden Sie Assistenten über MCP oder Apps über die REST-API an. Qdrant oder SQLite speichert die Vektoren.",
+    "setupGuide": "Schnellstart",
+    "security": "Sicherheit",
+    "calcExample": "Rechenbeispiel",
+    "calcTitle": "Eingabetokens",
+    "entire": "Vollständige Dokumente",
+    "excerpts": "Ausgewählte Auszüge",
+    "fixed": "Anweisungen und Frage",
+    "calcNote": "Die Ersparnis hängt von den Treffern und dem Agenten ab. Liest er ganze Dateien erneut, kann sie entfallen.",
+    "reset": "Neustart",
+    "lessonDemo": "Gemeinsamer Speicher"
+  },
+  "support": {
+    "give": "Spenden",
+    "starInfo": "Öffnen Sie RAG Engine auf GitHub und klicken Sie auf Star.",
+    "fundInfo": "GitHub Sponsors · TON · TRON",
+    "network": "Netzwerk",
+    "note": "Wählen Sie den Betrag in Ihrer Wallet. Nutzen Sie nur das Netzwerk {net}.",
+    "title": "Für RAG Engine spenden",
+    "contacts": "Kontakt",
+    "star": "Stern auf GitHub",
+    "close": "Schließen",
+    "address": "Wallet-Adresse",
+    "manual": "Markierte Adresse kopieren",
+    "copyAddress": "Adresse kopieren",
+    "copied": "Kopiert",
+    "payment": "Einmalige Krypto-Spende",
+    "warning": "Prüfen Sie vor dem Senden Netzwerk und Adresse.",
+    "evolution": "Projektentwicklung",
+    "frequency": "Einmalig oder monatlich",
+    "sponsorAction": "Unterstützen",
+    "tierNote": "Monatliche Richtwerte in US-Dollar. Jeder Beitrag kommt dem gesamten Projekt zugute.",
+    "stages": [
+      [
+        "Wartung",
+        "Den Betrieb von RAG Engine sichern"
+      ],
+      [
+        "Stabilität",
+        "Fehler beheben und Anleitungen verbessern"
+      ],
+      [
+        "Forschung",
+        "Suchverfahren mit echten Anfragen vergleichen"
+      ],
+      [
+        "Tempo",
+        "Suchzeit und Speicherbedarf senken"
+      ],
+      [
+        "Experimente",
+        "Neue Rankingverfahren erproben"
+      ],
+      [
+        "Skalierung",
+        "Größere Dokumentbestände indexieren"
+      ],
+      [
+        "Tests",
+        "Releases auf mehr Geräten testen"
+      ],
+      [
+        "Kern",
+        "Den Kern von RAG Engine laufend verbessern"
+      ],
+      [
+        "Ökosystem",
+        "Das Ökosystem langfristig weiterentwickeln"
+      ]
+    ]
+  },
+  "demo": {
+    "scenarios": [
+      {
+        "q": "Warum endet der Import nach 10.000 Zeilen?",
+        "hits": [
+          [
+            "jira",
+            "Jira",
+            "IMP-248",
+            "Nur 10.000 von 12.000 Zeilen im Bericht."
+          ],
+          [
+            "confluence",
+            "Confluence",
+            "Import",
+            "Große Dateien in Blöcke zu 10.000 Zeilen teilen."
+          ],
+          [
+            "slack",
+            "Slack",
+            "#dev",
+            "Der zweite Stapel startet nicht."
+          ]
+        ],
+        "answers": [
+          "Das Limit in import/limits.py gilt pro Stapel. Prüfen Sie die Warteschlange für die übrigen 2.000 Zeilen.",
+          "",
+          ""
+        ],
+        "lesson": "Das Limit in import/limits.py gilt pro Stapel. Prüfen Sie die Warteschlange für die übrigen 2.000 Zeilen.",
+        "next": "Warum endet der Import nach 10.000 Zeilen?"
+      },
+      {
+        "q": "Seit wann scheitern Zahlungen und was hat sich geändert?",
+        "hits": [
+          [
+            "sentry",
+            "Sentry",
+            "ReadTimeout",
+            "Erster ReadTimeout um 14:06 UTC."
+          ],
+          [
+            "elastic",
+            "Elasticsearch",
+            "api.production",
+            "14:06:12 UTC · Gateway nach 2 Sekunden abgebrochen."
+          ],
+          [
+            "azure",
+            "Azure DevOps",
+            "PR #384",
+            "13:58 UTC · Zeitlimit von 5 auf 2 Sekunden gesenkt."
+          ]
+        ],
+        "answers": [
+          "Fehler ab 14:06 UTC, acht Minuten nach PR #384. Das Zeitlimit von zwei Sekunden prüfen. Die Ursache ist noch offen.",
+          "",
+          ""
+        ],
+        "lesson": "Fehler ab 14:06 UTC, acht Minuten nach PR #384. Das Zeitlimit von zwei Sekunden prüfen. Die Ursache ist noch offen.",
+        "next": "Seit wann scheitern Zahlungen und was hat sich geändert?"
+      },
+      {
+        "q": "Wie erhalte ich vorab Zugang?",
+        "hits": [
+          [
+            "discord",
+            "Discord",
+            "#beta",
+            "Formular oben angeheftet. Einladungen freitags per Mail."
+          ],
+          [
+            "notion",
+            "Notion",
+            "Beta",
+            "Frist 12. Juni. Offene Anmeldung ab 18. Juni."
+          ],
+          [
+            "slack",
+            "Slack",
+            "#community",
+            "Vor dem Start nur mit Anmeldung."
+          ]
+        ],
+        "answers": [
+          "Bis 12. Juni das angeheftete Discord-Formular ausfüllen. Freitags kommen Einladungen per Mail. Ab 18. Juni ist die Anmeldung offen.",
+          "",
+          ""
+        ],
+        "lesson": "Bis 12. Juni das angeheftete Discord-Formular ausfüllen. Freitags kommen Einladungen per Mail. Ab 18. Juni ist die Anmeldung offen.",
+        "next": "Wie erhalte ich vorab Zugang?"
+      }
+    ],
+    "steps": [
+      "Entwurf",
+      "Lösung gespeichert",
+      "Neuer Chat mit Codex",
+      "Bestätigen",
+      "Codex fragen",
+      "Demo beenden",
+      "Die Demo läuft im Browser. Erst nach Bestätigung ist der Eintrag auffindbar.",
+      "Quellen"
+    ],
+    "memoryBenefit": "Agenten finden gespeicherte Lösungen auch in neuen Chats.",
+    "setup": "Einrichtung"
+  }
+}

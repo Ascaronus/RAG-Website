@@ -1,0 +1,218 @@
+{
+  "page": {
+    "how": "Como funciona",
+    "memory": "Memória",
+    "integrations": "Integrações",
+    "docs": "Documentação",
+    "headline": "Seu projeto em contexto",
+    "summary": "Agentes de IA pesquisam no código, nos chamados e nas conversas.",
+    "benefit": "Eles lembram das soluções da equipe e usam menos tokens.",
+    "host": "No seu servidor",
+    "demo": "Ver demonstração",
+    "tokens": "tokens de entrada",
+    "example": "Exemplo de cálculo",
+    "demoTitle": "Exemplos",
+    "demoHeading": "Uma pergunta para todas as fontes",
+    "demoIntro": "O RAG busca trechos em várias fontes. O assistente de IA usa esses trechos para responder. Escolha um exemplo para ver as duas etapas.",
+    "releaseTab": "Desenvolvimento",
+    "communityTab": "Para todos",
+    "sampleData": "Exemplo fictício",
+    "response": "Exemplo de resposta",
+    "save": "Salvar solução",
+    "shared": "Memória compartilhada",
+    "memoryTitle": "Nova conversa. Mesmo projeto.",
+    "memoryText": "Os testes voltaram a falhar só na CI? Da última vez, atualizar o Node.js resolveu. O agente pode recuperar a anotação e sugerir que você confira a versão.",
+    "memoryNote": "Com a coleta ativada, o agente cria um rascunho e pergunta na mesma sessão se você quer publicá-lo, retirá-lo ou guardá-lo para depois. Você escolhe quem terá acesso. Só as notas confirmadas aparecem na busca.",
+    "recall": "Exemplos",
+    "tokenUsage": "Uso de tokens",
+    "tokensTitle": "Só as linhas necessárias",
+    "tokensText": "Dos 60 mil tokens de código e documentação, os trechos selecionados somam 6 mil. A pergunta e as instruções acrescentam 5 mil tokens nos dois casos.",
+    "tryNumbers": "Simular consumo",
+    "tokenLabel": "Tokens de entrada neste exemplo",
+    "fullFiles": "Sem RAG",
+    "withEngine": "Com RAG",
+    "savingsNote": "A economia depende dos resultados e das ações do agente. Reler arquivos inteiros pode eliminar o ganho.",
+    "connections": "Integrações",
+    "servicesHeading": "As ferramentas da sua equipe",
+    "servicesBody": "Escolha canais, projetos e documentos. Comece com uma fonte e adicione outras quando precisar.",
+    "allSources": "Todas as fontes",
+    "agentSetup": "Agentes de IA e SDKs",
+    "run": "Execute no seu servidor",
+    "install": "A busca usa a CPU, sem GPU ou modelo de linguagem. Conecte o assistente via MCP ou use a API REST. Armazene vetores no Qdrant ou SQLite.",
+    "setupGuide": "Início rápido",
+    "security": "Segurança",
+    "calcExample": "Exemplo de cálculo",
+    "calcTitle": "Tokens de entrada",
+    "entire": "Documentos completos",
+    "excerpts": "Trechos selecionados",
+    "fixed": "Instruções e pergunta",
+    "calcNote": "A economia depende dos resultados e das ações do agente. Reler arquivos inteiros pode eliminar o ganho.",
+    "reset": "Reiniciar",
+    "lessonDemo": "Memória compartilhada"
+  },
+  "support": {
+    "give": "Doar",
+    "starInfo": "Abra o RAG Engine no GitHub e clique em Star.",
+    "fundInfo": "GitHub Sponsors · TON · TRON",
+    "network": "Rede de envio",
+    "note": "Escolha o valor na carteira. Use apenas a rede {net}.",
+    "title": "Doar para o RAG Engine",
+    "contacts": "Contato",
+    "star": "Estrela no GitHub",
+    "close": "Fechar",
+    "address": "Endereço da carteira",
+    "manual": "Copie o endereço selecionado",
+    "copyAddress": "Copiar endereço",
+    "copied": "Copiado",
+    "payment": "Doação única em criptomoedas",
+    "warning": "Confira a rede e o endereço antes de enviar.",
+    "evolution": "Evolução do projeto",
+    "frequency": "Uma vez ou todo mês",
+    "sponsorAction": "Apoiar",
+    "tierNote": "Valores mensais sugeridos em dólares americanos. Cada contribuição apoia o projeto como um todo.",
+    "stages": [
+      [
+        "Manutenção",
+        "Manter o RAG Engine em funcionamento"
+      ],
+      [
+        "Estabilidade",
+        "Corrigir erros e melhorar os guias"
+      ],
+      [
+        "Pesquisa",
+        "Comparar métodos de busca com consultas reais"
+      ],
+      [
+        "Velocidade",
+        "Reduzir a latência e o uso de memória"
+      ],
+      [
+        "Experimentos",
+        "Testar novas formas de classificar resultados"
+      ],
+      [
+        "Escalabilidade",
+        "Indexar coleções maiores"
+      ],
+      [
+        "Testes",
+        "Testar versões em diferentes equipamentos"
+      ],
+      [
+        "Núcleo",
+        "Manter o desenvolvimento do núcleo do motor"
+      ],
+      [
+        "Ecossistema",
+        "Apoiar o ecossistema a longo prazo"
+      ]
+    ]
+  },
+  "demo": {
+    "scenarios": [
+      {
+        "q": "Por que a importação para em 10 mil linhas?",
+        "hits": [
+          [
+            "jira",
+            "Jira",
+            "IMP-248",
+            "O relatório mostra 10 mil de 12 mil linhas."
+          ],
+          [
+            "confluence",
+            "Confluence",
+            "Import",
+            "Divida arquivos em lotes de 10 mil linhas."
+          ],
+          [
+            "slack",
+            "Slack",
+            "#dev",
+            "O segundo lote não inicia. Vamos conferir a fila de tarefas."
+          ]
+        ],
+        "answers": [
+          "O limite em import/limits.py vale por lote. Verifique a fila das 2 mil linhas restantes.",
+          "",
+          ""
+        ],
+        "lesson": "O limite em import/limits.py vale por lote. Verifique a fila das 2 mil linhas restantes.",
+        "next": "Por que a importação para em 10 mil linhas?"
+      },
+      {
+        "q": "Quando começaram as falhas nos pagamentos?",
+        "hits": [
+          [
+            "sentry",
+            "Sentry",
+            "ReadTimeout",
+            "Primeiro ReadTimeout às 14:06 UTC."
+          ],
+          [
+            "elastic",
+            "Elasticsearch",
+            "api.production",
+            "14:06:12 UTC · Gateway excedeu 2 segundos."
+          ],
+          [
+            "azure",
+            "Azure DevOps",
+            "PR #384",
+            "13:58 UTC · Tempo limite reduzido de 5 para 2 segundos."
+          ]
+        ],
+        "answers": [
+          "Às 14:06 UTC, oito minutos após o PR #384. Verifique o limite de dois segundos. A causa ainda é incerta.",
+          "",
+          ""
+        ],
+        "lesson": "Às 14:06 UTC, oito minutos após o PR #384. Verifique o limite de dois segundos. A causa ainda é incerta.",
+        "next": "Quando começaram as falhas nos pagamentos?"
+      },
+      {
+        "q": "Como obter acesso antecipado?",
+        "hits": [
+          [
+            "discord",
+            "Discord",
+            "#beta",
+            "Formulário fixado. Enviamos convites por e-mail às sextas."
+          ],
+          [
+            "notion",
+            "Notion",
+            "Beta",
+            "Pedidos até 12 de junho. Cadastro aberto no dia 18."
+          ],
+          [
+            "slack",
+            "Slack",
+            "#community",
+            "Antes do lançamento, só entra quem se inscrever."
+          ]
+        ],
+        "answers": [
+          "Preencha o formulário fixado no Discord até 12 de junho. Confira o e-mail na sexta. Cadastro aberto em 18 de junho.",
+          "",
+          ""
+        ],
+        "lesson": "Preencha o formulário fixado no Discord até 12 de junho. Confira o e-mail na sexta. Cadastro aberto em 18 de junho.",
+        "next": "Como obter acesso antecipado?"
+      }
+    ],
+    "steps": [
+      "Rascunho",
+      "Solução salva",
+      "Nova conversa no Codex",
+      "Confirmar",
+      "Perguntar ao Codex",
+      "Encerrar demonstração",
+      "A demonstração é executada no navegador. Só as notas confirmadas aparecem na busca.",
+      "Fontes"
+    ],
+    "memoryBenefit": "Os agentes encontram soluções salvas em novas conversas.",
+    "setup": "Configurar"
+  }
+}

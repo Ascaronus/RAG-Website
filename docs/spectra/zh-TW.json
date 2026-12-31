@@ -1,0 +1,218 @@
+{
+  "page": {
+    "how": "運作方式",
+    "memory": "記憶",
+    "integrations": "整合",
+    "docs": "文件",
+    "headline": "讓 AI 掌握專案全貌",
+    "summary": "AI 代理程式會同時搜尋程式碼、工作單和聊天記錄。",
+    "benefit": "即使開啟新對話，也能找到團隊過往的解法，並節省 Token。",
+    "host": "自行部署",
+    "demo": "觀看示範",
+    "tokens": "輸入 Token",
+    "example": "計算範例",
+    "demoTitle": "搜尋範例",
+    "demoHeading": "一次提問，搜尋所有來源",
+    "demoIntro": "RAG 從不同來源擷取片段，AI 助理據此回答。選擇範例查看兩個步驟。",
+    "releaseTab": "開發",
+    "communityTab": "所有人",
+    "sampleData": "虛構範例",
+    "response": "助理回答範例",
+    "save": "儲存解決方案",
+    "shared": "AI 代理程式共享記憶",
+    "memoryTitle": "開啟新對話，延續專案記憶",
+    "memoryText": "測試又只在 CI 失敗嗎？上次更新 Node.js 就解決了。智慧代理能找到這筆紀錄，建議先檢查版本。",
+    "memoryNote": "啟用收集功能後，代理程式會產生草稿，並在目前的工作階段中詢問你要發布、撤回或保留草稿。你可以指定誰能查看。只有經過確認的紀錄才會出現在搜尋結果中。",
+    "recall": "範例",
+    "tokenUsage": "Token 用量",
+    "tokensTitle": "只傳送模型需要的片段",
+    "tokensText": "程式碼與文件共 60,000 個 Token，擷取的片段只需 6,000 個。兩種情況下，問題與指令都會額外使用 5,000 個 Token。",
+    "tryNumbers": "試算用量",
+    "tokenLabel": "範例中的輸入 Token 數",
+    "fullFiles": "未使用 RAG",
+    "withEngine": "使用 RAG",
+    "savingsNote": "節省量取決於檢索品質和代理的行為。重新讀取整份檔案可能抵銷節省的 Token。",
+    "connections": "整合",
+    "servicesHeading": "連接團隊常用工具",
+    "servicesBody": "選擇要搜尋的頻道、專案與文件。先從一個來源開始，依需要新增其他來源。",
+    "allSources": "所有來源",
+    "agentSetup": "AI 代理與 SDK",
+    "run": "在自己的伺服器上執行",
+    "install": "搜尋只需要 CPU，不需 GPU 或語言模型。透過 MCP 連接助理，或使用 REST API。向量可儲存在 Qdrant 或 SQLite。",
+    "setupGuide": "快速開始",
+    "security": "安全性",
+    "calcExample": "計算範例",
+    "calcTitle": "輸入 Token",
+    "entire": "完整文件",
+    "excerpts": "選取的片段",
+    "fixed": "指令和問題",
+    "calcNote": "節省量取決於檢索品質和代理的行為。重新讀取整份檔案可能抵銷節省的 Token。",
+    "reset": "重新開始",
+    "lessonDemo": "AI 代理程式共享記憶"
+  },
+  "support": {
+    "give": "捐款",
+    "starInfo": "在 GitHub 上開啟 RAG Engine，點選 Star。",
+    "fundInfo": "GitHub Sponsors · TON · TRON",
+    "network": "轉帳網路",
+    "note": "請在錢包中選擇金額，僅使用 {net} 網路。",
+    "title": "捐款給 RAG Engine",
+    "contacts": "聯絡我們",
+    "star": "在 GitHub 加星",
+    "close": "關閉",
+    "address": "錢包地址",
+    "manual": "請複製選取的地址",
+    "copyAddress": "複製地址",
+    "copied": "已複製",
+    "payment": "單次加密貨幣捐款",
+    "warning": "轉帳前請確認網路與地址。",
+    "evolution": "專案成長歷程",
+    "frequency": "單次或每月捐款",
+    "sponsorAction": "贊助",
+    "tierNote": "以下為每月建議的贊助金額（美元）。每一筆贊助都用來支持整個專案。",
+    "stages": [
+      [
+        "日常維護",
+        "維持 RAG Engine 日常運作"
+      ],
+      [
+        "穩定性",
+        "修正錯誤並完善操作指南"
+      ],
+      [
+        "研究",
+        "用實際查詢比較檢索方法"
+      ],
+      [
+        "搜尋速度",
+        "縮短搜尋時間並降低記憶體用量"
+      ],
+      [
+        "新方法探索",
+        "嘗試新的搜尋結果排序方式"
+      ],
+      [
+        "擴充能力",
+        "為更大的文件集建立索引"
+      ],
+      [
+        "測試",
+        "在更多硬體上測試新版本"
+      ],
+      [
+        "核心開發",
+        "持續開發引擎核心功能"
+      ],
+      [
+        "生態系發展",
+        "支持整個生態系的長期發展"
+      ]
+    ]
+  },
+  "demo": {
+    "scenarios": [
+      {
+        "q": "為什麼匯入一萬列就停止了？",
+        "hits": [
+          [
+            "jira",
+            "Jira",
+            "IMP-248",
+            "共 12000 列，報表只顯示 10000 列。"
+          ],
+          [
+            "confluence",
+            "Confluence",
+            "Import",
+            "大型檔案應分批處理，每批一萬列。"
+          ],
+          [
+            "slack",
+            "Slack",
+            "#dev",
+            "第一批處理完後，下一批沒有啟動。我們來檢查工作佇列。"
+          ]
+        ],
+        "answers": [
+          "import/limits.py 限制的是每批資料列數。請檢查剩餘 2000 列的工作佇列。",
+          "",
+          ""
+        ],
+        "lesson": "import/limits.py 限制的是每批資料列數。請檢查剩餘 2000 列的工作佇列。",
+        "next": "為什麼匯入一萬列就停止了？"
+      },
+      {
+        "q": "付款錯誤何時開始？之前改了什麼？",
+        "hits": [
+          [
+            "sentry",
+            "Sentry",
+            "ReadTimeout",
+            "14:06 UTC 首次出現 ReadTimeout。"
+          ],
+          [
+            "elastic",
+            "Elasticsearch",
+            "api.production",
+            "14:06:12 UTC · 閘道請求兩秒後逾時。"
+          ],
+          [
+            "azure",
+            "Azure DevOps",
+            "PR #384",
+            "13:58 UTC · 逾時從五秒改為兩秒。"
+          ]
+        ],
+        "answers": [
+          "14:06 UTC 開始出錯，比 PR #384 晚八分鐘。請檢查兩秒逾時設定，原因尚未確認。",
+          "",
+          ""
+        ],
+        "lesson": "14:06 UTC 開始出錯，比 PR #384 晚八分鐘。請檢查兩秒逾時設定，原因尚未確認。",
+        "next": "付款錯誤何時開始？之前改了什麼？"
+      },
+      {
+        "q": "如何搶先體驗？",
+        "hits": [
+          [
+            "discord",
+            "Discord",
+            "#beta",
+            "報名表在置頂訊息中。我們每週五透過電子郵件寄出邀請。"
+          ],
+          [
+            "notion",
+            "Notion",
+            "Beta",
+            "6 月 12 日截止申請，18 日開放註冊。"
+          ],
+          [
+            "slack",
+            "Slack",
+            "#community",
+            "上線前僅開放已申請的使用者。"
+          ]
+        ],
+        "answers": [
+          "請在 6 月 12 日前填寫 Discord 置頂表單，週五查收電子郵件。6 月 18 日起開放註冊。",
+          "",
+          ""
+        ],
+        "lesson": "請在 6 月 12 日前填寫 Discord 置頂表單，週五查收電子郵件。6 月 18 日起開放註冊。",
+        "next": "如何搶先體驗？"
+      }
+    ],
+    "steps": [
+      "解決方案草稿",
+      "已儲存解決方案",
+      "在 Codex 開啟新對話",
+      "確認儲存",
+      "詢問 Codex",
+      "結束示範",
+      "示範在瀏覽器中執行。只有經過確認的記錄才會出現在搜尋結果中。",
+      "來源"
+    ],
+    "memoryBenefit": "即使在新對話中，AI 代理程式也能找到已儲存的解決方案。",
+    "setup": "設定"
+  }
+}

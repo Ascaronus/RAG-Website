@@ -23,7 +23,6 @@ for (const code of codes) {
   assert.deepEqual(Object.keys(words).sort(), fields, code+' translation keys');
   for (const key of fields) assert.ok(words[key]?.trim(), code+': '+key);
 }
-const ui = ["a0", "a1", "a2", "a3", "ask", "azure2", "confluence1", "confluence3", "connectText", "copied", "copy", "copyAddress", "criteria", "demoConnect", "demoResult", "demoSearch", "discord0", "elastic2", "example", "indexText", "jira1", "jira3", "manual", "next", "notion0", "q0", "q1", "q2", "q3", "reply", "restart", "retrieveText", "searchText", "sentry2", "slack0", "slack1", "slack3"];
 const esc = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const alt = [...codes.map(code=>[code,url(code)]),['x-default',origin]];
 const template = read('index.html');
@@ -34,8 +33,8 @@ fs.mkdirSync(output,{recursive:true});
 fs.cpSync(path.join(dir,'rag-page'),file('rag-page'),{recursive:true,
   filter: source => !['locales','walkthrough.gif'].includes(path.basename(source))
 });
-assert.match(template,/<!-- SEO -->[\s\S]+<!-- \/SEO -->/);
-assert.match(template,/<!-- locales -->[\s\S]*<!-- \/locales -->/);
+assert.ok(template.includes('<!-- SEO -->'));
+assert.ok(template.includes('<!-- locales -->'));
 function metadata(code,words,tag) {
   const title = esc(words.seo), description = esc(words.description);
   const publisher = {'@id':origin+'#organization'};
@@ -43,7 +42,7 @@ function metadata(code,words,tag) {
   const structured = {
     '@context':'https://schema.org',
     '@graph':[
-      {'@type':'Organization',...publisher,name:'RAG Engine',url:origin,sameAs:[repo],logo:origin+'rag-page/favicon.svg'},
+      {'@type':'Organization',...publisher,name:'RAG Engine',url:origin,sameAs:[repo],logo:origin+'rag-page/mark.svg'},
       {'@type':'SoftwareApplication',...software,name:'RAG Engine',url:origin,
         applicationCategory:'DeveloperApplication',operatingSystem:'Linux, Windows',
         description:words.description,publisher,
@@ -66,7 +65,7 @@ function metadata(code,words,tag) {
     '<link rel="canonical" href="'+url(code)+'">',
     ...alt.map(([locale,href])=>'<link rel="alternate" hreflang="'+locale+'" href="'+href+'">'),
     '<meta property="og:type" content="website">',
-    '<meta property="og:site_name" content="Ascaronus RAG">',
+    '<meta property="og:site_name" content="RAG Engine">',
     '<meta property="og:locale" content="'+regions[code]+'">',
     ...codes.filter(other=>other!==code).map(other=>'<meta property="og:locale:alternate" content="'+regions[other]+'">'),
     '<meta property="og:url" content="'+url(code)+'">',
@@ -85,21 +84,17 @@ function metadata(code,words,tag) {
   ].join('\n');
 }
 const tiers = [3, 5, 10, 25, 50, 100, 250, 500, 1000];
-function renderTiers(words, formatUSD) {
-  return tiers.map((amount,i) => {
-    const stage = words['stage'+(i+1)];
-    const text = words['tier'+(i+1)];
-    assert.ok(stage && text, 'Missing support level '+(i+1));
-    return `<li>
-      <div class="stage-price">
-        <svg width="46" height="22" viewBox="0 0 46 22" fill="currentColor" aria-hidden="true">${
-          tiers.map((_,n) => `<rect x="${5*n}" y="${17-2*n}" width="3" height="${4+2*n}" rx="1.5" opacity="${n<=i?1:0.2}"/>`).join('')
-        }</svg>
-        <strong dir="ltr">${formatUSD(amount)}</strong>
-      </div>
-      <b class="stage-name">${esc(stage)}</b>
-      <span>${esc(text)}</span>
-    </li>`;
+function meter(level) {
+  const bars = tiers.map((_, i) =>
+    '<i style="--height:'+(22+i*9.75)+'%"'+(i<level?' class="lit"':'')+'></i>');
+  return '<span class="tier-meter" aria-hidden="true">'+bars.join('')+'</span>';
+}
+function renderTiers(stages, formatUSD) {
+  assert.equal(stages.length, tiers.length);
+  return stages.map(([stage, description], i) => {
+    assert.ok(stage && description, 'Missing support level '+(i+1));
+    return '<li><div class="tier-price"><bdi dir="ltr">'+formatUSD(tiers[i])+'</bdi>'+
+      meter(i+1)+'</div><strong>'+esc(stage)+'</strong><span>'+esc(description)+'</span></li>';
   }).join('\n');
 }
 // Both repositories ship the same license. Keep the original English wording.
@@ -111,81 +106,102 @@ const licenseHtml = licenseText.split(/\r?\n\s*\r?\n/).map(block => {
   const text = esc(paragraph).replace(/^(\d+\. [^.]+\.|(?:APPENDIX:|TERMS AND CONDITIONS|END OF TERMS).*)/, '<strong>$1</strong>');
   return '<p'+attr+'>'+text+'</p>';
 }).join('\n');
+const spectra = Object.fromEntries(codes.map(code=>[code, JSON.parse(read('spectra/'+code+'.json'))]));
 function render(code, tag) {
   const words = languages[code];
+  const {page, support, demo} = spectra[code];
+  for (const section of ['page','support','demo']) {
+    assert.deepEqual(Object.keys(spectra[code][section]).sort(), Object.keys(spectra.en[section]).sort(), code+' '+section);
+  }
+  for (const line of [...Object.values(page), ...Object.values(support).filter(v=>typeof v==='string'),
+                      ...demo.steps,demo.setup,demo.memoryBenefit]) assert.ok(line.trim(), code+' empty string');
+  assert.equal(demo.scenarios.length, 3);
+  assert.equal(demo.steps.length, 8);
+  assert.equal(support.note.split('{net}').length, 2);
+  for (const s of demo.scenarios) {
+    assert.ok(s.q && s.next && s.lesson && s.answers.some(Boolean));
+    assert.equal(s.answers.length,3);
+    assert.equal(s.hits.length,3);
+    for (const [icon, source, ref, excerpt] of s.hits) {
+      assert.ok(source && ref && excerpt);
+      assert.ok(fs.existsSync(file('rag-page/i/'+(icon==='elastic'?'elasticsearch':icon)+'.svg')));
+    }
+  }
   const formatUSD = new Intl.NumberFormat(code, {
-    numberingSystem: 'latn', style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0
+    numberingSystem:'latn',style:'currency',currency:'USD',currencyDisplay:'narrowSymbol',maximumFractionDigits:0
   }).format;
+  // Landing pages default to English, while historical unprefixed guides are Russian.
   const prefix = code === 'en' ? './' : '../';
+  const guide = origin + (code === 'ru' ? '' : code+'/');
   const entries = codes.map(key=>'<a lang="'+key+'" hreflang="'+key+'" dir="auto" href="'+prefix+folder(key)+'"'+
     (key === code?' aria-current="page"':'')+'>'+esc(languages[key].name)+'</a>');
-  const strings = JSON.stringify(Object.fromEntries(ui.map(key=>[key,words[key]]))).replaceAll('<','\\u003c');
+  const {address, note, copyAddress, copied, manual} = support;
+  const strings = JSON.stringify({demo,copy:words.copy,copied:words.copied,
+    wallet:{address,note,copyAddress,copied,manual}}).replaceAll('<','\\u003c');
   const markup = template
-    // A soft break does not add characters to the address copied via textContent.
-    .replace(/(<figcaption>[^\n]*?<code dir="ltr">)([A-Za-z0-9_-]+)(<\/code>)/g,
-      (_, start, address, end) => start + address.slice(0, address.length / 2) +
-        '<wbr>' + address.slice(address.length / 2) + end)
     .replace('<!-- license text -->', () => licenseHtml)
-    .replace('<!-- support tiers -->', () => renderTiers(words, formatUSD))
+    .replace('<!-- tier meter -->', () => meter(tiers.length))
+    .replace('<!-- support tiers -->', () => renderTiers(support.stages,formatUSD))
     .replace('id="ui-strings"></script>',()=> 'id="ui-strings">'+strings+'</script>')
-    .replace(/<html [^>]+>/,'<html lang="'+code+'" data-theme="dark" dir="'+(code==='ar'?'rtl':'ltr')+'">')
-    .replace(/<!-- SEO -->[\s\S]*?<!-- \/SEO -->/,()=>metadata(code,words,tag))
-    .replace(/<!-- locales -->[\s\S]*?<!-- \/locales -->/,()=>['<!-- locales -->',...entries,'<!-- /locales -->'].join('\n'))
-    .replace(/\{\{(\w+)\}\}/g, (_,key) => {
+    .replace(/<html [^>]+>/,'<html lang="'+code+'" dir="'+(code==='ar'?'rtl':'ltr')+'">')
+    .replace('<!-- SEO -->',()=>metadata(code,words,tag))
+    .replace('<!-- locales -->',()=>entries.join('\n'))
+    .replace(/data-guide="([^"]+)"/g,(_,route)=>'href="'+guide+route+'"')
+    .replace(/\{\{([\w.]+)\}\}/g, (_,key) => {
+      if (key.startsWith('page.')) {
+        const value = page[key.slice(5)];
+        return code==='ru' && key==='page.memoryTitle' ? esc(value).replace('. ','.<br>') : esc(value);
+      }
+      if (key.startsWith('support.')) return esc(support[key.slice(8)]);
       if (key === 'contribPlan' || key === 'bugCheck') {
-        // Leave the link in its natural position in each language.
         assert.ok(words[key].includes('GitHub Issues'), code+' missing issue tracker in '+key);
         return esc(words[key]).replace('GitHub Issues',
           '<a href="'+repo+'/issues" target="_blank" rel="noopener noreferrer"><bdi>GitHub Issues</bdi> <span aria-hidden="true">↗</span></a>');
       }
       if (key === 'styleVersion') return styleVersion;
-      if (key === 'tierRange') return formatUSD(tiers[0]) + ' – ' + formatUSD(tiers.at(-1));
+      if (key === 'scriptVersion') return scriptVersion;
+      if (key === 'tierRange') return formatUSD(tiers[0])+' – '+formatUSD(tiers.at(-1));
       if (key === 'releaseLabel') return esc(tag ? words.releases+' '+tag : words.releases);
       if (key === 'releaseTag') return esc(tag || words.releases);
       if (key === 'releaseUrl') return repo + (tag ? '/releases/tag/'+tag : '/releases');
       if (key === 'langCode') return code.toUpperCase();
-      if (key === 'email') return 'Email';
       assert.ok(words[key], code+' missing '+key);
       return esc(words[key]);
     })
-    .replace(/(data-label="(\w+)"[^>]*?aria-label=")[^"]*/g,(_,tag,key)=>tag+esc(words[key]+(key==='language'?' · '+words.name:'')))
-    .replace(/(<span dir="ltr">)[^<]*(<\/span><svg class="chevron")/,(_,a,b)=>a+code.toUpperCase()+b)
-    .replace(/(id="privacy" href="[^"]+\/)PRIVACY(?:\.ru)?\.md/,(_,tag)=>tag+(code==='ru'?'PRIVACY.ru.md':'PRIVACY.md'))
-    .replace(/src="(\.\/rag-page\/(?:scene|page)\.js)"/g, (_,src)=> 'src="'+src+'?v='+scriptVersion+'"')
     .replaceAll('"./rag-page/', '"'+prefix+'rag-page/');
   assert.equal((markup.match(/aria-current="page"/g)||[]).length,1);
   assert.ok(markup.includes('href="'+prefix+'rag-page/style.css?v='+styleVersion+'"'), code+' stale stylesheet');
   assert.ok(!markup.includes('undefined'));
   assert.ok(markup.includes('<link rel="canonical" href="'+url(code)+'">'));
   assert.ok(markup.includes('<title>'+esc(words.seo)+'</title>'));
-  assert.ok(markup.includes(esc(words.lead)) && markup.includes(esc(words.accent)));
+  assert.ok(markup.includes('<h1>'+esc(page.headline)+'</h1>') && markup.includes(esc(page.benefit)));
   assert.equal((markup.match(/rel="alternate" hreflang=/g)||[]).length,codes.length+1);
   for (const [,src] of markup.matchAll(/(?:href|src)="(\.\.?\/rag-page\/[^"]+)"/g))
     assert.ok(fs.existsSync(file(folder(code)+src.split('?')[0])),code+': '+src);
   assert.ok(markup.includes('<meta name="description" content="'+esc(words.description)+'">'));
   for (const [lang,href] of alt)
     assert.ok(markup.includes('<link rel="alternate" hreflang="'+lang+'" href="'+href+'">'));
-  assert.ok(!markup.includes('noindex') && !markup.includes('{{'));
-  assert.equal((markup.match(/class="stage-name"/g)||[]).length, tiers.length);
-  assert.ok(markup.includes('<details class="evolution">'), 'Support levels should start collapsed');
-  const sponsor = markup.match(/<a class="sponsors"[^>]*>[\s\S]*?<\/a>/g) || [];
+  assert.ok(!markup.includes('noindex') && !markup.includes('{{') && !markup.includes('data-guide='));
+  assert.equal((markup.match(/class="tier-price"/g)||[]).length,tiers.length);
+  assert.ok(markup.includes('<details class="evolution" id="evolution">'));
+  const sponsor = markup.match(/<a class="sponsor-profile"[^>]*>[\s\S]*?<\/a>/g) || [];
   assert.equal(sponsor.length, 1, code+' missing or duplicate Sponsors link');
   assert.ok(sponsor[0].includes('href="https://github.com/sponsors/Ascaronus"'));
-  assert.ok(sponsor[0].includes(esc(words.sponsorAction)));
-  const range = markup.match(/<details class="evolution">[\s\S]*?<small dir="ltr">([^<]+)<\/small>/)[1];
+  for (const text of [support.sponsorAction,support.frequency,'i/coin.svg']) assert.ok(sponsor[0].includes(esc(text)));
+  const range = markup.match(/id="tier-range" dir="ltr">([^<]+)<\/bdi>/)[1];
   assert.equal(range.replace(/\D/g,''), String(tiers[0])+tiers.at(-1), code+' invalid tier range');
-  assert.ok(!markup.includes('id="motion"'));
-  for (const key of ['star','support','q0','a0','memory','memoryBenefit','collector','verified','cliSetup']) assert.ok(markup.includes(esc(words[key])));
-  assert.equal((markup.match(/class="orb-tag"/g)||[]).length,36);
-  assert.equal((markup.match(/DeepSeek Harness/g)||[]).length,2);
-  assert.ok(sponsor[0].includes(esc(words.frequency)));
-  for (const id of ['fund', 'foot-fund']) {
-    const button = markup.split('<button id="'+id+'"')[1]?.split('</button>')[0];
-    assert.ok(button?.includes('<span>'+esc(words.donate)+'</span>'), code+' missing donation label on '+id);
+  for (const id of ['donation','pay-TON','pay-TRON','photons','bits','calculator','lesson','demo','tokens','memory','connect','start'])
+    assert.ok(markup.includes('id="'+id+'"'), code+' missing '+id);
+  for (const route of ['README','QUICKSTART','integrations','SOURCES','examples/lesson-collector','examples/agent-lessons','SECURITY'])
+    assert.ok(markup.includes('href="'+guide+route+'.html"'), code+' missing guide '+route);
+  for (const part of ['header','footer']) {
+    const region=markup.split('<'+part)[1].split('</'+part+'>')[0];
+    for (const link of ['mailto:','discord.com/users/','linkedin.com/in/',repo,'data-fund',esc(support.give),esc(support.star)])
+      assert.ok(region.includes(link),code+' missing '+link+' in '+part);
   }
-  for (const name of ['report','contribute','license']) {
+  for (const name of ['report','contribute','license','policy']) {
     assert.ok(markup.includes('href="#'+name+'" aria-haspopup="dialog"'), code+' missing footer link '+name);
-    assert.ok(markup.includes('<dialog class="resource" id="'+name+'"'), code+' missing dialog '+name);
+    assert.ok(new RegExp('<dialog[^>]* id="'+name+'"').test(markup),code+' missing dialog '+name);
   }
   assert.ok(markup.includes(licenseHtml) && markup.includes(repo+'/issues/new?template=bug_report.yml'));
   const graph = JSON.parse(markup.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
@@ -226,7 +242,7 @@ const git = (...args) => execFileSync('git', args, {cwd:path.dirname(dir), encod
 assert.equal(git('rev-parse','--is-shallow-repository'), 'false', 'Sitemap dates require full website history (fetch-depth: 0)');
 function lastmod(code) {
   const seconds = git('log','--first-parent','-1','--format=%ct','--',
-    'docs/index.html', 'LICENSE', 'docs/rag-page/locales/'+code+'.json');
+    'docs/index.html', 'LICENSE', 'docs/rag-page/locales/'+code+'.json', 'docs/spectra/'+code+'.json');
   assert.ok(/^\d+$/.test(seconds) && Number(seconds)*1000 <= Date.now(), code+' invalid content timestamp');
   return new Date(Number(seconds)*1000).toISOString().replace('.000Z','Z');
 }

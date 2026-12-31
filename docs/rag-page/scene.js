@@ -1,54 +1,132 @@
-const markPaths=["M 1 7 L 9 1 V 4 L 4 8 V 35 H 1 Z", "M 5.7 8 L 14 1 V 3.5 H 21 C 27.2 3.5 31.5 8.1 31.5 14 C 31.5 17.6 29.8 20.7 27.1 22.8 L 23.15 18.85 C 24.1 17.6 24.65 16.1 24.65 14.5 C 24.65 10.45 21.45 7.25 17.5 7.25 C 13.55 7.25 10.35 10.45 10.35 14.5 C 10.35 18.55 13.55 21.75 17.5 21.75 C 18.9 21.75 20.25 21.35 21.35 20.6 L 35 35 H 25.1 L 15.9 25 H 11.4 V 35 H 5.7 Z"]
-function sculpture(angle=.66,tilt=.36,split=0,clock=0,sun=false){
-const f=x=>Math.round(x*10)/10,cos=Math.cos,sin=Math.sin,r=cos(angle),s=sin(angle),p=sin(tilt),q=cos(tilt);
-let defs='',out='';
-function grad(id,list,rad=false,attr=''){
- const kind=rad?'radialGradient':'linearGradient';defs+='<'+kind+' id="'+id+'" '+attr+'>'+list.map((code,i)=>'<stop offset="'+f(100*i/(list.length-1))+'%" stop-color="#'+code.split(':')[0]+'" stop-opacity="'+(code.split(':')[1]||1)+'"/>').join('')+'</'+kind+'>'
-}
-grad('halo',['BAAE98:.36','8D8275:.16','818181:.05','777777:0'],true)
-grad('air',['FFF8E7:.7','FFE8BA:.23','FFDEA8:0'],true)
-grad('base',['FFF2D5:.45','D7BD96:.12','BDA385:0'],true)
-grad('rim',['FFFFFF','827F79','FBF0DB','666560','FFFCF6','85827D','FFFFFF'])
-grad('wall',['FEFEFE','4E4E4F','202020','474645','605E58','8E877E','262626','535353','141414','73716B','F9F5EF'])
-grad('lid',['A5A39E','484847','262728','151515','393835','877D6D'],false,'x1="0%" y1="0%" x2="90%" y2="90%"')
-grad('glass',['AAA79F','3A3836','827363','F1D9AD','726657','2E2C29','AFABA0'])
-grad('pearl',['FFFFFF','FFFCF4','F2DEBF','B79C77','615140','FAE1B9'],true,'cx="36%" cy="28%" r="78%"')
-grad('wisp',['EAD6A0:0','FFEECD:.45','FFF3D7:.8','FFEFD4:.2','FFF2DB:0'])
-const path=(d,fill='none',stroke='none',weight=1,o=1)=>{out+='<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+weight+'" opacity="'+o+'"/>'}
-const oval=(x,y,a,b,c,st='none',o=1)=>{out+='<ellipse cx="'+f(x)+'" cy="'+f(y)+'" rx="'+f(a)+'" ry="'+f(b)+'" fill="'+c+'" stroke="'+st+'" opacity="'+o+'"/>'}
-const d=pts=>'M'+pts.map(v=>v.map(f).join(' ')).join('L')
-oval(320,296,320,295,'url(#halo)');oval(320,545,200,29,'url(#base)')
-for(let k=0;k<3;k++){
- let orbit=t=>[320+304*cos(t),307+(88+22*k)*sin(t)+cos(t)*(k===2?124:-104+k*26)]
- path(d(Array.from({length:91},(_,i)=>orbit(i*Math.PI/45))),'none','url(#wisp)',k===0?1.25:.75,.53)
- for(let j=0;j<2;j++){let [x,y]=orbit(.65+.54*k+j*3.14+clock*.31);oval(x,y,11,11,'url(#air)');oval(x,y,2.6,2.6,'#FFF5DD')}
-}
-for(let j=1;j<28;j++)oval(320+293*sin(j*98),290+258*cos(j*67),j%4===0?1.4:.8,j%4===0?1.4:.8,'#F7EBD1','none',.3+.26*sin(j+clock))
-function plate(cy,h,a,light,mark){
- const view=(x,z)=>[320+x*r-z*s,cy+(x*s+z*r)*p]
- let ring=[],rad=24
- for(let i=0;i<4;i++)for(let j=0;j<=9;j++){let b=(i+j/9)*Math.PI/2;ring.push(view((i===0||i===3?a-rad:rad-a)+rad*cos(b),(i<2?a-rad:rad-a)+rad*sin(b)))}
- let left=ring.reduce((k,v,i)=>v[0]<ring[k][0]?i:k,0)
- let face=Array.from({length:21},(_,i)=>ring[(left-i+40)%40])
- const offset=k=>face.map(([x,y])=>[x,y+k])
- path(d(face.concat(offset(h).reverse()))+'Z','url(#wall)','url(#rim)',1.2)
- for(let n=1;n<42;n++){
-  let x=face[0][0]+(face[20][0]-face[0][0])*n/42,i=face.findIndex(v=>v[0]>=x),a=face[i-1],b=face[i],y=a[1]+(x-a[0])*(b[1]-a[1])/(b[0]-a[0])
-  path('M'+f(x)+' '+f(y+2)+'v'+(h-4),'none','#FFF9F0',1.25,f(.19+.13*sin(n*.6+angle*5+clock)))
+'use strict';
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const hero=$('.optic'), beam=$('.beam'), glass=$('.memoryArt');
+const channels=$$('.source');
+// Light travels in image coordinates. The artwork itself stays fixed.
+function surface(canvas,draw){
+ const c=canvas.getContext('2d');
+ if(!c)return;
+ let width=0,height=0,active=false,id,time=0,last=0;
+ function resize(){
+  width=canvas.clientWidth;height=canvas.clientHeight;
+  const ratio=Math.min(1.6,devicePixelRatio||1);
+  canvas.width=width*ratio;canvas.height=height*ratio;
+  c.setTransform(ratio,0,0,ratio,0,0);
+  if(width)draw(c,width,height,time);
  }
- path(d(offset(h-3)),'none','url(#rim)',1.3,.78)
- path(d(ring)+'Z',light?'url(#glass)':'url(#lid)','url(#rim)',2)
- path(d(ring.map(([x,y])=>[320+(x-320)*.972,cy+(y-cy)*.965]))+'Z','none','#FFFBEB',.8,.64)
- if(mark){
-   const theta=angle-.3,scale=2.48,x=scale*cos(theta),y=scale*sin(theta)
-   const matrix=[x,y*p,-y,x*p,320,cy].map(n=>n.toFixed(4)).join(" ")
-   out+='<g transform="matrix('+matrix+') translate(-18 -18)">'+markPaths.map((shape,j)=>'<path d="'+shape+'" fill="'+(sun?(j?'#171717':'#674F36'):(j?'#F7F6F2':'#D6C5AC'))+'"/>').join('')+'</g>'
+ const tick=now=>{
+  if(now-last>=(innerWidth<650?33:22)){
+   time+=Math.min(.05,(now-last)*.001);last=now;
+   if(width)draw(c,width,height,time);
+  }
+  id=requestAnimationFrame(tick);
+ };
+ function update(){
+  cancelAnimationFrame(id);
+  if(motion.matches){resize();return}
+  if(active&&!document.hidden&&!$('dialog[open]')){last=performance.now();id=requestAnimationFrame(tick)}
  }
+ new ResizeObserver(resize).observe(canvas);
+ new IntersectionObserver(([view])=>{active=view.isIntersecting;update()}).observe(canvas);
+ document.addEventListener('visibilitychange',update);
+ motion.addEventListener('change',update);
+ $$('dialog').forEach(d=>new MutationObserver(update).observe(d,{attributes:true,attributeFilter:['open']}));
+ resize();
 }
-plate(419+split*30,27,164,false,false);plate(378+split*23,24,164,true,false)
-oval(320,319,178,154,'url(#air)');oval(320,309,70,70,'url(#pearl)','#F5DBB3')
-plate(192-split*24,24,164,false,false);plate(149-split*30,27,164,false,true)
-if(sun){for(const [a,b] of Object.entries({'BAAE98':'9E8062','A5A39E':'FFFFFF','484847':'EAE7E0','262728':'B8B8B8','151515':'8C9198','393835':'D6C5AC','877D6D':'F7F6F2','4E4E4F':'F7F6F2','202020':'878583','474645':'EAE7E0','141414':'9E8062','FFF3D7':'9E8062','FFEECD':'A89C8C','FFF2D5':'635444','D7BD96':'6E6255','FFF8E7':'D6C5AC','FFFCF4':'F7F6F2','F2DEBF':'C9B89E'}))defs=defs.replaceAll(a,b)}
-return '<defs>'+defs+'</defs>'+out
+const glow=document.createElement('canvas');glow.width=glow.height=128;
+const gc=glow.getContext('2d'),shine=gc.createRadialGradient(64,64,0,64,64,64);
+[[0,'#ffffff'],[.045,'#e7faff'],[.12,'#82cbffad'],[.23,'#5088ff55'],[.52,'#3455ff19'],[1,'#1420ff00']].forEach(([f,col])=>shine.addColorStop(f,col));
+gc.fillStyle=shine;gc.fillRect(0,0,128,128);
+const light=(c,x,y,r,a,stretch=1)=>{c.globalAlpha=Math.max(0,Math.min(1,a));c.drawImage(glow,x-r*stretch,y-r,2*r*stretch,2*r)};
+let px=0,py=0,angleX=0,angleY=0,lit=-1,charge=0;
+const pool=Array.from({length:142},(_,i)=>[Math.random(),Math.pow(Math.random(),1.4)*.47*(i%2?1:-1),Math.random()*.18+.12,.55+Math.random()*.95,Math.random()*8]);
+hero.addEventListener('pointermove',e=>{
+ const b=beam.getBoundingClientRect();px=(e.clientX-b.left)/b.width-.5;py=(e.clientY-b.top)/b.height-.5;
+});
+hero.onpointerleave=()=>{px=py=0;lit=-1};
+hero.addEventListener('pointerdown',()=>charge=1);
+channels.forEach((node,i)=>{
+ node.addEventListener('pointerenter',()=>{lit=i;charge=1});
+ node.addEventListener('pointerleave',()=>lit=-1);
+});
+let paths=[];
+function pathSizes(){
+ paths=channels.filter(x=>x.offsetWidth).map(el=>[el.offsetLeft,el.offsetTop]);
 }
+new ResizeObserver(pathSizes).observe(beam);pathSizes();
+surface($('#photons'),(c,w,h,time)=>{
+ const cx=.4965*w,cy=.5*h;
+ c.clearRect(0,0,w,h);c.globalCompositeOperation='lighter';
+ const small=w<920;
+ angleX+=(px-angleX)*.08;angleY+=(py-angleY)*.08;
+ const energy=1+charge*.75;charge*=.954;
+ const shift=angleY*h*.12;
+ const curve=(offset,u,j)=>cy+offset*(1-u)**1.55+Math.sin(Math.PI*u)*(shift+Math.sin(time*1.25+j)*h*.025);
+ for(let j=0;j<26;j++){
+  const offset=h*.47*Math.sin(4.13*j+.33);
+  c.beginPath();c.moveTo(0,cy+offset);
+  c.bezierCurveTo(cx*.35,cy+.56*offset+shift,cx*.64,cy+Math.sin(time+j)*h*.025+shift,cx,cy);
+  c.strokeStyle=j%3?'#557dff':'#a97aff';c.globalAlpha=.065+.065*(1+Math.sin(time*1.8+j*2));c.lineWidth=.55+(j%3)*.19;c.stroke();
+ }
+ for(let j=0;j<(small?78:pool.length);j++){
+  const [s,k,vel,r,d]=pool[j],u=(s+time*vel)%1,v=Math.max(0,u-.014*r);
+  const x=cx*u,y=curve(k*h,u,d);
+  c.lineWidth=r*.96;c.strokeStyle=j%3?'#bbd6ff':'#f4ddff';c.globalAlpha=.7*(1-u*.44);
+  c.beginPath();c.moveTo(cx*v,curve(k*h,v,d));c.lineTo(x,y);c.stroke();
+  light(c,x,y,r*5,.84);
+ }
+ paths.forEach(([x,y],j)=>{
+  const hot=j===lit,spread=Math.sin(time*.88+j)*6;
+  c.globalAlpha=hot?.92:.26;c.strokeStyle=hot?'#beebff':'#709aff';c.lineWidth=hot?1.45:.8;c.beginPath();
+  c.moveTo(x,y);c.quadraticCurveTo((x+cx)/2,cy+spread,cx,cy);c.stroke();
+  for(let n=0;n<(hot?6:2);n++){
+   const u=(n/(hot?6:2)+time*(hot?.65:.35)+j*.254)%1;
+   light(c,x+(cx-x)*u,cy+(y-cy)*(1-u)**2+2*spread*u*(1-u),hot?22:11,.95,1.3);
+  }
+ });
+ // A brighter ray pulls one source into focus before continuing along the output.
+ const run=time/2.65, phase=run%1;
+ const lead=paths[lit>=0?lit:Math.floor(run)%paths.length];
+ if(lead&&phase<.87){
+  const [x,y]=lead;
+  const pulsePos=u=>u<.52?[x+(cx-x)*u/.52,cy+(y-cy)*(1-u/.52)**2]:[cx+(w-cx)*(u-.52)/.35,cy];
+  const [tx,ty]=pulsePos(phase);
+  c.beginPath();c.moveTo(tx,ty);
+  for(let n=1;n<=16;n++)c.lineTo(...pulsePos(Math.max(0,phase-n*.004)));
+  c.lineWidth=1.6;c.strokeStyle='#ceeaff';c.globalAlpha=.9;c.stroke();
+  light(c,tx,ty,38,.97,1.4);
+  light(c,tx,ty,9,.97,3);
+  light(c,cx,cy,h*.38,Math.exp(-(((phase-.52)*21)**2))*.84);
+ }
+ const cycle=(time*.41)%1;
+ for(let i=0;i<3;i++){
+  const u=(cycle+i*.3333)%1,sx=cx+(w-cx)*u;
+  light(c,sx,cy,19,.83,2.3);light(c,sx,cy,41,.32,1.5);
+  c.fillStyle='#e7ffff';c.globalAlpha=.8;c.fillRect(sx-w*.035,cy-1,w*.036,2);
+ }
+ const pulse=energy*(.74+.22*Math.sin(7.72*time));
+ light(c,cx,cy,h*.18,pulse);light(c,cx,cy,h*.052,pulse*.86,5);
+ const tx=w*.497,ty=h*.107;
+ const facets=[[tx,ty],[w*.367,h*.765],[w*.632,h*.759],[tx,ty]];
+ for(let k=0;k<2;k++){
+  const pos=(time*.27+1+k*1.52+angleX*.72)%3,index=Math.floor(pos),u=pos-index;
+  const [x,y]=facets[index],[x2,y2]=facets[index+1];
+  light(c,x+(x2-x)*u,y+(y2-y)*u,20,energy*.9);
+ }
+ light(c,tx,ty,18,.5+.3*Math.sin(2*time),1.7);
+ c.globalAlpha=1;
+});
+surface($('#bits'),(c,w,h,time)=>{
+ c.clearRect(0,0,w,h);c.globalCompositeOperation='lighter';
+ for(let i=0;i<60;i++){
+  const u=(time*(.1+.025*(i%5))+i*.197)%1;
+  const x=w*(.49+.19*Math.sin(i*23)+.012*Math.sin(time+2*i)),y=h*(.68-u*.64);
+  light(c,x,y,3+(i%5),Math.sin(Math.PI*u)*.76);
+ }
+ light(c,w*(.44+.09*Math.sin(time*.85)),h*.41,w*.24,.32+.22*Math.sin(time*2.2));
+ c.globalAlpha=1;
+});
 
+})();
