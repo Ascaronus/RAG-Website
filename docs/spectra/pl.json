@@ -214,5 +214,18 @@
     ],
     "memoryBenefit": "Agenci mogą znaleźć zapisane rozwiązania także w nowym czacie.",
     "setup": "Konfiguracja"
+  },
+  "directory": {
+    "code": "Kod i repozytoria",
+    "work": "Zadania i testy",
+    "knowledge": "Wiedza zespołu",
+    "chat": "Komunikacja",
+    "data": "Dane i monitorowanie",
+    "files": "Pliki i internet",
+    "youtrack-att": "Załączniki YouTrack",
+    "logs": "Pliki dzienników",
+    "local": "Pliki lokalne",
+    "web": "Strony internetowe",
+    "find": "Znajdź źródło"
   }
 }

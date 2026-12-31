@@ -48,6 +48,9 @@ def guide_dates(lang, sources, unit_keys, paragraph_keys, root=Path(__file__).re
         "documentation/ui.json": "ui",
         "documentation/related.json": "related",
     }
+    if "SOURCES.html" in sources:
+        paths["docs/sources.json"] = "source_ids"
+        paths[f"docs/spectra/{lang}.json"] = "directory"
     if lang != "ru":
         paths[f"documentation/i18n/{lang}.json"] = "catalog"
     latest = sources.copy()
@@ -66,6 +69,8 @@ def guide_dates(lang, sources, unit_keys, paragraph_keys, root=Path(__file__).re
                  if route + ":" + k in words or k in words},
                 {k: paragraphs[k] for k in paragraph_keys[route] if k in paragraphs},
             )
+            if route == "SOURCES.html":
+                state += (files.get("source_ids"), files.get("directory", {}).get("directory"))
             if state != previous.get(route, (None, None, None, {}, {})):
                 previous[route] = state
                 latest[route] = max(sources[route], timestamp)

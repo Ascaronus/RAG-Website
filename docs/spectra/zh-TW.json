@@ -214,5 +214,18 @@
     ],
     "memoryBenefit": "即使在新對話中，AI 代理程式也能找到已儲存的解決方案。",
     "setup": "設定"
+  },
+  "directory": {
+    "code": "程式碼與儲存庫",
+    "work": "任務與測試",
+    "knowledge": "團隊知識",
+    "chat": "溝通協作",
+    "data": "資料與監控",
+    "files": "檔案與網頁",
+    "youtrack-att": "YouTrack 附件",
+    "logs": "記錄檔",
+    "local": "本機檔案",
+    "web": "網頁",
+    "find": "搜尋資料來源"
   }
 }

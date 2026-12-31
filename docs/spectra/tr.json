@@ -214,5 +214,18 @@
     ],
     "memoryBenefit": "Ajanlar kayıtlı çözümleri yeni bir sohbette de bulabilir.",
     "setup": "Kurulum"
+  },
+  "directory": {
+    "code": "Kod ve depolar",
+    "work": "Görevler ve testler",
+    "knowledge": "Ekip bilgileri",
+    "chat": "İletişim",
+    "data": "Veri ve izleme",
+    "files": "Dosyalar ve web",
+    "youtrack-att": "YouTrack ekleri",
+    "logs": "Günlük dosyaları",
+    "local": "Yerel dosyalar",
+    "web": "Web sayfaları",
+    "find": "Kaynak ara"
   }
 }

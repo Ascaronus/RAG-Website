@@ -50,9 +50,12 @@ hero.addEventListener('pointerdown',()=>charge=1);
 channels.forEach((node,i)=>{
  node.addEventListener('pointerenter',()=>{lit=i;charge=1});
  node.addEventListener('pointerleave',()=>lit=-1);
+ node.addEventListener('focus',()=>{lit=i;charge=1});
+ node.addEventListener('blur',()=>lit=-1);
 });
 let paths=[];
 function pathSizes(){
+ lit=-1;
  paths=channels.filter(x=>x.offsetWidth).map(el=>[el.offsetLeft,el.offsetTop]);
 }
 new ResizeObserver(pathSizes).observe(beam);pathSizes();
@@ -79,7 +82,7 @@ surface($('#photons'),(c,w,h,time)=>{
  }
  paths.forEach(([x,y],j)=>{
   const hot=j===lit,spread=Math.sin(time*.88+j)*6;
-  c.globalAlpha=hot?.92:.26;c.strokeStyle=hot?'#beebff':'#709aff';c.lineWidth=hot?1.45:.8;c.beginPath();
+  c.globalAlpha=hot?.92:.18;c.strokeStyle=hot?'#beebff':'#709aff';c.lineWidth=hot?1.45:.8;c.beginPath();
   c.moveTo(x,y);c.quadraticCurveTo((x+cx)/2,cy+spread,cx,cy);c.stroke();
   for(let n=0;n<(hot?6:2);n++){
    const u=(n/(hot?6:2)+time*(hot?.65:.35)+j*.254)%1;
@@ -87,7 +90,7 @@ surface($('#photons'),(c,w,h,time)=>{
   }
  });
  // A brighter ray pulls one source into focus before continuing along the output.
- const run=time/2.65, phase=run%1;
+ const run=time/1.9, phase=run%1;
  const lead=paths[lit>=0?lit:Math.floor(run)%paths.length];
  if(lead&&phase<.87){
   const [x,y]=lead;

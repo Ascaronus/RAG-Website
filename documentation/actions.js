@@ -9,7 +9,10 @@ one('#theme').onclick=()=>{
 const shortKey=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K';
 one('#finder kbd').textContent=shortKey;
 const chapters=many('.chapter');
+const progress = one('.reading-line');
 function track(){
+ const height = root.scrollHeight - innerHeight;
+ progress.style.transform = 'scaleX(' + (height>0?Math.min(1,Math.max(0,scrollY/height)):0) + ')';
  const y=parseFloat(getComputedStyle(root).getPropertyValue('--scroll'))+30;
  const last=window.innerHeight+scrollY>=root.scrollHeight-3;
  const active=last?chapters.at(-1):chapters.filter(el=>el.getBoundingClientRect().top<=y).pop()||chapters[0];
