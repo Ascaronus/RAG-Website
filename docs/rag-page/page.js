@@ -28,7 +28,7 @@ function demo(i,preferred){
   e.preventDefault();openHit(el.open?-1:k);
  });
  $$('.cite').forEach((b,k)=>b.onclick=()=>{openHit(k);if(innerWidth<970)$('#matches').scrollIntoView({block:'nearest'})});
- openHit(Math.max(0,s.hits.findIndex(x=>x[0]===preferred)));
+ openHit(Math.max(0,s.hits.findIndex(x=>x[0]===preferred||x[1].toLowerCase()===preferred)));
  $('.answer').classList.remove('enter');void $('.answer').offsetWidth;$('.answer').classList.add('enter');
 }
 $$('[data-scenario]').forEach(b=>b.onclick=()=>demo(+b.dataset.scenario,b.querySelector('img')?.alt.toLowerCase()));

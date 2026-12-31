@@ -214,5 +214,18 @@
     ],
     "memoryBenefit": "Les agents retrouvent les solutions enregistrées dans un nouveau chat.",
     "setup": "Configuration"
+  },
+  "directory": {
+    "code": "Code et dépôts",
+    "work": "Tâches et tests",
+    "knowledge": "Savoirs de l’équipe",
+    "chat": "Discussions",
+    "data": "Données et supervision",
+    "files": "Fichiers et Web",
+    "youtrack-att": "Pièces jointes YouTrack",
+    "logs": "Fichiers journaux",
+    "local": "Fichiers locaux",
+    "web": "Pages web",
+    "find": "Rechercher une source"
   }
 }

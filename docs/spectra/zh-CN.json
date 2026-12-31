@@ -214,5 +214,18 @@
     ],
     "memoryBenefit": "即使在新对话中，智能体也能找到已保存的解决方案。",
     "setup": "配置"
+  },
+  "directory": {
+    "code": "代码与仓库",
+    "work": "任务与测试",
+    "knowledge": "团队知识",
+    "chat": "沟通协作",
+    "data": "数据与监控",
+    "files": "文件与网页",
+    "youtrack-att": "YouTrack 附件",
+    "logs": "日志文件",
+    "local": "本地文件",
+    "web": "网页",
+    "find": "搜索数据源"
   }
 }

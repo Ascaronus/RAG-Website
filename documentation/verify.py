@@ -1,6 +1,7 @@
 """Test generated pages, language links, search and exact code preservation."""
 
 import argparse
+import ast
 import json
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -44,7 +45,22 @@ def verify_preview(doc, url, lang, seen, sitemap, article=False):
         assert by_type["WebPage"]["url"] == url and by_type["WebPage"]["description"] == desc
 
 
+def source_ids(docs):
+    """Compare to the checked-out core without executing code from another repo."""
+    catalog = docs.parent / "rag/source_catalog.py"
+    if not catalog.is_file():
+        # A detached documentation preview can still check the published table.
+        return None
+    module = ast.parse(catalog.read_text(encoding="utf-8"))
+    names, = [ast.literal_eval(n.value) for n in module.body
+              if isinstance(n, ast.AnnAssign) and isinstance(n.target, ast.Name)
+              and n.target.id == "SOURCE_NAMES"]
+    # The core GitHub repository loop is independent of the connector registry.
+    return set(names) | {"git"}
+
+
 def verify(site, docs):
+    expected = source_ids(docs)
     records = ET.parse(site / "sitemap.xml").getroot()
     urls = [n.text for n in records.findall("{*}url/{*}loc")]
     assert len(urls) == len(set(urls))
@@ -83,6 +99,11 @@ def verify(site, docs):
             ROOT + route_for(lang, "examples/lesson-collector.html"),
             ROOT + route_for(lang, "examples/agent-lessons.html"),
         ]
+        catalog = homepage.xpath('//*[@id="source-catalog"]//a/@data-source')
+        assert len(catalog) == len(set(catalog)) and catalog, lang
+        if expected is not None:
+            assert set(catalog) == expected, (lang, "Source catalog drift", expected ^ set(catalog))
+        assert homepage.xpath('//*[@class="source-count"]/bdi/text()') == [str(len(catalog))]
         home_ids = homepage.xpath("//@id")
         assert len(home_ids) == len(set(home_ids)), (lang, "duplicate homepage ID")
         assert len(homepage.xpath('//*[@id="languages"]/a')) == len(LANGS)
@@ -109,6 +130,17 @@ def verify(site, docs):
             path = route_for(lang, page)
             doc = html.fromstring((site / path).read_text())
             assert doc.get("lang") == lang
+            if page == "SOURCES.html":
+                assert doc.xpath('//*[@id="source-catalog"]//a/@data-source') == catalog
+                table = doc.xpath('(//article//table)[1]//tr/td[2]/code/text()')
+                assert set(table) == set(catalog), (lang, "Missing source", set(table) ^ set(catalog))
+                names = {a.get("data-source"): a.find("bdi").text for a in doc.xpath("//a[@data-source]")}
+                for row in doc.xpath("(//article//table)[1]//tr[td]"):
+                    key = row.find("td[2]/code").text_content()
+                    assert row.find("td/a").text_content() == names[key], (lang, key)
+                for key in catalog:
+                    setup, = doc.xpath('//*[@data-source=$key]/@href', key=key)
+                    assert doc.xpath('//article//h3[@id=$anchor]', anchor=unquote(setup[1:])), (lang, key, setup)
             assert doc.xpath('//header//a[@class="brand"]/@href') == [landing(lang)]
             assert len(doc.xpath('//header//div[@class="social"]/a')) == 3
             for href in doc.xpath('//header//a/@href'):

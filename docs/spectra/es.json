@@ -214,5 +214,18 @@
     ],
     "memoryBenefit": "Los agentes encuentran soluciones guardadas en chats nuevos.",
     "setup": "Configurar"
+  },
+  "directory": {
+    "code": "Código y repositorios",
+    "work": "Tareas y pruebas",
+    "knowledge": "Conocimiento del equipo",
+    "chat": "Conversaciones",
+    "data": "Datos y monitorización",
+    "files": "Archivos y web",
+    "youtrack-att": "Adjuntos de YouTrack",
+    "logs": "Archivos de registro",
+    "local": "Archivos locales",
+    "web": "Páginas web",
+    "find": "Buscar una fuente"
   }
 }

@@ -214,5 +214,18 @@
     ],
     "memoryBenefit": "Agents with access to this knowledge base can now find the lesson.",
     "setup": "Set up memory"
+  },
+  "directory": {
+    "code": "Code & repositories",
+    "work": "Tasks & testing",
+    "knowledge": "Team knowledge",
+    "chat": "Conversations",
+    "data": "Data & monitoring",
+    "files": "Files & web",
+    "youtrack-att": "YouTrack attachments",
+    "logs": "Log files",
+    "local": "Local files",
+    "web": "Web pages",
+    "find": "Find a source"
   }
 }

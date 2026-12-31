@@ -1,0 +1,172 @@
+{
+  "code": {
+    "git": {
+      "label": "GitHub · Git",
+      "anchor": "github-git",
+      "icon": "github"
+    },
+    "gitlab": {
+      "label": "GitLab",
+      "anchor": "gitlab",
+      "icon": "gitlab"
+    },
+    "bitbucket": {
+      "label": "Bitbucket",
+      "anchor": "bitbucket"
+    },
+    "github": {
+      "label": "GitHub · Issues & PRs",
+      "anchor": "github-issuespr",
+      "icon": "github"
+    },
+    "gitea": {
+      "label": "Gitea",
+      "anchor": "gitea"
+    },
+    "azure-devops": {
+      "label": "Azure DevOps",
+      "anchor": "azure-devops",
+      "icon": "azure"
+    }
+  },
+  "work": {
+    "jira": {
+      "label": "Jira",
+      "anchor": "jira",
+      "icon": "jira"
+    },
+    "linear": {
+      "label": "Linear",
+      "anchor": "linear"
+    },
+    "youtrack": {
+      "label": "YouTrack",
+      "anchor": "youtrack"
+    },
+    "youtrack-att": {
+      "anchor": "вложения-youtrack-youtrack-att"
+    },
+    "kiwi": {
+      "label": "Kiwi TCMS",
+      "anchor": "kiwi-tcms"
+    },
+    "qase": {
+      "label": "Qase",
+      "anchor": "qase"
+    },
+    "testrail": {
+      "label": "TestRail",
+      "anchor": "testrail"
+    }
+  },
+  "knowledge": {
+    "notion": {
+      "label": "Notion",
+      "anchor": "notion",
+      "icon": "notion"
+    },
+    "confluence": {
+      "label": "Confluence",
+      "anchor": "confluence",
+      "icon": "confluence"
+    },
+    "obsidian": {
+      "label": "Obsidian",
+      "anchor": "obsidian"
+    },
+    "servicenow": {
+      "label": "ServiceNow",
+      "anchor": "servicenow"
+    },
+    "sharepoint": {
+      "label": "SharePoint",
+      "anchor": "sharepoint"
+    },
+    "gdrive": {
+      "label": "Google Drive",
+      "anchor": "google-drive",
+      "icon": "drive"
+    }
+  },
+  "chat": {
+    "slack": {
+      "label": "Slack",
+      "anchor": "slack",
+      "icon": "slack"
+    },
+    "teams": {
+      "label": "Microsoft Teams",
+      "anchor": "microsoft-teams"
+    },
+    "discord": {
+      "label": "Discord",
+      "anchor": "discord",
+      "icon": "discord"
+    },
+    "telegram": {
+      "label": "Telegram",
+      "anchor": "telegram"
+    },
+    "mattermost": {
+      "label": "Mattermost",
+      "anchor": "mattermost"
+    }
+  },
+  "data": {
+    "postgres": {
+      "label": "PostgreSQL",
+      "anchor": "postgresql",
+      "icon": "postgresql"
+    },
+    "mysql": {
+      "label": "MySQL",
+      "anchor": "mysql",
+      "icon": "mysql"
+    },
+    "elasticsearch": {
+      "label": "Elasticsearch",
+      "anchor": "elasticsearch-opensearch",
+      "icon": "elasticsearch"
+    },
+    "opensearch": {
+      "label": "OpenSearch",
+      "anchor": "elasticsearch-opensearch"
+    },
+    "sentry": {
+      "label": "Sentry",
+      "anchor": "sentry",
+      "icon": "sentry"
+    },
+    "loki": {
+      "label": "Grafana Loki",
+      "anchor": "grafana-loki"
+    },
+    "logs": {
+      "anchor": "логи"
+    }
+  },
+  "files": {
+    "local": {
+      "anchor": "локальные-файлы"
+    },
+    "nextcloud": {
+      "label": "Nextcloud",
+      "anchor": "nextcloud"
+    },
+    "s3": {
+      "label": "S3 / MinIO",
+      "anchor": "s3minio"
+    },
+    "web": {
+      "anchor": "веб-страницы"
+    },
+    "rss": {
+      "label": "RSS / Atom",
+      "anchor": "rssatom"
+    },
+    "rest-api": {
+      "label": "REST API",
+      "anchor": "rest-api-rest-api"
+    }
+  }
+}

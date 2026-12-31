@@ -1,6 +1,7 @@
 """Generate localized static documentation beside the rendered landing pages."""
 
 import argparse
+import hashlib
 import html as ht
 import json
 import posixpath
@@ -10,7 +11,7 @@ import sys
 from copy import deepcopy
 from functools import lru_cache
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree as ET
 
 from lxml import html
@@ -36,7 +37,18 @@ SOURCES = {source_for(route): route for route in PAGES}
 SOURCES.update(
     {source_for(route).removesuffix("/README.md"): route for route in GUIDES}
 )
-ART = (HERE / "art.svg").read_text()
+def versioned(path):
+    version = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+    return f"{path.name}?v={version}"
+
+
+DOC_STYLE = versioned(HERE / "layout.css")
+DOC_INTERACTION = versioned(HERE / "actions.js")
+DIRECTORY = HERE.parent / "docs" / "rag-page"
+DIRECTORY_HEAD = (
+    f'<link rel="stylesheet" href="/rag-page/{versioned(DIRECTORY / "directory.css")}">\n'
+    f'<script defer src="/rag-page/{versioned(DIRECTORY / "directory.js")}"></script>'
+)
 TEMPLATE = (HERE / "template.html").read_text()
 esc = ht.escape
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -284,7 +296,9 @@ def header(site, lang, ui):
     star = fragment('a[@id="star"]')
     fund = fragment('button[@id="fund"]')
     fund.tag = "a"
+    title = fund.get("title", fund.text_content())
     fund.attrib.clear()
+    fund.set("title", title)
     fund.set("href", landing(lang) + "#donate")
     nav = fragment('nav[@id="nav"]')
     nav.set("id", "navigation")
@@ -295,18 +309,26 @@ def header(site, lang, ui):
         else:
             link.set("class", "current")
             link.set("href", "/" + route_for(lang, "README.html"))
-    start = html.Element("a", href="/" + route_for(lang, "QUICKSTART.html"))
-    start.text = ui["quick"]
-    nav.append(start)
     symbols = html.Element("svg", width="0", height="0")
     symbols.set("aria-hidden", "true")
     symbols.set("class", "symbols")
-    for name in ("gold", "five", "wallet", "mail", "linkedin"):
+    for name in ("stellar", "five", "wallet", "mail", "linkedin"):
         node = deepcopy(tree.xpath("//defs/*[@id=$name]", name=name)[0])
-        if name == "gold":
+        if name == "stellar":
             node.tag = "linearGradient"
         symbols.append(node)
+    # Use the same rendered directory on both pages. The guide jumps locally.
+    panel = tree.get_element_by_id("source-catalog")
+    for link in panel.xpath(".//a[@data-source]"):
+        link.set("href", "#" + link.get("href").split("#", 1)[1])
+    for image in panel.xpath(".//img"):
+        image.set("src", "/" + image.get("src").lstrip("./"))
     return {
+        "directory": markup(panel),
+        "sources": {
+            a.get("data-source"): (a.find("bdi").text_content(), unquote(a.get("href")[1:]))
+            for a in panel.xpath(".//a[@data-source]")
+        },
         "brand": markup(symbols) + markup(brand),
         "nav": markup(nav),
         "social": markup(social),
@@ -336,6 +358,28 @@ def variants(route, available):
     ]
 
 
+def source_labels(tree, sources):
+    """Use the directory's reviewed names in the guide and in its search index."""
+    headings = {}
+    for row in tree.xpath("(//table)[1]//tr[td]"):
+        cell = row.find("td")
+        key = row.find("td[2]/code").text_content()
+        name, anchor = sources[key]
+        link = cell.find("a")
+        if link is None:
+            cell.text = None
+            link = html.Element("a")
+            cell.append(link)
+        # GitHub preserves repeated hyphens in fragments. Our historical URLs collapse them.
+        link.set("href", "#" + anchor)
+        link.text = name
+        label = f"{name} ({key})" if key in {"youtrack-att", "rest-api"} else name
+        headings.setdefault(anchor, []).append(label)
+    for heading in tree.xpath("//h3[@id]"):
+        if heading.get("id") in headings:
+            heading.text = " / ".join(headings[heading.get("id")])
+
+
 def render(lang, route, tree, seo, ui, shared, available):
     missing = lang not in available
     entry = seo["pages"][route]
@@ -353,6 +397,8 @@ def render(lang, route, tree, seo, ui, shared, available):
     elif " " in name and len(name) < 36:
         a, b = name.rsplit(" ", 1)
         name = a + " <em>" + b + "</em>"
+    if route == "SOURCES.html":
+        source_labels(tree, shared["sources"])
     rewrite_links(tree, lang, route, ui["pages"])
     search = " ".join(tree.text_content().split())
     article, toc, diagram = content(tree, ui, quick)
@@ -435,7 +481,12 @@ def render(lang, route, tree, seo, ui, shared, available):
         name=name,
         article=article,
         toc=toc,
-        art=ART,
+        directory=shared["directory"] if route == "SOURCES.html" else "",
+        directory_head=DIRECTORY_HEAD if route == "SOURCES.html" else "",
+        doc_style=DOC_STYLE,
+        doc_script=DOC_INTERACTION,
+        home=landing(lang),
+        quick_link="/" + route_for(lang, "QUICKSTART.html"),
         notice=notice,
         alternates=other,
         languages=languages,

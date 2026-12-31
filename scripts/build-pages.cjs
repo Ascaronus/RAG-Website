@@ -26,6 +26,13 @@ for (const code of codes) {
 const esc = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const alt = [...codes.map(code=>[code,url(code)]),['x-default',origin]];
 const template = read('index.html');
+const {renderDirectory, count, featured} = require('./source-directory.cjs');
+// Parse the scripts we ship, without executing any DOM code in Node.
+for (const asset of ['scene.js','page.js','directory.js']) {
+  new (require('node:vm').Script)(read('rag-page/'+asset), {filename:asset});
+}
+const labels = require('../documentation/ui.json');
+const directoryVersion = createHash('sha256').update(read('rag-page/directory.css')).update(read('rag-page/directory.js')).digest('hex').slice(0,12);
 const styleVersion = createHash('sha256').update(read('rag-page/style.css')).digest('hex').slice(0,12);
 const scriptVersion = createHash('sha256').update(read('rag-page/scene.js')).update(read('rag-page/page.js')).digest('hex').slice(0,12);
 assert.match(template, /<script type="application\/json" id="ui-strings"><\/script>/);
@@ -110,10 +117,10 @@ const spectra = Object.fromEntries(codes.map(code=>[code, JSON.parse(read('spect
 function render(code, tag) {
   const words = languages[code];
   const {page, support, demo} = spectra[code];
-  for (const section of ['page','support','demo']) {
+  for (const section of ['page','support','demo','directory']) {
     assert.deepEqual(Object.keys(spectra[code][section]).sort(), Object.keys(spectra.en[section]).sort(), code+' '+section);
   }
-  for (const line of [...Object.values(page), ...Object.values(support).filter(v=>typeof v==='string'),
+  for (const line of [...Object.values(page), ...Object.values(spectra[code].directory), ...Object.values(support).filter(v=>typeof v==='string'),
                       ...demo.steps,demo.setup,demo.memoryBenefit]) assert.ok(line.trim(), code+' empty string');
   assert.equal(demo.scenarios.length, 3);
   assert.equal(demo.steps.length, 8);
@@ -138,7 +145,10 @@ function render(code, tag) {
   const {address, note, copyAddress, copied, manual} = support;
   const strings = JSON.stringify({demo,copy:words.copy,copied:words.copied,
     wallet:{address,note,copyAddress,copied,manual}}).replaceAll('<','\\u003c');
+  const directory = renderDirectory(spectra[code].directory, demo, page, labels[code].empty, esc);
   const markup = template
+    .replace('<!-- streams -->', () => directory.streams)
+    .replace('<!-- directory -->', () => directory.directory)
     .replace('<!-- license text -->', () => licenseHtml)
     .replace('<!-- tier meter -->', () => meter(tiers.length))
     .replace('<!-- support tiers -->', () => renderTiers(support.stages,formatUSD))
@@ -158,6 +168,8 @@ function render(code, tag) {
         return esc(words[key]).replace('GitHub Issues',
           '<a href="'+repo+'/issues" target="_blank" rel="noopener noreferrer"><bdi>GitHub Issues</bdi> <span aria-hidden="true">↗</span></a>');
       }
+      if (key === 'directoryVersion') return directoryVersion;
+      if (key === 'sourceCount') return String(count);
       if (key === 'styleVersion') return styleVersion;
       if (key === 'scriptVersion') return scriptVersion;
       if (key === 'tierRange') return formatUSD(tiers[0])+' – '+formatUSD(tiers.at(-1));
@@ -169,6 +181,8 @@ function render(code, tag) {
       return esc(words[key]);
     })
     .replaceAll('"./rag-page/', '"'+prefix+'rag-page/');
+  assert.equal((markup.match(/data-source="/g)||[]).length,count);
+  assert.equal((markup.match(/class="source"/g)||[]).length,featured.length);
   assert.equal((markup.match(/aria-current="page"/g)||[]).length,1);
   assert.ok(markup.includes('href="'+prefix+'rag-page/style.css?v='+styleVersion+'"'), code+' stale stylesheet');
   assert.ok(!markup.includes('undefined'));
@@ -242,7 +256,7 @@ const git = (...args) => execFileSync('git', args, {cwd:path.dirname(dir), encod
 assert.equal(git('rev-parse','--is-shallow-repository'), 'false', 'Sitemap dates require full website history (fetch-depth: 0)');
 function lastmod(code) {
   const seconds = git('log','--first-parent','-1','--format=%ct','--',
-    'docs/index.html', 'LICENSE', 'docs/rag-page/locales/'+code+'.json', 'docs/spectra/'+code+'.json');
+    'docs/index.html', 'docs/sources.json', 'LICENSE', 'docs/rag-page/locales/'+code+'.json', 'docs/spectra/'+code+'.json');
   assert.ok(/^\d+$/.test(seconds) && Number(seconds)*1000 <= Date.now(), code+' invalid content timestamp');
   return new Date(Number(seconds)*1000).toISOString().replace('.000Z','Z');
 }
