@@ -37,6 +37,9 @@ SOURCES = {source_for(route): route for route in PAGES}
 SOURCES.update(
     {source_for(route).removesuffix("/README.md"): route for route in GUIDES}
 )
+
+
+@lru_cache(maxsize=12)
 def versioned(path):
     version = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
     return f"{path.name}?v={version}"
@@ -275,44 +278,27 @@ def header(site, lang, ui):
     tree = html.fromstring(
         (site / landing(lang).lstrip("/") / "index.html").read_text()
     )
-    # Reuse the site's translated labels and external destinations. Only copy
-    # the display elements, never homepage-only menu state or interactive IDs.
-    def fragment(selector):
-        element = deepcopy(tree.xpath("//header//" + selector)[0])
-        for image in element.xpath(".//img"):
-            image.set("src", "/" + image.get("src").lstrip("./"))
-        return element
-
-    brand = fragment('a[@class="brand"]')
-    brand.set("href", landing(lang))
-    brand.set("dir", "ltr")
-    contacts = fragment('div[@id="contact-list"]')
-    social = html.Element("div", {"class": "social", "role": "group",
-                                   "aria-label": contacts.get("aria-label")})
-    for link in contacts.xpath("./a"):
-        for label in link.xpath('./span|./svg[@class="launch"]'):
-            link.remove(label)
-        social.append(link)
-    star = fragment('a[@id="star"]')
-    fund = fragment('button[@id="fund"]')
+    # Use the actual landing header, retaining the controls, popovers and order.
+    bar = tree.find(".//header")
+    for image in bar.xpath(".//img"):
+        image.set("src", "/" + image.get("src").lstrip("./"))
+    bar.find('.//a[@class="brand"]').set("href", landing(lang))
+    fund = bar.find('.//button[@id="fund"]')
     fund.tag = "a"
-    title = fund.get("title", fund.text_content())
-    fund.attrib.clear()
-    fund.set("title", title)
+    for attribute in ("data-fund", "aria-haspopup"):
+        fund.attrib.pop(attribute, None)
     fund.set("href", landing(lang) + "#donate")
-    nav = fragment('nav[@id="nav"]')
-    nav.set("id", "navigation")
-    for link in nav.xpath("./a"):
+    for link in bar.xpath(".//nav/a"):
         href = link.get("href")
-        if href.startswith("#"):
-            link.set("href", landing(lang) + href)
-        else:
-            link.set("class", "current")
-            link.set("href", "/" + route_for(lang, "README.html"))
+        link.set("href", landing(lang) + href if href.startswith("#") else "/" + route_for(lang, "README.html"))
+    languages = bar.find('.//div[@id="languages"]')
+    for child in list(languages):
+        languages.remove(child)
+    languages.text = "LANGUAGE_LINKS"
     symbols = html.Element("svg", width="0", height="0")
     symbols.set("aria-hidden", "true")
     symbols.set("class", "symbols")
-    for name in ("stellar", "five", "wallet", "mail", "linkedin"):
+    for name in ("stellar", "five", "wallet", "mail", "linkedin", "globe"):
         node = deepcopy(tree.xpath("//defs/*[@id=$name]", name=name)[0])
         if name == "stellar":
             node.tag = "linearGradient"
@@ -329,10 +315,7 @@ def header(site, lang, ui):
             a.get("data-source"): (a.find("bdi").text_content(), unquote(a.get("href")[1:]))
             for a in panel.xpath(".//a[@data-source]")
         },
-        "brand": markup(symbols) + markup(brand),
-        "nav": markup(nav),
-        "social": markup(social),
-        "backing": markup(star) + markup(fund),
+        "site_bar": markup(symbols) + markup(bar),
     }
 
 
@@ -408,7 +391,7 @@ def render(lang, route, tree, seo, ui, shared, available):
         for code, url in variants(route, available)
     )
     languages = "".join(
-        f'<a lang="{code}" dir="auto" href="/{route_for(code, route)}"'
+        f'<a lang="{code}" hreflang="{code}" dir="auto" href="/{route_for(code, route)}"'
         + (' aria-current="page"' if code == lang else "")
         + ">"
         + esc(NAMES[code])
@@ -489,7 +472,9 @@ def render(lang, route, tree, seo, ui, shared, available):
         quick_link="/" + route_for(lang, "QUICKSTART.html"),
         notice=notice,
         alternates=other,
-        languages=languages,
+        site_header=shared["site_bar"].replace("LANGUAGE_LINKS", languages),
+        header_style=versioned(DIRECTORY / "header.css"),
+        header_script=versioned(DIRECTORY / "header.js"),
         group=esc(group),
         pager=pager,
         related=related,

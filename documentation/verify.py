@@ -26,6 +26,10 @@ def verify_preview(doc, url, lang, seen, sitemap, article=False):
     assert doc.xpath('//link[@rel="canonical"]/@href') == [url]
     assert doc.xpath('//meta[@property="og:url"]/@content') == [url]
     if url in sitemap:
+        for node in doc.xpath("//head/meta[@name]"):
+            if node.get("name").lower() in {"robots", "googlebot", "bingbot"}:
+                flags = node.get("content", "").lower().replace(",", " ").split()
+                assert not {"noindex", "none", "nofollow"}.intersection(flags), url
         links = doc.xpath('//link[@rel="alternate"]')
         variants = {node.get("hreflang"): node.get("href") for node in links}
         assert len(links) == len(variants) and variants == sitemap[url], url
@@ -126,6 +130,8 @@ def verify(site, docs):
             .rstrip(";")
         )
         assert {row[1] for row in index} == {"/" + route_for(lang, p) for p in PAGES}
+        headings = set()
+        controls = "//header//*[@id]/@id"
         for page in PAGES:
             path = route_for(lang, page)
             doc = html.fromstring((site / path).read_text())
@@ -142,7 +148,12 @@ def verify(site, docs):
                     setup, = doc.xpath('//*[@data-source=$key]/@href', key=key)
                     assert doc.xpath('//article//h3[@id=$anchor]', anchor=unquote(setup[1:])), (lang, key, setup)
             assert doc.xpath('//header//a[@class="brand"]/@href') == [landing(lang)]
-            assert len(doc.xpath('//header//div[@class="social"]/a')) == 3
+            assert doc.xpath(controls) == homepage.xpath(controls), path
+            assert len(doc.xpath('//header//*[@id="contact-list"]/a')) == 3
+            assert len(doc.xpath('//header//*[@id="theme"]')) == 1
+            assert doc.xpath('//header//*[@id="languages"]/a/@href') == [
+                "/" + route_for(code, page) for code in LANGS
+            ]
             for href in doc.xpath('//header//a/@href'):
                 if href.startswith(landing(lang) + "#"):
                     assert href.split("#")[1] in home_ids or href == landing(lang) + "#donate", href
@@ -163,7 +174,10 @@ def verify(site, docs):
                     assert token in text, (path, token)
             for fragment in article.xpath(".//text()[not(ancestor::code or ancestor::pre)]"):
                 assert not any(bad in fragment for bad in ("�", "▁", "<0xF0>", "□")), path
-            assert len(doc.xpath("//article//h1")) == 1, path
+            headline, = doc.xpath("//h1")
+            name = " ".join(headline.text_content().split())
+            assert name and name not in headings, (path, name)
+            headings.add(name)
             assert (
                 len(doc.xpath("//head/title"))
                 == len(doc.xpath('//head/meta[@name="description"]'))

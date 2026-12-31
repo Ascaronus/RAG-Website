@@ -3,12 +3,15 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#030407">
+<script>try{if(localStorage.getItem('rag-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
 <!-- SEO -->
 <link rel="preload" as="font" href="./rag-page/type/Inter-UI.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="./rag-page/prism.webp" fetchpriority="high">
 <link rel="preload" as="font" href="./rag-page/type/RAGFacet-Regular.woff2" type="font/woff2" crossorigin>
 <link rel="icon" href="./rag-page/mark.svg">
 <link rel="stylesheet" href="./rag-page/style.css?v={{styleVersion}}">
+<link rel="stylesheet" href="./rag-page/header.css?v={{headerStyle}}">
+<script defer src="./rag-page/header.js?v={{headerScript}}"></script>
 <link rel="stylesheet" href="./rag-page/directory.css?v={{directoryVersion}}">
 <script defer src="./rag-page/directory.js?v={{directoryVersion}}"></script>
 <script type="application/json" id="ui-strings"></script>
@@ -55,6 +58,7 @@
 <nav id="nav"><a href="#demo">{{page.how}}</a><a href="#memory">{{page.memory}}</a><a href="#connect">{{page.integrations}}</a><a data-guide="README.html">{{page.docs}}</a></nav>
 <div class="tools">
 <button id="lang" aria-controls="languages" aria-label="{{language}}" aria-expanded="false"><svg aria-hidden="true"><use href="#globe"/></svg><span>{{langCode}}</span></button>
+<button id="theme" type="button" aria-label="{{theme}}" title="{{theme}}" aria-pressed="false"><svg aria-hidden="true" class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2m10-10h-2M4 12H2m17-7-1.5 1.5m-11 11L5 19M19 19l-1.5-1.5m-11-11L5 5"/></svg><svg aria-hidden="true" class="moon" viewBox="0 0 24 24"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/></svg></button>
 <div class="project-links">
 <a id="star" class="give-star" href="https://github.com/Ascaronus/RAG" target="_blank" rel="noopener" title="{{support.starInfo}}"><svg aria-hidden="true"><use href="#five"/></svg><span>{{support.star}}</span></a>
 <button id="fund" class="give-money" data-fund aria-haspopup="dialog" title="{{support.fundInfo}}"><svg aria-hidden="true"><use href="#wallet"/></svg><span>{{support.give}}</span></button>

@@ -102,7 +102,7 @@
       "CONNECTORS.html": "Connectors",
       "INDEXING.html": "Indexing",
       "SEARCH.html": "Search",
-      "PROVIDERS.html": "Search providers",
+      "PROVIDERS.html": "Embedding models and rerankers",
       "RETRIEVAL.html": "External search",
       "API.html": "REST API",
       "MCP.html": "MCP",
@@ -171,7 +171,7 @@
       "CONNECTORS.html": "Konnektoren",
       "INDEXING.html": "Indexierung",
       "SEARCH.html": "Suche",
-      "PROVIDERS.html": "Suchanbieter",
+      "PROVIDERS.html": "Embedding-Modelle und Reranking",
       "RETRIEVAL.html": "Externe Suche",
       "API.html": "REST API",
       "MCP.html": "MCP",
@@ -616,7 +616,7 @@
       "examples/retrieval-providers/txtai.html": "Wyszukiwanie z txtai",
       "deploy/k8s.html": "Kubernetes",
       "deploy/grafana.html": "Grafana i Loki",
-      "bench.html": "Testy wydajności",
+      "bench.html": "Pomiar indeksowania i czasu odpowiedzi",
       "eval.html": "Jakość wyszukiwania"
     }
   },
