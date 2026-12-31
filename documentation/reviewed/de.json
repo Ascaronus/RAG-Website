@@ -2,10 +2,12 @@
  "paragraphs": {
   "AGENTS.html": {
    "289303e688c723f6": "Benutzer des Dashboards: {0}",
+   "6002f31d631a08e3": "Indexsuche. Für {0} gilt der Bereich 1–20.",
    "748aa79fad5ca071": "Vektorsuche mit erneuter Sortierung, 3. Dezember",
    "7580413bfcf0b598": "Absoluter Dateipfad",
    "763e1c5cac594db4": "Kontingente, Sicherungen und Betriebskonzept",
    "821e025423bdd8d3": "Zugriffsbereiche ändern. Mindestens einer muss erhalten bleiben.",
+   "89ecc78f48b6abd9": "Die HTTP-API unter {0} erfordert den Header {1}. Verwenden Sie POST für {2}, {3}, {4}, {5}, {6} sowie bei aktivierter Agentenspeicherfunktion für {7}. Für {8} ist kein Schlüssel nötig. {9} erfordert einen Schlüssel und liefert Anfragemetriken und den Status des Indexers.",
    "9f050a1678c3717a": "Deaktivierte Quellen — {0}",
    "a7265ff2faac04d4": "Dateipfad im Repository",
    "b167891486af1565": "Plan für Suchanbieter — {0}",
@@ -17,6 +19,8 @@
   },
   "API.html": {
    "08b6748e85d76545": "Der Dokumentpfad muss genau übereinstimmen. Eine leere Zeichenfolge führt zu {0}.",
+   "4ded5f9e37571fe7": "Die Anzahl der Treffer wird auf 1–20 begrenzt.",
+   "4f83a25b1846c5cb": "Übergeben Sie den Schlüssel im Header {0}. Trennen Sie mehrere Schlüssel in {1} durch Kommas oder verwenden Sie {2} für einen einzelnen Schlüssel. MCP leitet den Client-Schlüssel weiter. Fehlt er, kann MCP den Dienstschlüssel verwenden, sofern dies erlaubt ist. Die Weboberfläche fügt ihren Schlüssel nur serverseitig ein (siehe {3}).",
    "5b8685195148e51a": "Mit {0} wird nur dieses Repository durchsucht. Externe Quellen wie YouTrack und Kiwi sind ausgeschlossen.",
    "85068ee45120df0a": "Fehler bei der Vektorberechnung ({0})",
    "e5faa9c415c9644d": "Bei {0} gilt {1} (lexikalische Suche standardmäßig aus). {2} aktiviert die lexikalische Suche.",
@@ -37,6 +41,7 @@
   "CONFIGURATION.html": {
    "047dc20ee6148e6d": "Ein möglicher Widerspruch liegt vor, wenn ein Entwurf und ein bestätigter Eintrag im selben Bereich unterschiedliche Lösungen haben und die Jaccard-Ähnlichkeit der Problembegriffe ≥ Schwellenwert ist.",
    "069d0a83fd5b4a25": "Ersetzen Sie alle Beispielwerte und setzen Sie die Dateiberechtigungen auf {0}.",
+   "08b27fc6e889fa41": "Kopieren Sie {1} nach {0} und passen Sie die Kopie an. Nehmen Sie sie nicht in Git auf. Setzen Sie die Dateirechte auf {2} und das Dienstkonto als Eigentümer.",
    "10dad1a51f269821": "Mandanten-ID — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — Fehlt ein Wert, bleibt die Quelle deaktiviert.",
    "187cf8cc0f16da48": "Mit {0} deaktivieren Sie die geerbte Authentifizierung für diese Instanz.",
    "190c5cdb8cd8d698": "Im Objekt {0} ordnen Sie beliebige Felder eines Datensatzes dem Dokumentfeld {1} zu.",
@@ -44,6 +49,7 @@
    "23a305a9509bcac3": "Gewichtung im Modus blend.",
    "3164bb1a769a5876": "Maximale Objektgröße in KiB. Die Prüfung erfolgt vor dem Download anhand der Objektliste. Bei ungültigen Angaben gilt der Standardwert.",
    "35c3eeb95907d7cd": "Maximale Dateigröße in KiB. Die Größe wird vor dem Download anhand der Dateiliste geprüft. Bei ungültiger Eingabe gilt der Standardwert.",
+   "3cc643dbe37be622": "Der Wert für {0} in {1} ({2}) ist ein Platzhalter. Schlüssel mit {3} oder {4} sind ungültig. Wenn gültige Schlüssel fehlen und {5} nicht gesetzt ist, löst {6} den Fehler {7} aus. API und Weboberfläche starten dann nicht. Auch eine konfigurierte Datei {8} kann Schlüssel liefern. Die Weboberfläche benötigt zusätzlich {9}.",
    "43e9a742043c5646": "Bei einer Jaccard-Ähnlichkeit der Lösungen ≥ Schwellenwert gelten beide als Varianten derselben Lösung. Es entsteht keine Konfliktverknüpfung. Fehlt eine Lösung, entfällt der Vergleich.",
    "4d1b62726bc23bbc": "Stimmen Suchbegriffe mit dem Dateipfad oder dem Titel eines Tickets überein, wird die Bewertung mit {1} multipliziert. {0} deaktiviert den Bonus.",
    "54d719ffd6888154": "Zahl ≥ 0",
@@ -52,6 +58,7 @@
    "7f657d1204732597": "Kanal-IDs (Snowflakes), durch Kommas getrennt. Doppelte Einträge werden entfernt, die Reihenfolge bleibt erhalten. Ohne gültige Einträge ist die Quelle deaktiviert.",
    "95d186364b7d06bc": "Das geheime OAuth-Token hat Vorrang vor Benutzername und Passwort. ({0})",
    "a2fa011fa72a0748": "Aus den Standardeinstellungen übernommen",
+   "acca423508b6fb96": "Das Skript {0} erstellt {1} aus {2}, erzeugt die geheimen Werte ({3}, {4}, {5}) und setzt die Dateirechte auf {6}. Eine vorhandene Datei {7} bleibt unverändert.",
    "b2d4afd5cb3a70ab": "Ganzzahl ≥ 1",
    "b9fec41bcb80eafb": "Geheime API-Schlüssel durch Kommas trennen ({0}). MCP reicht den Schlüssel des Clients weiter. Nur wenn er fehlt, wird der erste Schlüssel aus der Umgebungsvariablen verwendet.",
    "d21a2ccc1347e576": "Mandanten-ID — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — Fehlt ein Wert, bleibt die Quelle deaktiviert.",
@@ -80,6 +87,9 @@
    "117b1e2e68aad4dc": "Einbettungsmodelle",
    "55fd42f52d907757": "Die Standardwerte im Code ({0}, {1}) unterscheiden sich teilweise von den abgestimmten Einstellungen in {2}. Bei {3} steht {4} im Code für Vektorsuche, in {5} aktiviert {6} stets die hybride Suche. Ähnliches gilt für {7}, {8} und {9}. Verwechseln Sie die erprobten Werte in {10} nicht mit den konservativen Ersatzwerten im Code.",
    "bf3b83e2940a0c43": "Token-Budget"
+  },
+  "FAQ.html": {
+   "c51379d9a499b8da": "Übergeben Sie den Schlüssel für die REST-API im Header {0}. Es gibt zwei Schlüsseltypen."
   },
   "INDEXING.html": {
    "03e1905ae408b996": "{0}/clone in {1} (Standardwert {2})",
@@ -116,8 +126,11 @@
    "7f4b23edcb17145b": "{0} — FastEmbed, ONNX Runtime und das API-Paket werden erst im Konstruktor oder in der Fabrik geladen."
   },
   "QUICKSTART.html": {
+   "12c7086fd294dc5d": "Für {0} senden Sie im Header {1} einen Schlüssel aus der Liste {2} in der Datei {3}.",
+   "5c8985dea9b35923": "Erzeugen Sie einen weiteren langen Zufallsschlüssel für {0}, {1} und {2}. Senden Sie ihn im Header {3}. Trennen Sie mehrere Schlüssel durch Kommas.",
    "69137359deae4bb7": "Nur für private Repositorys erforderlich",
    "75992dd017f2f5f0": "{0}",
+   "7f257c46ef67d52e": "Auch {0} erfordert den Header {1}. Das Anfrageschema steht in {2}. Pflichtfeld — {3}. Standardwerte — {4} = 3 (1–20), {5} = {6} (2048), {26} = {27}. Verschachtelte Filter ({7}) — {8}, {9}, {10}, {11}, {12}, {13}, {14}, {15}, {16}. Versionsverlauf — {17}, {18}, {19}, {20}, {21}. Aktualisierungszeitraum externer Quellen — {22}, {23}. Weitere Informationen — {24}, {25}.",
    "cd31f983b4363ab6": "Nur im internen Netzwerk verfügbar"
   },
   "RESOURCES.html": {
@@ -162,6 +175,8 @@
    "19622df44cda073c": "Vergleichen Sie den Wert mit {0} in {1}. Sind dort mehrere Schlüssel durch Kommas getrennt aufgeführt, genügt die Übereinstimmung mit einem davon.",
    "316091ab0089c414": "{0} antwortet mit {1} und einem Hinweis auf Qdrant. {2} liefert {3}. In den Protokollen von {4} und {5} stehen Verbindungs- oder Authentifizierungsfehler.",
    "60ee35d74ddbbf70": "{0}, {1} und {2} geben den Status {3} mit der Meldung {4} zurück.",
+   "9b4878da9459ff11": "Prüfen Sie den Header mit {0}. Beim Namen spielt die Groß- und Kleinschreibung keine Rolle. Der Schlüssel muss exakt und ohne zusätzliche Leerzeichen übereinstimmen.",
+   "9bd3a04e105e69dd": "Der Header {0} fehlt oder sein Wert stimmt mit keinem Schlüssel aus {1} in der Datei {2} überein.",
    "b4e1ece35961cf6f": "Fehlerbild: {0} liefert {1}."
   },
   "WEB-PANEL.html": {
@@ -192,6 +207,7 @@
    "5df5cd9345461cc9": "Ergänzen Sie die Einstellungen in {0} oder {1}",
    "63a5b4ec30eb291b": "Verwenden Sie nur verfügbare Werkzeuge und unterstützte Funktionen.",
    "6886f62f60f4cddd": "Der Geltungsbereich ({0}/{1}) steht nach dem Speichern fest. {2} akzeptiert nur {3}, und {4} kennt die Felder {5}/{6} nicht. Wählt der Eigentümer beim Veröffentlichen einen anderen Bereich, speichert der Agent die Lektion mit {7} dort erneut und bestätigt den Eintrag. Den alten Entwurf zieht er nur zurück, wenn ein neuer Eintrag entstand. Liefert die Duplikatprüfung dieselbe ID, genügt die Bestätigung. Das OpenCode-Plugin und der Hook weisen auf dieses Vorgehen hin. Die Plugin-Optionen {8}/{9} oder die Variablen {10} und {11} legen den Bereich schon für neue Entwürfe fest.",
+   "777fe0ecd3130f3e": "Wie in {0} bedeutet ✅, dass der Client mit einem laufenden Server getestet wurde. 🟡 kennzeichnet eine dokumentationsbasierte Konfiguration, die Sie noch lokal testen müssen.",
    "8728f755bc6234f2": "Standardwerte für Wissensbasis und Repository eines Erfahrungsberichts",
    "90d8151945dfa140": "Ergänzen Sie die Einstellungen in {0}",
    "c0591f92ea99e4f7": "Eine gespeicherte Lektion bestätigen",
@@ -207,8 +223,16 @@
    "d83d4e7f2f4dc484": "Vollständige Indexierung (docker compose)"
   },
   "integrations.html": {
+   "246ad6b7a7691f3b": "Senden Sie im Header {0} einen der unter {1} aufgeführten Schlüssel. Der Server prüft ihn anhand der kommagetrennten Liste in {2} (siehe {3}). Speichern Sie Schlüssel nur in {4} auf dem Server und in der Client-Umgebung. Schlüssel gehören weder in URLs noch ins Repository oder in den Browser.",
+   "3ae70b5e4085e82c": "{0} akzeptiert {1}, {2} (Anzahl der Treffer, 1–20, Standard 3), {3}, {4} und {5}. Unbekannte Felder wie {6} ignoriert die REST-API ohne Hinweis. MCP-Tools verwenden für die Trefferzahl {7}.",
    "4cbb2726675d034f": "{0} schränkt die Werkzeuge ein oder das falsche Transportverfahren ist ausgewählt",
-   "a830b6c7324bf79b": "Jeder Eintrag in {0} enthält die Felder {1}, {2} und {3} auf oberster Ebene."
+   "67ac8328be321bab": "Verwenden Sie für REST {0} (1–20). Nur MCP-Tools nutzen {1}.",
+   "8c48ad7b3cbd64e2": "Setzen Sie den Header {0} für authentifizierte REST-Anfragen auf dem Server. Senden Sie den Schlüssel nie an den Browser. Jeder Eintrag im Array {1} enthält die Felder {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}, {10}, {11}.",
+   "a830b6c7324bf79b": "Jeder Eintrag in {0} enthält die Felder {1}, {2} und {3} auf oberster Ebene.",
+   "c3f3929abe62e090": "Bedeutung der Prüfsymbole",
+   "d9f2503499947145": "✅ Der Client hat im Test Daten von einem laufenden RAG-Server erhalten.",
+   "e1820f13793573d4": "Senden Sie für REST einen Schlüssel aus der Serverliste {1} im Header {0}.",
+   "f3acaa6a49048b1a": "🟡 Die Konfiguration folgt der offiziellen Dokumentation. Die MCP- oder REST-Kommunikation wurde serverseitig geprüft. Testen Sie den Client lokal."
   },
   "sdk/python.html": {
    "de9037a79df24e58": "Filter nach dem Beispiel in {0}"

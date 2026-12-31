@@ -4,9 +4,11 @@
    "280940fb6b1dc439": "Puste pole oznacza tylko gałąź domyślną. Użyj {0} dla wszystkich gałęzi zdalnych lub podaj nazwy oddzielone przecinkami.",
    "4fc85a048de721a8": "Notatki z sejfu (typ {0})",
    "56e547b04c02e538": "Kod z repozytoriów i żądania scalenia (typ {0}, {1})",
+   "6002f31d631a08e3": "Wyszukiwanie w indeksie. Parametr {0} przyjmuje wartości od 1 do 20.",
    "748aa79fad5ca071": "Wyszukiwanie wektorowe z ponownym rankingiem z 3 grudnia",
    "7580413bfcf0b598": "Bezwzględna ścieżka pliku",
    "821e025423bdd8d3": "Zmień zakresy dostępu. Musi pozostać co najmniej jeden zakres.",
+   "89ecc78f48b6abd9": "API HTTP pod adresem {0} wymaga nagłówka {1}. Używaj metody POST dla {2}, {3}, {4}, {5}, {6} oraz dla {7}, gdy włączono pamięć agentów. Żądanie {8} nie wymaga klucza. Żądanie {9} wymaga klucza i zwraca metryki żądań oraz stan indeksatora.",
    "9493110971a6d53c": "Wiadomości z czatów (typ {0})",
    "9f050a1678c3717a": "Wyłączone źródła — {0}",
    "acb806e2f01ea028": "Jeśli {0} pasuje dokładnie do {1} (małe litery, bez spacji), używana jest nazwa {2}.",
@@ -18,6 +20,8 @@
   },
   "API.html": {
    "08b6748e85d76545": "Ścieżka dokumentu musi być identyczna. Pusty ciąg powoduje błąd {0}.",
+   "4ded5f9e37571fe7": "Liczba wyników jest ograniczona do zakresu od 1 do 20.",
+   "4f83a25b1846c5cb": "Przekaż klucz w nagłówku {0}. W {1} oddziel klucze przecinkami lub wpisz pojedynczy klucz w {2}. MCP przekazuje klucz klienta. Gdy go brakuje, może użyć klucza usługi, jeśli pozwala na to konfiguracja. Panel dodaje swój klucz wyłącznie po stronie serwera (zob. {3}).",
    "5b8685195148e51a": "Podanie {0} ogranicza wyszukiwanie do tego repozytorium i wyklucza źródła zewnętrzne, takie jak YouTrack i Kiwi.",
    "85068ee45120df0a": "Nie udało się obliczyć wektora ({0})",
    "e5faa9c415c9644d": "Wartość {0} stosuje ustawienie {1} (domyślnie wyszukiwanie leksykalne jest wyłączone). Wartość {2} włącza wyszukiwanie leksykalne.",
@@ -43,11 +47,13 @@
   "CONFIGURATION.html": {
    "047dc20ee6148e6d": "Możliwa sprzeczność występuje, gdy szkic i zatwierdzony wpis w tym samym zakresie mają różne rozwiązania, a współczynnik Jaccarda dla terminów opisujących problem jest ≥ wartości progowej.",
    "069d0a83fd5b4a25": "Zastąp przykładowe wartości własnymi i ustaw uprawnienia pliku na {0}.",
+   "08b27fc6e889fa41": "Skopiuj {1} do {0} i dostosuj kopię. Nie dodawaj jej do repozytorium Git. Ustaw uprawnienia {2} i przypisz plik do konta usługi.",
    "10dad1a51f269821": "Identyfikator dzierżawcy — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — Brak dowolnej wartości wyłącza źródło.",
    "149c2edaa2f1fb3d": "Klucze zespołów oddzielone przecinkami. Puste pole oznacza cały obszar roboczy.",
    "187cf8cc0f16da48": "Ustaw {0}, aby wyłączyć odziedziczone uwierzytelnianie tej instancji.",
    "1fb7cdc0d792c0d8": "Języki rozpoznawania — Tesseract (eng, rus)",
    "29fd67bf76670871": "Bez tej zmiennej FastEmbed zapisuje model w {0} i pobiera go ponownie przy każdym odtworzeniu kontenera. Wolumin {1} pozwala zachować pamięć podręczną.",
+   "3cc643dbe37be622": "Wartość {0} w pliku {1} ({2}) jest przykładowa. Klucze zawierające {3} lub {4} są odrzucane. Jeśli brakuje prawidłowych kluczy i nie ustawiono {5}, moduł {6} zgłasza błąd {7}. API i panel nie uruchamiają się. Skonfigurowany plik {8} może również dostarczać klucze. Panel wymaga dodatkowo {9}.",
    "43e9a742043c5646": "Gdy współczynnik Jaccarda dla rozwiązań jest ≥ wartości progowej, są one wariantami tej samej poprawki. System nie tworzy powiązania sprzeczności. Brak jednego rozwiązania powoduje pominięcie porównania.",
    "54d719ffd6888154": "Liczba ≥ 0",
    "5864eee777cfd235": "Tajny token bota. Działa tylko wtedy, gdy podano również {0}.",
@@ -58,6 +64,7 @@
    "95d186364b7d06bc": "Tajny token OAuth ma pierwszeństwo przed nazwą użytkownika i hasłem. ({0})",
    "9fe027a6edd4b2db": "{0} — domyślnie wyszukiwanie wektorowe, hybrydowe tylko przy ustawieniu {1} w zapytaniu. {2} — domyślnie wyszukiwanie hybrydowe.",
    "ab4d84d735639dcb": "Ścieżka do wag modelu zmiany rankingu (zob. wyżej).",
+   "acca423508b6fb96": "Skrypt {0} tworzy {1} na podstawie {2}, generuje sekrety ({3}, {4}, {5}) i ustawia uprawnienia {6}. Nie nadpisuje istniejącego pliku {7}.",
    "b2d4afd5cb3a70ab": "Liczba całkowita ≥ 1",
    "b9fec41bcb80eafb": "Oddziel tajne klucze API przecinkami ({0}). MCP przekazuje klucz klienta. Pierwszy klucz ze zmiennej środowiskowej jest używany tylko wtedy, gdy klient nie poda klucza.",
    "c5629083910aa2db": "Obrazy kontenerów indexer i api",
@@ -89,7 +96,8 @@
    "bf3b83e2940a0c43": "Budżet tokenów"
   },
   "FAQ.html": {
-   "5c767e7c5a2f51b6": "{0} udostępnia metryki w formacie Prometheus: ruch wyszukiwania, odsetek błędów, p50/p95, liczbę przekazanych tokenów, trafienia w pamięci podręcznej i sygnał aktywności indeksatora. W {1} znajdziesz gotowy pulpit, konfigurację Promtail do wysyłania zdarzeń do Loki oraz instrukcję podłączenia."
+   "5c767e7c5a2f51b6": "{0} udostępnia metryki w formacie Prometheus: ruch wyszukiwania, odsetek błędów, p50/p95, liczbę przekazanych tokenów, trafienia w pamięci podręcznej i sygnał aktywności indeksatora. W {1} znajdziesz gotowy pulpit, konfigurację Promtail do wysyłania zdarzeń do Loki oraz instrukcję podłączenia.",
+   "c51379d9a499b8da": "Do API REST przekaż klucz w nagłówku {0}. Istnieją dwa rodzaje kluczy."
   },
   "INDEXING.html": {
    "280940fb6b1dc439": "Puste pole oznacza tylko gałąź domyślną. Użyj {0} dla wszystkich gałęzi zdalnych lub podaj nazwy oddzielone przecinkami.",
@@ -120,10 +128,14 @@
    "7f4b23edcb17145b": "{0} — FastEmbed, ONNX Runtime i pakiet API są ładowane dopiero podczas wywołania konstruktora lub fabryki."
   },
   "QUICKSTART.html": {
+   "12c7086fd294dc5d": "W żądaniu {0} przekaż w nagłówku {1} jeden z kluczy z listy {2} w pliku {3}.",
+   "5c8985dea9b35923": "Wygeneruj osobny długi losowy klucz dla {0}, {1} i {2}. Przekazuj go w nagłówku {3}. Kolejne klucze oddziel przecinkami.",
    "69137359deae4bb7": "Wymagane tylko w przypadku prywatnych repozytoriów",
    "75992dd017f2f5f0": "{0}",
+   "7f257c46ef67d52e": "Żądanie {0} również wymaga nagłówka {1}. Schemat żądania zawiera plik {2}. Pole wymagane — {3}. Wartości domyślne — {4} = 3 (1–20), {5} = {6} (2048), {26} = {27}. Filtry zagnieżdżone ({7}) — {8}, {9}, {10}, {11}, {12}, {13}, {14}, {15}, {16}. Historia zmian — {17}, {18}, {19}, {20}, {21}. Zakres dat aktualizacji źródeł zewnętrznych — {22}, {23}. Szczegóły — {24}, {25}.",
    "cd31f983b4363ab6": "Dostęp tylko z sieci wewnętrznej",
-   "eb27f55492092d18": "Przykładowy fragment {0}. Zastąp przykładowe wartości własnymi."
+   "eb27f55492092d18": "Przykładowy fragment {0}. Zastąp przykładowe wartości własnymi.",
+   "ec5535479a2e6a65": "Karta graficzna nie jest wymagana. FastEmbed i ONNX Runtime obliczają reprezentacje wektorowe na procesorze."
   },
   "README.html": {
    "b86895cec257dfbb": "Punkty końcowe i przykładowe żądania oraz odpowiedzi"
@@ -176,7 +188,9 @@
   "TROUBLESHOOTING.html": {
    "02e8dc52458d4db7": "Metryki i dziennik zdarzeń",
    "19622df44cda073c": "Porównaj wartość z {0} w {1}. Jeśli lista zawiera kilka kluczy oddzielonych przecinkami, wystarczy zgodność z jednym z nich.",
-   "97d25b754e982a57": "Stan kontenerów"
+   "97d25b754e982a57": "Stan kontenerów",
+   "9b4878da9459ff11": "Sprawdź nagłówek zgodnie ze wzorem {0}. Wielkość liter w nazwie nie ma znaczenia. Wartość klucza musi być identyczna, bez dodatkowych spacji.",
+   "9bd3a04e105e69dd": "Brakuje nagłówka {0} lub jego wartość nie odpowiada żadnemu kluczowi z listy {1} w pliku {2}."
   },
   "WEB-PANEL.html": {
    "11788c9a6ed093e3": "{0} — Szybki wybór modeli ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). Można podać dowolny model FastEmbed.",
@@ -209,6 +223,7 @@
    "5df5cd9345461cc9": "Dodaj ustawienia do {0} lub {1}",
    "63a5b4ec30eb291b": "Korzystaj wyłącznie z dostępnych narzędzi i obsługiwanych funkcji.",
    "6886f62f60f4cddd": "Zakres ({0}/{1}) ustala się przy zapisie i nie można go później zmienić. {2} przyjmuje tylko {3}, a {4} nie ma pól {5}/{6}. Jeśli właściciel publikuje szkic w innym zakresie, agent ponownie zapisuje w nim lekcję za pomocą {7} i zatwierdza zwrócony wpis. Wycofuje poprzedni szkic tylko wtedy, gdy powstał inny wpis. Jeśli po deduplikacji identyfikator jest ten sam, wystarczy zatwierdzić wpis. Opisują to przypomnienie wtyczki OpenCode i podpowiedź z hooka. Opcje wtyczki {8}/{9} lub zmienne {10} i {11} pozwalają ustalić zakres już przy zapisie szkiców.",
+   "777fe0ecd3130f3e": "Tak jak w {0}, ✅ oznacza test klienta z działającym serwerem. 🟡 oznacza konfigurację przygotowaną na podstawie dokumentacji, która wymaga jeszcze lokalnego testu klienta.",
    "8728f755bc6234f2": "Domyślna baza wiedzy i repozytorium dla zapisu doświadczenia",
    "8a49708774ef22a2": "Agent pyta w trakcie sesji, co zrobić ze szkicem, bez otwierania okien systemowych. Korzysta z narzędzia do zadawania pytań w danym CLI (OpenCode — {0}, Claude Code — {1}, Codex — {2}, Gemini CLI — {3}). Jeśli narzędzie jest niedostępne, zadaje pytanie z opcjami odpowiedzi na czacie sesji. Hooki i most nie uruchamiają dodatkowych procesów ani nie wymagają sesji graficznej.",
    "90d8151945dfa140": "Dodaj ustawienia do {0}",
@@ -227,9 +242,17 @@
    "d83d4e7f2f4dc484": "Pełne indeksowanie (docker compose)"
   },
   "integrations.html": {
+   "246ad6b7a7691f3b": "W nagłówku {0} przekaż jeden z kluczy z listy {1}. Serwer sprawdza klucz na podstawie listy w pliku {2}, w której klucze oddziela się przecinkami (zob. {3}). Przechowuj klucze tylko w pliku {4} na serwerze i w zmiennych środowiskowych klienta. Nie umieszczaj ich w adresach URL, repozytorium ani przeglądarce.",
+   "3ae70b5e4085e82c": "Parametry {0} to {1}, {2} (liczba wyników od 1 do 20, domyślnie 3), {3}, {4} i {5}. API REST bez ostrzeżenia pomija nieznane pola, w tym {6}. W narzędziach MCP liczbę wyników określa {7}.",
    "4cbb2726675d034f": "Parametr {0} ogranicza zestaw narzędzi lub wybrano niewłaściwy transport",
+   "67ac8328be321bab": "W REST użyj {0} (1–20). Tylko narzędzia MCP korzystają z {1}.",
    "830135fb5d902efa": "DeepSeek Harness to oficjalne środowisko agentów DeepSeek (repozytorium {0}, polecenie {1}). Klient MCP to pakiet {2}. Dodaj wpis YAML wtyczki w pliku {3} profilu lub użyj Plugin Manager albo Prompt w trybie Creator.",
-   "c97196dc69f98c40": "{0} → treść zwrócona bez błędu"
+   "8c48ad7b3cbd64e2": "Do uwierzytelnionych żądań REST dodaj nagłówek {0} po stronie serwera. Nigdy nie wysyłaj klucza do przeglądarki. Każdy element tablicy {1} zawiera pola {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}, {10}, {11}.",
+   "c3f3929abe62e090": "Poziomy weryfikacji",
+   "c97196dc69f98c40": "{0} → treść zwrócona bez błędu",
+   "d9f2503499947145": "✅ W trakcie testu klient otrzymał rzeczywiste dane z działającego serwera RAG.",
+   "e1820f13793573d4": "W REST przekaż w nagłówku {0} jeden z kluczy z listy {1} na serwerze.",
+   "f3acaa6a49048b1a": "🟡 Konfiguracja jest zgodna z oficjalną dokumentacją. Protokół MCP lub REST sprawdzono po stronie serwera. Przetestuj klienta na swoim komputerze."
   },
   "sdk/python.html": {
    "de9037a79df24e58": "Filtry według przykładu w {0}"

@@ -1,10 +1,12 @@
 {
  "paragraphs": {
   "AGENTS.html": {
+   "6002f31d631a08e3": "Búsqueda en el índice. El valor de {0} se limita al intervalo de 1 a 20.",
    "748aa79fad5ca071": "Búsqueda vectorial con reordenación del 3 de diciembre",
    "7580413bfcf0b598": "Ruta absoluta del archivo",
    "7fa79204d8208f7a": "Las opciones están vacías por defecto para mantener la compatibilidad con versiones anteriores.",
    "821e025423bdd8d3": "Cambia los ámbitos de acceso. Debe quedar al menos uno.",
+   "89ecc78f48b6abd9": "La API HTTP en {0} requiere la cabecera {1}. Usa POST para {2}, {3}, {4}, {5}, {6} y, si la memoria de los agentes está activa, para {7}. {8} no requiere clave. {9} exige una clave y devuelve las métricas de las solicitudes y el estado del indexador.",
    "943e3edeec36aec0": "Todas las opciones son voluntarias y tienen valores seguros por defecto.",
    "9f050a1678c3717a": "Fuentes desactivadas — {0}",
    "acb806e2f01ea028": "Si {0} coincide exactamente con {1} (minúsculas, sin espacios), se usa {2}.",
@@ -18,6 +20,8 @@
   "API.html": {
    "08b6748e85d76545": "La ruta debe coincidir exactamente con la del documento. Una cadena vacía devuelve {0}.",
    "116da00ad7144dd2": "Consulta original sin expansión",
+   "4ded5f9e37571fe7": "El número de resultados se limita al intervalo de 1 a 20.",
+   "4f83a25b1846c5cb": "Envía la clave en la cabecera {0}. Separa las claves de {1} con comas o indica una sola clave en {2}. MCP reenvía la clave del cliente. Si falta y la configuración lo permite, usa la del servicio. El panel añade su clave solo en el servidor (consulta {3}).",
    "5b8685195148e51a": "Al especificar {0}, la búsqueda se limita al repositorio indicado y excluye fuentes externas como YouTrack y Kiwi.",
    "85068ee45120df0a": "Error al calcular el vector ({0})",
    "9a29746a80935d58": "En la búsqueda solo con vectores densos, {0} y {1} valen {2} mientras no intervenga el canal léxico. El campo {3} solo aparece si se activa {4}, y {5} solo cuando está activo el modelo de reordenación.",
@@ -51,6 +55,7 @@
    "047dc20ee6148e6d": "Un borrador y un registro confirmado del mismo ámbito pueden entrar en conflicto si la similitud de Jaccard de los términos del problema es ≥ al umbral y las soluciones difieren.",
    "04d1b7bda5d38d78": "Patrones glob separados por comas. Se comparan con la ruta completa o con el nombre del archivo.",
    "069d0a83fd5b4a25": "Sustituye los valores de ejemplo y asigna al archivo los permisos {0}.",
+   "08b27fc6e889fa41": "Copia {1} en {0} y edita la copia. No la añadas a Git. Asigna los permisos {2} y establece la cuenta del servicio como propietaria.",
    "0f4ccc1365eb08ae": "{0} por defecto en el código. En {1} se usa {2}.",
    "10dad1a51f269821": "Id. del inquilino — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — Si falta un valor, se desactiva la fuente.",
    "187cf8cc0f16da48": "Define {0} para desactivar la autenticación heredada en esta instancia.",
@@ -61,6 +66,7 @@
    "2e43dfa582166f8d": "Vacío (el ejemplo usa un valor de muestra, véase arriba)",
    "334a475ff88a507a": "{0} por defecto en el código. En {1} se usa {2}.",
    "3a6e83bbcc178eb7": "{0} por defecto en el código. En {1} se usa {2}.",
+   "3cc643dbe37be622": "El valor de {0} en {1} ({2}) es un ejemplo. Las claves que contienen {3} o {4} no son válidas. Si no hay claves válidas y no se ha definido {5}, el módulo {6} devuelve el error {7}. La API y el panel no se inician. El archivo {8} también puede proporcionar claves si está configurado. El panel requiere además {9}.",
    "3dc1a7b76f82d032": "{0} por defecto en el código. En {1} se usa {2}.",
    "43c370b55c13de70": "Si se deja vacío, se usa {0} (valor predeterminado del código).",
    "43e9a742043c5646": "Si la similitud de Jaccard de las soluciones es ≥ al umbral, se consideran variantes de la misma solución y no se vinculan como contradictorias. Si falta una solución, se omite la comparación.",
@@ -72,6 +78,7 @@
    "6f5c04bbbec8922c": "Ámbitos de acceso",
    "95d186364b7d06bc": "El token secreto OAuth tiene prioridad sobre el usuario y la contraseña. ({0})",
    "9fe027a6edd4b2db": "{0} — búsqueda vectorial por defecto. Para usar la búsqueda híbrida, incluye {1} en la consulta. {2} — búsqueda híbrida por defecto.",
+   "acca423508b6fb96": "El script {0} crea {1} a partir de {2}, genera los secretos ({3}, {4}, {5}) y asigna los permisos {6}. Nunca sobrescribe un archivo {7} existente.",
    "b2d4afd5cb3a70ab": "Entero ≥ 1",
    "b582863129db2857": "Pasos para activar la función",
    "b9fec41bcb80eafb": "Separa las claves secretas de la API con comas ({0}). MCP transmite la clave del cliente. La primera clave de la variable de entorno se usa solo si el cliente no aporta una.",
@@ -102,6 +109,7 @@
   "FAQ.html": {
    "5c767e7c5a2f51b6": "{0} expone métricas en formato Prometheus: tráfico de búsqueda, tasa de errores, p50/p95, tokens entregados, aciertos de caché y señal de actividad del indexador. En {1} encontrarás un panel, la configuración de Promtail para enviar eventos a Loki y las instrucciones de conexión.",
    "b488cec0442fe45e": "El servidor MCP (puerto 8081, Streamable HTTP) permite al agente buscar en código, tareas, casos de prueba, documentos y registros, y consultar las fuentes y el estado del índice. Con la memoria activada también puede guardar y buscar lecciones. En total hay 19 herramientas, 2 recursos y 2 plantillas de instrucciones ({0}). Desde {1} en el panel puedes copiar configuraciones para OpenCode, un cliente MCP genérico y curl. Si prefieres no exponer el puerto, usa stdio. El cliente iniciará el contenedor y se comunicará por stdin/stdout. Consulta {2}.",
+   "c51379d9a499b8da": "Envía la clave en la cabecera {0} de la API REST. Hay dos tipos de claves.",
    "ffc0d7c51b32475e": "Consulta el apartado {0} de {1} para ver qué parámetros de clasificación están activos."
   },
   "INDEXING.html": {
@@ -138,8 +146,11 @@
    "7f4b23edcb17145b": "{0} — FastEmbed, ONNX Runtime y el paquete de API solo se cargan al invocar el constructor o la fábrica."
   },
   "QUICKSTART.html": {
+   "12c7086fd294dc5d": "Para {0}, envía en la cabecera {1} una clave de la lista {2} del archivo {3}.",
+   "5c8985dea9b35923": "Genera otra clave larga y aleatoria para {0}, {1} y {2}. Envíala en la cabecera {3}. Separa las claves con comas.",
    "69137359deae4bb7": "Solo se requiere para repositorios privados",
    "75992dd017f2f5f0": "{0}",
+   "7f257c46ef67d52e": "La solicitud {0} también requiere la cabecera {1}. Consulta el esquema en {2}. Campo obligatorio — {3}. Valores predeterminados — {4} = 3 (1–20), {5} = {6} (2048), {26} = {27}. Filtros anidados ({7}) — {8}, {9}, {10}, {11}, {12}, {13}, {14}, {15}, {16}. Historial de cambios — {17}, {18}, {19}, {20}, {21}. Período de actualización de fuentes externas — {22}, {23}. Más información — {24}, {25}.",
    "cd31f983b4363ab6": "Acceso limitado a la red interna"
   },
   "RESOURCES.html": {
@@ -186,6 +197,10 @@
    "b3317c2a9c09571c": "Ruta del archivo de resultados en formato legible por máquina",
    "bf3b83e2940a0c43": "Presupuesto de tokens"
   },
+  "TROUBLESHOOTING.html": {
+   "9b4878da9459ff11": "Comprueba la cabecera con {0}. El nombre no distingue mayúsculas y minúsculas. La clave debe coincidir exactamente, sin espacios adicionales.",
+   "9bd3a04e105e69dd": "Falta la cabecera {0} o su valor no coincide con ninguna clave de {1} en el archivo {2}."
+  },
   "WEB-PANEL.html": {
    "11788c9a6ed093e3": "{0} — Selección rápida de modelos ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). Puedes indicar cualquier modelo de FastEmbed.",
    "4250d7886ec72323": "En {0}, quienes no tienen el permiso {2} solo ven claves enmascaradas y marcadores {1}. El valor de {3} nunca se revela.",
@@ -220,6 +235,7 @@
    "5df5cd9345461cc9": "Incorpora la configuración en {0} o {1}",
    "63a5b4ec30eb291b": "Usa solo herramientas disponibles y funciones compatibles.",
    "6886f62f60f4cddd": "El ámbito ({0}/{1}) queda fijado al guardar. {2} solo acepta {3} y {4} no incluye los campos {5}/{6}. Si el propietario publica el borrador en otro ámbito, el agente vuelve a guardar la lección allí con {7} y confirma el registro resultante. Solo retira el borrador anterior si se creó un registro distinto. Si la deduplicación devuelve el mismo identificador, basta con confirmarlo. El recordatorio del complemento de OpenCode y la sugerencia del hook explican este proceso. Las opciones {8}/{9} del complemento o las variables {10} y {11} permiten fijar el ámbito desde que se guarda el borrador.",
+   "777fe0ecd3130f3e": "Como en {0}, ✅ indica que el cliente se probó con un servidor activo. 🟡 indica que la configuración sigue la documentación y queda pendiente la prueba local del cliente.",
    "8728f755bc6234f2": "Base de conocimientos y repositorio predeterminados para una lección",
    "90d8151945dfa140": "Incorpora la configuración en {0}",
    "f0a8fd8338f5ac7c": "Integra el contenido de {0} en {1} para el proyecto o en {2} para tu cuenta. Ten en cuenta lo siguiente."
@@ -238,8 +254,15 @@
    "2697db3d140844f2": "El adaptador {0} convierte la consulta unificada {1} en una petición al endpoint del motor y transforma su respuesta al formato común de resultados. En txtai la correspondencia es directa."
   },
   "integrations.html": {
+   "246ad6b7a7691f3b": "Envía una de las claves de {1} en la cabecera {0}. El servidor comprueba la clave en la lista separada por comas del archivo {2} (consulta {3}). Guarda las claves solo en el archivo {4} del servidor y en las variables de entorno del cliente. Nunca las incluyas en URL, repositorios ni código del navegador.",
+   "3ae70b5e4085e82c": "{0} acepta {1}, {2} (número de resultados de 1 a 20, 3 por defecto), {3}, {4} y {5}. La API REST ignora sin aviso los campos desconocidos, incluido {6}. Las herramientas MCP usan {7} para indicar el número de resultados.",
    "4cbb2726675d034f": "{0} limita las herramientas disponibles o se ha elegido un transporte incorrecto",
-   "c3f3929abe62e090": "Hay dos niveles de verificación del estado de la conexión."
+   "67ac8328be321bab": "En REST, usa {0} (1–20). Solo las herramientas MCP utilizan {1}.",
+   "8c48ad7b3cbd64e2": "En las solicitudes REST autenticadas, añade la cabecera {0} en el servidor. No envíes la clave al navegador. Cada elemento de la lista {1} contiene los campos {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}, {10}, {11}.",
+   "c3f3929abe62e090": "Niveles de verificación",
+   "d9f2503499947145": "✅ El cliente recibió datos reales de un servidor RAG en funcionamiento durante la prueba.",
+   "e1820f13793573d4": "Para REST, envía en la cabecera {0} una clave de la lista {1} del servidor.",
+   "f3acaa6a49048b1a": "🟡 La configuración se basa en la documentación oficial. El servidor superó las pruebas de protocolo MCP o REST. Prueba el cliente en tu equipo."
   },
   "sdk/python.html": {
    "de9037a79df24e58": "Filtros basados en el ejemplo de {0}"

@@ -1,19 +1,26 @@
 {
  "paragraphs": {
   "AGENTS.html": {
+   "6002f31d631a08e3": "Search the index. The server limits {0} to 1–20.",
    "681efd17a5465c07": "For backward compatibility, a key without scopes grants full access. The server logs a warning at startup ({0}) and lists such keys by name in /status. Unknown fields fail validation so a typo in a scope name cannot silently grant full access.",
    "748aa79fad5ca071": "Dense search with reranking, December 3",
    "7580413bfcf0b598": "Absolute file path",
    "821e025423bdd8d3": "Change access scopes. At least one scope must remain.",
+   "89ecc78f48b6abd9": "The HTTP API at {0} requires the {1} header. Use POST for {2}, {3}, {4}, {5}, {6} and, when agent memory is enabled, {7}. The health check {8} needs no key. The {9} endpoint requires a key and reports request metrics and indexer health.",
    "9f050a1678c3717a": "Disabled sources — {0}",
+   "abdac4049a099f85": "RAG Engine returns relevant excerpts without generating an answer. The agent decides how to use them. Check project facts against the index whenever possible instead of relying on the model’s memory.",
    "b167891486af1565": "Search provider plan — {0}",
    "b3180c21f37715ce": "Workspace issues (kind {0})",
-   "dc6383aee21d3843": "Local agents can use stdio instead. The client runs the same image as a local process ({0}) and connects to the API over the network. No ports are exposed. The key stays in the process environment.",
+   "b74783402fc772c9": "Send {0} or {1} with session requests.",
+   "cd67f2c751e49305": "Connect to {0} using Streamable HTTP at {1}. The client sends its RAG API key using {2} or {3}. If the key is missing and {4} is off, the server uses the service key. See the section on MCP client identity below. Keep the port private and use an SSH tunnel ({5}) or a VPN. The response to {6} is {7} because this endpoint does not support GET. To check availability, call {8} on the REST API.",
+   "dc6383aee21d3843": "For local agents, use stdio. The client runs the same image as a local process ({0}) and contacts the API over the network. No port is exposed. The key stays in the process environment.",
    "f7788d5b4085928d": "{0} runs without external packages. It uses hash embeddings and the production chunker {1} if tiktoken is installed, otherwise it falls back to the standard library. {2} requires FastEmbed. The simulated mode measures only CPU work, excluding network calls to Qdrant. Hash embeddings do not capture meaning, so this mode can test structure but not semantic relevance. See {3}."
   },
   "API.html": {
    "08b6748e85d76545": "The document path must match exactly. An empty string returns {0}.",
    "4d24790d62dc273b": "If a key restricts {0} or {1} and you omit that field, the server fills it in only if exactly one value is allowed. Otherwise it returns {2} (“explicit kb/repo required”). If you specify a value outside the key’s scope, the server returns {3} before reading from storage.",
+   "4ded5f9e37571fe7": "The result count is clamped to the range 1–20.",
+   "4f83a25b1846c5cb": "Send the key in the {0} header. Set {1} to a comma-separated list of keys or use {2} for a single key. MCP forwards the client’s key and falls back to the service key if the client omits it and policy permits it. The web console adds its key on the server only (see {3}).",
    "5b8685195148e51a": "Setting {0} restricts results to that repository and excludes external sources such as YouTrack and Kiwi.",
    "85068ee45120df0a": "Failed to compute the embedding ({0})",
    "e5faa9c415c9644d": "{0} follows {1} (lexical search is off by default). Set the value to {2} to enable lexical search.",
@@ -32,22 +39,36 @@
   "CONFIGURATION.html": {
    "047dc20ee6148e6d": "A draft and a confirmed lesson in the same scope may conflict if the Jaccard similarity of their problem terms is ≥ the threshold but their solutions differ.",
    "069d0a83fd5b4a25": "Replace the example values with your own and set the file permissions to {0}.",
+   "08b27fc6e889fa41": "Copy {1} to {0} and edit the copy. Keep it out of Git. Set permissions to {2} and assign ownership to the service account.",
    "0d44fa3aa96c2829": "Embedding model and text chunking",
    "10dad1a51f269821": "Tenant ID — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — If any value is missing, the source is disabled.",
+   "11336dee7bffa9b4": "Each service reads its settings once at startup, when it imports the relevant modules ({0}, {1}, {2}, {3}). After editing {4}, recreate the affected container.",
    "15570523cce1813a": "Endpoints for this instance",
    "187cf8cc0f16da48": "Set {0} to disable inherited authentication for this instance.",
+   "1df32941e49da829": "Run {0} to check syntax and variable substitution without starting the services. See {1} for details.",
    "1fb7cdc0d792c0d8": "Recognition languages — Tesseract (eng, rus)",
+   "2e43dfa582166f8d": "Unset (the example contains a placeholder)",
+   "32003b850031a321": "When both {0} and {1} set a variable, Docker Compose gives {2} precedence over {3}. The settings in {4} for {5}, {6} and the web service’s {7} therefore take precedence over the values in {8}.",
+   "3cc643dbe37be622": "The default {0} value in {1} ({2}) is a placeholder. Keys containing {3} or {4} are invalid. If no valid keys are available and {5} is unset, {6} raises {7}. Neither the API nor the web console starts. A configured {8} can supply keys instead. The console also requires {9}.",
+   "439653e885c1eb3d": "Four services read {0}. In {1}, the {2} directive is set for {3}, {4}, {5} and {6}. The {7} service does not read {8}. It receives only {9}, which Compose substitutes for {10} in the {11} section.",
    "43e9a742043c5646": "If the Jaccard similarity of the solutions is ≥ the threshold, they are variants of the same fix. No conflict link is created. If either solution is empty, the comparison is skipped.",
    "4ed48d2073057fed": "Pagination limits for this endpoint",
    "54d719ffd6888154": "Number ≥ 0",
    "5864eee777cfd235": "Secret bot token. It works only when {0} is also set.",
+   "6323f5fdb89d6502": "A single secret API key. If valid, it is added to the list in {0}.",
    "6f5c04bbbec8922c": "Access scopes",
    "76b935b4572903da": "Optional HTTP Basic username. Treat this value as a secret.",
    "78729e257be5ad8d": "How long to wait for an available slot before returning HTTP 503",
+   "7ddfa8df7b194edc": "Configure RAG Engine through environment variables. The annotated example in {0} lists all settings. This guide explains the defaults used by the code, how values are validated and which services to restart after a change.",
    "90021512b1bba28d": "Embedding provider",
+   "941450640847edee": "Configuration basics",
    "95d186364b7d06bc": "The secret OAuth token takes precedence over a username and password. ({0})",
+   "a87912c41215ce3c": "Unset (empty string in {0})",
+   "acca423508b6fb96": "The installer {0} creates {1} from {2}, generates secrets ({3}, {4}, {5}) and sets permissions to {6}. It never overwrites an existing {7} file.",
    "b2d4afd5cb3a70ab": "Integer ≥ 1",
-   "b9fec41bcb80eafb": "Separate secret API keys with commas ({0}). MCP forwards the client’s key to the search API. The first key in the environment variable is used only for clients without a key.",
+   "b9fec41bcb80eafb": "Secret keys for the search API. Send a key in the {0} header. Separate multiple keys with commas. MCP forwards the client’s key. The first key in the list is a fallback for clients that do not supply one.",
+   "bfb4d37c13f2bbf5": "The indexer will not start if this mode is combined with tenant isolation ({0}) or distributed indexing ({1}). The {2} backend does not support aliases, so the indexer disables this mode at startup and logs a warning. The lexical mirror ({3}) remains a physical collection. Normal reconciliation cleans it up after the commit. Remove aliases manually when collections leave the model plan.",
+   "c21305b79fc35d50": "The default column shows the values the code uses when a variable is unset. Footnotes identify overrides in {0}. Copying that file to {1} applies the example values.",
    "d21a2ccc1347e576": "Tenant ID — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — If any value is missing, the source is disabled.",
    "e2bbd9bdb2169478": "Compose passes the secret Qdrant key through {0}. Qdrant is accessible only on the internal Docker network.",
    "f05f36fcec46aedf": "API endpoint polling limits",
@@ -68,6 +89,9 @@
    "117b1e2e68aad4dc": "Embedding models",
    "bf3b83e2940a0c43": "Token budget"
   },
+  "FAQ.html": {
+   "c51379d9a499b8da": "Pass the key in the {0} header for REST requests. There are two types of keys."
+  },
   "INDEXING.html": {
    "291c5b1ea1cdd5ef": "{0}",
    "3846991b849a27b1": "{0} — diagnosing indexing failures",
@@ -79,8 +103,13 @@
    "dc33380803dbf86c": "Allow disk space for Qdrant data, repository clones, the embedding model cache and the event log. See {0}."
   },
   "MCP.html": {
+   "20f9adf72966357d": "Transport options",
+   "37a7a8836335b869": "Through {0} (Model Context Protocol), RAG Engine exposes 20 tools, two resources ({1} and {2}) and two prompts. Fourteen tools provide read-only access to search, status and documents. Six manage agent memory. The server in {3} forwards calls to the REST endpoints {4}, {5}, {6} and, when memory is enabled, {7}. It stores no data and generates no answers.",
+   "86c6bfb963e36d50": "Search returns relevant excerpts with source references. The client’s model decides how to use them in its response.",
    "8a7ee578499a5baa": "The client starts the process ({0}) and communicates over stdin/stdout. No ports are exposed. The process connects to the API over the network via {1}.",
-   "c39197795278292c": "The {0} panel on port 8082 provides OpenCode, generic MCP client and curl snippets at {1}. See {2}. Only users with the {3} permission can see full keys. Others see masked previews and {4}."
+   "923fc0e1b8ad9648": "With Streamable HTTP, include {0} or {1} in session requests. During {2}, the server binds the key to the session and uses it for all subsequent tool calls.",
+   "c39197795278292c": "The {0} panel on port 8082 provides OpenCode, generic MCP client and curl snippets at {1}. See {2}. Only users with the {3} permission can see full keys. Others see masked previews and {4}.",
+   "d5191faab2ac372b": "For the recommended sequence of tool calls and common filtering mistakes, see {0}. This guide covers the protocol, tool signatures and client setup."
   },
   "PLUGIN-SDK.html": {
    "0cecad558867390c": "{0} converts attachment bytes to text.",
@@ -98,11 +127,19 @@
    "e56adca44a08a1c8": "Each replaceable search component implements an interface and is created through a registry. This lets you switch embedding models, rerankers or document processors without changing the search core. By default, RAG uses the same local model, local reranker and built-in text extractors."
   },
   "QUICKSTART.html": {
-   "308665ff3e1f5769": "Use a long random string as the vector database secret. It must match {0} in {1}.",
+   "12c7086fd294dc5d": "For {0}, send a key from the {2} list in the server’s {3} file using the {1} header.",
+   "308665ff3e1f5769": "A long random secret for the vector database. Its value must match {0} in {1}.",
+   "5c8985dea9b35923": "Generate a separate long random key for {0}, {1} and {2}. Send it in the {3} header. Separate multiple keys with commas.",
    "69137359deae4bb7": "Required only for private repositories",
    "75992dd017f2f5f0": "{0}",
+   "7f257c46ef67d52e": "Send {0} with the {1} header. The request schema in {2} requires {3}. Set {4} to the number of results (1–20, default 3). The default value for {5} comes from {6} (2048). The nested {7} object supports {8}, {9}, {10}, {11}, {12}, {13}, {14}, {15} and {16}. For revision history use {17}, {18}, {19}, {20} and {21}. Use {22} and {23} to restrict updates from external sources. See {24} and {25} for details. The default for {26} comes from {27}.",
    "8805294bce23334d": "Do not change {0} or {1} during the first indexing run. Changing the model requires a full reindex. See {2}.",
-   "cd31f983b4363ab6": "Internal network only"
+   "a66e818ed4698cf1": "Follow these steps to clone the project, start the services and run a search. RAG Engine indexes your connected sources and returns relevant excerpts with references and links. It runs on your own server and does not require a generative model.",
+   "aa86ecc508559650": "All services run in containers, so you do not need Python on the host.",
+   "cd31f983b4363ab6": "Internal network only",
+   "eb432c36f593e2e3": "Keep {0} out of Git. File mode 600 restricts access to the owner. Set the following variables and keep the defaults for the remaining settings.",
+   "ec5535479a2e6a65": "Embeddings run on the CPU with FastEmbed and ONNX Runtime. No GPU is required.",
+   "fef77e6d9eae03e8": "The default service limits in {0} total 2.7 CPUs and 10,496 MiB of RAM. For a small deployment you can reduce the limits in {1} to run the stack with about 4 GiB of free memory. See {2} for details."
   },
   "README.html": {
    "c0075d6cb8d0bcdf": "Metrics, logs and alerts with Grafana, Prometheus and Loki"
@@ -143,6 +180,11 @@
    "b3317c2a9c09571c": "Path to the machine-readable results file",
    "bf3b83e2940a0c43": "Token budget"
   },
+  "TROUBLESHOOTING.html": {
+   "067872358098ea27": "Increase the memory limit for {0} in {1}. You can also check and adjust it within the allowed range in the web console using {2} and {3}. See {4}.",
+   "9b4878da9459ff11": "Check the header with {0}. The header name is case-insensitive. The key must match exactly, with no extra spaces.",
+   "9bd3a04e105e69dd": "The {0} header is missing or its value does not match any key listed in {1} in the server’s {2} file."
+  },
   "WEB-PANEL.html": {
    "11788c9a6ed093e3": "{0} — Quick model selection ({1} · minilm/MiniLM-L12 384 · mpnet 768 · e5-large 1024). You can specify any FastEmbed model.",
    "4250d7886ec72323": "In {0}, only users with the {2} permission can see unmasked keys. Everyone else sees previews and {1} placeholders. The value of {3} is never disclosed.",
@@ -171,10 +213,12 @@
    "5df5cd9345461cc9": "Merge these settings into {0} or {1}",
    "63a5b4ec30eb291b": "Use only available tools and supported functions.",
    "6886f62f60f4cddd": "The scope ({0}/{1}) is fixed when you save a lesson. {2} accepts only {3}, and {4} has no {5} or {6} fields. If the owner selects a different scope, use {7} to save the lesson again in that scope and confirm the new record. Revoke the original draft only if a different record was created. If deduplication returns the same ID, just confirm it. The OpenCode plugin reminder and the hook prompt describe these steps. Set the scope in advance with plugin options {8} and {9} or environment variables {10} and {11} to save drafts in the correct scope from the start.",
+   "777fe0ecd3130f3e": "As in {0}, ✅ means the client was tested against a running server. 🟡 means the configuration follows the tool’s documentation and still needs a local client test.",
    "8728f755bc6234f2": "Default knowledge base and repository for a lesson",
    "90d8151945dfa140": "Merge these settings into {0}",
    "c0591f92ea99e4f7": "Confirming a lesson",
-   "f0a8fd8338f5ac7c": "Merge the contents of {0} into {1} for this project or {2} for your user account. Keep the following in mind."
+   "f0a8fd8338f5ac7c": "Merge the contents of {0} into {1} for this project or {2} for your user account. Keep the following in mind.",
+   "f858b08ef9868e98": "The adapters capture session events from Claude Code, Codex, Gemini CLI, OpenCode and other command-line clients that support hooks. Each adapter converts hook data to version 1 events and calls the same bridge, {0}. The SDK handles queuing, secret removal, draft creation and delivery. See {1} and the automatic collection section of {2}."
   },
   "examples/lesson-collector.html": {
    "c486f960d3c812a1": "Automatic collection is off by default. Pass {0} to the constructor or set the environment variable {1} to enable it."
@@ -186,7 +230,26 @@
    "2697db3d140844f2": "The {0} adapter converts a standard {1} request to the format expected by the engine and maps the response back to the common result schema. For txtai, the mapping is straightforward."
   },
   "integrations.html": {
-   "4cbb2726675d034f": "{0} limits the available tools, or the wrong transport is selected"
+   "246ad6b7a7691f3b": "Send one of the keys listed in {1} in the {0} header. The server reads the comma-separated list from {2} and validates each request. See {3}. Store keys only in the server’s {4} file and the client’s environment. Never put them in URLs, commit them to a repository or expose them in browser code.",
+   "2cf02bb321ba8bd7": "MCP mode with a native client",
+   "2ee51fe8b441b540": "An application using REST sends the question to {0}, adds the retrieved context to its prompt and asks an external model to generate a response. This works with Ollama, LM Studio, OpenAI-compatible APIs and gateways, and automation platforms.",
+   "32b335210c24da1e": "Getting started with API keys and requests",
+   "3ae70b5e4085e82c": "{0} accepts {1}, {2} (number of results, 1–20, default 3), {3}, {4} and {5}. REST ignores unknown fields, including {6}, without warning. MCP tools use {7} for the result count.",
+   "4cbb2726675d034f": "{0} limits the available tools, or the wrong transport is selected",
+   "67ac8328be321bab": "Use {0} (1–20) for REST requests. Only MCP tools use {1}.",
+   "6f664f7df3db387b": "For MCP authentication, the client sends {0} or {1} with session requests. The server binds the key to the session during {2}. A client that omits the key uses the first service key in {3} unless {4} is set. See {5} for details.",
+   "8c48ad7b3cbd64e2": "For authenticated REST requests, set the {0} header on the server. Never send the key to the browser. Each entry in the {1} array contains {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}, {10}, {11}.",
+   "9e21a128433c666f": "REST mode with an external model and context retrieved by RAG Engine",
+   "b664811b8ff90ff2": "RAG Engine searches indexed repositories, documents and other connected sources. It does not include a generative model. There are two ways to use the retrieved content with an LLM.",
+   "bb4162e70a291486": "HTTP 401 or 403 can indicate a missing key or an incorrect header. For MCP, use {0} or {1}.",
+   "bed9bc93e8de1342": "This guide covers 21 integrations across 11 MCP clients (AI agents and development environments), 4 local or hosted model environments and 6 orchestration frameworks. Each entry includes a connection method, sample configuration, verification status, limitations and troubleshooting steps. Run {0} for automated checks.",
+   "c3f3929abe62e090": "How to read the verification status",
+   "d9f2503499947145": "✅ The client was tested against a live RAG server and received real data.",
+   "e1820f13793573d4": "For REST, send a key from the server’s {1} list in the {0} header.",
+   "e7de6c5f4f6ad674": "The MCP server listens on port {0} at {1} over Streamable HTTP. It exposes two resources, two prompts and 20 tools. Fourteen tools handle search and status queries ({2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}, {10}, {11}, {12}, {13}, {14}, {15}). The other six manage agent memory ({16}, {17}, {18}, {19}, {20}, {21}) and require {22} on the API server. For automatic collection from CLI agents, see {23}. See {24} for the full tool signatures. To change which tools are exposed, set {25} as described in {26}.",
+   "e8486469e2098104": "An MCP client such as OpenCode, Claude Code, Cursor or Codex connects to the RAG MCP server over Streamable HTTP. The model formulates a query and calls a search tool. It can repeat the search as the task progresses.",
+   "f3acaa6a49048b1a": "🟡 The configuration follows the tool’s documentation. The server passed MCP or REST protocol checks. Test the actual client on your own machine.",
+   "fa62c4a29d90755e": "Replace {0} with the RAG host address ({1} for a local installation), {2} with the server name and {3} with a key from {4}. The default REST API address is {5}. The MCP endpoint is {6}, or {7} if you expose the server using {8}."
   },
   "sdk/python.html": {
    "de9037a79df24e58": "Filters based on the example in {0}"

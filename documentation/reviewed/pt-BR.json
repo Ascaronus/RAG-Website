@@ -2,10 +2,12 @@
  "paragraphs": {
   "AGENTS.html": {
    "289303e688c723f6": "Usuários do painel: {0}",
+   "6002f31d631a08e3": "Pesquisa no índice. O valor de {0} fica entre 1 e 20.",
    "748aa79fad5ca071": "Busca vetorial com reordenação em 3 de dezembro",
    "7580413bfcf0b598": "Caminho absoluto do arquivo",
    "7fa79204d8208f7a": "As opções ficam vazias por padrão para preservar a compatibilidade com versões anteriores.",
    "821e025423bdd8d3": "Altere os escopos de acesso mantendo pelo menos um.",
+   "89ecc78f48b6abd9": "A API HTTP em {0} exige o cabeçalho {1}. Use POST para {2}, {3}, {4}, {5}, {6} e, se a memória dos agentes estiver ativada, para {7}. {8} dispensa chave. {9} exige uma chave e retorna as métricas das requisições e o estado do indexador.",
    "9f050a1678c3717a": "Fontes desativadas — {0}",
    "acb806e2f01ea028": "Se {0} corresponder exatamente a {1} (letras minúsculas e sem espaços), usa-se {2}.",
    "ad814520f10b6b70": "Chaves nomeadas com escopos de acesso",
@@ -18,6 +20,8 @@
   "API.html": {
    "08b6748e85d76545": "O caminho do documento deve corresponder exatamente. Uma string vazia retorna {0}.",
    "116da00ad7144dd2": "Consulta original, sem expansão",
+   "4ded5f9e37571fe7": "A quantidade de resultados é limitada ao intervalo de 1 a 20.",
+   "4f83a25b1846c5cb": "Envie a chave no cabeçalho {0}. Separe as chaves em {1} por vírgulas ou informe uma chave em {2}. O MCP encaminha a chave do cliente. Na ausência dela, usa a chave do serviço se a configuração permitir. O painel adiciona a própria chave apenas no servidor (consulte {3}).",
    "5b8685195148e51a": "Ao informar {0}, a busca fica restrita ao repositório indicado e exclui fontes externas como YouTrack e Kiwi.",
    "85068ee45120df0a": "Falha ao calcular o vetor ({0})",
    "ad814520f10b6b70": "Chaves nomeadas com escopos de acesso",
@@ -48,17 +52,20 @@
    "03574154a8646ff8": "Cabeçalhos do endpoint. A ordem de mesclagem é valores padrão → instância → endpoint.",
    "047dc20ee6148e6d": "Um rascunho e um registro confirmado no mesmo escopo podem entrar em conflito se a similaridade de Jaccard dos termos do problema for ≥ ao limite e as soluções forem diferentes.",
    "069d0a83fd5b4a25": "Substitua os valores de exemplo e defina as permissões do arquivo como {0}.",
+   "08b27fc6e889fa41": "Copie {1} para {0} e edite a cópia. Mantenha o arquivo fora do Git. Defina as permissões como {2} e atribua a propriedade à conta do serviço.",
    "10dad1a51f269821": "ID do locatário — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — Se faltar qualquer valor, a fonte fica desativada.",
    "15570523cce1813a": "Endpoints da instância",
    "187cf8cc0f16da48": "Defina {0} para desativar a autenticação herdada nesta instância.",
    "1fb7cdc0d792c0d8": "Idiomas de reconhecimento — Tesseract (eng, rus)",
    "39aecc7fa15793a4": "Data de atualização do registro → {0}",
+   "3cc643dbe37be622": "O valor de {0} em {1} ({2}) é um exemplo. Chaves que contêm {3} ou {4} são inválidas. Se não houver chaves válidas e {5} não estiver definido, o módulo {6} gera o erro {7}. A API e o painel não iniciam. O arquivo {8} também pode fornecer chaves quando configurado. O painel exige ainda {9}.",
    "43e9a742043c5646": "Se a similaridade de Jaccard das soluções for ≥ ao limite, elas são variantes da mesma correção e não geram conflito. Se faltar uma solução, a comparação será ignorada.",
    "54d719ffd6888154": "Número ≥ 0",
    "5864eee777cfd235": "Token secreto do bot. Só funciona se {0} também estiver definido.",
    "69a445ac0bba45ea": "Instância (entrada {0})",
    "6f5c04bbbec8922c": "Escopos de acesso",
    "95d186364b7d06bc": "O token secreto OAuth tem prioridade sobre o nome de usuário e a senha. ({0})",
+   "acca423508b6fb96": "O script {0} cria {1} a partir de {2}, gera os segredos ({3}, {4}, {5}) e define as permissões como {6}. Se o arquivo {7} já existir, ele será preservado.",
    "b2d4afd5cb3a70ab": "Número inteiro ≥ 1",
    "b9fec41bcb80eafb": "Separe as chaves secretas da API por vírgulas ({0}). O MCP encaminha a chave do cliente. A primeira chave da variável de ambiente só é usada quando o cliente não envia uma chave.",
    "d21a2ccc1347e576": "ID do locatário — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — Se faltar qualquer valor, a fonte fica desativada.",
@@ -86,7 +93,8 @@
    "bf3b83e2940a0c43": "Orçamento de tokens"
   },
   "FAQ.html": {
-   "b488cec0442fe45e": "Pelo servidor MCP (porta 8081, Streamable HTTP), o agente pesquisa código, tarefas, casos de teste, documentos e logs e consulta as fontes e o estado do índice. Com a memória ativada, também pode salvar e pesquisar lições. São 19 ferramentas, 2 recursos e 2 modelos de prompt ({0}). No painel, {1} oferece configurações prontas para OpenCode, um cliente MCP genérico e curl. Para evitar expor a porta, use stdio. O cliente inicia o contêiner e se comunica por stdin/stdout. Veja {2}."
+   "b488cec0442fe45e": "Pelo servidor MCP (porta 8081, Streamable HTTP), o agente pesquisa código, tarefas, casos de teste, documentos e logs e consulta as fontes e o estado do índice. Com a memória ativada, também pode salvar e pesquisar lições. São 19 ferramentas, 2 recursos e 2 modelos de prompt ({0}). No painel, {1} oferece configurações prontas para OpenCode, um cliente MCP genérico e curl. Para evitar expor a porta, use stdio. O cliente inicia o contêiner e se comunica por stdin/stdout. Veja {2}.",
+   "c51379d9a499b8da": "Envie a chave no cabeçalho {0} da API REST. Há dois tipos de chave."
   },
   "INDEXING.html": {
    "291c5b1ea1cdd5ef": "{0}",
@@ -118,8 +126,11 @@
    "7f4b23edcb17145b": "{0} — FastEmbed, ONNX Runtime e o pacote da API só são carregados quando o construtor ou a fábrica é chamado."
   },
   "QUICKSTART.html": {
+   "12c7086fd294dc5d": "Para {0}, envie no cabeçalho {1} uma chave da lista {2} do arquivo {3}.",
+   "5c8985dea9b35923": "Gere outra chave longa e aleatória para {0}, {1} e {2}. Envie-a no cabeçalho {3}. Separe as chaves por vírgulas.",
    "69137359deae4bb7": "Obrigatório apenas para repositórios privados",
    "75992dd017f2f5f0": "{0}",
+   "7f257c46ef67d52e": "A requisição {0} também exige o cabeçalho {1}. Consulte o esquema em {2}. Campo obrigatório — {3}. Valores padrão — {4} = 3 (1–20), {5} = {6} (2048), {26} = {27}. Filtros aninhados ({7}) — {8}, {9}, {10}, {11}, {12}, {13}, {14}, {15}, {16}. Histórico de alterações — {17}, {18}, {19}, {20}, {21}. Período de atualização das fontes externas — {22}, {23}. Mais informações — {24}, {25}.",
    "cd31f983b4363ab6": "Acesso restrito à rede interna"
   },
   "RESOURCES.html": {
@@ -170,7 +181,9 @@
    "bf3b83e2940a0c43": "Orçamento de tokens"
   },
   "TROUBLESHOOTING.html": {
-   "97d25b754e982a57": "Estado dos contêineres"
+   "97d25b754e982a57": "Estado dos contêineres",
+   "9b4878da9459ff11": "Confira o cabeçalho com {0}. O nome não diferencia maiúsculas de minúsculas. A chave deve corresponder exatamente, sem espaços extras.",
+   "9bd3a04e105e69dd": "O cabeçalho {0} está ausente ou seu valor não corresponde a nenhuma chave de {1} no arquivo {2}."
   },
   "WEB-PANEL.html": {
    "0edfec4997f206bb": "Verificação de atividade do servidor ({0})",
@@ -201,6 +214,7 @@
    "5df5cd9345461cc9": "Incorpore as configurações em {0} ou {1}",
    "63a5b4ec30eb291b": "Use apenas ferramentas disponíveis e funções compatíveis.",
    "6886f62f60f4cddd": "O escopo ({0}/{1}) não pode ser alterado depois que o registro é salvo. {2} aceita apenas {3} e {4} não tem os campos {5}/{6}. Se o proprietário publicar o rascunho em outro escopo, o agente salva a lição novamente nesse escopo com {7} e confirma o registro retornado. Só revoga o rascunho anterior se um registro diferente tiver sido criado. Se a deduplicação retornar o mesmo ID, basta confirmá-lo. O lembrete do plugin do OpenCode e a sugestão do hook descrevem esse procedimento. As opções {8}/{9} do plugin ou as variáveis {10} e {11} definem o escopo já ao salvar os rascunhos.",
+   "777fe0ecd3130f3e": "Como em {0}, ✅ indica que o cliente foi testado com um servidor ativo. 🟡 indica uma configuração baseada na documentação que ainda requer um teste local do cliente.",
    "8728f755bc6234f2": "Base de conhecimento e repositório padrão de uma lição",
    "90d8151945dfa140": "Incorpore as configurações em {0}",
    "f0a8fd8338f5ac7c": "Incorpore o conteúdo de {0} a {1} para configurar o projeto ou a {2} para configurar sua conta de usuário. Observe os seguintes pontos:"
@@ -215,10 +229,17 @@
    "d83d4e7f2f4dc484": "Indexação completa (docker compose)"
   },
   "integrations.html": {
+   "246ad6b7a7691f3b": "Envie uma das chaves de {1} no cabeçalho {0}. O servidor confere a chave na lista separada por vírgulas do arquivo {2} (consulte {3}). Guarde as chaves apenas no arquivo {4} do servidor e nas variáveis de ambiente do cliente. Nunca as exponha em URLs, no repositório ou no navegador.",
+   "3ae70b5e4085e82c": "{0} aceita {1}, {2} (número de resultados de 1 a 20, padrão 3), {3}, {4} e {5}. A API REST ignora campos desconhecidos, inclusive {6}, sem aviso. As ferramentas MCP usam {7} para definir o número de resultados.",
    "4cbb2726675d034f": "{0} limita as ferramentas disponíveis ou o transporte selecionado está incorreto",
+   "67ac8328be321bab": "Para REST, use {0} (1–20). Somente as ferramentas MCP usam {1}.",
    "70cae647150cd463": "Array vazio → WARN",
-   "c3f3929abe62e090": "Há dois níveis de verificação do estado da conexão.",
-   "c97196dc69f98c40": "{0} → conteúdo retornado sem erro"
+   "8c48ad7b3cbd64e2": "Para requisições REST autenticadas, inclua o cabeçalho {0} no servidor. Nunca envie a chave ao navegador. Cada item do array {1} contém os campos {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}, {10}, {11}.",
+   "c3f3929abe62e090": "Níveis de verificação",
+   "c97196dc69f98c40": "{0} → conteúdo retornado sem erro",
+   "d9f2503499947145": "✅ Durante o teste, o cliente recebeu dados reais de um servidor RAG em execução.",
+   "e1820f13793573d4": "Para REST, envie uma chave da lista {1} do servidor no cabeçalho {0}.",
+   "f3acaa6a49048b1a": "🟡 A configuração segue a documentação oficial. O protocolo MCP ou REST foi validado no servidor. Teste o cliente na sua máquina."
   },
   "sdk/python.html": {
    "de9037a79df24e58": "Filtros com base no exemplo em {0}"

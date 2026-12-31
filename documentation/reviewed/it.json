@@ -3,10 +3,12 @@
   "AGENTS.html": {
    "0bc8c284c607ee83": "Ricerca vettoriale densa, precedente impostazione predefinita (30 risultati, peso 0.6)",
    "14a4d8ce1fe71eac": "Ultimo aggiornamento per fonte (filtro per sottostringa della chiave)",
+   "6002f31d631a08e3": "Ricerca nell’indice. Il valore di {0} è limitato all’intervallo da 1 a 20.",
    "705ee4ab8cb5c4e1": "Ricerca ibrida, precedente impostazione predefinita (peso 0.6)",
    "748aa79fad5ca071": "Ricerca vettoriale con riordinamento del 3 dicembre",
    "7580413bfcf0b598": "Percorso assoluto del file",
    "821e025423bdd8d3": "Modifica gli ambiti di accesso mantenendone almeno uno.",
+   "89ecc78f48b6abd9": "L’API HTTP all’indirizzo {0} richiede l’intestazione {1}. Usa POST per {2}, {3}, {4}, {5}, {6} e, con la memoria degli agenti attiva, per {7}. {8} non richiede una chiave. {9} richiede una chiave e restituisce le metriche delle richieste e lo stato dell’indicizzatore.",
    "943e3edeec36aec0": "Tutte le opzioni sono facoltative e hanno valori predefiniti sicuri.",
    "9f050a1678c3717a": "Fonti disattivate — {0}",
    "ad814520f10b6b70": "Chiavi con nome e ambiti di accesso",
@@ -19,6 +21,8 @@
    "08b6748e85d76545": "Il percorso del documento deve corrispondere esattamente. Una stringa vuota restituisce {0}.",
    "23ec93d35b8ab248": "{0} se il file {1} dell’indicizzatore non è accessibile.",
    "3494e027f93c8d94": "Elenco degli endpoint",
+   "4ded5f9e37571fe7": "Il numero di risultati è limitato all’intervallo da 1 a 20.",
+   "4f83a25b1846c5cb": "Invia la chiave nell’intestazione {0}. Separa le chiavi in {1} con virgole o indica una sola chiave in {2}. MCP inoltra la chiave del client. Se manca, usa quella di servizio quando consentito. Il pannello aggiunge la propria chiave solo sul server (vedi {3}).",
    "5b8685195148e51a": "Specificando {0}, la ricerca si limita al repository selezionato ed esclude fonti esterne come YouTrack e Kiwi.",
    "85068ee45120df0a": "Errore nel calcolo del vettore ({0})",
    "ad814520f10b6b70": "Chiavi con nome e ambiti di accesso",
@@ -44,6 +48,7 @@
   "CONFIGURATION.html": {
    "047dc20ee6148e6d": "Una bozza e una voce confermata dello stesso ambito possono essere in conflitto se la somiglianza di Jaccard tra i termini del problema è ≥ alla soglia e le soluzioni sono diverse.",
    "069d0a83fd5b4a25": "Sostituisci i valori di esempio e imposta i permessi del file su {0}.",
+   "08b27fc6e889fa41": "Copia {1} in {0} e modifica la copia. Escludila da Git. Imposta i permessi su {2} e assegna la proprietà del file all’utente del servizio.",
    "0f4ccc1365eb08ae": "{0} è il valore predefinito nel codice. In {1} è impostato {2}.",
    "10dad1a51f269821": "ID del tenant — Microsoft Entra ID (Azure AD). tenant / client / secret / sites — Se manca un valore, la fonte è disattivata.",
    "149c2edaa2f1fb3d": "Chiavi dei team separate da virgole. Lascia vuoto per includere l’intero spazio di lavoro.",
@@ -55,6 +60,7 @@
    "3164bb1a769a5876": "Dimensione massima di un oggetto in KiB. Viene verificata nell’elenco prima del download. Se il valore non è valido, si usa quello predefinito.",
    "334a475ff88a507a": "{0} è il valore predefinito nel codice. In {1} è impostato {2}.",
    "3a6e83bbcc178eb7": "{0} è il valore predefinito nel codice. In {1} è impostato {2}.",
+   "3cc643dbe37be622": "Il valore di {0} in {1} ({2}) è un segnaposto. Le chiavi che contengono {3} o {4} non sono valide. Se mancano chiavi valide e {5} non è impostato, {6} genera l’errore {7}. L’API e il pannello non si avviano. Anche il file {8}, se configurato, può fornire le chiavi. Il pannello richiede inoltre {9}.",
    "3dc1a7b76f82d032": "{0} è il valore predefinito nel codice. In {1} è impostato {2}.",
    "43e9a742043c5646": "Se la somiglianza di Jaccard tra le soluzioni è ≥ alla soglia, sono varianti della stessa correzione. Non viene creato un collegamento di conflitto. Se manca una soluzione, il confronto viene saltato.",
    "4d1b62726bc23bbc": "Bonus quando i termini della ricerca corrispondono al percorso del file o al titolo della scheda. Il moltiplicatore è {1}. Per disattivarlo usa {0}.",
@@ -68,6 +74,7 @@
    "9bb8b43ca27fd246": "Backend dell’archivio vettoriale",
    "9fe027a6edd4b2db": "{0} — ricerca vettoriale predefinita, ibrida solo se la richiesta include {1}. {2} — ricerca ibrida predefinita.",
    "a1ff0624e22ce18f": "Numero massimo di punti nella collezione di vettori densi del tenant. Si applica solo con {0}.",
+   "acca423508b6fb96": "Lo script {0} crea {1} da {2}, genera i segreti ({3}, {4}, {5}) e imposta i permessi su {6}. Se {7} esiste già, lo lascia invariato.",
    "b2d4afd5cb3a70ab": "Numero intero ≥ 1",
    "b9fec41bcb80eafb": "Separa con virgole le chiavi segrete dell’API ({0}). MCP inoltra la chiave del client. La prima chiave nella variabile d’ambiente serve solo ai client senza chiave.",
    "d21a2ccc1347e576": "ID del tenant — Microsoft Entra ID (Azure AD). tenant / client / secret / teams — Se manca un valore, la fonte è disattivata.",
@@ -97,7 +104,8 @@
    "bf3b83e2940a0c43": "Budget di token"
   },
   "FAQ.html": {
-   "a8ac20d9775f67fd": "Regola i parametri solo tramite le variabili d’ambiente ({0}, {1} e altre), senza ricostruire l’indice. Misura le prestazioni con {2} sull’API in esecuzione."
+   "a8ac20d9775f67fd": "Regola i parametri solo tramite le variabili d’ambiente ({0}, {1} e altre), senza ricostruire l’indice. Misura le prestazioni con {2} sull’API in esecuzione.",
+   "c51379d9a499b8da": "Invia la chiave nell’intestazione {0} dell’API REST. Esistono due tipi di chiave."
   },
   "INDEXING.html": {
    "291c5b1ea1cdd5ef": "{0}",
@@ -132,9 +140,12 @@
    "7f4b23edcb17145b": "{0} — FastEmbed, ONNX Runtime e il pacchetto API vengono caricati solo quando si chiama il costruttore o la factory."
   },
   "QUICKSTART.html": {
+   "12c7086fd294dc5d": "Per {0}, invia nell’intestazione {1} una chiave dell’elenco {2} nel file {3}.",
    "308665ff3e1f5769": "Stringa casuale lunga usata come segreto del database vettoriale. Deve coincidere con {0} in {1}.",
+   "5c8985dea9b35923": "Genera un’altra chiave casuale lunga per {0}, {1} e {2}. Inviala nell’intestazione {3}. Separa le chiavi con virgole.",
    "69137359deae4bb7": "Obbligatorio solo per i repository privati",
    "75992dd017f2f5f0": "{0}",
+   "7f257c46ef67d52e": "Anche {0} richiede l’intestazione {1}. Lo schema della richiesta è in {2}. Campo obbligatorio — {3}. Valori predefiniti — {4} = 3 (1–20), {5} = {6} (2048), {26} = {27}. Filtri annidati ({7}) — {8}, {9}, {10}, {11}, {12}, {13}, {14}, {15}, {16}. Cronologia delle modifiche — {17}, {18}, {19}, {20}, {21}. Intervallo di aggiornamento delle fonti esterne — {22}, {23}. Approfondimenti — {24}, {25}.",
    "cd31f983b4363ab6": "Accesso limitato alla rete interna",
    "cf6a6799d6eacbda": "Database vettoriale (collezioni {0} e {1})"
   },
@@ -190,6 +201,10 @@
    "b3317c2a9c09571c": "Percorso del file dei risultati in formato leggibile da una macchina",
    "bf3b83e2940a0c43": "Budget di token"
   },
+  "TROUBLESHOOTING.html": {
+   "9b4878da9459ff11": "Verifica l’intestazione con {0}. Il nome non distingue tra maiuscole e minuscole. Il valore deve corrispondere esattamente alla chiave, senza spazi aggiuntivi.",
+   "9bd3a04e105e69dd": "L’intestazione {0} manca o il suo valore non corrisponde ad alcuna chiave in {1} nel file {2}."
+  },
   "WEB-PANEL.html": {
    "076e79f5472082c1": "{0} — fornitori di ricerca, piano di esecuzione e {1}.",
    "0edfec4997f206bb": "Verifica che il backend sia attivo: {0}",
@@ -227,6 +242,7 @@
    "5df5cd9345461cc9": "Integra le impostazioni in {0} o {1}",
    "63a5b4ec30eb291b": "Usa solo strumenti disponibili e funzioni supportate.",
    "6886f62f60f4cddd": "L’ambito ({0}/{1}) non è modificabile dopo il salvataggio. {2} accetta solo {3} e {4} non ha i campi {5}/{6}. Se il proprietario pubblica la bozza in un altro ambito, l’agente vi salva di nuovo la lezione con {7} e conferma il record ottenuto. Ritira la vecchia bozza solo se è stato creato un record diverso. Se la deduplicazione restituisce lo stesso ID, basta confermarlo. Il promemoria del plugin OpenCode e il suggerimento dell’hook descrivono questa procedura. Le opzioni {8}/{9} del plugin o le variabili {10} e {11} consentono di impostare l’ambito già al salvataggio delle bozze.",
+   "777fe0ecd3130f3e": "Come in {0}, ✅ indica un test del client con un server attivo. 🟡 indica una configurazione basata sulla documentazione che richiede ancora una prova locale del client.",
    "8728f755bc6234f2": "Base di conoscenza e repository predefiniti per una lezione",
    "90d8151945dfa140": "Integra le impostazioni in {0}",
    "f0a8fd8338f5ac7c": "Integra il contenuto di {0} in {1} per il progetto o in {2} per il tuo account."
@@ -242,11 +258,18 @@
    "d83d4e7f2f4dc484": "Indicizzazione completa (docker compose)"
   },
   "integrations.html": {
+   "246ad6b7a7691f3b": "Invia nell’intestazione {0} una delle chiavi di {1}. Il server controlla la chiave nell’elenco separato da virgole del file {2} (vedi {3}). Conserva le chiavi solo nel file {4} del server e nelle variabili d’ambiente del client. Non inserirle mai negli URL, nel repository o nel browser.",
+   "3ae70b5e4085e82c": "{0} accetta {1}, {2} (numero di risultati da 1 a 20, valore predefinito 3), {3}, {4} e {5}. L’API REST ignora senza avviso i campi sconosciuti, incluso {6}. Gli strumenti MCP usano {7} per il numero di risultati.",
    "4cbb2726675d034f": "{0} limita gli strumenti disponibili oppure il trasporto scelto è errato",
    "67423476f046d0b7": "I token vengono usati per il ragionamento.",
+   "67ac8328be321bab": "Per REST usa {0} (1–20). Solo gli strumenti MCP usano {1}.",
+   "8c48ad7b3cbd64e2": "Per le richieste REST autenticate, aggiungi l’intestazione {0} sul server. Non inviare la chiave al browser. Ogni elemento dell’array {1} contiene i campi {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}, {10}, {11}.",
    "924cff05d6adb16f": "(2) Per gestire la connessione manualmente, usa {0} del pacchetto {1} (installazione: {2}).",
-   "c3f3929abe62e090": "Sono previsti due livelli di verifica.",
-   "c97196dc69f98c40": "{0} → contenuto restituito senza errori"
+   "c3f3929abe62e090": "Livelli di verifica",
+   "c97196dc69f98c40": "{0} → contenuto restituito senza errori",
+   "d9f2503499947145": "✅ Durante il test il client ha ricevuto dati reali da un server RAG attivo.",
+   "e1820f13793573d4": "Per REST invia nell’intestazione {0} una chiave dall’elenco {1} del server.",
+   "f3acaa6a49048b1a": "🟡 La configurazione segue la documentazione ufficiale. Il protocollo MCP o REST è stato verificato sul server. Prova il client sul tuo computer."
   },
   "sdk/python.html": {
    "de9037a79df24e58": "Filtri basati sull’esempio in {0}"
