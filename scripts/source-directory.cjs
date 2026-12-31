@@ -23,7 +23,7 @@ function renderDirectory(words, demo, page, empty, esc) {
     const name = title(id);
     const scenario = demo.scenarios.findIndex(s=>s.hits.some(hit=>hit[1]===src[id].label));
     const dest = scenario < 0 ? guide(id) : 'href="#demo" data-scenario="'+scenario+'"';
-    return '<a class="source" '+dest+' title="'+name+'"><img src="'+logo(id)+'" alt="'+name+'"></a>';
+    return '<a class="source" '+dest+' title="'+name+'"><img loading="lazy" decoding="async" fetchpriority="low" src="'+logo(id)+'" alt="'+name+'"></a>';
   }).join('\n');
   const panels = Object.entries(groups).map(([key,items],n)=>{
     const links = Object.keys(items).map(id=>{
