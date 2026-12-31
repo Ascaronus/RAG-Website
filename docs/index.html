@@ -1,183 +1,258 @@
 <!doctype html>
-<html lang="en" data-theme="dark" dir="ltr">
+<html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030407">
 <!-- SEO -->
-<!-- /SEO -->
-<link rel="icon" href="./rag-page/favicon.svg">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="./rag-page/Inter_400Regular.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="./rag-page/Lora_400Regular_Italic.woff2">
+<link rel="preload" as="font" href="./rag-page/type/Inter.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="./rag-page/prism.webp" fetchpriority="high">
+<link rel="preload" as="font" href="./rag-page/type/RAGFacet-Regular.woff2" type="font/woff2" crossorigin>
+<link rel="icon" href="./rag-page/mark.svg">
 <link rel="stylesheet" href="./rag-page/style.css?v={{styleVersion}}">
-<script>try{if(localStorage.getItem('rag-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
 <script type="application/json" id="ui-strings"></script>
-<script defer src="./rag-page/scene.js"></script>
-<script defer src="./rag-page/page.js"></script>
+<script defer src="./rag-page/page.js?v={{scriptVersion}}"></script>
+<script defer src="./rag-page/scene.js?v={{scriptVersion}}"></script>
 </head>
 <body>
-<header class="glass">
-<a class="brand" aria-label="RAG" href="#main" dir="ltr"><svg aria-hidden="true" width="38" height="38" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 44 44"><path d="M 1 7 L 9 1 V 4 L 4 8 V 35 H 1 Z" fill="var(--note)"/><path d="M 5.7 8 L 14 1 V 3.5 H 21 C 27.2 3.5 31.5 8.1 31.5 14 C 31.5 17.6 29.8 20.7 27.1 22.8 L 23.15 18.85 C 24.1 17.6 24.65 16.1 24.65 14.5 C 24.65 10.45 21.45 7.25 17.5 7.25 C 13.55 7.25 10.35 10.45 10.35 14.5 C 10.35 18.55 13.55 21.75 17.5 21.75 C 18.9 21.75 20.25 21.35 21.35 20.6 L 35 35 H 25.1 L 15.9 25 H 11.4 V 35 H 5.7 Z" fill="var(--fg)"/></svg> RAG</a>
-<nav id="navigation"><a href="#features">{{features}}</a><a href="#uses">{{examplesNav}}</a><a href="#integrations">{{integrations}}</a><a href="https://ragengine.dev/README.html">{{docs}}</a><a href="#start">{{quick}}</a><div class="mini-settings"><button id="small-language" aria-controls="choices">{{language}} · {{langCode}}</button><button id="small-theme">{{theme}}</button></div></nav>
-<div class="tools">
-<div class="social" role="group" aria-label="{{contacts}}"><a href="mailto:vicommsk@gmail.com" title="{{email}} · vicommsk@gmail.com" aria-label="{{email}} · vicommsk@gmail.com"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3.2 6 7.7 6.3a1.75 1.75 0 0 0 2.2 0L20.8 6"/></svg></a><a href="https://discord.com/users/510544732620062721" target="_blank" rel="noopener noreferrer" title="Discord · @giper_kh" aria-label="Discord · @giper_kh"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.1 5.1q2-1 4.3-1.3l.6 1.3q2-.3 4 0l.6-1.3q2.3.3 4.3 1.3Q23 11 23 17q-2.6 2.1-5.9 3.1L16 18.2q1.3-.5 2.3-1.3l-.6-.4a12.3 12.3 0 0 1-11.4 0l-.6.4q1 .8 2.3 1.3l-1.1 1.9Q3.6 19.1 1 17 1 11 5.1 5.1ZM8.4 10.4a1.95 2.25 0 1 0 .02 4.5 1.95 2.25 0 1 0-.02-4.5Zm7.2 0a1.95 2.25 0 1 0 .02 4.5 1.95 2.25 0 1 0-.02-4.5Z"/></svg></a><a href="https://www.linkedin.com/in/deminigor/" target="_blank" rel="noopener noreferrer" title="LinkedIn · Igor Demin" aria-label="LinkedIn · Igor Demin"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 2h16q2 0 2 2v16q0 2-2 2H4q-2 0-2-2V4q0-2 2-2ZM5 9.4h3V19H5ZM6.5 5a1.73 1.73 0 1 0 .01 3.46A1.73 1.73 0 0 0 6.5 5Zm3.6 4.4V19h3v-5.2c0-2.7 3.3-2.9 3.3-.1V19h3v-6q0-3.9-3.5-3.9c-1.4 0-2.2.7-2.9 1.5V9.4Z"/></svg></a></div>
-<div class="backing" role="group" aria-label="{{support}}">
-<a id="star" href="https://github.com/Ascaronus/RAG" target="_blank" rel="noopener" aria-label="{{star}}" title="{{star}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.4 7 1-5.1 5 1.2 7L12 18l-6.2 3.4 1.2-7-5.1-5 7-1z"/></svg><span>{{star}}</span></a>
-<button id="fund" aria-haspopup="dialog" title="GitHub Sponsors · TON · TRON"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 5.5V8m0 8v2.5M15 8H10.8a2 2 0 0 0 0 4h2.4a2 2 0 0 1 0 4H9"/></svg><span>{{donate}}</span></button>
-</div>
-<div id="picker"><button id="language" data-label="language" aria-label="{{language}}" aria-controls="choices" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span dir="ltr">EN</span><svg class="chevron" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 5.75 8 10.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="choices" class="glass" hidden><!-- locales --><!-- /locales --></div></div>
-<button id="theme" class="icon" data-label="theme" aria-label="{{theme}}"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
-<button id="menu" class="icon" aria-controls="navigation" aria-expanded="false" data-label="menu" aria-label="{{menu}}"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg></button>
-</div></header>
-<main id="main">
-<section class="hero">
-<div class="copy">
-<div class="eyebrow"><a class="release" href="{{releaseUrl}}" aria-label="{{releaseLabel}}"><bdi>{{releaseTag}}</bdi><span aria-hidden="true">↗</span></a><span data-t="kicker">{{kicker}}</span></div>
-<h1><span data-t="title">{{title}}</span> <em><span data-t="accent">{{accent}}</span></em></h1>
-<p><span data-t="lead">{{lead}}</span></p>
-<div class="insights glass">
-<details id="memory">
-<summary>
-<svg aria-hidden="true" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<linearGradient id="sheet" x1="0" x2=".85" y1="0" y2="1"><stop stop-color="currentColor" stop-opacity=".58"/><stop offset="1" stop-color="currentColor" stop-opacity=".05"/></linearGradient>
-<path id="layer" d="M46 4Q48 3 50 4L78 17Q80 18 78 19L50 32Q48 33 46 32L18 19Q16 18 18 17Z"/>
-</defs>
-<g fill="url(#sheet)"><use href="#layer" y="26" opacity=".45"/><use href="#layer" y="13" opacity=".76"/><use href="#layer"/></g>
-<path fill="currentColor" stroke="none" d="M48 10Q49 17 60 18Q49 19 48 26Q47 19 36 18Q47 17 48 10Z"/>
-</svg>
-<span><strong>{{memory}}</strong>{{memoryBenefit}}</span>
-</summary>
-<div class="memory-body">
-<p>{{collector}}</p>
-<p>{{memoryExample}}</p>
-<p>{{cliSetup}}</p>
-<a href="https://ragengine.dev/examples/lesson-collector.html">{{collectorLink}} ↗</a> · <a href="https://ragengine.dev/examples/agent-lessons.html">{{cliLink}} ↗</a>
+<symbol id="play" viewBox="0 0 24 24"><path d="M8 4.7a.9.9 0 0 0-1.4.75v13.1A.9.9 0 0 0 8 19.3l10.4-6.5a.92.92 0 0 0 0-1.6Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="term" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.3" ry="9.6"/><path d="M2.5 12h19"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="copy-glyph" viewBox="0 0 24 24"><rect x="8" y="8" rx="2" width="12" height="13"/><path d="M15 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v11h1"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24">
+ <rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3.2 6.2 7.35 5.95c.85.7 2.05.7 2.9 0l7.35-5.95"/>
+</symbol>
+<symbol id="linkedin" viewBox="0 0 24 24">
+ <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4.2 1.7h15.6a2.5 2.5 0 0 1 2.5 2.5v15.6a2.5 2.5 0 0 1-2.5 2.5H4.2a2.5 2.5 0 0 1-2.5-2.5V4.2a2.5 2.5 0 0 1 2.5-2.5ZM5 9.6h3v9.5H5zM4.75 6.5a1.75 1.75 0 1 1 3.5 0 1.75 1.75 0 1 1-3.5 0ZM10.1 9.6h2.78v1.31h.04a3.2 3.2 0 0 1 2.92-1.56c3.11 0 3.49 1.98 3.49 4.48v5.27h-2.96v-4.68c0-1.1 0-2.56-1.58-2.56s-1.74 1.22-1.74 2.46v4.78H10.1z"/>
+</symbol>
+<linearGradient id="gold" x2=".7" y2="1"><stop stop-color="#fffbea"/><stop offset=".53" stop-color="#ffe292"/><stop offset="1" stop-color="#f0a934"/></linearGradient>
+<symbol id="five" viewBox="0 0 24 24">
+ <path fill="url(#gold)" stroke="#ffde8c" stroke-width="1" d="m12 1.8 3.05 6.54 7.28.89-5.37 4.99 1.41 7.22L12 17.8l-6.37 3.64 1.41-7.22-5.37-4.99 7.28-.89Z"/>
+ <path stroke="none" fill="#fffbe8" d="m12 1.8-3.05 6.54L12 13l10.33-3.77-7.28-.89L12 13 7.04 14.22l-1.41 7.22L12 13Z"/>
+ <path stroke="none" fill="#d68e32" d="m12 13-3.05-4.66-7.28.89Zm0 0 4.96 1.22 1.41 7.22Zm0 0V1.8l3.05 6.54Z" opacity=".64"/>
+</symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><path d="M20 11V9a2 2 0 0 0-2-2H5a2 2 0 0 1-.43-3.95l11-1.6a1.2 1.2 0 0 1 1.4 1.18V4M3 5v13a2.5 2.5 0 0 0 2.5 2.5H18a2 2 0 0 0 2-2V17"/><path d="M22 11.25h-5a2.75 2.75 0 0 0 0 5.5h5Z"/><circle cx="17.2" cy="14" r=".5"/></symbol>
+<symbol id="ton" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#008eee" stroke="none"/><path stroke="white" stroke-width="1.65" d="M6.2 6.45h11.6a.99.99 0 0 1 .86 1.48l-6.25 10.9a.48.48 0 0 1-.82 0L5.34 7.93a.99.99 0 0 1 .86-1.48ZM12 6.5V18"/></symbol>
+<symbol id="tron" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#e43848" stroke="none"/><path stroke="white" stroke-width="1.24" d="m4.7 5.3 12.5 2 2.55 2.67-8.68 10.09Zm0 0 7.1 5.9 7.95-1.23M11.8 11.2l5.4-3.9M11.8 11.2l-.73 8.86"/></symbol>
+</defs></svg>
+<div id="home"></div>
+<div id="main"></div>
+<header><div class="wrap top">
+<div class="identity">
+<a class="brand" href="#home" aria-label="RAG Engine"><img src="./rag-page/mark.svg" alt=""><img class="logotype" src="./rag-page/wordmark.svg" alt=""><span class="brand-string">RAG </span><span class="brand-engine">Engine</span></a>
+<div class="contact-picker">
+<button type="button" id="contacts" aria-controls="contact-list" aria-expanded="false" aria-label="{{support.contacts}}"><svg aria-hidden="true"><use href="#mail"/></svg><span>{{support.contacts}}</span><svg aria-hidden="true" class="carat" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button>
+<div class="touch" id="contact-list" hidden role="group" aria-label="{{support.contacts}}"><a href="mailto:vicommsk@gmail.com" aria-label="Email · vicommsk@gmail.com" title="Email · vicommsk@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg><span><strong>Email</strong><bdi dir="ltr">vicommsk@gmail.com</bdi></span><svg class="launch" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
+<a href="https://discord.com/users/510544732620062721" target="_blank" rel="noopener" aria-label="Discord · @giper_kh" title="Discord · @giper_kh"><img src="./rag-page/i/discord.svg" alt=""><span><strong>Discord</strong><bdi dir="ltr">@giper_kh</bdi></span><svg class="launch" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
+<a href="https://www.linkedin.com/in/deminigor/" target="_blank" rel="noopener" aria-label="LinkedIn · Igor Demin" title="LinkedIn · Igor Demin"><svg aria-hidden="true"><use href="#linkedin"/></svg><span><strong>LinkedIn</strong><bdi dir="ltr">Igor Demin</bdi></span><svg class="launch" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10"/></svg></a></div>
+</div></div>
+<nav id="nav"><a href="#demo">{{page.how}}</a><a href="#memory">{{page.memory}}</a><a href="#connect">{{page.integrations}}</a><a data-guide="README.html">{{page.docs}}</a></nav>
+<div class="tools">
+<button id="lang" aria-controls="languages" aria-label="{{language}}" aria-expanded="false"><svg aria-hidden="true"><use href="#globe"/></svg><span>{{langCode}}</span></button>
+<div class="project-links">
+<a id="star" class="give-star" href="https://github.com/Ascaronus/RAG" target="_blank" rel="noopener" title="{{support.starInfo}}"><svg aria-hidden="true"><use href="#five"/></svg><span>{{support.star}}</span></a>
+<button id="fund" class="give-money" data-fund aria-haspopup="dialog" title="{{support.fundInfo}}"><svg aria-hidden="true"><use href="#wallet"/></svg><span>{{support.give}}</span></button>
 </div>
-</details>
-<details id="savings">
-<summary><bdi dir="ltr">−83%</bdi><span><span data-t="metric">{{metric}}</span><bdi dir="ltr">65 000 → 11 000</bdi></span></summary>
-<table><thead><tr><th></th><th data-t="without">{{without}}</th><th data-t="with">{{with}}</th></tr></thead>
-<tbody>
-<tr><th data-t="code">{{code}}</th><td>40 000</td><td>4 000</td></tr>
-<tr><th data-t="docs">{{docs}}</th><td>20 000</td><td>2 000</td></tr>
-<tr><th data-t="prompt">{{prompt}}</th><td>5 000</td><td>5 000</td></tr>
-<tr><th data-t="total">{{total}}</th><td>65 000</td><td>11 000</td></tr>
-</tbody></table><p data-t="caveat">{{caveat}}</p></details>
+<button id="burger" aria-label="{{menu}}" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+<div id="languages" hidden>
+<!-- locales -->
 </div>
-<div class="verified"><span>{{verified}}</span>
-<ul dir="ltr"><li>Claude Code</li><li>Codex</li><li>OpenCode</li><li>Gemini CLI</li><li>DeepSeek Harness</li></ul></div>
-<div class="actions"><a class="pill primary" href="#uses"><span>{{examples}}</span><span aria-hidden="true">→</span></a>
-<a class="pill glass github-action" aria-label="GitHub" href="https://github.com/Ascaronus/RAG"><svg aria-hidden="true" viewBox="0 0 16 16" width="19" height="19" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-.95-2.7-.95-.37-.92-.9-1.17-.9-1.17-.72-.49.06-.48.06-.48.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.32.67.07-.52.28-.87.51-1.07C4.76 11.35 2.9 10.66 2.9 7.6c0-.87.31-1.6.82-2.16-.08-.2-.35-1.02.08-2.13 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.43 1.11.16 1.93.08 2.13.51.56.82 1.29.82 2.16 0 3.07-1.87 3.74-3.65 3.94.29.25.55.74.55 1.5v2.17c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg><span>GitHub</span></a>
-<button id="demo" class="glass pill" aria-haspopup="dialog" aria-controls="walkthrough"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg><span data-t="demo">{{demo}}</span></button></div></div>
-<div class="scene" dir="ltr" data-label="sources" role="group" aria-label="{{sources}}">
-<div id="orbit" tabindex="0" role="group" aria-label="{{sources}} · {{rotate}}"><canvas id="sky" aria-hidden="true"></canvas><svg id="model" viewBox="0 0 640 600" aria-hidden="true"></svg><a class="orb-tag" href="#integrations" data-source="GitLab" aria-label="GitLab · {{integrations}}">GitLab</a><a class="orb-tag" href="#integrations" data-source="Jira" aria-label="Jira · {{integrations}}">Jira</a><a class="orb-tag" href="#integrations" data-source="Slack" aria-label="Slack · {{integrations}}">Slack</a><a class="orb-tag" href="#integrations" data-source="Bitbucket" aria-label="Bitbucket · {{integrations}}">Bitbucket</a><a class="orb-tag" href="#integrations" data-source="Gitea" aria-label="Gitea · {{integrations}}">Gitea</a><a class="orb-tag" href="#integrations" data-source="GitHub" aria-label="GitHub · {{integrations}}">GitHub</a><a class="orb-tag" href="#integrations" data-source="Microsoft Teams" aria-label="Microsoft Teams · {{integrations}}">Teams</a><a class="orb-tag" href="#integrations" data-source="Google Drive" aria-label="Google Drive · {{integrations}}">Google Drive</a><a class="orb-tag" href="#integrations" data-source="Sentry" aria-label="Sentry · {{integrations}}">Sentry</a><a class="orb-tag" href="#integrations" data-source="Linear" aria-label="Linear · {{integrations}}">Linear</a><a class="orb-tag" href="#integrations" data-source="YouTrack" aria-label="YouTrack · {{integrations}}">YouTrack</a><a class="orb-tag" href="#integrations" data-source="TestRail" aria-label="TestRail · {{integrations}}">TestRail</a><a class="orb-tag" href="#integrations" data-source="Qase" aria-label="Qase · {{integrations}}">Qase</a><a class="orb-tag" href="#integrations" data-source="Discord" aria-label="Discord · {{integrations}}">Discord</a><a class="orb-tag" href="#integrations" data-source="ServiceNow" aria-label="ServiceNow · {{integrations}}">ServiceNow</a><a class="orb-tag" href="#integrations" data-source="Grafana Loki" aria-label="Grafana Loki · {{integrations}}">Grafana Loki</a><a class="orb-tag" href="#integrations" data-source="Notion" aria-label="Notion · {{integrations}}">Notion</a><a class="orb-tag" href="#integrations" data-source="Kiwi TCMS" aria-label="Kiwi TCMS · {{integrations}}">Kiwi TCMS</a><a class="orb-tag" href="#integrations" data-source="Telegram" aria-label="Telegram · {{integrations}}">Telegram</a><a class="orb-tag" href="#integrations" data-source="Mattermost" aria-label="Mattermost · {{integrations}}">Mattermost</a><a class="orb-tag" href="#integrations" data-source="{{logs}}" aria-label="{{logs}} · {{integrations}}">{{logs}}</a><a class="orb-tag" href="#integrations" data-source="Nextcloud" aria-label="Nextcloud · {{integrations}}">Nextcloud</a><a class="orb-tag" href="#integrations" data-source="SharePoint" aria-label="SharePoint · {{integrations}}">SharePoint</a><a class="orb-tag" href="#integrations" data-source="Obsidian" aria-label="Obsidian · {{integrations}}">Obsidian</a><a class="orb-tag" href="#integrations" data-source="MySQL" aria-label="MySQL · {{integrations}}">MySQL</a><a class="orb-tag" href="#integrations" data-source="Azure DevOps" aria-label="Azure DevOps · {{integrations}}">Azure DevOps</a><a class="orb-tag" href="#integrations" data-source="S3 / MinIO" aria-label="S3 / MinIO · {{integrations}}">S3 / MinIO</a><a class="orb-tag" href="#integrations" data-source="REST API" aria-label="REST API · {{integrations}}">REST API</a><a class="orb-tag" href="#integrations" data-source="PostgreSQL" aria-label="PostgreSQL · {{integrations}}">PostgreSQL</a><a class="orb-tag" href="#integrations" data-source="{{files}}" aria-label="{{files}} · {{integrations}}">{{files}}</a><a class="orb-tag" href="#integrations" data-source="OpenSearch" aria-label="OpenSearch · {{integrations}}">OpenSearch</a><a class="orb-tag" href="#integrations" data-source="Elasticsearch" aria-label="Elasticsearch · {{integrations}}">Elasticsearch</a><a class="orb-tag" href="#integrations" data-source="Confluence" aria-label="Confluence · {{integrations}}">Confluence</a><a class="orb-tag" href="#integrations" data-source="RSS / Atom" aria-label="RSS / Atom · {{integrations}}">RSS / Atom</a><a class="orb-tag" href="#integrations" data-source="{{web}}" aria-label="{{web}} · {{integrations}}">{{web}}</a><a class="orb-tag" href="#integrations" data-source="{{custom}}" aria-label="{{custom}} · {{integrations}}">{{custom}}</a></div><div id="orbit-hint"><svg width="21" height="18" viewBox="0 0 24 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7 1 10l4 3m14-6 4 3-4 3M1 10h22"/></svg>{{rotate}}</div></div>
+</div></div></header>
+<main id="features">
+<section id="hero">
+<div class="atmos" aria-hidden="true"></div>
+<div class="lead">
+<a href="{{releaseUrl}}" aria-label="{{releaseLabel}}" class="release" target="_blank" rel="noopener"><i></i>{{releaseTag}} <span></span> Open source · Apache 2.0</a>
+<h1>{{page.headline}}</h1>
+<p><span>{{page.summary}}</span> <span>{{page.benefit}}</span></p>
+<div class="actions"><a class="btn white" href="#start"><svg><use href="#term"/></svg><span>{{page.host}}</span></a><a class="btn shade" href="#demo"><svg><use href="#play"/></svg><span>{{page.demo}}</span></a></div>
+</div>
+<div class="optic">
+<div class="beam">
+<img class="prism" src="./rag-page/prism.webp" alt="" width="2172" height="724" fetchpriority="high">
+<canvas aria-hidden="true" id="photons"></canvas>
+<div class="streams">
+<a href="#demo" data-scenario="0" class="source"><img src="./rag-page/i/slack.svg" alt="Slack"></a>
+<a href="#demo" data-scenario="1" class="source"><img src="./rag-page/i/gitlab.svg" alt="GitLab"></a>
+<a href="#demo" data-scenario="0" class="source"><img src="./rag-page/i/jira.svg" alt="Jira"></a>
+<a href="#demo" data-scenario="2" class="source"><img src="./rag-page/i/discord.svg" alt="Discord"></a>
+<a href="#demo" data-scenario="2" class="source"><img src="./rag-page/i/notion.svg" alt="Notion"></a>
+</div></div>
+<button class="saving" data-calc>
+<span class="percent">−83<span>%</span></span>
+<span class="legend"><b>{{page.tokens}}</b><span>{{page.example}}</span><svg><use href="#plus"/></svg></span>
+</button>
+</div>
+<div class="agents wrap"><div class="logos">
+<a data-guide="integrations.html#2-claude-code-"><img src="./rag-page/i/claude.svg" alt="">Claude Code</a>
+<a data-guide="integrations.html#5-codex-openai-"><img src="./rag-page/i/openai.svg" alt="">Codex</a>
+<a data-guide="integrations.html#4-cursor-"><img src="./rag-page/i/cursor.svg" alt="">Cursor</a>
+<a data-guide="integrations.html#1-opencode-проверено"><img src="./rag-page/i/opencode.svg" alt="">OpenCode</a>
+<a data-guide="integrations.html#9-gemini-cli-"><img src="./rag-page/i/gemini.svg" alt="">Gemini CLI</a>
+<a data-guide="integrations.html#10-deepseek-harness-dsh-"><img src="./rag-page/i/deepseek.svg" alt="">DeepSeek</a>
+</div></div>
 </section>
-<section id="features" data-label="features" aria-label="{{features}}" class="glass">
-<a href="https://ragengine.dev/SEARCH.html"><b><span data-t="hybrid">{{hybrid}}</span></b><span data-t="meaning">{{meaning}}</span></a>
-<a href="https://ragengine.dev/RESOURCES.html"><b><span data-t="local">{{local}}</span></b><span data-t="gpu">{{gpu}}</span></a>
-<a href="https://ragengine.dev/INDEXING.html"><b><span data-t="fresh">{{fresh}}</span></b><span data-t="sync">{{sync}}</span></a>
-<a href="https://ragengine.dev/API.html"><b><span data-t="links">{{links}}</span></b><span data-t="proof">{{proof}}</span></a>
+<div id="uses"></div>
+<section class="wrap area" id="demo">
+<div class="eyebrow">{{page.demoTitle}}</div>
+<h2>{{page.demoHeading}}</h2>
+<p class="intro">{{page.demoIntro}}</p>
+<div class="tabs" role="group" aria-label="{{page.demoTitle}}">
+<button data-scenario="0">{{page.releaseTab}}</button><button data-scenario="1">DevOps</button><button data-scenario="2">{{page.communityTab}}</button>
+</div>
+<div class="workbench">
+<div class="query"><svg><use href="#find"/></svg><span id="question"></span><small>{{page.sampleData}}</small></div>
+<div class="result">
+<div class="matches" id="matches"></div>
+<div class="answer" aria-live="polite">
+<div class="overline"><img src="./rag-page/mark.svg" alt=""><span>{{page.response}}</span></div>
+<div id="answer"></div><button class="quiet" id="openMemory"><svg><use href="#plus"/></svg><span>{{page.save}}</span></button>
+</div></div>
+</div>
 </section>
-<section id="uses" class="block split">
- <div><h2>{{findA}} <em>{{findB}}</em></h2>
- <p>{{intro}}</p>
- <div class="switcher" role="group" aria-label="{{examplesNav}}"><button aria-pressed="true">{{everyone}}</button><button aria-pressed="false">{{dev}}</button><button aria-pressed="false">DevOps</button><button aria-pressed="false">QA</button></div>
- <a class="guide" href="https://ragengine.dev/SEARCH.html">{{guide}} ↗</a></div>
- <div class="glass results" aria-live="polite" aria-atomic="true"><strong id="query">{{q0}}</strong><div class="synthesis"><b>{{sample}}</b><p id="answer-text">{{a0}}</p></div><div id="hits" aria-label="{{sources}}"></div><small>{{interactive}}</small></div>
+<section id="memory" class="wrap area duo">
+<div class="memoryArt"><img loading="lazy" src="./rag-page/archive.webp" width="1254" height="1254" alt=""><canvas id="bits" aria-hidden="true"></canvas></div>
+<div><div class="eyebrow">{{page.shared}}</div>
+<h2>{{page.memoryTitle}}</h2>
+<p class="intro">{{page.memoryText}}</p>
+<p class="aside">{{page.memoryNote}}</p>
+<button class="btn shade" id="recall">{{page.recall}}</button>
+<div class="memory-guides"><a data-guide="examples/lesson-collector.html">{{collectorLink}} ↗</a><a data-guide="examples/agent-lessons.html">{{cliLink}} ↗</a></div>
+</div>
 </section>
-<section id="architecture" class="block">
-<h2><span data-t="how">{{how}}</span></h2>
-<div id="steps" role="group" data-label="how" aria-label="{{how}}">
-<button aria-pressed="true" aria-controls="explain"><svg viewBox="0 0 32 32" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="1.45" aria-hidden="true"><path d="M4 6h9v8H4zM4 18h9v8H4zM13 10h5v12h-5M18 16h5"/><circle cx="26" cy="16" r="3"/></svg><span><span data-t="connect">{{connect}}</span><small dir="ltr">Slack · Jira · Notion</small></span></button>
-<button aria-pressed="false" aria-controls="explain"><svg viewBox="0 0 32 32" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="1.45" aria-hidden="true"><path d="m2 10 14-7 14 7-14 7zm0 6 14 7 14-7M2 22l14 7 14-7"/></svg><span><span data-t="index">{{index}}</span><small dir="ltr">FastEmbed · Qdrant</small></span></button>
-<button aria-pressed="false" aria-controls="explain"><svg viewBox="0 0 32 32" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="1.45" aria-hidden="true"><circle cx="13" cy="13" r="10"/><path d="m20 20 9 9M8 11h9m-9 4h6"/></svg><span><span data-t="search">{{search}}</span><small dir="ltr">BM25 · RRF</small></span></button>
-<button aria-pressed="false" aria-controls="explain"><svg viewBox="0 0 32 32" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="1.45" aria-hidden="true"><path d="M6 3h14l6 6v20H6zM19 3v7h7M11 15h10m-10 5h10m-10 5h5"/></svg><span><span data-t="retrieve">{{retrieve}}</span><small dir="ltr">MCP · REST</small></span></button></div>
-<p aria-live="polite" id="explain">{{connectText}}</p><p id="example" hidden></p></section>
-<section id="technologies" class="block split"><div><h2>{{serverA}} <em>{{serverB}}</em></h2><p>{{serverText}}</p><a class="guide" href="https://ragengine.dev/ARCHITECTURE.html">{{architecture}} ↗</a></div>
-<div class="folds">
-<details open><summary>{{kb}}</summary><p>{{kbText}}</p><a href="https://ragengine.dev/SOURCES.html">{{settings}} ↗</a></details>
-<details><summary>{{blue}}</summary><p>{{blueText}}</p><a href="https://ragengine.dev/INDEXING.html">{{indexing}} ↗</a></details>
-<details><summary>{{rerank}}</summary><p>{{rerankText}}</p><a href="https://ragengine.dev/PROVIDERS.html">{{models}} ↗</a></details>
-<details><summary>{{access}}</summary><p>{{accessText}}</p><a href="https://ragengine.dev/SECURITY.html">{{security}} ↗</a>　<a href="https://ragengine.dev/MONITORING.html">{{monitoring}} ↗</a></details>
-</div></section>
-<section id="integrations" class="block split">
-<div><h2>{{integrations}}</h2><p>{{integrateText}}</p><a class="guide" href="https://ragengine.dev/SOURCES.html">{{allSources}} ↗</a>
-<h3>{{clients}}</h3><p>OpenCode, Strata, Claude Code, Codex, Gemini CLI, DeepSeek Harness, Cursor, VS Code, Python SDK, TypeScript SDK.</p><a class="guide" href="https://ragengine.dev/integrations.html">{{guides}} ↗</a></div>
-<div id="sources"><div><b>{{code}}</b><p><bdi>GitHub</bdi> · <bdi>GitLab</bdi> · <bdi>Bitbucket</bdi> · <bdi>Azure DevOps</bdi> · <bdi>Gitea</bdi></p></div><div><b>{{tickets}}</b><p><bdi>Jira</bdi> · <bdi>YouTrack</bdi> · <bdi>Confluence</bdi> · <bdi>Linear</bdi> · <bdi>Notion</bdi> · <bdi>ServiceNow</bdi></p></div><div><b>{{tests}}</b><p><bdi>Kiwi TCMS</bdi> · <bdi>Qase</bdi> · <bdi>TestRail</bdi></p></div><div><b>{{logsErrors}}</b><p><bdi>Sentry</bdi> · <bdi>Grafana Loki</bdi> · <bdi>{{logs}}</bdi></p></div><div><b>{{databases}}</b><p><bdi>PostgreSQL</bdi> · <bdi>MySQL</bdi> · <bdi>Elasticsearch</bdi> · <bdi>OpenSearch</bdi></p></div><div><b>{{files}}</b><p><bdi>{{files}}</bdi> · <bdi>Obsidian</bdi> · <bdi>S3 / MinIO</bdi> · <bdi>Nextcloud</bdi> · <bdi>SharePoint</bdi> · <bdi>Google Drive</bdi></p></div><div><b>{{chats}}</b><p><bdi>Slack</bdi> · <bdi>Microsoft Teams</bdi> · <bdi>Discord</bdi> · <bdi>Telegram</bdi> · <bdi>Mattermost</bdi></p></div><div><b>{{webApi}}</b><p><bdi>{{web}}</bdi> · <bdi>RSS / Atom</bdi> · <bdi>REST API</bdi> · <bdi>{{custom}}</bdi></p></div></div></section>
-<section id="start" class="block">
-<div><h2><span data-t="quick">{{quick}}</span></h2><p><span data-t="config">{{config}}</span></p><a class="guide" href="https://ragengine.dev/QUICKSTART.html"><span data-t="docs">{{docs}}</span> ↗</a></div>
-<div class="terminal glass">
-<div class="bar"><div id="modes"><button aria-pressed="true"><span data-t="setup">{{setup}}</span></button><button aria-pressed="false"><span data-t="launch">{{launch}}</span></button><button aria-pressed="false">MCP</button><button aria-pressed="false">REST</button></div><button id="copy" aria-live="polite"><span data-t="copy">{{copy}}</span></button></div>
-<pre dir="ltr" tabindex="0"><code id="start-code">git clone https://github.com/Ascaronus/RAG.git
-cd RAG
-cp .env.example .env
-chmod 600 .env</code></pre></div>
-</section><section id="contact"><div><h2>{{contacts}}</h2><p>Igor Demin · <a href="https://github.com/Ascaronus">@Ascaronus ↗</a></p></div>
-<div class="lines"><a href="mailto:vicommsk@gmail.com"><small><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3.2 6 7.7 6.3a1.75 1.75 0 0 0 2.2 0L20.8 6"/></svg>{{email}}</small>vicommsk@gmail.com<span aria-hidden="true">↗</span></a><a href="https://discord.com/users/510544732620062721" target="_blank" rel="noopener noreferrer"><small><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.1 5.1q2-1 4.3-1.3l.6 1.3q2-.3 4 0l.6-1.3q2.3.3 4.3 1.3Q23 11 23 17q-2.6 2.1-5.9 3.1L16 18.2q1.3-.5 2.3-1.3l-.6-.4a12.3 12.3 0 0 1-11.4 0l-.6.4q1 .8 2.3 1.3l-1.1 1.9Q3.6 19.1 1 17 1 11 5.1 5.1ZM8.4 10.4a1.95 2.25 0 1 0 .02 4.5 1.95 2.25 0 1 0-.02-4.5Zm7.2 0a1.95 2.25 0 1 0 .02 4.5 1.95 2.25 0 1 0-.02-4.5Z"/></svg>Discord</small>@giper_kh<span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/deminigor/" target="_blank" rel="noopener noreferrer"><small><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 2h16q2 0 2 2v16q0 2-2 2H4q-2 0-2-2V4q0-2 2-2ZM5 9.4h3V19H5ZM6.5 5a1.73 1.73 0 1 0 .01 3.46A1.73 1.73 0 0 0 6.5 5Zm3.6 4.4V19h3v-5.2c0-2.7 3.3-2.9 3.3-.1V19h3v-6q0-3.9-3.5-3.9c-1.4 0-2.2.7-2.9 1.5V9.4Z"/></svg>LinkedIn</small>Igor Demin<span aria-hidden="true">↗</span></a></div></section>
-<dialog id="donation" aria-labelledby="fund-title">
-<section class="fund-head">
-<h2 id="fund-title" tabindex="-1" autofocus>{{supportHeading}}</h2>
-<button aria-label="{{close}}" class="x"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4L16 16M4 16L16 4"/></svg></button>
+<section id="tokens" class="wrap area duo">
+<div><div class="eyebrow">{{page.tokenUsage}}</div>
+<h2>{{page.tokensTitle}}</h2>
+<p class="intro">{{page.tokensText}}</p>
+<button data-calc class="btn shade">{{page.tryNumbers}}</button></div>
+<div class="measure">
+<div class="overline">{{page.tokenLabel}}</div>
+<div class="bound"><span>{{page.fullFiles}}</span><b>65 000</b></div><div class="bar"></div>
+<div class="bound"><span>{{page.withEngine}}</span><b>11 000</b></div><div class="bar reduced"></div>
+<p class="aside">{{page.savingsNote}}</p>
+</div>
 </section>
-<section class="fund-body">
-<details class="evolution">
-<summary>
-<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="m2 7 10-5 10 5-10 5Z" fill="currentColor" fill-opacity=".18"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg>
-<span>{{evolution}}</span> <small dir="ltr">{{tierRange}}</small>
-<svg class="fold-arrow" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" fill="none"/></svg>
-</summary>
-<p>{{tierNote}}</p>
-<ol><!-- support tiers --></ol>
-</details>
-<a class="sponsors" href="https://github.com/sponsors/Ascaronus" target="_blank" rel="noopener noreferrer">
-<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3.7 12.5C-1.7 6.8 6.1-0.9 12 5.3c5.9-6.2 13.7 1.5 8.3 7.2Z"/></svg>
-<div><bdi lang="en">GitHub Sponsors</bdi><small>{{frequency}}</small></div>
-<span>{{sponsorAction}} <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></span>
-</a>
-<section class="transfer" aria-labelledby="network-label">
-<h3 id="network-label">{{payment}}</h3>
-<section class="nets" role="group" aria-labelledby="network-label">
-<button data-net="TON" aria-pressed="true" aria-controls="pay-TON"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0098ea"/><path d="M12 18.5 5.6 7.9Q5 6.5 6.6 6.5H17.4Q19 6.5 18.4 7.9L12 18.5V6.5" fill="none" stroke="white" stroke-width="1.7" stroke-linejoin="round"/></svg><span dir="ltr">TON <small>(The Open Network)</small></span></button>
-<button data-net="TRON" aria-pressed="false" aria-controls="pay-TRON"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#ec1728"/><path d="M5 5 16.1 7 19.5 10 11 19.7ZM5 5 12.4 11 19.5 10M11 19.7 12.4 11 16.1 7" fill="none" stroke="white" stroke-width="1.25" stroke-linejoin="round"/></svg><span dir="ltr">TRON <small>(TRC-20)</small></span></button></section>
-<section class="wallet">
-<section id="pay-info" aria-live="polite" aria-atomic="true"><figure id="pay-TON"><img class="payqr" src="./rag-page/ton.svg" width="225" height="225" alt="QR · TON (The Open Network)"><figcaption><bdi class="asset" dir="ltr">Gram (GRAM) · USDT</bdi><span>{{address}}</span><code dir="ltr">UQBdm8vB0PMmJnxB3kMDd106bVgHURMZYSVCCcg91X5_caDO</code></figcaption></figure><figure id="pay-TRON" hidden><img class="payqr" src="./rag-page/tron.svg" width="225" height="225" alt="QR · TRON (TRC-20)"><figcaption><bdi class="asset" dir="ltr">USDT</bdi><span>{{address}}</span><code dir="ltr">TM61Q84avv3yRxpbcAH7zkmQzxuPjZVpHX</code></figcaption></figure></section>
-<button id="wallet-copy"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><rect x="2" y="6" width="12" height="12" rx="3"/><path d="M6 6V5Q6 2 9 2H15Q18 2 18 5V11Q18 14 15 14H14"/></svg><span aria-live="polite">{{copyAddress}}</span></button>
+<div id="integrations"></div>
+<section class="area wrap" id="connect">
+<div class="eyebrow">{{page.connections}}</div>
+<h2>{{page.servicesHeading}}</h2>
+<p class="intro">{{page.servicesBody}}</p>
+<div class="wall" id="wall">
+<a data-guide="SOURCES.html"><img alt="" src="./rag-page/i/gitlab.svg">GitLab</a>
+<a data-guide="SOURCES.html"><img alt="" src="./rag-page/i/jira.svg">Jira</a>
+<a data-guide="SOURCES.html"><img alt="" src="./rag-page/i/slack.svg">Slack</a>
+<a data-guide="SOURCES.html"><img alt="" src="./rag-page/i/github.svg">GitHub</a>
+<a data-guide="SOURCES.html"><img alt="" src="./rag-page/i/notion.svg">Notion</a>
+<a data-guide="SOURCES.html"><img alt="" src="./rag-page/i/discord.svg">Discord</a>
+<a data-guide="SOURCES.html"><img alt="" src="./rag-page/i/confluence.svg">Confluence</a>
+<a data-guide="SOURCES.html"><img alt="" src="./rag-page/i/sentry.svg">Sentry</a>
+<a data-guide="SOURCES.html"><img alt="" src="./rag-page/i/elasticsearch.svg">Elasticsearch</a>
+<a data-guide="SOURCES.html"><img alt="" src="./rag-page/i/postgresql.svg">PostgreSQL</a>
+<a data-guide="SOURCES.html"><img alt="" src="./rag-page/i/mysql.svg">MySQL</a>
+<a data-guide="SOURCES.html"><img alt="" src="./rag-page/i/drive.svg">Google Drive</a>
+</div>
+<div class="actions"><a class="btn shade" data-guide="SOURCES.html">{{page.allSources}}</a><a class="plain" data-guide="integrations.html">{{page.agentSetup}}</a></div>
 </section>
-<p class="qr-hint">{{qrHint}}</p>
-<p class="warn"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="m12 2 9 4v6q-1 7-9 10-8-3-9-10V6Z"/><path d="m8 12 3 3 5-6"/></svg>{{warning}}</p>
+<section id="start">
+<div class="horizon"></div><div class="wrap">
+<div class="eyebrow">Docker Compose · MCP · REST API</div>
+<h2>{{page.run}}</h2>
+<p class="intro">{{page.install}}</p>
+<div class="command"><code id="cmd">git clone https://github.com/Ascaronus/RAG.git</code><button id="copy" aria-label="{{copy}}"><svg><use href="#copy-glyph"/></svg></button></div>
+<div class="actions"><a class="btn white" data-guide="QUICKSTART.html">{{page.setupGuide}}</a><a class="btn shade" href="https://github.com/Ascaronus/RAG"><img src="./rag-page/i/github.svg" alt="">GitHub</a></div></div>
 </section>
-</section>
-</dialog>
 </main>
-<footer><section class="foot-support" aria-labelledby="support-title"><div class="support-intro"><span class="gold-star" aria-hidden="true"><img loading="lazy" decoding="async" width="491" height="370" src="./rag-page/star.webp" alt=""></span><div><h2 id="support-title">{{using}}</h2><p>{{supportText}}</p></div></div><div class="backing" role="group" aria-label="{{support}}">
-<a id="foot-star" href="https://github.com/Ascaronus/RAG" target="_blank" rel="noopener" aria-label="{{star}}" title="{{star}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.4 7 1-5.1 5 1.2 7L12 18l-6.2 3.4 1.2-7-5.1-5 7-1z"/></svg><span>{{star}}</span></a>
-<button id="foot-fund" aria-haspopup="dialog" title="GitHub Sponsors · TON · TRON"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 5.5V8m0 8v2.5M15 8H10.8a2 2 0 0 0 0 4h2.4a2 2 0 0 1 0 4H9"/></svg><span>{{donate}}</span></button>
+<footer id="community">
+<div class="wrap community">
+ <a class="community-link star-area" href="https://github.com/Ascaronus/RAG" target="_blank" rel="noopener">
+  <span class="badge-art"><img src="./rag-page/i/starlight.svg" alt=""></span>
+  <span class="badge-copy"><strong>{{support.star}}</strong><span>{{support.starInfo}}</span></span>
+ </a>
+ <button id="foot-fund" class="community-link give-area" data-fund aria-haspopup="dialog">
+  <span class="badge-art"><img src="./rag-page/i/coin.svg" alt=""></span>
+  <span class="badge-copy"><strong>{{support.give}}</strong><span dir="ltr">{{support.fundInfo}}</span></span>
+ </button>
 </div>
-</section><a class="brand" aria-label="RAG" href="#main" dir="ltr"><svg aria-hidden="true" width="38" height="38" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 44 44"><path d="M 1 7 L 9 1 V 4 L 4 8 V 35 H 1 Z" fill="var(--note)"/><path d="M 5.7 8 L 14 1 V 3.5 H 21 C 27.2 3.5 31.5 8.1 31.5 14 C 31.5 17.6 29.8 20.7 27.1 22.8 L 23.15 18.85 C 24.1 17.6 24.65 16.1 24.65 14.5 C 24.65 10.45 21.45 7.25 17.5 7.25 C 13.55 7.25 10.35 10.45 10.35 14.5 C 10.35 18.55 13.55 21.75 17.5 21.75 C 18.9 21.75 20.25 21.35 21.35 20.6 L 35 35 H 25.1 L 15.9 25 H 11.4 V 35 H 5.7 Z" fill="var(--fg)"/></svg> RAG</a><div class="foot"><a href="#report" aria-haspopup="dialog" aria-controls="report">{{report}}</a><a href="#contribute" aria-haspopup="dialog" aria-controls="contribute">{{contribute}}</a>
-<a href="#main"><span data-t="website">{{website}}</span></a><a id="docs" href="https://ragengine.dev/README.html"><span data-t="docs">{{docs}}</span></a><a href="https://github.com/Ascaronus/RAG">GitHub</a><a href="#license" aria-haspopup="dialog" aria-controls="license"><span data-t="license">{{license}}</span> · Apache 2.0</a><a href="#contact"><span data-t="contacts">{{contacts}}</span></a><a id="privacy" href="https://github.com/Ascaronus/RAG/blob/main/PRIVACY.ru.md"><span data-t="privacy">{{privacy}}</span></a></div></footer>
-<dialog id="walkthrough" class="glass" aria-labelledby="demo-title" aria-describedby="demo-text"><div><span id="demo-title"><span data-t="demo">{{demo}}</span> · OpenCode</span><button id="close" class="icon" data-label="close" aria-label="{{close}}"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
-<section class="demo-body">
-  <small data-t="interactive">{{interactive}}</small>
-  <div class="route" dir="ltr" aria-hidden="true">
-    <span class="endpoint"><svg viewBox="0 0 28 28"><rect x="2" y="5" width="24" height="18" rx="4"/><path d="m7 11 4 3-4 3m7 0h6"/></svg>OpenCode</span>
-    <i></i><svg id="mini-core" viewBox="0 0 640 600"></svg><i></i>
-    <span class="endpoint"><svg viewBox="0 0 28 28"><path d="M6 2h10l6 6v18H6zm10 0v7h6M10 14h8m-8 5h6"/></svg>Jira</span>
-  </div>
-  <div id="demo-steps">
-    <button data-t="question">{{question}}</button>
-    <button data-t="search">{{search}}</button>
-    <button data-t="answer">{{answer}}</button>
-  </div>
-  <div aria-live="polite">
-    <p id="demo-text"></p>
-    <div id="lookup" dir="ltr" hidden>search_code(query="APP-218")</div><div class="glass sample"><div><span dir="ltr" id="filename"></span><button id="sample-copy" data-t="copy">{{copy}}</button></div><pre tabindex="0"><code id="sample"></code></pre></div>
-  </div>
-  <div class="demo-actions"><button id="ticket" hidden dir="ltr">Jira · APP-218</button><a id="demo-source" href="https://ragengine.dev/MCP.html" dir="ltr">MCP.md ↗</a><button id="advance" class="pill primary" data-t="next">{{next}}</button></div>
-</section></dialog>
+<div class="wrap foot-end" id="contact">
+ <a class="brand" href="#home" aria-label="RAG Engine"><img src="./rag-page/mark.svg" alt=""><img class="logotype" src="./rag-page/wordmark.svg" alt=""><span class="brand-string">RAG </span><span class="brand-engine">Engine</span></a>
+ <div class="touch" role="group" aria-label="{{support.contacts}}"><a href="mailto:vicommsk@gmail.com" aria-label="Email · vicommsk@gmail.com" title="Email · vicommsk@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg><bdi dir="ltr">vicommsk@gmail.com</bdi></a>
+<a href="https://discord.com/users/510544732620062721" target="_blank" rel="noopener" aria-label="Discord · @giper_kh" title="Discord · @giper_kh"><img src="./rag-page/i/discord.svg" alt=""><bdi dir="ltr">@giper_kh</bdi></a>
+<a href="https://www.linkedin.com/in/deminigor/" target="_blank" rel="noopener" aria-label="LinkedIn · Igor Demin" title="LinkedIn · Igor Demin"><svg aria-hidden="true"><use href="#linkedin"/></svg><bdi dir="ltr">Igor Demin</bdi></a></div>
+ <div class="policies"><a href="https://github.com/Ascaronus/RAG" target="_blank" rel="noopener"><img alt="" src="./rag-page/i/github.svg">GitHub</a><a data-guide="SECURITY.html">{{page.security}}</a></div>
+</div>
+<div class="wrap more">
+ <a href="#report" aria-haspopup="dialog">{{report}}</a>
+ <a href="#contribute" aria-haspopup="dialog">{{contribute}}</a>
+ <a href="#license" aria-haspopup="dialog">{{license}} · Apache 2.0</a>
+ <a id="privacy" href="#policy" aria-haspopup="dialog">{{privacy}}</a>
+</div>
+</footer>
+<dialog id="donation" aria-labelledby="fund-title">
+<div class="fund-bar">
+ <h3 id="fund-title" tabindex="-1" autofocus>{{support.title}}</h3>
+ <button class="close" aria-label="{{close}}"><svg aria-hidden="true"><use href="#close"/></svg></button>
+</div>
+<a class="sponsor-profile" id="github-sponsors" href="https://github.com/sponsors/Ascaronus" target="_blank" rel="noopener noreferrer">
+ <img class="sponsor-mark" src="./rag-page/i/coin.svg" width="84" height="76" alt="">
+ <span class="sponsor-copy">
+  <strong dir="ltr">GitHub Sponsors</strong>
+  <span>{{support.frequency}}</span>
+ </span>
+ <span class="sponsor-cta">
+  <img src="./rag-page/i/github.svg" width="17" height="17" alt="">
+  <span>{{support.sponsorAction}}</span>
+  <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M4 4h12v12"/></svg>
+ </span>
+</a>
+<details class="evolution" id="evolution">
+ <summary>
+  <span class="levels-icon" aria-hidden="true"><!-- tier meter --></span>
+  <span class="levels-title">{{support.evolution}}</span>
+  <bdi class="levels-range" id="tier-range" dir="ltr">{{tierRange}}</bdi>
+  <svg class="levels-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+ </summary>
+ <div class="levels-sheet">
+  <p>{{support.tierNote}}</p>
+  <ol id="tier-list"><!-- support tiers --></ol>
+ </div>
+</details>
+<p class="pay-kicker" id="fund-context">{{support.payment}}</p>
+<div id="networks" aria-describedby="fund-context" role="group" aria-label="{{support.network}}" dir="ltr">
+ <button type="button" id="pay-TON" data-network="TON" aria-pressed="true"><svg aria-hidden="true"><use href="#ton"/></svg>TON</button>
+ <button type="button" id="pay-TRON" data-network="TRON" aria-pressed="false"><svg aria-hidden="true"><use href="#tron"/></svg>TRON</button>
+</div>
+<div id="receiver" aria-live="polite" aria-atomic="true">
+ <div class="qr-paper"><img width="184" height="184" id="wallet-qr" alt=""></div>
+ <div id="asset" dir="ltr"></div>
+ <div class="account"><code dir="ltr" id="wallet-address" tabindex="0" translate="no"></code></div>
+</div>
+<button id="copy-address" class="btn white" aria-labelledby="copy-caption"><span id="copy-state"><svg aria-hidden="true"><use href="#copy-glyph"/></svg></span><span id="copy-caption" aria-live="polite">{{support.copyAddress}}</span></button>
+<p id="wallet-tip"></p>
+</dialog>
+<dialog id="calculator" aria-labelledby="calcTitle">
+<button class="close" aria-label="{{close}}"><svg><use href="#close"/></svg></button>
+<div class="eyebrow">{{page.calcExample}}</div>
+<h3 id="calcTitle">{{page.calcTitle}}</h3>
+<div class="large"><span id="rate">−83%</span><span id="amount"></span></div>
+<label for="volume"><span>{{page.entire}}</span><output id="v1"></output></label>
+<input id="volume" type="range" min="1000" max="180000" step="1000" value="60000">
+<label for="portion"><span>{{page.excerpts}}</span><output id="v2"></output></label>
+<input id="portion" type="range" min="0" max="60000" step="500" value="6000">
+<label for="fixed"><span>{{page.fixed}}</span><output id="v3"></output></label>
+<input id="fixed" type="range" min="500" max="30000" step="500" value="5000">
+<p class="aside">{{page.calcNote}}</p>
+<button class="plain" id="reset">{{page.reset}}</button>
+</dialog>
+<dialog id="lesson" aria-labelledby="lessonTitle"><button class="close" aria-label="{{close}}"><svg><use href="#close"/></svg></button><div class="eyebrow">{{page.lessonDemo}}</div><div id="steps"></div></dialog>
 <dialog class="resource" id="report" aria-labelledby="report-title">
   <div class="resource-head">
     <h2 id="report-title">{{report}}</h2>
-    <button class="x" type="button" aria-label="{{close}}" autofocus>✕</button>
+    <button class="close" type="button" aria-label="{{close}}" autofocus>✕</button>
   </div>
   <section class="resource-body">
     <ol>
@@ -186,7 +261,7 @@ chmod 600 .env</code></pre></div>
       <li>{{bugPrivacy}}</li>
     </ol>
     <div class="resource-links">
-      <a class="pill primary" href="https://github.com/Ascaronus/RAG/issues/new?template=bug_report.yml" target="_blank" rel="noopener noreferrer">{{bugOpen}} <span aria-hidden="true">↗</span></a>
+      <a class="btn white" href="https://github.com/Ascaronus/RAG/issues/new?template=bug_report.yml" target="_blank" rel="noopener noreferrer">{{bugOpen}} <span aria-hidden="true">↗</span></a>
     </div>
     <a class="security-link" href="https://github.com/Ascaronus/RAG/security/advisories/new" target="_blank" rel="noopener noreferrer">{{bugSecurity}} <span aria-hidden="true">↗</span></a>
   </section>
@@ -194,7 +269,7 @@ chmod 600 .env</code></pre></div>
 <dialog class="resource" id="contribute" aria-labelledby="contribute-title">
   <div class="resource-head">
     <h2 id="contribute-title">{{contribute}}</h2>
-    <button class="x" type="button" aria-label="{{close}}" autofocus>✕</button>
+    <button class="close" type="button" aria-label="{{close}}" autofocus>✕</button>
   </div>
   <section class="resource-body">
     <ol>
@@ -209,7 +284,7 @@ python -m pytest tests/</code></pre>
       <li>{{contribPR}}</li>
     </ol>
     <div class="resource-links">
-      <a class="pill primary" href="https://github.com/Ascaronus/RAG/fork" target="_blank" rel="noopener noreferrer">{{projectFork}} <span aria-hidden="true">↗</span></a>
+      <a class="btn white" href="https://github.com/Ascaronus/RAG/fork" target="_blank" rel="noopener noreferrer">{{projectFork}} <span aria-hidden="true">↗</span></a>
       <a href="https://github.com/Ascaronus/RAG/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer"><bdi>CONTRIBUTING.md · RU</bdi> <span aria-hidden="true">↗</span></a>
     </div>
   </section>
@@ -217,7 +292,7 @@ python -m pytest tests/</code></pre>
 <dialog class="resource" id="license" aria-labelledby="license-title">
   <div class="resource-head">
     <h2 id="license-title">{{license}} · <bdi>Apache 2.0</bdi></h2>
-    <button class="x" type="button" aria-label="{{close}}" autofocus>✕</button>
+    <button class="close" type="button" aria-label="{{close}}" autofocus>✕</button>
   </div>
   <section class="resource-body" lang="en" dir="ltr">
     <a href="https://github.com/Ascaronus/RAG/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GitHub · LICENSE <span aria-hidden="true">↗</span></a>
@@ -225,7 +300,7 @@ python -m pytest tests/</code></pre>
   </section>
 </dialog>
 <dialog id="policy" aria-labelledby="policy-title">
-<div><strong id="policy-title" data-t="privacy">{{privacy}}</strong><button class="icon" data-label="close" aria-label="{{close}}" type="button">✕</button></div>
+<div><strong id="policy-title">{{privacy}}</strong><button class="close" aria-label="{{close}}" type="button">✕</button></div>
 <div class="originals" dir="ltr"><a href="https://github.com/Ascaronus/RAG/blob/main/PRIVACY.md" lang="en">English · PRIVACY.md</a><a href="https://github.com/Ascaronus/RAG/blob/main/PRIVACY.ru.md" lang="ru">Русский · PRIVACY.ru.md</a></div>
 <article dir="ltr"></article>
 </dialog>

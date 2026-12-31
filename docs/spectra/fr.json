@@ -1,0 +1,218 @@
+{
+  "page": {
+    "how": "Fonctionnement",
+    "memory": "Mémoire",
+    "integrations": "Intégrations",
+    "docs": "Documentation",
+    "headline": "Votre projet en contexte",
+    "summary": "Les agents IA cherchent dans le code, les tickets et les discussions.",
+    "benefit": "Ils réutilisent les solutions de l’équipe et consomment moins de tokens.",
+    "host": "Auto-héberger",
+    "demo": "Voir la démo",
+    "tokens": "tokens en entrée",
+    "example": "Exemple de calcul",
+    "demoTitle": "Exemples",
+    "demoHeading": "Une question pour toutes vos sources",
+    "demoIntro": "RAG extrait des passages de plusieurs sources. Votre assistant IA en tire une réponse. Choisissez un exemple pour voir les deux étapes.",
+    "releaseTab": "Développement",
+    "communityTab": "Pour tous",
+    "sampleData": "Exemple fictif",
+    "response": "Exemple de réponse",
+    "save": "Enregistrer la solution",
+    "shared": "Mémoire partagée",
+    "memoryTitle": "Nouveau chat. Même projet.",
+    "memoryText": "Les tests échouent encore uniquement en CI ? La dernière fois, une mise à jour de Node.js a suffi. L’agent peut retrouver cette note et suggérer de vérifier la version.",
+    "memoryNote": "Si la collecte est activée, l’agent prépare un brouillon. Pendant la session, vous décidez de le publier, de le retirer ou de le conserver et vous choisissez qui peut le consulter. Seules les notes confirmées apparaissent dans les résultats.",
+    "recall": "Exemples",
+    "tokenUsage": "Consommation de tokens",
+    "tokensTitle": "Juste les lignes utiles",
+    "tokensText": "Sur 60 000 tokens de code et de documentation, seuls 6 000 sont retenus. La question et les consignes ajoutent 5 000 tokens dans les deux cas.",
+    "tryNumbers": "Faire le calcul",
+    "tokenLabel": "Tokens en entrée dans cet exemple",
+    "fullFiles": "Sans RAG",
+    "withEngine": "Avec RAG",
+    "savingsNote": "Le gain dépend des résultats et du comportement de l’agent. Relire les fichiers en entier peut annuler ce gain.",
+    "connections": "Intégrations",
+    "servicesHeading": "Les outils de votre équipe",
+    "servicesBody": "Sélectionnez les canaux, projets et documents à parcourir. Ajoutez des sources selon vos besoins.",
+    "allSources": "Toutes les sources",
+    "agentSetup": "Agents IA et SDK",
+    "run": "Sur votre propre serveur",
+    "install": "La recherche utilise le processeur, sans GPU ni modèle de langage. Connectez votre assistant via MCP ou utilisez l’API REST. Qdrant ou SQLite stocke les vecteurs.",
+    "setupGuide": "Démarrage rapide",
+    "security": "Sécurité",
+    "calcExample": "Exemple de calcul",
+    "calcTitle": "Tokens en entrée",
+    "entire": "Documents complets",
+    "excerpts": "Extraits retenus",
+    "fixed": "Consignes et question",
+    "calcNote": "Le gain dépend des résultats et du comportement de l’agent. Relire les fichiers en entier peut annuler ce gain.",
+    "reset": "Recommencer",
+    "lessonDemo": "Mémoire partagée"
+  },
+  "support": {
+    "give": "Faire un don",
+    "starInfo": "Cliquez sur Star sur la page GitHub de RAG Engine.",
+    "fundInfo": "GitHub Sponsors · TON · TRON",
+    "network": "Réseau",
+    "note": "Choisissez le montant dans votre portefeuille. Utilisez uniquement le réseau {net}.",
+    "title": "Don à RAG Engine",
+    "contacts": "Contact",
+    "star": "Étoile sur GitHub",
+    "close": "Fermer",
+    "address": "Adresse du portefeuille",
+    "manual": "Copiez l’adresse sélectionnée",
+    "copyAddress": "Copier l’adresse",
+    "copied": "Copié",
+    "payment": "Don ponctuel en cryptomonnaie",
+    "warning": "Vérifiez le réseau et l’adresse avant l’envoi.",
+    "evolution": "Évolution du projet",
+    "frequency": "Une fois ou chaque mois",
+    "sponsorAction": "Soutenir",
+    "tierNote": "Montants mensuels suggérés en dollars américains. Chaque don soutient l’ensemble du projet.",
+    "stages": [
+      [
+        "Maintenance",
+        "Assurer le fonctionnement de RAG Engine"
+      ],
+      [
+        "Stabilité",
+        "Corriger les bugs et améliorer les guides"
+      ],
+      [
+        "Recherche",
+        "Comparer les méthodes de recherche sur des requêtes réelles"
+      ],
+      [
+        "Rapidité",
+        "Réduire la latence et la mémoire utilisée"
+      ],
+      [
+        "Expérimentation",
+        "Tester de nouveaux modes de classement"
+      ],
+      [
+        "Mise à l’échelle",
+        "Indexer de plus grandes collections"
+      ],
+      [
+        "Tests",
+        "Tester les versions sur des machines variées"
+      ],
+      [
+        "Cœur du moteur",
+        "Faire évoluer le cœur du moteur en continu"
+      ],
+      [
+        "Écosystème",
+        "Soutenir durablement tout l’écosystème"
+      ]
+    ]
+  },
+  "demo": {
+    "scenarios": [
+      {
+        "q": "Pourquoi l’import s’arrête-t-il à 10 000 lignes ?",
+        "hits": [
+          [
+            "jira",
+            "Jira",
+            "IMP-248",
+            "Le rapport affiche 10 000 lignes sur 12 000."
+          ],
+          [
+            "confluence",
+            "Confluence",
+            "Import",
+            "Former des lots de 10 000 lignes."
+          ],
+          [
+            "slack",
+            "Slack",
+            "#dev",
+            "Le deuxième lot ne démarre pas. Vérifions la file d’attente des tâches."
+          ]
+        ],
+        "answers": [
+          "La limite dans import/limits.py concerne chaque lot. Vérifiez la file des 2 000 lignes restantes.",
+          "",
+          ""
+        ],
+        "lesson": "La limite dans import/limits.py concerne chaque lot. Vérifiez la file des 2 000 lignes restantes.",
+        "next": "Pourquoi l’import s’arrête-t-il à 10 000 lignes ?"
+      },
+      {
+        "q": "Quand les erreurs de paiement ont-elles commencé ?",
+        "hits": [
+          [
+            "sentry",
+            "Sentry",
+            "ReadTimeout",
+            "Premier ReadTimeout à 14 h 06 UTC."
+          ],
+          [
+            "elastic",
+            "Elasticsearch",
+            "api.production",
+            "14:06:12 UTC · Délai de 2 secondes dépassé."
+          ],
+          [
+            "azure",
+            "Azure DevOps",
+            "PR #384",
+            "13:58 UTC · Délai réduit de 5 à 2 secondes."
+          ]
+        ],
+        "answers": [
+          "À 14 h 06 UTC, huit minutes après la PR #384. Vérifiez le délai de deux secondes. La cause reste à confirmer.",
+          "",
+          ""
+        ],
+        "lesson": "À 14 h 06 UTC, huit minutes après la PR #384. Vérifiez le délai de deux secondes. La cause reste à confirmer.",
+        "next": "Quand les erreurs de paiement ont-elles commencé ?"
+      },
+      {
+        "q": "Comment obtenir un accès anticipé ?",
+        "hits": [
+          [
+            "discord",
+            "Discord",
+            "#beta",
+            "Formulaire épinglé. Invitations par mail le vendredi."
+          ],
+          [
+            "notion",
+            "Notion",
+            "Beta",
+            "Fin des demandes le 12 juin. Inscription libre le 18 juin."
+          ],
+          [
+            "slack",
+            "Slack",
+            "#community",
+            "Accès sur demande avant le lancement."
+          ]
+        ],
+        "answers": [
+          "Remplissez le formulaire épinglé dans Discord avant le 12 juin. Vérifiez vos mails vendredi. Inscription libre le 18 juin.",
+          "",
+          ""
+        ],
+        "lesson": "Remplissez le formulaire épinglé dans Discord avant le 12 juin. Vérifiez vos mails vendredi. Inscription libre le 18 juin.",
+        "next": "Comment obtenir un accès anticipé ?"
+      }
+    ],
+    "steps": [
+      "Brouillon",
+      "Solution enregistrée",
+      "Nouveau chat avec Codex",
+      "Confirmer",
+      "Interroger Codex",
+      "Terminer la démo",
+      "Cette démo fonctionne dans votre navigateur. Seules les notes confirmées sont visibles dans la recherche.",
+      "Sources"
+    ],
+    "memoryBenefit": "Les agents retrouvent les solutions enregistrées dans un nouveau chat.",
+    "setup": "Configuration"
+  }
+}

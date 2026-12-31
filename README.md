@@ -14,7 +14,11 @@ Requires Node.js 24 and a full Git checkout. No npm dependencies are required.
 node scripts/build-pages.cjs
 ```
 
-The generated static website is in `build/pages/`. Serve this directory with a local HTTP server to preview all 15 languages. The HTML template and assets are in `docs/`.
+The generated static website is in `build/pages/`. Serve this directory with a local HTTP server to preview all 15 languages. The Spectra template is in `docs/index.html`. Edit the localized landing text, examples and sponsorship levels in `docs/spectra/<language>.json`. Shared navigation, SEO and resource strings live in `docs/rag-page/locales/`. Every page is rendered in its language before it is served. The browser loads only the current language’s demo and wallet messages.
+
+The default landing page is English at `/`. Unprefixed guides retain their historical Russian URLs. For example, the English guide is `/en/README.html` and the Russian guide is `/README.html`. The documentation renderer reuses the landing page’s navigation, contact destinations and support actions. The production verifier checks these links, including the integration section anchors.
+
+`docs/rag-page/page.js` handles interactive controls and `scene.js` renders motion above the original prism and memory illustrations. Reduced motion, offscreen canvases and open dialogs suspend the animation. Keep both QR images synchronized with the exact addresses in `page.js` when changing recipients.
 
 ## Deployment
 
@@ -30,7 +34,7 @@ Pages builds fetch the latest published RAG release from GitHub once and render 
 
 Keep one UTC `lastmod` on each published URL. Both Pages checkouts need
 `fetch-depth: 0`. The landing build reads the latest first-parent commit
-for the shared HTML, embedded license and the current language file.
+for the shared HTML, embedded license and the two current language files.
 A changed template can affect every language. Stylesheets, build scripts,
 release badges and deployment times do not advance the dates.
 

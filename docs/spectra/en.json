@@ -1,0 +1,218 @@
+{
+  "page": {
+    "how": "How it works",
+    "memory": "Memory",
+    "integrations": "Integrations",
+    "docs": "Docs",
+    "headline": "Your project in context",
+    "summary": "Give AI agents a single search across code, tickets and chats.",
+    "benefit": "They share what your team has learned and use fewer tokens.",
+    "host": "Self-host",
+    "demo": "See it in action",
+    "tokens": "input tokens",
+    "example": "Example calculation",
+    "demoTitle": "Search demo",
+    "demoHeading": "One question across all your tools",
+    "demoIntro": "RAG Engine retrieves the excerpts. Your assistant writes the answer. Select a citation to see the source.",
+    "releaseTab": "Release",
+    "communityTab": "Community",
+    "sampleData": "Sample data",
+    "response": "Assistant response",
+    "save": "Save as a lesson",
+    "shared": "Shared memory",
+    "memoryTitle": "New chat. Same project.",
+    "memoryText": "Confirm a fix in Claude Code. The next time that error occurs, Codex can find the fix with its original sources. You control who can see it.",
+    "memoryNote": "Memory and automatic draft collection are opt-in. Only confirmed lessons appear in memory search.",
+    "recall": "See how memory works",
+    "tokenUsage": "Token usage",
+    "tokensTitle": "Give the model just the lines it needs",
+    "tokensText": "Here, 60,000 tokens of code and docs become 6,000 tokens of excerpts. The question and instructions add 5,000 tokens in both cases.",
+    "tryNumbers": "Try your own numbers",
+    "tokenLabel": "Input tokens · example",
+    "fullFiles": "Entire files",
+    "withEngine": "With RAG Engine",
+    "savingsNote": "Actual savings depend on what the agent reads. Reading all the files again can erase the savings.",
+    "connections": "Integrations",
+    "servicesHeading": "Where your team works",
+    "servicesBody": "Connect a repository, channel or project. Choose what goes into the index and which knowledge bases each API key can search.",
+    "allSources": "All sources",
+    "agentSetup": "Agent setup",
+    "run": "Run on your own server",
+    "install": "Search runs on CPU without a GPU or a built-in LLM. Clone the project, then follow the setup guide to configure access keys and choose your first source.",
+    "setupGuide": "Setup guide",
+    "security": "Security",
+    "calcExample": "Example calculation",
+    "calcTitle": "Input tokens",
+    "entire": "Entire documents",
+    "excerpts": "Selected excerpts",
+    "fixed": "Question and instructions",
+    "calcNote": "This compares the input for one request. It excludes the response and additional calls. Actual usage depends on the agent and search results.",
+    "reset": "Reset example",
+    "lessonDemo": "Shared memory demo"
+  },
+  "support": {
+    "give": "Donate",
+    "starInfo": "Open RAG Engine on GitHub and click Star.",
+    "fundInfo": "GitHub Sponsors · TON · TRON",
+    "network": "Transfer network",
+    "note": "Choose the amount in your wallet. Use the {net} network only.",
+    "title": "Donate to RAG Engine",
+    "contacts": "Contact",
+    "star": "Star on GitHub",
+    "close": "Close",
+    "address": "Wallet address",
+    "manual": "Copy the selected address",
+    "copyAddress": "Copy address",
+    "copied": "Copied",
+    "payment": "One-time crypto transfer",
+    "warning": "Check the network and address before sending.",
+    "evolution": "Project evolution",
+    "frequency": "One-time or monthly",
+    "sponsorAction": "Sponsor",
+    "tierNote": "Suggested monthly amounts in USD. Every contribution supports the whole project.",
+    "stages": [
+      [
+        "Upkeep",
+        "Keep RAG Engine running"
+      ],
+      [
+        "Stability",
+        "Fix bugs and improve the guides"
+      ],
+      [
+        "Research",
+        "Compare retrieval methods on real queries"
+      ],
+      [
+        "Speed",
+        "Reduce memory use and search latency"
+      ],
+      [
+        "Experiments",
+        "Try new ways to rank results"
+      ],
+      [
+        "Scale",
+        "Scale indexing to larger collections"
+      ],
+      [
+        "Testing",
+        "Test releases on more hardware"
+      ],
+      [
+        "Core",
+        "Sustain development of the engine"
+      ],
+      [
+        "Ecosystem",
+        "Support long-term work across the ecosystem"
+      ]
+    ]
+  },
+  "demo": {
+    "scenarios": [
+      {
+        "q": "Why was the release postponed?",
+        "hits": [
+          [
+            "jira",
+            "Jira",
+            "PAY-248",
+            "Retrying a payment creates a second order. Release blocker."
+          ],
+          [
+            "gitlab",
+            "GitLab",
+            "payments · !842",
+            "Merged into main. A request with the same key now returns the existing order."
+          ],
+          [
+            "slack",
+            "Slack",
+            "#release",
+            "Ship after the team tests payment retries in staging."
+          ]
+        ],
+        "answers": [
+          "Payment retries created duplicate orders.",
+          "The fix is already on the main branch.",
+          "The team is waiting for a retry test in staging."
+        ],
+        "lesson": "Payment retries with the same key should return the original order. Test this in staging before shipping.",
+        "next": "What should we test before releasing the payments module?"
+      },
+      {
+        "q": "Why did the API start returning 503 after deployment?",
+        "hits": [
+          [
+            "sentry",
+            "Sentry",
+            "API-503",
+            "Errors started at 14:03. The service times out while connecting to the database."
+          ],
+          [
+            "elastic",
+            "Elasticsearch",
+            "api.production",
+            "Logs show no free connections in the pool since 14:02."
+          ],
+          [
+            "azure",
+            "Azure DevOps",
+            "infra · #173",
+            "At 14:00 we released a configuration with 5 connections instead of 25. Rolling back restored normal operation."
+          ]
+        ],
+        "answers": [
+          "At 14:03 the service started timing out on database connections.",
+          "Logs show the connection pool was exhausted.",
+          "The deployment reduced the limit from 25 to 5. A rollback restored the service."
+        ],
+        "lesson": "Check the pool limit after deployment if the API starts returning 503. Restoring the previous configuration fixed it last time.",
+        "next": "Where should I start investigating a 503 after a deployment?"
+      },
+      {
+        "q": "How can I join the closed beta?",
+        "hits": [
+          [
+            "discord",
+            "Discord",
+            "#beta",
+            "The signup form is pinned in #beta. Apply by June 12."
+          ],
+          [
+            "notion",
+            "Notion",
+            "Participant guide",
+            "Use the email linked to your account. You only need a browser to participate."
+          ],
+          [
+            "slack",
+            "Slack",
+            "#community",
+            "Invitations go out on June 14. Contact a moderator if your invitation is missing."
+          ]
+        ],
+        "answers": [
+          "Fill out the pinned Discord form by June 12.",
+          "Use the email linked to your account.",
+          "Invitations go out on June 14. Contact a moderator if yours is missing."
+        ],
+        "lesson": "The closed beta requires the form pinned in Discord and the account email. Contact a moderator for access issues.",
+        "next": "Where is the beta form and what will I need?"
+      }
+    ],
+    "steps": [
+      "Draft lesson",
+      "Lesson confirmed",
+      "New Codex chat",
+      "Confirm lesson",
+      "Ask Codex",
+      "Finish demo",
+      "Draft lessons are excluded from search. This demo runs in your browser. Nothing is sent.",
+      "Sources"
+    ],
+    "memoryBenefit": "Agents with access to this knowledge base can now find the lesson.",
+    "setup": "Set up memory"
+  }
+}
