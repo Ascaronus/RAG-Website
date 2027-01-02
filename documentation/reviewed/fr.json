@@ -35,7 +35,9 @@
    "f27f9e0da9a60196": "Cache des requêtes ({0}, par défaut 0 — désactivé). Pendant la durée de validité (TTL), les requêtes identiques réutilisent les résultats sans recalcul des vecteurs. La clé comprend {1}, {2}, {3}, {4}, {5}, les droits d’accès ({6}) et, si les locataires sont isolés, les collections interrogées. Aucun résultat n’est réutilisé si les droits ou les collections diffèrent. Les erreurs ne sont pas mises en cache. Chaque processus possède son propre cache en mémoire, vidé au redémarrage. {7} (par défaut 128)."
   },
   "ARCHITECTURE.html": {
-   "5f70b66aa903aeea": "Plan de contrôle"
+   "5f70b66aa903aeea": "Plan de contrôle",
+   "b44ed0d85cf97613": "Quatre mécanismes de {0} interviennent ici. {4} exclut de l’index les fichiers de secrets tels que {1}, {2} et {3}. Avant le découpage, {6} remplace les clés, mots de passe et DSN présumés par {5}. {7} retire les secrets connus des réponses et journaux. {8} filtre les diagnostics des journaux, événements, états et accusés de réception selon les formats et les valeurs du service appelant. {9} traite récursivement les structures imbriquées.",
+   "3c9eb8449883cd12": "Le journal des événements n’enregistre jamais de clés, de jetons ou d’en-têtes d’autorisation. Seul un aperçu abrégé et filtré de la requête est conservé ({0}). Chaque chaîne est nettoyée avant l’écriture en JSONL. Les erreurs Git conservent l’opération, le code de sortie et la cause filtrée, sans arguments ni sortie stderr brute."
   },
   "BACKUP-RESTORE.html": {
    "01dd4fb57d7c6011": "Éléments indispensables à la sauvegarde",
@@ -93,7 +95,8 @@
    "0d4c0f276d0832e2": "Plan des fournisseurs de recherche — {0}",
    "55a2fe07aca7c02a": "Fichiers du volume de commandes",
    "9a8ecf382536dcc3": "Utilisateurs du tableau de bord : {0}",
-   "bcf9a64271181f03": "Sources désactivées — {0}"
+   "bcf9a64271181f03": "Sources désactivées — {0}",
+   "4157877e17d68569": "{0} contient le résultat de la dernière commande traitée. Avant l’écriture, les secrets potentiels de {1} sont masqués et le texte est limité à 300 caractères. Les anciens accusés de réception sont également filtrés à la lecture."
   },
   "DEVELOPMENT.html": {
    "117b1e2e68aad4dc": "Modèles de vectorisation",
@@ -105,7 +108,8 @@
   },
   "INDEXING.html": {
    "291c5b1ea1cdd5ef": "{0}",
-   "fed383a34b84a08c": "{0} — Intervalle entre les cycles en secondes. Une valeur positive est prioritaire."
+   "fed383a34b84a08c": "{0} — Intervalle entre les cycles en secondes. Une valeur positive est prioritaire.",
+   "5f9ad4e88d627413": "Avant d’enregistrer {0} et {1}, l’indexeur masque les secrets potentiels, puis raccourcit le message pour éviter de laisser des fragments de secret. Pour les données anciennes, exécutez {2} une fois ({3} produit uniquement un rapport). L’outil ne coordonne pas les écritures simultanées. Lancez-le avant le premier cycle ou arrêtez l’indexeur avec {4}, puis relancez-le avec la sous-commande {5}. Il vérifie {6}, {7} en mode distribué, le journal JSONL des événements et {8}. Il indique le nombre de modifications par fichier et préserve la validité du JSON, les empreintes, les identifiants de points, les commits et les statistiques. Une nouvelle exécution est sans effet. Les journaux archivés après rotation au-delà du délai {9} figurent seulement dans le rapport et restent soumis à la politique de conservation. Utilisez {10} pour les nettoyer aussi."
   },
   "INSTALLATION.html": {
    "06be5402b1209e8d": "{0} — Variables d’environnement",
@@ -117,7 +121,8 @@
   },
   "MONITORING.html": {
    "127680dd5de6bf43": "Promtail peut transmettre le journal des événements à Loki avec la configuration du dépôt. Déployez Loki et Grafana séparément, car docker-compose ne les inclut pas.",
-   "bbe8747474717140": "Le dépôt ne fournit pas de pile Loki prête à l’emploi. {0} ne contient ni Loki, ni Promtail, ni Grafana. Voici les fichiers disponibles pour les intégrer vous-même."
+   "bbe8747474717140": "Le dépôt ne fournit pas de pile Loki prête à l’emploi. {0} ne contient ni Loki, ni Promtail, ni Grafana. Voici les fichiers disponibles pour les intégrer vous-même.",
+   "d78c3216c96d607d": "Avant l’écriture en JSONL, {5} vérifie chaque chaîne des flux {3} et {4}, y compris {0}, {1}, {2} et les valeurs imbriquées. Le filtre masque les identifiants dans les URL, les DSN, les valeurs Bearer et Basic et les secrets présents dans les en-têtes et les paramètres de requête, quel que soit le champ. Les erreurs de {6} et {7} passent par le même filtre. Voir {8}."
   },
   "PLUGIN-SDK.html": {
    "0cecad558867390c": "{0} convertit les octets de la pièce jointe en texte.",
@@ -162,7 +167,10 @@
    "066f7cb458013dfc": "Nombre de points dans la collection de vecteurs denses du locataire",
    "3dc7bb851eb288ee": "{0} — toutes les variables d’environnement des services.",
    "b1cde8c4af5543a4": "Comment le serveur vérifie les droits de la clé API",
-   "b9b06b2fcd55c384": "Si l’option est désactivée, la sortie reste identique à l’octet près."
+   "b9b06b2fcd55c384": "Si l’option est désactivée, la sortie reste identique à l’octet près.",
+   "4accf0f81178c11e": "Les erreurs des trois canaux, de {0} et de {1} suivent le même traitement. Avant l’écriture, chaque chaîne, même imbriquée, passe par {2} → {3}. Le texte est raccourci après ce nettoyage afin de ne laisser aucun fragment de secret. Voir la section sur les secrets ci-dessous.",
+   "5a47c080f0d847a8": "Cinq mécanismes indépendants dans {0}",
+   "a3998d94c4b564a7": "Les filtres de diagnostic {0} et {1} produisent un message sûr et identique pour les journaux, le registre des événements, {2} et {3}. Ils décodent les URL, masquent les secrets connus du service appelant, détectent les formats et appliquent enfin {6}. Les formats couvrent les identifiants dans les URL de tout schéma, les DSN, {4}, {5}, les en-têtes d’autorisation, les paramètres de requête ainsi que les clés et mots de passe dans le texte. Les structures imbriquées sont nettoyées récursivement avant toute troncature pour éviter de laisser des fragments. Chaque service fournit ses propres valeurs. L’API et l’indexeur ne partagent que la détection des formats. Les erreurs Git ne conservent que l’opération, le code de sortie et la cause filtrée, sans arguments ni sortie stderr brute. Pour les anciennes données, exécutez {7} une fois (voir {8})."
   },
   "SOURCES.html": {
    "06be5402b1209e8d": "{0} — Variables d’environnement",
@@ -174,7 +182,8 @@
    "aaa8cb7ff232d959": "{0} / {1} — Ces paramètres sont facultatifs. Si vous les laissez vides, boto3 cherche les identifiants dans l’ordre habituel, notamment dans les variables d’environnement et le profil de l’instance. Les secrets ne figurent jamais dans les journaux.",
    "d07a5063bd027866": "{0}, {1}, {2} — Si une valeur manque, la source est désactivée. Inscrivez une application dans Entra ID (Azure AD), accordez-lui l’autorisation d’application {3} ou {4} et obtenez le consentement de l’administrateur. Le secret reste uniquement en mémoire. Les secrets ne figurent jamais dans les journaux.",
    "e0c233703620a0fe": "Pour chaque site, le connecteur obtient un jeton client credentials par cycle, répertorie les bibliothèques et parcourt chaque lecteur en largeur depuis la racine. Il suit les liens de pagination {0} tels quels. Dès que la limite {1} ou {2} est atteinte, le parcours s’arrête et le motif est consigné. Les extensions et les extracteurs sont traités comme pour S3, Nextcloud et les fichiers locaux. Le champ space reprend le nom de la bibliothèque ou, à défaut, son identifiant. Un code 401 ou 403 de Graph ou un échec de l’obtention du jeton interrompt le cycle avec un message sur les variables d’environnement et les autorisations. Un site ou dossier introuvable (404) est ignoré avec une entrée dans le journal. Les erreurs réseau, 429 et 5xx suspendent le nettoyage jusqu’au prochain cycle. Un échec de téléchargement isolé ne concerne que le fichier en cause.",
-   "e5704a6c9cd041fd": "Seul le schéma de la base est indexé. Chaque table a une fiche décrivant les colonnes, leurs types, les valeurs NULL autorisées, les valeurs par défaut et les commentaires des tables et colonnes. Les lignes de données des utilisateurs sont exclues. La stabilité du schéma permet de repérer les changements par empreinte SHA256."
+   "e5704a6c9cd041fd": "Seul le schéma de la base est indexé. Chaque table a une fiche décrivant les colonnes, leurs types, les valeurs NULL autorisées, les valeurs par défaut et les commentaires des tables et colonnes. Les lignes de données des utilisateurs sont exclues. La stabilité du schéma permet de repérer les changements par empreinte SHA256.",
+   "a2f17662de7ed9c9": "Les dépôts privés nécessitent {0}. Sans jeton, seuls les dépôts publics sont accessibles. L’URL de clonage ({1}) ne contient aucun jeton. Un assistant Git le lit dans l’environnement du processus et ne répond que pour github.com. Le jeton ne figure donc ni dans les arguments ni dans les URL distantes enregistrées. Pour les clones antérieurs à RAG-45, la première synchronisation corrige l’URL d’origin."
   },
   "TESTING.html": {
    "117b1e2e68aad4dc": "Modèles de vectorisation",

@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="./rag-page/directory.css?v={{directoryVersion}}">
 <script defer src="./rag-page/directory.js?v={{directoryVersion}}"></script>
 <script type="application/json" id="ui-strings"></script>
+<script defer src="./rag-page/solutions.js?v={{solutionsVersion}}"></script>
 <script defer src="./rag-page/page.js?v={{scriptVersion}}"></script>
 <script defer src="./rag-page/scene.js?v={{scriptVersion}}"></script>
 </head>
@@ -122,6 +123,7 @@
 <p class="intro">{{page.memoryText}}</p>
 <p class="aside">{{page.memoryNote}}</p>
 <button class="btn shade" id="recall">{{page.recall}}</button>
+<a class="feature-link" href="claude-code-codex-memory.html">Claude Code + Codex →</a>
 <div class="memory-guides"><a data-guide="examples/lesson-collector.html">{{collectorLink}} ↗</a><a data-guide="examples/agent-lessons.html">{{cliLink}} ↗</a></div>
 </div>
 </section>
@@ -129,7 +131,7 @@
 <div><div class="eyebrow">{{page.tokenUsage}}</div>
 <h2>{{page.tokensTitle}}</h2>
 <p class="intro">{{page.tokensText}}</p>
-<button data-calc class="btn shade">{{page.tryNumbers}}</button></div>
+<a class="btn shade" href="token-savings-calculator.html">{{page.tryNumbers}} →</a></div>
 <div class="measure">
 <div class="overline">{{page.tokenLabel}}</div>
 <div class="bound"><span>{{page.fullFiles}}</span><b>65 000</b></div><div class="bar"></div>
@@ -143,6 +145,7 @@
 <h2>{{page.servicesHeading}}</h2>
 <p class="intro">{{page.servicesBody}}</p>
 <!-- directory -->
+<a class="feature-link" href="jira-slack-gitlab-search.html">{{search}} · Jira, Slack, GitLab →</a>
 <div class="actions"><a class="btn shade" data-guide="SOURCES.html">{{page.allSources}}</a><a class="plain" data-guide="integrations.html">{{page.agentSetup}}</a></div>
 </section>
 <section id="start">
@@ -151,6 +154,7 @@
 <h2>{{page.run}}</h2>
 <p class="intro">{{page.install}}</p>
 <div class="command"><code id="cmd">git clone https://github.com/Ascaronus/RAG.git</code><button id="copy" aria-label="{{copy}}"><svg><use href="#copy-glyph"/></svg></button></div>
+<a class="feature-link" href="self-hosted-rag-without-gpu.html">RAG · {{gpu}} →</a>
 <div class="actions"><a class="btn white" data-guide="QUICKSTART.html">{{page.setupGuide}}</a><a class="btn shade" href="https://github.com/Ascaronus/RAG"><img src="./rag-page/i/github.svg" alt="">GitHub</a></div></div>
 </section>
 </main>
@@ -225,13 +229,13 @@
 <button class="close" aria-label="{{close}}"><svg><use href="#close"/></svg></button>
 <div class="eyebrow">{{page.calcExample}}</div>
 <h3 id="calcTitle">{{page.calcTitle}}</h3>
-<div class="large"><span id="rate">−83%</span><span id="amount"></span></div>
-<label for="volume"><span>{{page.entire}}</span><output id="v1"></output></label>
-<input id="volume" type="range" min="1000" max="180000" step="1000" value="60000">
-<label for="portion"><span>{{page.excerpts}}</span><output id="v2"></output></label>
-<input id="portion" type="range" min="0" max="60000" step="500" value="6000">
-<label for="fixed"><span>{{page.fixed}}</span><output id="v3"></output></label>
-<input id="fixed" type="range" min="500" max="30000" step="500" value="5000">
+<div class="large"><span dir="ltr" id="rate">−83%</span><span dir="ltr" id="amount"></span></div>
+<label for="v1"><span id="count-label-1">{{page.entire}}</span><input id="v1" dir="ltr" type="text" inputmode="numeric" autocomplete="off" data-count="60000" data-slider="volume" value="60000"></label>
+<input id="volume" aria-labelledby="count-label-1" type="range" min="0" max="180000" value="60000">
+<label for="v2"><span id="count-label-2">{{page.excerpts}}</span><input id="v2" dir="ltr" type="text" inputmode="numeric" autocomplete="off" data-count="6000" data-slider="portion" value="6000"></label>
+<input id="portion" aria-labelledby="count-label-2" type="range" min="0" max="20000" value="6000">
+<label for="v3"><span id="count-label-3">{{page.fixed}}</span><input id="v3" dir="ltr" type="text" inputmode="numeric" autocomplete="off" data-count="5000" data-slider="fixed" value="5000"></label>
+<input id="fixed" aria-labelledby="count-label-3" type="range" min="0" max="30000" value="5000">
 <p class="aside">{{page.calcNote}}</p>
 <button class="plain" id="reset">{{page.reset}}</button>
 </dialog>

@@ -1,0 +1,65 @@
+<svg class="orbit" aria-hidden="true" viewBox="0 0 360 300">
+<defs>
+<linearGradient id="dust">
+<stop stop-color="#4634ff"/>
+<stop offset=".46" stop-color="#54a4ff"/>
+<stop offset=".78" stop-color="#dbcfff"/>
+<stop offset="1" stop-color="#1f69ff"/>
+</linearGradient>
+</defs>
+<ellipse cx="195" cy="146" rx="153.00" ry="66.00" transform="rotate(-75.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.95" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="152.40" ry="65.67" transform="rotate(-73.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="151.80" ry="65.34" transform="rotate(-72.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="151.20" ry="65.01" transform="rotate(-70.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="150.60" ry="64.68" transform="rotate(-69.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="150.00" ry="64.35" transform="rotate(-67.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="149.40" ry="64.02" transform="rotate(-66.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="148.80" ry="63.69" transform="rotate(-64.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="148.20" ry="63.36" transform="rotate(-63.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="147.60" ry="63.03" transform="rotate(-61.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="147.00" ry="62.70" transform="rotate(-60.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="146.40" ry="62.37" transform="rotate(-58.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.95" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="145.80" ry="62.04" transform="rotate(-57.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="145.20" ry="61.71" transform="rotate(-55.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="144.60" ry="61.38" transform="rotate(-54.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="144.00" ry="61.05" transform="rotate(-52.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="143.40" ry="60.72" transform="rotate(-51.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="142.80" ry="60.39" transform="rotate(-49.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="142.20" ry="60.06" transform="rotate(-48.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="141.60" ry="59.73" transform="rotate(-46.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="141.00" ry="59.40" transform="rotate(-45.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="140.40" ry="59.07" transform="rotate(-43.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="139.80" ry="58.74" transform="rotate(-42.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.95" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="139.20" ry="58.41" transform="rotate(-40.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="138.60" ry="58.08" transform="rotate(-39.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="138.00" ry="57.75" transform="rotate(-37.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="137.40" ry="57.42" transform="rotate(-36.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="136.80" ry="57.09" transform="rotate(-34.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="136.20" ry="56.76" transform="rotate(-33.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="135.60" ry="56.43" transform="rotate(-31.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="135.00" ry="56.10" transform="rotate(-30.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="134.40" ry="55.77" transform="rotate(-28.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="133.80" ry="55.44" transform="rotate(-27.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="133.20" ry="55.11" transform="rotate(-25.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.95" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="132.60" ry="54.78" transform="rotate(-24.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="132.00" ry="54.45" transform="rotate(-22.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="131.40" ry="54.12" transform="rotate(-21.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="130.80" ry="53.79" transform="rotate(-19.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="130.20" ry="53.46" transform="rotate(-18.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="129.60" ry="53.13" transform="rotate(-16.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="129.00" ry="52.80" transform="rotate(-15.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="128.40" ry="52.47" transform="rotate(-13.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="127.80" ry="52.14" transform="rotate(-12.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="127.20" ry="51.81" transform="rotate(-10.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="126.60" ry="51.48" transform="rotate(-9.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.95" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="126.00" ry="51.15" transform="rotate(-7.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="125.40" ry="50.82" transform="rotate(-6.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="124.80" ry="50.49" transform="rotate(-4.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="124.20" ry="50.16" transform="rotate(-3.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="123.60" ry="49.83" transform="rotate(-1.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="123.00" ry="49.50" transform="rotate(0.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="122.40" ry="49.17" transform="rotate(1.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="121.80" ry="48.84" transform="rotate(3.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="121.20" ry="48.51" transform="rotate(4.5 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+<ellipse cx="195" cy="146" rx="120.60" ry="48.18" transform="rotate(6.0 195 146)" fill="none" stroke="url(#dust)" stroke-opacity="0.31" stroke-width="1"/>
+</svg>

@@ -1,0 +1,53 @@
+{
+  "calculator": "Token tasarrufu hesaplayıcı",
+  "tokenHeading": "RAG ile kaç token ~tasarruf edebilirsiniz?",
+  "tokenDescription": "Tam belgelerle arama sonuçlarından seçilen parçaları karşılaştırın. Kendi değerlerinizi girerek istek başına girdi tokeni tasarrufunu hesaplayın.",
+  "input": "İsteğiniz",
+  "saving": "Tasarruf edilen token",
+  "growth": "Ek token kullanımı",
+  "equal": "Kullanım değişmedi",
+  "explain": "Tasarruf nasıl hesaplanır?",
+  "noBase": "Yüzdeyi hesaplamak için sıfırdan büyük bir başlangıç değeri girin.",
+  "memoryHeading": "Claude Code ve Codex için ~ortak bellek",
+  "memoryDescription": "Claude Code’da bir çözümü onaylayın. Codex yeni bir oturumda sohbet geçmişinin tamamını okumadan MCP üzerinden bu çözümü bulabilir.",
+  "sessions": "Bir sorun, iki oturum",
+  "memorySetup": "Her iki istemciyi aynı MCP sunucusuna bağlayın ve aynı bilgi tabanına erişim verin. Sunucuda belleği etkinleştirin. Otomatik taslaklar için ajan ortamında toplayıcıyı da etkinleştirin.",
+  "cpuHeading": "Kendi sunucunuzda ~GPU’suz RAG",
+  "cpuDescription": "FastEmbed ve Qdrant ile belgelerinizde CPU üzerinde arama yapın. RAG Engine’i Linux veya Windows’ta Docker Compose ile ekran kartı olmadan çalıştırın.",
+  "requirements": "Sistem gereksinimleri",
+  "install": "GitHub’dan kurulum",
+  "script": "Git ve Compose v2 içeren Docker’ı kurun. Betik ilk çalıştırmada yerel bir .env dosyası oluşturur ve hizmetleri başlatır. Son komut API’yi kontrol eder.",
+  "limits": "Varsayılan hizmet sınırları toplam 10.496 MiB’dir. Bu sınırlar düşürülürse küçük bir dizin yaklaşık 4 GiB boş RAM ile çalışabilir. Yanıt üreten modelin gereksinimleri ayrıdır.",
+  "searchHeading": "Jira, Slack ve GitLab’da ~yapay zekâ ile arama",
+  "searchDescription": "Tek bir soruyla Jira kaydını, Slack konuşmasını ve GitLab kılavuzunu bulun. Yapay zekâ asistanınıza hangi parçaların iletildiğini görün.",
+  "local": "Bu demo tarayıcıda dokuz örnek metin içinde sözcük arar. Kendi verileriniz için ilgili projeleri, kanalları ve depoları dizine ekleyin.",
+  "empty": "Örnek verilerde sonuç bulunamadı. Başka bir örnek seçin.",
+  "more": "Ayrıntılar",
+  "delay": "Sürüm neden ertelendi?",
+  "cause": "Ödeme yeniden denendiğinde ikinci bir sipariş oluşuyordu.",
+  "answer": "Ödeme anahtarı aynıysa ilk siparişi döndürün. Tekrarlanan isteğin yeni bir sipariş oluşturmadığını test ortamında doğrulayın.",
+  "check": "Ödeme modülünü yayımlamadan önce neyi test etmeliyiz?",
+  "examples": [
+    {
+      "label": "Ödeme",
+      "question": "Sürümden sonra ödeme neden başarısız oluyor?",
+      "jira": "Banka ödemeyi onayladı. Sipariş hâlâ ödenmemiş görünüyor.",
+      "slack": "Banka 404 hatası alıyor. Bildirimler eski alan adına gidiyor.",
+      "gitlab": "Webhook alan adını güncelleyin. /webhooks/bank adresini test edip HTTP 200 yanıtını doğrulayın."
+    },
+    {
+      "label": "Oturum açma",
+      "question": "SSO neden çalışmıyor?",
+      "jira": "Alan adı değişince tek oturum açma durdu. Parolayla giriş çalışıyor.",
+      "slack": "Sağlayıcı dönüş adresini reddediyor. Yalnızca eski alan adına izin verilmiş.",
+      "gitlab": "Yeni /auth/callback adresini kaydedin. Protokolü, alan adını ve yolu kontrol edin."
+    },
+    {
+      "label": "Teslimat",
+      "question": "Hafta sonu teslimat tarihi neden görünmüyor?",
+      "jira": "Cumartesi siparişlerinin teslimat tarihi yok. Satın alma işlemi tamamlanabiliyor.",
+      "slack": "Depo takvimi boş. Gelecek ayın vardiyaları eksik.",
+      "gitlab": "Depo çalışma takvimini yükleyin. Teslimat tarihi önbelleğini yenileyin."
+    }
+  ]
+}

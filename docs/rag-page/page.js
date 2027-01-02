@@ -51,18 +51,7 @@ function lesson(step) {
  if(!$('#lesson').open)modal($('#lesson'));else {$('#lesson').scrollTop=0;next.querySelector('button').focus({preventScroll:true})}
 }
 $('#openMemory').onclick=$('#recall').onclick=()=>lesson(0);
-const fmt=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');
-const vol=$('#volume'),part=$('#portion'),fixed=$('#fixed');
-function calculate(){
- part.max=vol.value;
- const a=Number(vol.value)+Number(fixed.value), b=Number(part.value)+Number(fixed.value);
- [vol,part,fixed].forEach((r,k)=>$('#v'+(k+1)).textContent=fmt(+r.value));
- $('#rate').textContent=(b<a?'−':'')+Math.abs((a-b)*100/a).toLocaleString(root.lang,{numberingSystem:'latn',maximumFractionDigits:a-b<1500?1:0})+'%';
- $('#amount').textContent=fmt(a)+' → '+fmt(b);
-}
-$$('input[type=range]').forEach(sl=>sl.oninput=calculate);
-$('#reset').onclick=()=>{vol.value=part.max=60000;part.value=6000;fixed.value=5000;calculate()};
-$$('[data-calc]').forEach(b=>b.onclick=()=>{calculate();modal($('#calculator'))});
+$$('[data-calc]').forEach(b=>b.onclick=()=>{modal($('#calculator'))});
 $$('dialog').forEach(d=>{
  d.querySelector('.close').onclick=()=>d.close();
  d.onclick=e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()};

@@ -31,7 +31,9 @@
   "ARCHITECTURE.html": {
    "27a7b3f43e3fe186": "O registro de auditoria só aceita novas entradas. Cada uma contém autor, horário, comando, parâmetros e resultado.",
    "491217e290f5ee43": "A função {0} permite leitura. A função {1} permite executar comandos do plano de controle, operar o Docker e aplicar limites. A permissão separada {2} mostra as consultas completas e os detalhes dos erros no log. Sem ela, aparece {3}. O servidor verifica as permissões em cada solicitação ({4}).",
-   "5f70b66aa903aeea": "Plano de controle"
+   "5f70b66aa903aeea": "Plano de controle",
+   "b44ed0d85cf97613": "Aqui atuam quatro mecanismos de {0}. {4} exclui da indexação arquivos de segredos como {1}, {2} e {3}. Antes da divisão em trechos, {6} substitui possíveis chaves, senhas e DSNs por {5}. {7} remove segredos conhecidos de respostas e logs. {8} filtra diagnósticos em logs, eventos, estado e confirmações conforme os formatos e valores do serviço que o chamou. {9} processa dados aninhados recursivamente.",
+   "3c9eb8449883cd12": "O registro de eventos nunca armazena chaves, tokens ou cabeçalhos de autorização. Da consulta fica apenas uma prévia curta e sem segredos ({0}). Cada string é filtrada antes da gravação em JSONL. Os erros do Git mantêm apenas a operação, o código de saída e a causa filtrada, sem argumentos nem stderr bruto."
   },
   "BACKUP-RESTORE.html": {
    "01dd4fb57d7c6011": "O que incluir em todo backup",
@@ -84,7 +86,8 @@
    "0d4c0f276d0832e2": "Plano de provedores de busca — {0}",
    "55a2fe07aca7c02a": "Arquivos no volume de comandos",
    "9a8ecf382536dcc3": "Usuários do painel: {0}",
-   "bcf9a64271181f03": "Fontes desativadas — {0}"
+   "bcf9a64271181f03": "Fontes desativadas — {0}",
+   "4157877e17d68569": "{0} contém o resultado do último comando processado. Antes da gravação, os possíveis segredos em {1} são ocultados e o texto é limitado a 300 caracteres. Confirmações antigas também passam pelo filtro na leitura."
   },
   "DEVELOPMENT.html": {
    "117b1e2e68aad4dc": "Modelos de representação vetorial",
@@ -98,7 +101,8 @@
   },
   "INDEXING.html": {
    "291c5b1ea1cdd5ef": "{0}",
-   "fed383a34b84a08c": "{0} — Intervalo entre ciclos em segundos. Um valor positivo tem prioridade."
+   "fed383a34b84a08c": "{0} — Intervalo entre ciclos em segundos. Um valor positivo tem prioridade.",
+   "5f9ad4e88d627413": "Antes de gravar {0} e {1}, o indexador oculta possíveis segredos e só depois encurta a mensagem de erro para evitar fragmentos. Para dados antigos, execute {2} uma vez ({3} gera apenas um relatório). A ferramenta não coordena gravações simultâneas. Execute-a antes do primeiro ciclo ou pare o indexador com {4} e reinicie-o depois com o subcomando {5}. Ela verifica {6}, {7} no modo distribuído, o registro de eventos JSONL e {8}. Informa quantos registros mudaram por arquivo e preserva a validade do JSON, os hashes, os IDs dos pontos, os commits e as estatísticas. Repetir a operação não altera o resultado. Os logs rotacionados que ultrapassam o prazo {9} só aparecem no relatório como arquivos históricos e seguem a política de retenção. Use {10} para limpá-los também."
   },
   "INSTALLATION.html": {
    "06be5402b1209e8d": "{0} — Variáveis de ambiente",
@@ -159,7 +163,10 @@
   "SECURITY.html": {
    "066f7cb458013dfc": "Número de pontos na coleção de vetores densos do locatário",
    "b1cde8c4af5543a4": "Como o servidor verifica as permissões da chave de API",
-   "e4b1520fa4d91508": "Armazenamento de credenciais"
+   "e4b1520fa4d91508": "Armazenamento de credenciais",
+   "4accf0f81178c11e": "Os erros nos três canais e em {0} e {1} recebem o mesmo tratamento. Antes da gravação, cada string, mesmo aninhada, passa por {2} → {3}. O texto só é encurtado após a limpeza para não deixar fragmentos de segredos. Veja a seção sobre segredos abaixo.",
+   "5a47c080f0d847a8": "Cinco mecanismos independentes em {0}",
+   "a3998d94c4b564a7": "Os filtros de diagnóstico {0} e {1} produzem uma única mensagem segura para logs, registro de eventos, {2} e {3}. Primeiro decodificam URLs, ocultam segredos conhecidos do serviço que os chamou, detectam formatos e, por fim, aplicam {6}. Detectam credenciais em URLs de qualquer esquema, DSNs, {4}, {5}, cabeçalhos de autorização, parâmetros de consulta, chaves e senhas em texto. A limpeza das estruturas aninhadas é recursiva e precede o corte das strings para não deixar fragmentos. Cada serviço fornece seus próprios valores. A API e o indexador compartilham apenas a detecção de formatos. Erros do Git mantêm a operação, o código de saída e a causa filtrada, sem os argumentos e o stderr bruto. Para dados antigos, execute {7} uma vez (veja {8})."
   },
   "SOURCES.html": {
    "06be5402b1209e8d": "{0} — Variáveis de ambiente",
@@ -168,7 +175,8 @@
    "8ccac137db3b07c2": "{0}, {1}, {2} — Se faltar qualquer valor, a fonte fica desativada. Para SSO ou LDAP, recomenda-se uma senha de aplicativo com HTTP Basic. Os segredos nunca aparecem nos logs.",
    "9d59c29959d82a23": "{0}, {1} ({2}), {3} ({4} + {5}), {6} ({7} + {8}), {9} ({10} + {11}, somente por HTTPS). Informe apenas os nomes das variáveis de ambiente. Ao criar a fonte, o indexador lê os valores do próprio ambiente e aceita segredos do Docker por meio de {12}. Logs e erros mostram os nomes, nunca os valores.",
    "aaa8cb7ff232d959": "{0} / {1} — Os valores são opcionais. Se estiverem vazios, o boto3 busca credenciais na ordem padrão, incluindo variáveis de ambiente e perfil da instância. Os segredos nunca aparecem nos logs.",
-   "d07a5063bd027866": "{0}, {1}, {2} — Se faltar qualquer valor, a fonte fica desativada. Registre um aplicativo no Entra ID (Azure AD), conceda a permissão de aplicativo {3} ou {4} e obtenha o consentimento do administrador. O segredo fica apenas na memória. Os segredos nunca aparecem nos logs."
+   "d07a5063bd027866": "{0}, {1}, {2} — Se faltar qualquer valor, a fonte fica desativada. Registre um aplicativo no Entra ID (Azure AD), conceda a permissão de aplicativo {3} ou {4} e obtenha o consentimento do administrador. O segredo fica apenas na memória. Os segredos nunca aparecem nos logs.",
+   "a2f17662de7ed9c9": "Repositórios privados exigem {0}. Sem o token, apenas os públicos ficam acessíveis. A URL de clonagem ({1}) não contém o token. Um auxiliar de credenciais do Git lê o token do ambiente do processo e só responde para github.com. Assim, o token fica fora dos argumentos e das URLs remotas salvas. Nos clones anteriores à RAG-45, a primeira sincronização atualiza origin."
   },
   "TESTING.html": {
    "117b1e2e68aad4dc": "Modelos de representação vetorial",
@@ -243,6 +251,9 @@
   },
   "sdk/python.html": {
    "de9037a79df24e58": "Filtros com base no exemplo em {0}"
+  },
+  "MONITORING.html": {
+   "d78c3216c96d607d": "Antes de gravar em JSONL, {5} verifica todas as strings dos fluxos {3} e {4}, inclusive {0}, {1}, {2} e valores aninhados. Oculta credenciais em URLs, DSNs, valores Bearer e Basic e segredos em cabeçalhos e parâmetros de consulta, independentemente do campo. O mesmo filtro trata erros em {6} e {7}. Consulte {8}."
   }
  },
  "units": {

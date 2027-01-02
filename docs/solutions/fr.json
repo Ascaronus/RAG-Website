@@ -1,0 +1,53 @@
+{
+  "calculator": "Calculateur d’économies de tokens",
+  "tokenHeading": "Combien de tokens ~économiser avec le RAG ?",
+  "tokenDescription": "Comparez les documents entiers aux extraits trouvés. Saisissez vos valeurs pour estimer le nombre de tokens d’entrée économisés par requête.",
+  "input": "Votre requête",
+  "saving": "Tokens économisés",
+  "growth": "Tokens supplémentaires",
+  "equal": "Volume inchangé",
+  "explain": "Comment calculer l’économie ?",
+  "noBase": "Pour calculer le pourcentage, indiquez une valeur initiale supérieure à zéro.",
+  "memoryHeading": "Mémoire partagée pour ~Claude Code et Codex",
+  "memoryDescription": "Confirmez une solution dans Claude Code. Codex pourra la retrouver via MCP dans une nouvelle session sans lire tout l’historique de la discussion.",
+  "sessions": "Un problème, deux sessions",
+  "memorySetup": "Connectez les deux clients au même serveur MCP et donnez-leur accès à la même base de connaissances. Activez la mémoire sur le serveur. Pour automatiser les brouillons, activez aussi le collecteur dans l’environnement de l’agent.",
+  "cpuHeading": "RAG auto-hébergé ~sans GPU",
+  "cpuDescription": "Recherchez dans vos documents sur CPU avec FastEmbed et Qdrant. Lancez RAG Engine sous Linux ou Windows avec Docker Compose, sans carte graphique.",
+  "requirements": "Configuration requise",
+  "install": "Installation depuis GitHub",
+  "script": "Installez Git et Docker avec Compose v2. Au premier lancement, le script crée un fichier .env local et démarre les services. La dernière commande vérifie l’API.",
+  "limits": "Les limites par défaut des services totalisent 10 496 Mio. En les réduisant, un petit index peut fonctionner avec environ 4 Gio de mémoire libre. Le modèle de génération a ses propres exigences.",
+  "searchHeading": "Recherche IA dans ~Jira, Slack et GitLab",
+  "searchDescription": "Une seule question pour retrouver un ticket Jira, une discussion Slack et un guide GitLab. Consultez les extraits transmis à votre assistant IA.",
+  "local": "Cette démo recherche des mots dans neuf extraits en local. Pour vos propres données, indexez les projets, les canaux et les dépôts concernés.",
+  "empty": "Aucun résultat parmi les extraits. Choisissez un autre exemple.",
+  "more": "Voir le contexte",
+  "delay": "Pourquoi la mise en production a-t-elle été reportée ?",
+  "cause": "Une nouvelle tentative de paiement créait une commande en double.",
+  "answer": "Si la clé de paiement est identique, renvoyez la commande initiale. Vérifiez en préproduction qu’une nouvelle tentative ne crée pas de seconde commande.",
+  "check": "Que tester avant de déployer le module de paiement ?",
+  "examples": [
+    {
+      "label": "Paiement",
+      "question": "Pourquoi le paiement échoue-t-il depuis la mise en production ?",
+      "jira": "La banque a validé le paiement. La commande reste impayée.",
+      "slack": "La banque reçoit une erreur 404. Les notifications partent vers l’ancien domaine.",
+      "gitlab": "Modifiez le domaine du webhook. Testez /webhooks/bank et vérifiez le code HTTP 200."
+    },
+    {
+      "label": "Connexion",
+      "question": "Pourquoi le SSO ne fonctionne-t-il plus ?",
+      "jira": "Le SSO échoue depuis le changement de domaine. Le mot de passe fonctionne.",
+      "slack": "Le fournisseur refuse l’URL de retour. Seul l’ancien domaine est autorisé.",
+      "gitlab": "Enregistrez la nouvelle URL /auth/callback. Vérifiez le protocole, le domaine et le chemin."
+    },
+    {
+      "label": "Livraison",
+      "question": "Pourquoi la date de livraison manque-t-elle le week-end ?",
+      "jira": "Les commandes du samedi n’ont pas de date de livraison. L’achat reste possible.",
+      "slack": "Le calendrier de l’entrepôt est vide. Les horaires du mois prochain manquent.",
+      "gitlab": "Chargez le planning de l’entrepôt. Actualisez le cache des dates de livraison."
+    }
+  ]
+}

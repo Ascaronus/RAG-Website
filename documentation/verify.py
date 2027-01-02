@@ -84,7 +84,7 @@ def verify(site, docs):
         for row in records.findall("{*}url")
     }
     for url, variants in sitemap.items():
-        assert "x-default" in variants
+        assert set(variants) == set(LANGS) | {"x-default"}, url
         assert all(sitemap[other] == variants for other in variants.values()), url
     targets = {}
     pending = set()
@@ -108,8 +108,24 @@ def verify(site, docs):
         homepage = html.fromstring(home.read_text())
         seen = defaultdict(set)
         verify_preview(homepage, ROOT.rstrip("/") + landing(lang), lang, seen, sitemap)
+        routes = {link for link in homepage.xpath("//main//a/@href")
+                  if link.endswith(".html") and "/" not in link}
+        assert len(routes) == 4, (lang, routes)
+        for route in routes:
+            guide = html.fromstring((home.parent / route).read_text())
+            url = ROOT.rstrip("/") + landing(lang) + route
+            assert url in sitemap and guide.get("lang") == lang, url
+            verify_preview(guide, url, lang, seen, sitemap)
+            assert len(guide.xpath("//main//h1[normalize-space()]")) == 1, url
+            ids = guide.xpath("//@id")
+            assert len(ids) == len(set(ids)), (url, "duplicate HTML ID")
+            assert set(guide.xpath('//*[@id="languages"]/a/@href')) == {
+                landing(code) + route for code in LANGS
+            }, url
+            assert all(guide.xpath("//main//a[@href=$target]", target=other)
+                       for other in routes - {route}), url
         assert ROOT + route_for(lang, "README.html") in homepage.xpath("//a/@href")
-        assert homepage.xpath('//*[@id="memory"]//a/@href') == [
+        assert homepage.xpath('//*[@id="memory"]//div[@class="memory-guides"]/a/@href') == [
             ROOT + route_for(lang, "examples/lesson-collector.html"),
             ROOT + route_for(lang, "examples/agent-lessons.html"),
         ]
