@@ -28,7 +28,9 @@
    "f27f9e0da9a60196": "Pamięć podręczna zapytań ({0}, domyślnie 0 — wyłączona). W czasie TTL identyczne zapytania nie wymagają ponownego obliczania wektorów. Klucz obejmuje {1}, {2}, {3}, {4}, {5}, uprawnienia ({6}) i przy izolacji dzierżawców zestaw przeszukiwanych kolekcji. Zmiana uprawnień lub kolekcji wyklucza ponowne użycie wyniku. Błędy nie są zapisywane. Każdy proces ma własną pamięć podręczną czyszczoną przy ponownym uruchomieniu. {7} (domyślnie 128)."
   },
   "ARCHITECTURE.html": {
-   "491217e290f5ee43": "Rola {0} daje dostęp do odczytu. Rola {1} pozwala wykonywać polecenia sterujące, obsługiwać Docker i stosować limity. Osobne uprawnienie {2} umożliwia odczyt pełnych zapytań i szczegółów błędów w dzienniku. Bez niego widać tylko {3}. Serwer sprawdza uprawnienia przy każdym żądaniu ({4})."
+   "491217e290f5ee43": "Rola {0} daje dostęp do odczytu. Rola {1} pozwala wykonywać polecenia sterujące, obsługiwać Docker i stosować limity. Osobne uprawnienie {2} umożliwia odczyt pełnych zapytań i szczegółów błędów w dzienniku. Bez niego widać tylko {3}. Serwer sprawdza uprawnienia przy każdym żądaniu ({4}).",
+   "b44ed0d85cf97613": "Działają tu cztery mechanizmy z {0}. Funkcja {4} wyklucza z indeksu pliki z sekretami, takie jak {1}, {2} i {3}. Przed podziałem na fragmenty {6} zastępuje potencjalne klucze, hasła i DSN znacznikiem {5}. Funkcja {7} usuwa znane sekrety z odpowiedzi i logów. Funkcja {8} filtruje diagnostykę w logach, zdarzeniach, stanie i potwierdzeniach na podstawie formatów i wartości usługi wywołującej. Funkcja {9} rekurencyjnie przetwarza dane zagnieżdżone.",
+   "3c9eb8449883cd12": "Dziennik zdarzeń nie zapisuje kluczy, tokenów ani nagłówków autoryzacji. Przechowuje jedynie krótki podgląd zapytania bez sekretów ({0}). Każdy ciąg jest filtrowany przed zapisem w JSONL. Z błędów Git pozostają tylko operacja, kod wyjścia i oczyszczona przyczyna, bez argumentów i surowego stderr."
   },
   "BACKUP-RESTORE.html": {
    "01dd4fb57d7c6011": "Co musi zawierać kopia zapasowa",
@@ -87,7 +89,8 @@
    "473d36b367106efe": "Obsługa oczekujących poleceń przez indeksator",
    "55a2fe07aca7c02a": "Pliki na woluminie poleceń",
    "bcf9a64271181f03": "Wyłączone źródła — {0}",
-   "d7a6024baee06df0": "Dziennik audytu poleceń tylko do dopisywania (patrz niżej)"
+   "d7a6024baee06df0": "Dziennik audytu poleceń tylko do dopisywania (patrz niżej)",
+   "4157877e17d68569": "{0} zawiera wynik ostatniego przetworzonego polecenia. Przed zapisem w {1} system maskuje potencjalne sekrety i skraca tekst do 300 znaków. Starsze potwierdzenia są też filtrowane przy odczycie."
   },
   "DEVELOPMENT.html": {
    "117b1e2e68aad4dc": "Modele osadzania",
@@ -104,7 +107,8 @@
    "291c5b1ea1cdd5ef": "{0}",
    "97e84f89b3cdccbb": "Tryb rozproszony",
    "9fd5bbf3fc3ce59f": "Jeśli ostatni fragment jest krótszy od tego progu, zostaje połączony z poprzednim.",
-   "fed383a34b84a08c": "{0} — Odstęp między cyklami w sekundach. Wartość dodatnia ma pierwszeństwo."
+   "fed383a34b84a08c": "{0} — Odstęp między cyklami w sekundach. Wartość dodatnia ma pierwszeństwo.",
+   "5f9ad4e88d627413": "Przed zapisem {0} i {1} indeksator maskuje potencjalne sekrety, a następnie skraca komunikat, by nie pozostawić fragmentów sekretu. Dla starszych danych uruchom raz {2} ({3} generuje tylko raport). Narzędzie nie koordynuje równoległych zapisów. Użyj go przed pierwszym cyklem lub zatrzymaj indeksator poleceniem {4}, a potem uruchom go ponownie podpoleceniem {5}. Narzędzie sprawdza {6}, w trybie rozproszonym {7}, dziennik zdarzeń JSONL i {8}. Podaje liczbę zmian w każdym pliku, zachowuje poprawność JSON i nie zmienia skrótów, identyfikatorów punktów, commitów ani statystyk. Ponowne uruchomienie daje ten sam wynik. Pliki po rotacji starsze niż okres {9} są tylko wykazywane w raporcie jako archiwa i podlegają zasadom przechowywania. Aby je też oczyścić, dodaj {10}."
   },
   "INSTALLATION.html": {
    "06be5402b1209e8d": "{0} — Zmienne środowiskowe",
@@ -163,7 +167,10 @@
    "066f7cb458013dfc": "Liczba punktów w kolekcji wektorów gęstych danego dzierżawcy",
    "12f5d39a79e0edc3": "Liczniki według {0} i {1} w {2} uwzględniają tylko zakres dostępny dla danego klucza, dzięki czemu nie ujawniają struktury innych zbiorów danych.",
    "b1cde8c4af5543a4": "Jak serwer sprawdza uprawnienia klucza API",
-   "c844905ae4c96784": "Filtrowanie według ścieżki i nazwy pliku. Pliki z sekretami, takie jak {0}, {1}, {2} i {3}, nie są indeksowane."
+   "c844905ae4c96784": "Filtrowanie według ścieżki i nazwy pliku. Pliki z sekretami, takie jak {0}, {1}, {2} i {3}, nie są indeksowane.",
+   "4accf0f81178c11e": "Błędy we wszystkich trzech kanałach oraz w {0} i {1} są filtrowane tak samo. Przed zapisem każdy ciąg, także zagnieżdżony, przechodzi przez {2} → {3}. Tekst jest skracany dopiero po oczyszczeniu, aby nie pozostawić fragmentów sekretu. Szczegóły podano niżej w sekcji dotyczącej sekretów.",
+   "5a47c080f0d847a8": "Pięć niezależnych mechanizmów w {0}",
+   "a3998d94c4b564a7": "Filtry diagnostyczne {0} i {1} tworzą jeden bezpieczny komunikat dla logów, dziennika zdarzeń, {2} i {3}. Dekodują adresy URL, maskują sekrety znane usłudze wywołującej, wykrywają formaty i na końcu stosują {6}. Rozpoznają dane logowania w adresach URL o dowolnym schemacie, DSN, {4}, {5}, nagłówki autoryzacji, parametry zapytania oraz klucze i hasła w tekście. Dane zagnieżdżone są oczyszczane rekurencyjnie przed skróceniem tekstu, by nie zostawić fragmentów. Każda usługa dostarcza własne wartości. API i indeksator współdzielą tylko mechanizm wykrywania formatów. Z błędów Git usuwane są argumenty i surowy stderr. Pozostają operacja, kod wyjścia i oczyszczona przyczyna. Dla starszych danych uruchom raz {7} (zobacz {8})."
   },
   "SOURCES.html": {
    "06be5402b1209e8d": "{0} — Zmienne środowiskowe",
@@ -172,7 +179,8 @@
    "8ccac137db3b07c2": "{0}, {1}, {2} — Brak dowolnej wartości wyłącza źródło. W przypadku SSO lub LDAP zalecamy hasło aplikacji i HTTP Basic. Sekrety nigdy nie trafiają do dzienników.",
    "9d59c29959d82a23": "{0}, {1} ({2}), {3} ({4} + {5}), {6} ({7} + {8}), {9} ({10} + {11}, tylko przez HTTPS). Podaj tylko nazwy zmiennych środowiskowych. Przy tworzeniu źródła indeksator odczytuje wartości ze swojego środowiska i obsługuje sekrety Dockera przez {12}. Dzienniki i komunikaty błędów zawierają tylko nazwy, nigdy wartości.",
    "aaa8cb7ff232d959": "{0} / {1} — Obie wartości są opcjonalne. Gdy są puste, boto3 szuka danych logowania w standardowej kolejności, m.in. w zmiennych środowiskowych i profilu instancji. Sekrety nigdy nie trafiają do dzienników.",
-   "d07a5063bd027866": "{0}, {1}, {2} — Brak dowolnej wartości wyłącza źródło. Zarejestruj aplikację w Entra ID (Azure AD), nadaj jej uprawnienie aplikacji {3} lub {4} i uzyskaj zgodę administratora. Sekret jest przechowywany tylko w pamięci. Sekrety nigdy nie trafiają do dzienników."
+   "d07a5063bd027866": "{0}, {1}, {2} — Brak dowolnej wartości wyłącza źródło. Zarejestruj aplikację w Entra ID (Azure AD), nadaj jej uprawnienie aplikacji {3} lub {4} i uzyskaj zgodę administratora. Sekret jest przechowywany tylko w pamięci. Sekrety nigdy nie trafiają do dzienników.",
+   "a2f17662de7ed9c9": "Dostęp do prywatnych repozytoriów wymaga {0}. Bez tokenu dostępne są tylko publiczne repozytoria. Adres klonowania ({1}) nie zawiera tokenu. Pomocnik poświadczeń Git pobiera token ze środowiska procesu i odpowiada tylko dla github.com. Token nie trafia do argumentów ani do zapisanych adresów zdalnych. Przy pierwszej synchronizacji klonów sprzed RAG-45 zmienia się adres origin."
   },
   "TESTING.html": {
    "117b1e2e68aad4dc": "Modele osadzania",
@@ -256,6 +264,9 @@
   },
   "sdk/python.html": {
    "de9037a79df24e58": "Filtry według przykładu w {0}"
+  },
+  "MONITORING.html": {
+   "d78c3216c96d607d": "Przed zapisem w JSONL funkcja {5} sprawdza wszystkie pola tekstowe strumieni {3} i {4}, w tym {0}, {1}, {2} i wartości zagnieżdżone. Niezależnie od pola maskuje dane logowania w adresach URL, ciągi DSN, wartości Bearer i Basic oraz sekrety w nagłówkach i parametrach zapytania. Ten sam filtr obsługuje błędy w {6} i {7}. Zobacz {8}."
   }
  },
  "units": {

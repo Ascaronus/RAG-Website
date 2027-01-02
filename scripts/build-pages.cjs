@@ -28,7 +28,7 @@ const alt = [...codes.map(code=>[code,url(code)]),['x-default',origin]];
 const template = read('index.html');
 const {renderDirectory, count, featured} = require('./source-directory.cjs');
 // Parse the scripts we ship, without executing any DOM code in Node.
-for (const asset of ['scene.js','page.js','directory.js','header.js']) {
+for (const asset of ['scene.js','page.js','directory.js','header.js','solutions.js']) {
   new (require('node:vm').Script)(read('rag-page/'+asset), {filename:asset});
 }
 const labels = require('../documentation/ui.json');
@@ -174,6 +174,7 @@ function render(code, tag) {
       if (key === 'directoryVersion') return directoryVersion;
       if (key === 'sourceCount') return String(count);
       if (key === 'styleVersion') return styleVersion;
+      if (key === 'solutionsVersion') return createHash('sha256').update(read('rag-page/solutions.js')).digest('hex').slice(0,12);
       if (key === 'scriptVersion') return scriptVersion;
       if (key === 'tierRange') return formatUSD(tiers[0])+' – '+formatUSD(tiers.at(-1));
       if (key === 'releaseLabel') return esc(tag ? words.releases+' '+tag : words.releases);
@@ -259,7 +260,7 @@ const git = (...args) => execFileSync('git', args, {cwd:path.dirname(dir), encod
 assert.equal(git('rev-parse','--is-shallow-repository'), 'false', 'Sitemap dates require full website history (fetch-depth: 0)');
 function lastmod(code) {
   const seconds = git('log','--first-parent','-1','--format=%ct','--',
-    'docs/index.html', 'docs/sources.json', 'LICENSE', 'docs/rag-page/locales/'+code+'.json', 'docs/spectra/'+code+'.json');
+    'docs/index.html', 'docs/rag-page/solutions.js', 'docs/sources.json', 'LICENSE', 'docs/rag-page/locales/'+code+'.json', 'docs/spectra/'+code+'.json');
   assert.ok(/^\d+$/.test(seconds) && Number(seconds)*1000 <= Date.now(), code+' invalid content timestamp');
   return new Date(Number(seconds)*1000).toISOString().replace('.000Z','Z');
 }
@@ -275,6 +276,7 @@ fs.writeFileSync(file('sitemap.xml'),['<?xml version="1.0" encoding="UTF-8"?>',
 const { latestTag, writeBadge } = require('./release.cjs');
 latestTag().then(tag => {
   for (const code of codes) render(code, tag);
+  execFileSync('python3', [path.join(__dirname, 'solutions.py'),output], {stdio:'inherit'});
   console.log('Rendered '+codes.length+' locales into '+output);
   writeBadge(output, tag);
   console.log('Built release.svg for ' + (tag || 'GitHub Releases'));

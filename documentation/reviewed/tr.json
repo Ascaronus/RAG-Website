@@ -48,7 +48,9 @@
   "ARCHITECTURE.html": {
    "5f70b66aa903aeea": "Kontrol düzlemi",
    "722d1f75c6b7ff42": "Arama sağlayıcıları (harici RAG motorları)",
-   "77b5bd203d687ceb": "Yalnızca CPU kullanılır. FastEmbed ve ONNX ile CPU üzerinde gömme vektörleri oluşturulur ({0}, 384 boyut, ru/en/sr, {1}/{2}). GPU gerekmez."
+   "77b5bd203d687ceb": "Yalnızca CPU kullanılır. FastEmbed ve ONNX ile CPU üzerinde gömme vektörleri oluşturulur ({0}, 384 boyut, ru/en/sr, {1}/{2}). GPU gerekmez.",
+   "b44ed0d85cf97613": "Burada {0} içindeki dört mekanizma kullanılır. {4}, {1}, {2} ve {3} gibi gizli bilgi dosyalarını dizinden hariç tutar. Metin bölünmeden önce {6} olası anahtar, parola ve DSN değerlerini {5} ile değiştirir. {7} bilinen gizli değerleri yanıtlardan ve günlüklerden çıkarır. {8} günlük, olay, durum ve onay iletilerini biçime ve çağıran hizmetin değerlerine göre filtreler. {9} iç içe verileri özyinelemeli olarak işler.",
+   "3c9eb8449883cd12": "Olay günlüğüne anahtar, belirteç veya yetkilendirme başlığı yazılmaz. Sorgunun yalnızca gizli bilgilerden arındırılmış kısa bir önizlemesi saklanır ({0}). JSONL’ye yazılmadan önce tüm metinler filtrelenir. Git hatalarında bağımsız değişkenler ve ham stderr yerine yalnızca işlem, çıkış kodu ve temizlenmiş neden kalır."
   },
   "BACKUP-RESTORE.html": {
    "01dd4fb57d7c6011": "Her yedeğe eklenmesi gerekenler",
@@ -123,7 +125,8 @@
   "CONTROL.html": {
    "0d4c0f276d0832e2": "Arama sağlayıcıları planı — {0}",
    "55a2fe07aca7c02a": "Komut birimindeki dosyalar",
-   "bcf9a64271181f03": "Devre dışı kaynaklar — {0}"
+   "bcf9a64271181f03": "Devre dışı kaynaklar — {0}",
+   "4157877e17d68569": "{0} son işlenen komutun sonucudur. {1} alanındaki olası gizli bilgiler kayıttan önce maskelenir ve metin 300 karakterle sınırlanır. Eski onaylar okunurken de filtrelenir."
   },
   "DEVELOPMENT.html": {
    "117b1e2e68aad4dc": "Vektörleştirme modelleri",
@@ -149,7 +152,8 @@
    "d8bc3969d996436e": "Ortamdan kimlik bilgileri kaldırılan dış kaynaklarda da aynı işlem uygulanır. {0} artık etkin olmayan kayıtlı anahtarları bulup {1} çağrısını yapar.",
    "e747f1c4fbf2ab32": "SQLite arka ucu ({0}) takma adları desteklemez. Bu mod bir uyarıyla kapatılır ve servis eskisi gibi başlar.",
    "ed08327b19cc13ee": "Git ve dış kaynaklar aynı metin bölücüyü ({0}) kullanır. Parça boyutu tiktoken ile {1} kodlamasına göre belirteç cinsinden ölçülür. Modelin penceresi 128 belirteçtir. Bu sınırın ötesindeki metin vektöre yansımaz.",
-   "fed383a34b84a08c": "{0} — Döngü aralığını saniye olarak belirtir. Pozitif değer önceliklidir."
+   "fed383a34b84a08c": "{0} — Döngü aralığını saniye olarak belirtir. Pozitif değer önceliklidir.",
+   "5f9ad4e88d627413": "Dizinleyici {0} ve {1} alanlarını yazmadan önce olası gizli değerleri maskeler, ardından hata metnini kısaltır. Böylece kesim noktasında gizli bilgi kalmaz. Eski veriler için {2} komutunu bir kez çalıştırın ({3} yalnızca rapor üretir). Araç eşzamanlı yazma işlemlerini koordine etmez. İlk döngüden önce çalıştırın veya dizinleyiciyi {4} ile durdurup işlemden sonra {5} alt komutuyla yeniden başlatın. Araç {6} dosyasını, dağıtık modda {7} dosyalarını, JSONL olay günlüğünü ve {8} dosyasını denetler. Dosya başına değişiklik sayısını bildirir. JSON geçerliliği, özetler, nokta kimlikleri, commit’ler ve istatistikler korunur. Yeniden çalıştırmak sonucu değiştirmez. Döndürülmüş günlüklerden {9} saklama süresini aşanlar yalnızca arşiv olarak raporlanır ve saklama ilkesine tabi kalır. Bunları da temizlemek için {10} ekleyin."
   },
   "INSTALLATION.html": {
    "06be5402b1209e8d": "{0} — Ortam değişkenleri",
@@ -170,7 +174,8 @@
    "79b4aa4f86b85a0a": "{0} ve {1} istemcilere gerçekten iletilen bağlam belirteçlerini, {2} arama önbelleğinden dönen sonuçları gösterir.",
    "ca27c83a03744a07": "İstek başına ortalama bağlam boyutu",
    "eae58384a4d5e264": "OCR API anahtarı ve Telegram bot belirteci hiçbir zaman uygulama veya olay günlüklerine yazılmaz. Webhook adresleri kaydedilmeden önce kimlik bilgileri kaldırılır.",
-   "fbc97a48f648e5d6": "Döngü, kaynak ve işlem hataları"
+   "fbc97a48f648e5d6": "Döngü, kaynak ve işlem hataları",
+   "d78c3216c96d607d": "JSONL’ye yazmadan önce {5}, {3} ve {4} akışlarındaki tüm metin alanlarını denetler. Buna {0}, {1}, {2} ve iç içe değerler dahildir. Alan adından bağımsız olarak URL kimlik bilgileri, DSN’ler, Bearer ve Basic değerleri, başlıklardaki ve sorgu parametrelerindeki gizli bilgiler maskelenir. {6} ve {7} içindeki hatalar da aynı filtreden geçer. Ayrıntılar için {8} belgesine bakın."
   },
   "PLUGIN-SDK.html": {
    "0cecad558867390c": "{0} ekin baytlarını metne dönüştürür.",
@@ -236,7 +241,10 @@
    "3dc7bb851eb288ee": "{0} — tüm servislerin ortam değişkenleri.",
    "b1cde8c4af5543a4": "Sunucu API anahtarının yetkilerini nasıl denetler?",
    "b9b06b2fcd55c384": "Seçenek kapalıysa çıktı bayt düzeyinde değişmeden kalır.",
-   "c4e36a9db159e880": "Panel oturum anahtarını ({0}) değiştirirseniz tüm oturumlar kapanır. Değerin ortamda açık metin olarak görünmemesi için {1} kullanın."
+   "c4e36a9db159e880": "Panel oturum anahtarını ({0}) değiştirirseniz tüm oturumlar kapanır. Değerin ortamda açık metin olarak görünmemesi için {1} kullanın.",
+   "4accf0f81178c11e": "Üç kanaldaki ve {0} ile {1} içindeki hatalar aynı şekilde filtrelenir. İç içe değerler dahil her metin kayıttan önce {2} → {3} işleminden geçer. Gizli değerlerden parça kalmaması için metin en son kısaltılır. Aşağıdaki gizli bilgiler bölümüne bakın.",
+   "5a47c080f0d847a8": "{0} içinde beş bağımsız mekanizma",
+   "a3998d94c4b564a7": "Tanılama filtreleri ({0} ve {1}) günlükler, olay kaydı, {2} ve {3} için tek bir güvenli ileti üretir. Önce URL kodlaması çözülür, çağıran hizmetin bildiği gizli değerler maskelenir, biçimler algılanır ve son olarak {6} uygulanır. Her şemadaki URL kimlik bilgileri, DSN, {4}, {5}, yetkilendirme başlıkları, sorgu parametreleri, metindeki anahtarlar ve parolalar tanınır. İç içe yapılar metin kısaltılmadan önce özyinelemeli olarak temizlenir. Böylece gizli bilgilerden parça kalmaz. Her hizmet kendi değerlerini sağlar. API ve dizinleyici yalnızca biçim algılama mekanizmasını paylaşır. Git hatalarından bağımsız değişkenler ve ham stderr çıkarılır. İşlem, çıkış kodu ve temizlenmiş neden kalır. Eski veriler için {7} komutunu bir kez çalıştırın (bkz. {8})."
   },
   "SOURCES.html": {
    "030f16eda074cf67": "{0} — kümenin temel adresi (örneğin {1}).",
@@ -253,7 +261,8 @@
    "aba9b30189daf721": "{0} — virgülle ayrılmış ekip kimlikleri (GUID). Yinelenenler sıralama korunarak kaldırılır.",
    "d07a5063bd027866": "{0}, {1}, {2} — Herhangi bir değer eksikse kaynak devre dışıdır. Entra ID (Azure AD) içinde bir uygulama kaydedin, uygulamaya {3} veya {4} izni verin ve yönetici onayı alın. Gizli değer yalnızca bellekte tutulur. Gizli değerler hiçbir zaman günlüklere yazılmaz.",
    "dd0567d883d646a3": "{0} — virgülle ayrılmış sayısal proje kimlikleri.",
-   "e5704a6c9cd041fd": "Yalnızca veritabanı şeması indekslenir. Her tablo için sütunlar, türler, NULL izni, varsayılan değerler, tablo ve sütun açıklamaları tek bir belgede toplanır. Kullanıcı verisi içeren satırlar dışarıda bırakılır. Şema kararlı olduğu için değişiklikler SHA256 ile izlenebilir."
+   "e5704a6c9cd041fd": "Yalnızca veritabanı şeması indekslenir. Her tablo için sütunlar, türler, NULL izni, varsayılan değerler, tablo ve sütun açıklamaları tek bir belgede toplanır. Kullanıcı verisi içeren satırlar dışarıda bırakılır. Şema kararlı olduğu için değişiklikler SHA256 ile izlenebilir.",
+   "a2f17662de7ed9c9": "Özel depolar için {0} gerekir. Belirteç olmadan yalnızca herkese açık depolara erişilebilir. Klonlama URL’si ({1}) belirteç içermez. Git kimlik bilgisi yardımcısı belirteci işlem ortamından okur ve yalnızca github.com için yanıt verir. Böylece belirteç komut bağımsız değişkenlerine veya kayıtlı uzak depo adresine girmez. RAG-45 öncesi klonlarda origin ilk eşitlemede güncellenir."
   },
   "TESTING.html": {
    "117b1e2e68aad4dc": "Vektörleştirme modelleri",

@@ -1,0 +1,53 @@
+{
+  "calculator": "Token savings calculator",
+  "tokenHeading": "How many tokens ~can RAG save?",
+  "tokenDescription": "Compare input tokens for full documents and retrieved excerpts. Change the numbers to estimate the difference for one AI request.",
+  "input": "Your request",
+  "saving": "Input saved",
+  "growth": "Input increase",
+  "equal": "Same input size",
+  "explain": "How is this calculated?",
+  "noBase": "Enter a nonzero starting value to calculate a percentage.",
+  "memoryHeading": "Shared memory for ~Claude Code and Codex",
+  "memoryDescription": "Confirm a fix in Claude Code. Codex can find it in a new session through MCP without reading the entire chat.",
+  "sessions": "One issue, two sessions",
+  "memorySetup": "Connect both clients to the same MCP server and grant access to the same knowledge base. Enable memory on the server. For automatic drafts, also enable the collector in the agent environment.",
+  "cpuHeading": "Self-hosted RAG ~without a GPU",
+  "cpuDescription": "Search your documents on a CPU with FastEmbed and Qdrant. Run RAG Engine on Linux or Windows with Docker Compose. No GPU is needed for retrieval.",
+  "requirements": "System requirements",
+  "install": "Install from GitHub",
+  "script": "Install Git and Docker with Compose v2. On first setup the script creates a local .env file and starts the services. The last command checks the API.",
+  "limits": "The default service limits total 10,496 MiB. A small index can run with about 4 GiB of free RAM after lowering those limits. A model that writes answers has separate requirements.",
+  "searchHeading": "AI search across ~Jira, Slack and GitLab",
+  "searchDescription": "Find a Jira issue, a Slack discussion and the relevant GitLab file with one question. Explore the sources your AI assistant can use.",
+  "local": "This demo matches keywords in nine sample excerpts locally. To search your own data, index the relevant projects, channels and repositories.",
+  "empty": "No matches in the sample data. Choose another example.",
+  "more": "More context",
+  "delay": "Why was the release delayed?",
+  "cause": "Retrying a payment created a duplicate order.",
+  "answer": "Return the original order when the payment key matches. Check in staging that a retry never creates a second order.",
+  "check": "What should we test before releasing the payments module?",
+  "examples": [
+    {
+      "label": "Payments",
+      "question": "Why is payment failing after the release?",
+      "jira": "The bank approved the payment. The order is still marked unpaid.",
+      "slack": "The bank gets a 404. Notifications still go to the old domain.",
+      "gitlab": "Change the webhook URL to the current domain. Test /webhooks/bank and check for HTTP 200."
+    },
+    {
+      "label": "Sign-in",
+      "question": "Why did SSO stop working?",
+      "jira": "Sign-in fails after the domain change. Password login still works.",
+      "slack": "The provider rejects the callback. Only the old address is on the allowlist.",
+      "gitlab": "Register the new /auth/callback URL. Check the exact scheme, host and path."
+    },
+    {
+      "label": "Delivery",
+      "question": "Why is the weekend delivery date missing?",
+      "jira": "Saturday orders have no delivery date. Checkout still works.",
+      "slack": "The warehouse calendar is empty. Next month’s shifts are missing.",
+      "gitlab": "Load the warehouse schedule. Refresh the delivery date cache."
+    }
+  ]
+}

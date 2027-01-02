@@ -91,6 +91,21 @@ def anchor_ids(tree):
         h.set("id", ident)
 
 
+def uncovered(tree, route, paragraphs, words, required):
+    """Whole-block translations replace prose, but not nested lists or link labels."""
+    absent = {k for k in required if not (words.get(k) or words.get(route + ":" + k))}
+    if not absent or route not in paragraphs:
+        return absent
+    copy = deepcopy(tree)
+    before = {key(text) for _, _, text in units(copy)}
+    for node, translation in overrides(copy, route, paragraphs):
+        # Preserve every inline object, including links with translatable labels.
+        slots = re.findall(r"\{\d+\}", translation)
+        replace_paragraph(node, " ".join(slots))
+    remaining = {key(text) for _, _, text in units(copy)}
+    return absent - (before - remaining)
+
+
 def translate(tree, words, lang, route):
     for el, attr, text in units(tree):
         item = key(text)
@@ -549,7 +564,9 @@ def build(args):
         words.update(reviews[lang]["units"])
         catalogs[lang] = words
         for route, keys in required.items():
-            missing = 0 if lang == "ru" else sum(not words.get(k) for k in keys)
+            missing = 0 if lang == "ru" else len(uncovered(
+                trees[route], route, reviews[lang]["paragraphs"], words, keys
+            ))
             if missing:
                 print(
                     f"{lang}/{route}: {missing} new translation units", file=sys.stderr

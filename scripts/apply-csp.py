@@ -14,8 +14,17 @@ META = f'<meta http-equiv="Content-Security-Policy" content="{POLICY}">'
 
 class CheckScripts(HTMLParser):
     inline = False
+    headings = 0
 
     def handle_starttag(self, tag, attrs):
+        if tag == "h1":
+            self.headings += 1
+        if tag == "meta":
+            meta = dict(attrs)
+            if meta.get("name", "").lower().strip() in {"robots", "googlebot", "bingbot"}:
+                flags = set(re.split(r"[,\s]+", meta.get("content", "").lower()))
+                if flags & {"noindex", "nofollow", "none"}:
+                    raise ValueError(f"Restricted search visibility: {flags}")
         if tag != "script":
             return
         attr = dict(attrs)
@@ -47,8 +56,8 @@ def protect(site):
         route = urlsplit(loc.text).path.lstrip("/")
         required.add(site / route / "index.html" if loc.text.endswith("/") else site / route)
     files = set(site.rglob("*.html"))
-    if not required or required - files:
-        raise ValueError(f"Check sitemap HTML paths: {required - files}")
+    if not required or required != files or len(required) != len(urls):
+        raise ValueError(f"Duplicate or inconsistent sitemap HTML paths: {required ^ files}")
     languages = set()
     for page in sorted(files):
         html = page.read_text(encoding="utf-8")
@@ -64,7 +73,11 @@ def protect(site):
         if page in required:
             languages.add(re.search(r'<html[^>]* lang="([^"]+)"', html)[1])
             try:
-                CheckScripts().feed(html)
+                parser = CheckScripts()
+                parser.feed(html)
+                parser.close()
+                if parser.headings != 1:
+                    raise ValueError(f"Expected one H1, got {parser.headings}")
             except ValueError as error:
                 raise ValueError(f"{page}: {error}") from error
     print(f"CSP: {len(files)} HTML files, {len(required)} sitemap routes, {sorted(languages)}")

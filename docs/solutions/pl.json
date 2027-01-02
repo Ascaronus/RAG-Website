@@ -1,0 +1,53 @@
+{
+  "calculator": "Kalkulator oszczędności tokenów",
+  "tokenHeading": "Ile tokenów ~zaoszczędzisz dzięki RAG?",
+  "tokenDescription": "Porównaj pełne dokumenty z wyszukanymi fragmentami. Wprowadź własne wartości i oblicz oszczędność tokenów wejściowych dla jednego zapytania.",
+  "input": "Twoje zapytanie",
+  "saving": "Zaoszczędzone tokeny",
+  "growth": "Dodatkowe tokeny",
+  "equal": "Zużycie bez zmian",
+  "explain": "Jak obliczamy oszczędność?",
+  "noBase": "Aby obliczyć procent, wpisz wartość początkową większą od zera.",
+  "memoryHeading": "Wspólna pamięć dla ~Claude Code i Codex",
+  "memoryDescription": "Zatwierdź rozwiązanie w Claude Code. Codex znajdzie je przez MCP w nowej sesji bez czytania całej historii rozmowy.",
+  "sessions": "Jeden problem, dwie sesje",
+  "memorySetup": "Połącz oba klienty z tym samym serwerem MCP i nadaj im dostęp do tej samej bazy wiedzy. Włącz pamięć na serwerze. Aby automatycznie tworzyć szkice, włącz też moduł zbierania danych w środowisku agenta.",
+  "cpuHeading": "RAG na własnym serwerze ~bez GPU",
+  "cpuDescription": "Przeszukuj dokumenty na CPU za pomocą FastEmbed i Qdrant. Uruchom RAG Engine w systemie Linux lub Windows przez Docker Compose bez karty graficznej.",
+  "requirements": "Wymagania systemowe",
+  "install": "Instalacja z GitHub",
+  "script": "Zainstaluj Git i Docker z Compose v2. Przy pierwszym uruchomieniu skrypt tworzy lokalny plik .env i uruchamia usługi. Ostatnie polecenie sprawdza API.",
+  "limits": "Domyślne limity usług wynoszą łącznie 10 496 MiB. Po ich obniżeniu mały indeks może działać przy około 4 GiB wolnej pamięci RAM. Model generujący odpowiedzi ma oddzielne wymagania.",
+  "searchHeading": "Wyszukiwanie z AI w ~Jira, Slack i GitLab",
+  "searchDescription": "Zadaj jedno pytanie, aby znaleźć zgłoszenie w Jira, rozmowę na Slacku i instrukcję w GitLab. Zobacz fragmenty, które otrzyma asystent AI.",
+  "local": "Demo wyszukuje słowa lokalnie w dziewięciu przykładach. Aby przeszukać własne dane, zindeksuj wybrane projekty, kanały i repozytoria.",
+  "empty": "Brak wyników w danych demonstracyjnych. Wybierz inny przykład.",
+  "more": "Więcej kontekstu",
+  "delay": "Dlaczego przesunięto termin wydania?",
+  "cause": "Ponowienie płatności powodowało utworzenie drugiego zamówienia.",
+  "answer": "Jeśli klucz płatności się zgadza, zwróć pierwotne zamówienie. Sprawdź w środowisku testowym, czy ponowienie żądania nie tworzy kolejnego zamówienia.",
+  "check": "Co sprawdzić przed wydaniem modułu płatności?",
+  "examples": [
+    {
+      "label": "Płatność",
+      "question": "Dlaczego po wdrożeniu płatność nie działa?",
+      "jira": "Bank potwierdził płatność. Zamówienie wciąż ma status nieopłaconego.",
+      "slack": "Bank otrzymuje błąd 404. Powiadomienia nadal trafiają do starej domeny.",
+      "gitlab": "Zmień domenę webhooka. Przetestuj /webhooks/bank i sprawdź kod HTTP 200."
+    },
+    {
+      "label": "Logowanie",
+      "question": "Dlaczego SSO przestało działać?",
+      "jira": "Po zmianie domeny logowanie jednokrotne nie działa. Logowanie hasłem działa.",
+      "slack": "Dostawca odrzuca adres powrotu. Dozwolona jest tylko stara domena.",
+      "gitlab": "Zarejestruj nowy URL /auth/callback. Sprawdź protokół, domenę i ścieżkę."
+    },
+    {
+      "label": "Dostawa",
+      "question": "Dlaczego w weekend brakuje daty dostawy?",
+      "jira": "Sobotnie zamówienia nie mają daty dostawy. Można jednak sfinalizować zakup.",
+      "slack": "Kalendarz magazynu jest pusty. Brakuje zmian na następny miesiąc.",
+      "gitlab": "Wczytaj harmonogram pracy magazynu. Odśwież pamięć podręczną dat dostawy."
+    }
+  ]
+}

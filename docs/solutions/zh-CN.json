@@ -1,0 +1,53 @@
+{
+  "calculator": "Token 节省量计算器",
+  "tokenHeading": "使用 RAG 能节省~多少 Token？",
+  "tokenDescription": "比较完整文档与检索片段占用的输入 Token 数量。输入自己的数据，估算每次请求能节省多少 Token。",
+  "input": "你的请求",
+  "saving": "节省的输入 Token",
+  "growth": "额外的输入 Token",
+  "equal": "用量不变",
+  "explain": "如何计算节省比例？",
+  "noBase": "请输入大于零的初始值以计算百分比。",
+  "memoryHeading": "Claude Code 与 Codex 的~共享记忆",
+  "memoryDescription": "在 Claude Code 中确认解决方案后，Codex 就能在新会话中通过 MCP 找到它，无需读取完整的聊天记录。",
+  "sessions": "一个问题，两次会话",
+  "memorySetup": "将两个客户端连接到同一台 MCP 服务器，并授予访问同一知识库的权限。在服务器上启用记忆功能。如需自动收集草稿，还要在智能体环境中启用收集器。",
+  "cpuHeading": "在自己的服务器上运行 RAG，~无需 GPU",
+  "cpuDescription": "通过 FastEmbed 和 Qdrant 在 CPU 上搜索文档。使用 Docker Compose 在 Linux 或 Windows 上部署 RAG Engine，检索无需显卡。",
+  "requirements": "系统要求",
+  "install": "从 GitHub 安装",
+  "script": "安装 Git 和带有 Compose v2 的 Docker。首次运行时，脚本会创建本地 .env 文件并启动服务。最后一条命令检查 API 是否可用。",
+  "limits": "各服务默认的内存上限合计为 10,496 MiB。调低上限后，约 4 GiB 可用内存即可运行小型索引。生成回答的模型有独立的硬件要求。",
+  "searchHeading": "跨 Jira、Slack 和 GitLab 的 ~AI 搜索",
+  "searchDescription": "只需提一个问题，即可找到 Jira 工单、Slack 讨论和 GitLab 中的操作指南。查看 AI 助手会收到哪些原文片段。",
+  "local": "演示在浏览器中按关键词搜索九个示例片段。如需搜索自己的数据，请先为相关项目、频道和仓库建立索引。",
+  "empty": "示例数据中没有匹配项，请选择其他示例。",
+  "more": "查看更多",
+  "delay": "为什么推迟发布？",
+  "cause": "重试支付时会生成重复订单。",
+  "answer": "如果支付密钥相同，就返回原订单。在预发布环境中确认重试请求不会生成新订单。",
+  "check": "发布支付模块前要测试什么？",
+  "examples": [
+    {
+      "label": "支付",
+      "question": "为什么发布后支付失败了？",
+      "jira": "银行已确认付款。订单仍显示未付款。",
+      "slack": "银行收到 404 错误。通知仍发往旧域名。",
+      "gitlab": "更新 Webhook 的域名。测试 /webhooks/bank 并确认返回 HTTP 200。"
+    },
+    {
+      "label": "登录",
+      "question": "为什么 SSO 无法登录？",
+      "jira": "更换域名后单点登录失败。密码登录仍可用。",
+      "slack": "服务商拒绝了回调地址。允许列表中只有旧域名。",
+      "gitlab": "注册新的 /auth/callback 地址。核对协议、域名和路径。"
+    },
+    {
+      "label": "配送",
+      "question": "为什么周末看不到配送日期？",
+      "jira": "周六的订单没有配送日期。仍可正常下单。",
+      "slack": "仓库日历为空。下个月的排班尚未上传。",
+      "gitlab": "加载仓库排班表。刷新配送日期缓存。"
+    }
+  ]
+}
